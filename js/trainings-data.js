@@ -224,6 +224,10 @@
     price: null,
     pricePending: true,
     priceUnit: "participant",
+    /* Règlement sur place, le jour de la formation (décision du 27/11/2026, affichée sur la page) → offre « Paid » sans montant. */
+    payment: "on-site",
+    /* Autres noms AFFICHÉS sur le site (menu « VCA de base », page « B-VCA ») — données structurées `alternateName`. */
+    alternateNames: ["VCA de base", "B-VCA"],
     format: "in-person",
     formatLabel: "Présentiel",
     /* Lieu : « centre » = le centre de formation Wisy Safety (adresse = FAQ.CONTACT) — confirmé par Wisy Safety. */

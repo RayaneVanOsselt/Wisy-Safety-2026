@@ -11,7 +11,7 @@
   function m(lang, obj) { I[lang] = Object.assign(I[lang] || {}, obj); }
 
   m("fr", {
-    "meta.title": "Wisy Safety | Formations sécurité à Bruxelles (Anderlecht)",
+    "meta.title": "Wisy Safety | Formations sécurité et VCA à Bruxelles (Anderlecht)",
     /* Hero (home.hero_tag sert aussi à la signature de l'entrée de marque) */
     "home.hero_eyebrow": "Centre de formation sécurité · Anderlecht, Bruxelles",
     "home.hero_l1": "Formez-vous.", "home.hero_l2": "Travaillez", "home.hero_l3": "en sécurité.",
@@ -90,7 +90,7 @@
   });
 
   m("en", {
-    "meta.title": "Wisy Safety | Safety training in Brussels (Anderlecht)",
+    "meta.title": "Wisy Safety | Safety and VCA training in Brussels (Anderlecht)",
     "home.hero_eyebrow": "Safety training centre · Anderlecht, Brussels",
     "home.hero_l1": "Get trained.", "home.hero_l2": "Work", "home.hero_l3": "safely.",
     "home.hero_lead": "VCA, first aid, aerial work platforms, PEB certifier: hands-on courses with field experts, for you and for your teams.",
@@ -161,7 +161,7 @@
   });
 
   m("nl", {
-    "meta.title": "Wisy Safety | Veiligheidsopleidingen in Brussel (Anderlecht)",
+    "meta.title": "Wisy Safety | Veiligheids- en VCA-opleidingen in Brussel (Anderlecht)",
     "home.hero_eyebrow": "Opleidingscentrum voor veiligheid · Anderlecht, Brussel",
     "home.hero_l1": "Leer bij.", "home.hero_l2": "Werk", "home.hero_l3": "veilig.",
     "home.hero_lead": "VCA, eerste hulp, hoogwerkers, PEB-certificeerder: praktijkgerichte opleidingen met experts uit het veld, voor u en voor uw teams.",
@@ -232,7 +232,7 @@
   });
 
   m("af", {
-    "meta.title": "Wisy Safety | Veiligheidsopleiding in Brussel (Anderlecht)",
+    "meta.title": "Wisy Safety | Veiligheids- en VCA-opleiding in Brussel (Anderlecht)",
     "home.hero_eyebrow": "Veiligheidsopleidingsentrum · Anderlecht, Brussel",
     "home.hero_l1": "Kry opleiding.", "home.hero_l2": "Werk", "home.hero_l3": "veilig.",
     "home.hero_lead": "VCA, noodhulp, hoogwerkers, PEB-sertifiseerder: praktiese opleiding met kundiges uit die praktyk, vir jou en vir jou spanne.",
@@ -303,7 +303,7 @@
   });
 
   m("ar", {
-    "meta.title": "Wisy Safety | تدريب على السلامة في بروكسل (أندرلخت)",
+    "meta.title": "Wisy Safety | تدريب على السلامة وVCA في بروكسل (أندرلخت)",
     "home.hero_eyebrow": "مركز تدريب على السلامة · أندرلخت، بروكسل",
     "home.hero_l1": "تدرّبوا.", "home.hero_l2": "اعملوا", "home.hero_l3": "بأمان.",
     "home.hero_lead": "VCA، الإسعافات الأولية، منصات العمل المرتفعة، مُصدِر شهادات PEB: دورات عملية مع خبراء ميدانيين، لكم ولفرقكم.",
@@ -374,7 +374,7 @@
   });
 
   m("bg", {
-    "meta.title": "Wisy Safety | Обучения по безопасност в Брюксел (Андерлехт)",
+    "meta.title": "Wisy Safety | Обучения по безопасност и VCA в Брюксел (Андерлехт)",
     "home.hero_eyebrow": "Център за обучение по безопасност · Андерлехт, Брюксел",
     "home.hero_l1": "Обучете се.", "home.hero_l2": "Работете", "home.hero_l3": "безопасно.",
     "home.hero_lead": "VCA, първа помощ, подемни платформи, сертификатор PEB: практически обучения с експерти от терена — за вас и за вашите екипи.",
@@ -445,7 +445,7 @@
   });
 
   m("de", {
-    "meta.title": "Wisy Safety | Sicherheitsschulungen in Brüssel (Anderlecht)",
+    "meta.title": "Wisy Safety | Sicherheits- und VCA-Schulungen in Brüssel (Anderlecht)",
     "home.hero_eyebrow": "Schulungszentrum für Sicherheit · Anderlecht, Brüssel",
     "home.hero_l1": "Weiterbilden.", "home.hero_l2": "Sicher", "home.hero_l3": "arbeiten.",
     "home.hero_lead": "VCA, Erste Hilfe, Hubarbeitsbühnen, PEB-Zertifizierer: praxisnahe Schulungen mit Experten aus der Praxis – für Sie und Ihre Teams.",
@@ -516,7 +516,7 @@
   });
 
   m("ro", {
-    "meta.title": "Wisy Safety | Formări în securitate la Bruxelles (Anderlecht)",
+    "meta.title": "Wisy Safety | Formări în securitate și VCA la Bruxelles (Anderlecht)",
     "home.hero_eyebrow": "Centru de formare în securitate · Anderlecht, Bruxelles",
     "home.hero_l1": "Formați-vă.", "home.hero_l2": "Lucrați", "home.hero_l3": "în siguranță.",
     "home.hero_lead": "VCA, prim ajutor, platforme de lucru la înălțime, certificator PEB: cursuri concrete, cu experți din teren, pentru dumneavoastră și pentru echipele dumneavoastră.",
@@ -587,7 +587,7 @@
   });
 
   m("it", {
-    "meta.title": "Wisy Safety | Formazione sulla sicurezza a Bruxelles (Anderlecht)",
+    "meta.title": "Wisy Safety | Formazione sicurezza e VCA a Bruxelles (Anderlecht)",
     "home.hero_eyebrow": "Centro di formazione sulla sicurezza · Anderlecht, Bruxelles",
     "home.hero_l1": "Formatevi.", "home.hero_l2": "Lavorate", "home.hero_l3": "in sicurezza.",
     "home.hero_lead": "VCA, primo soccorso, piattaforme aeree, certificatore PEB: corsi concreti, con esperti del settore, per voi e per i vostri team.",
@@ -658,7 +658,7 @@
   });
 
   m("sl", {
-    "meta.title": "Wisy Safety | Usposabljanje za varnost v Bruslju (Anderlecht)",
+    "meta.title": "Wisy Safety | Usposabljanje za varnost in VCA v Bruslju (Anderlecht)",
     "home.hero_eyebrow": "Center za usposabljanje o varnosti · Anderlecht, Bruselj",
     "home.hero_l1": "Usposobite se.", "home.hero_l2": "Delajte", "home.hero_l3": "varno.",
     "home.hero_lead": "VCA, prva pomoč, dvižne delovne ploščadi, certifikator PEB: praktična usposabljanja s strokovnjaki s terena, za vas in vaše ekipe.",

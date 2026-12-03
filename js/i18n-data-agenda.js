@@ -12,7 +12,7 @@
 
   /* ---------------- FRANÇAIS (langue source — miroir du HTML) ---------------- */
   m("fr", {
-    "meta.title": "Agenda des formations | Wisy Safety",
+    "meta.title": "Agenda des formations sécurité et VCA à Bruxelles | Wisy Safety",
     "ag.skip": "Aller au contenu",
     "ag.crumbs_label": "Fil d'Ariane",
     "ag.crumb_home": "Accueil",
@@ -118,7 +118,7 @@
 
   /* ---------------- ENGLISH ---------------- */
   m("en", {
-    "meta.title": "Training schedule | Wisy Safety",
+    "meta.title": "Safety and VCA training schedule in Brussels | Wisy Safety",
     "ag.skip": "Skip to content",
     "ag.crumbs_label": "Breadcrumb",
     "ag.crumb_home": "Home",
@@ -224,7 +224,7 @@
 
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
-    "meta.title": "Opleidingsagenda | Wisy Safety",
+    "meta.title": "Agenda veiligheids- en VCA-opleidingen in Brussel | Wisy Safety",
     "ag.skip": "Ga naar de inhoud",
     "ag.crumbs_label": "Kruimelpad",
     "ag.crumb_home": "Home",
@@ -330,7 +330,7 @@
 
   /* ---------------- AFRIKAANS ---------------- */
   m("af", {
-    "meta.title": "Opleidingsagenda | Wisy Safety",
+    "meta.title": "Opleidingsagenda: veiligheid en VCA in Brussel | Wisy Safety",
     "ag.skip": "Gaan na die inhoud",
     "ag.crumbs_label": "Broodkrummelpad",
     "ag.crumb_home": "Tuis",
@@ -436,7 +436,7 @@
 
   /* ---------------- العربية ---------------- */
   m("ar", {
-    "meta.title": "جدول الدورات التدريبية | Wisy Safety",
+    "meta.title": "جدول دورات السلامة وVCA في بروكسل | Wisy Safety",
     "ag.skip": "انتقل إلى المحتوى",
     "ag.crumbs_label": "مسار التنقل",
     "ag.crumb_home": "الرئيسية",
@@ -542,7 +542,7 @@
 
   /* ---------------- БЪЛГАРСКИ ---------------- */
   m("bg", {
-    "meta.title": "График на обученията | Wisy Safety",
+    "meta.title": "График на обученията по безопасност и VCA в Брюксел | Wisy Safety",
     "ag.skip": "Към съдържанието",
     "ag.crumbs_label": "Навигационна пътека",
     "ag.crumb_home": "Начало",
@@ -648,7 +648,7 @@
 
   /* ---------------- DEUTSCH ---------------- */
   m("de", {
-    "meta.title": "Schulungstermine | Wisy Safety",
+    "meta.title": "Termine für Sicherheits- und VCA-Schulungen in Brüssel | Wisy Safety",
     "ag.skip": "Zum Inhalt springen",
     "ag.crumbs_label": "Brotkrumennavigation",
     "ag.crumb_home": "Startseite",
@@ -754,7 +754,7 @@
 
   /* ---------------- ROMÂNĂ ---------------- */
   m("ro", {
-    "meta.title": "Calendarul cursurilor | Wisy Safety",
+    "meta.title": "Calendarul cursurilor de securitate și VCA la Bruxelles | Wisy Safety",
     "ag.skip": "Treceți la conținut",
     "ag.crumbs_label": "Traseu de navigare",
     "ag.crumb_home": "Acasă",
@@ -860,7 +860,7 @@
 
   /* ---------------- ITALIANO ---------------- */
   m("it", {
-    "meta.title": "Calendario dei corsi | Wisy Safety",
+    "meta.title": "Calendario dei corsi sicurezza e VCA a Bruxelles | Wisy Safety",
     "ag.skip": "Vai al contenuto",
     "ag.crumbs_label": "Percorso di navigazione",
     "ag.crumb_home": "Home",
@@ -966,7 +966,7 @@
 
   /* ---------------- SLOVENŠČINA ---------------- */
   m("sl", {
-    "meta.title": "Urnik usposabljanj | Wisy Safety",
+    "meta.title": "Urnik usposabljanj za varnost in VCA v Bruslju | Wisy Safety",
     "ag.skip": "Preskoči na vsebino",
     "ag.crumbs_label": "Drobtinice",
     "ag.crumb_home": "Domov",

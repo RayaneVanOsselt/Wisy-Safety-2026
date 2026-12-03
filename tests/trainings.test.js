@@ -76,7 +76,7 @@ test("page : JSON-LD exact (Course + BreadcrumbList) — durée, langues, aucune
 
 test("page : SEO (title, description, canonical, Open Graph) et image OG existante", () => {
   const html = read(N.url);
-  assert.match(html, /<title>Formation Nacelles Élévatrices \| Wisy Safety<\/title>/);
+  assert.match(html, /<title>Formation nacelles élévatrices \(PEMP\) à Bruxelles \| Wisy Safety<\/title>/);   /* titre enrichi (PEMP, Bruxelles) le 03/12/2026 */
   assert.match(html, /<meta name="description" content="Formation nacelles élévatrices \(PEMP\) chez Wisy Safety : théorie et pratique/);   /* raccourcie à 149 caractères (audit 02/10/2026, M11) */
   assert.match(html, /<link rel="canonical" href="https:\/\/wisysafety\.be\/formation-nacelles-elevatrices\.html">/);
   assert.ok(html.includes('<meta property="og:image" content="https://wisysafety.be/' + N.images.og + '">'), "og:image = image de partage du registre");

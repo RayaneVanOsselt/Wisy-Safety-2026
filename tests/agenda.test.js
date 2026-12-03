@@ -37,7 +37,7 @@ test("fichiers de la page Agenda présents, scripts liés, feuille propre à la 
 });
 
 test("SEO : title, meta description, un seul H1, landmarks, canonical absolu (bloc généré)", () => {
-  assert.match(HTML, /<title>Agenda des formations \| Wisy Safety<\/title>/);
+  assert.match(HTML, /<title>Agenda des formations sécurité et VCA à Bruxelles \| Wisy Safety<\/title>/);   /* titre enrichi (mots-clés « VCA », « Bruxelles ») le 03/12/2026 */
   const d = HTML.match(/<meta name="description" content="([^"]+)"/);
   assert.ok(d && d[1].length >= 100 && d[1].length <= 170, "meta description 100–170 caractères : " + (d && d[1].length));
   assert.match(d[1], /formation/i);

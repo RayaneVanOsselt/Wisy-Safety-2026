@@ -18,6 +18,9 @@ const exists = (f) => fs.existsSync(path.join(ROOT, f));
 const ORIGIN = Site.ORIGIN;
 const C = FAQ.CONTACT;
 const PUBLIC = SEO.DOCS.map((d) => d.file);
+/* Versions linguistiques indexables (HTML servi dans une autre langue : scripts/lang-pages.js) */
+const LangPages = require("../scripts/lang-pages.js");
+const langOf = (f) => (SEO.DOCS.find((d) => d.file === f) || {}).lang || "fr";
 const decode = (s) => String(s).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#0?39;/g, "'");
 const head = (html) => html.slice(html.indexOf("<head>"), html.indexOf("</head>"));
 const metaContent = (h, attr, name) => { const m = h.match(new RegExp('<meta\\s+' + attr + '="' + name + '"[^>]*content="([^"]*)"')); return m ? decode(m[1]) : null; };
@@ -47,10 +50,10 @@ test("chaque page publique déclarée dans le registre est traitée par le gén�
 });
 
 /* ------------------------------------------------------------------ métadonnées par page */
-test("pages publiques : <html lang=fr>, un seul H1, un seul canonical ABSOLU égal à l'URL du registre", () => {
+test("pages publiques : <html lang> = langue de la page (fr, ou celle de sa version), un seul H1, un seul canonical ABSOLU égal à l'URL du registre", () => {
   PUBLIC.forEach((f) => {
     const html = read(f), h = head(html);
-    assert.match(html, /<html lang="fr"/, f + " : langue du document");
+    assert.match(html, new RegExp('<html lang="' + langOf(f) + '"'), f + " : langue du document");
     assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, f + " : un seul H1");
     const canon = h.match(/<link rel="canonical" href="([^"]+)">/g) || [];
     assert.equal(canon.length, 1, f + " : un seul canonical");
@@ -81,7 +84,7 @@ test("Open Graph + Twitter complets sur chaque page publique ; l'image de partag
     const isArticle = SEO.DOCS.find((d) => d.file === f).ogType === "article";
     assert.equal(metaContent(h, "property", "og:type"), isArticle ? "article" : "website");
     assert.equal(metaContent(h, "property", "og:site_name"), "Wisy Safety");
-    assert.equal(metaContent(h, "property", "og:locale"), "fr_BE");
+    assert.equal(metaContent(h, "property", "og:locale"), langOf(f) === "fr" ? "fr_BE" : LangPages.PAGES.find((p) => p.file === f).ogLocale);
     assert.equal(metaContent(h, "name", "twitter:card"), "summary_large_image");
     assert.equal(metaContent(h, "name", "twitter:image"), metaContent(h, "property", "og:image"));
     assert.ok(metaContent(h, "property", "og:image:alt"), f + " : texte alternatif de l'image de partage");
@@ -96,10 +99,17 @@ test("Open Graph + Twitter complets sur chaque page publique ; l'image de partag
   });
 });
 
-test("plus de hreflang relatifs ni de balises SEO en double (le bloc généré est la seule source)", () => {
+test("hreflang : UNIQUEMENT entre une page et ses versions linguistiques (URLs absolues, réciproques, x-default) ; aucune balise SEO en double", () => {
   PUBLIC.forEach((f) => {
     const h = head(read(f));
-    assert.doesNotMatch(h, /rel="alternate" hreflang=/, f + " : hreflang (URLs relatives, variantes non indexables) retiré");
+    const group = LangPages.alternatesOf(f);
+    const tags = [...h.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => m[1] + " " + m[2]);
+    if (!group) { assert.deepEqual(tags, [], f + " : aucune hreflang (les 10 langues du sélecteur = même adresse traduite en JavaScript)"); }
+    else {
+      const want = group.map((g) => g.hreflang + " " + Site.absoluteUrl(g.file)).concat(["x-default " + Site.absoluteUrl(group[0].file)]);
+      assert.deepEqual(tags, want, f + " : hreflang réciproques du groupe (" + group.map((g) => g.file).join(", ") + ")");
+      tags.forEach((t) => assert.ok(PUBLIC.includes(t.split(" ")[1].slice(ORIGIN.length + 1)) || t.endsWith(ORIGIN + "/"), f + " : cible hreflang publiée (sitemap) : " + t));
+    }
     assert.equal((h.match(/property="og:title"/g) || []).length, 1, f + " : og:title unique");
     assert.equal((h.match(/name="theme-color"/g) || []).length, 1, f + " : theme-color unique");
     assert.equal((h.match(/<!-- seo:start/g) || []).length, 1, f + " : un seul bloc généré");
@@ -110,7 +120,9 @@ test("plus de hreflang relatifs ni de balises SEO en double (le bloc généré e
 test("JSON-LD : valide, types autorisés, une Organisation dont les faits = coordonnées du site", () => {
   /* CreativeWork + Organization : propriété `citation` des articles (sources officielles citées, js/sources-data.js). */
   const ALLOWED = new Set(["EducationalOrganization", "LocalBusiness", "WebSite", "BreadcrumbList", "ListItem", "ItemList", "Course", "Article", "ContactPage", "PostalAddress", "GeoCoordinates", "OpeningHoursSpecification", "Offer", "Service", "BusinessAudience", "UnitPriceSpecification", "PriceSpecification", "CreativeWork", "Organization",
-    /* zone desservie (areaServed) et point de contact du formulaire */ "AdministrativeArea", "ContactPoint"]);
+    /* zone desservie (areaServed) et point de contact du formulaire */ "AdministrativeArea", "ContactPoint",
+    /* refonte SEO du 03/12/2026 : nœud WebPage de chaque page (+ image de partage), mode et lieu de la formation, programme officiel */
+    "WebPage", "ImageObject", "CourseInstance", "Place", "Syllabus"]);
   PUBLIC.forEach((f) => {
     const blocks = ldBlocks(read(f));
     assert.equal(blocks.length, 1, f + " : un seul bloc JSON-LD statique (le FAQPage de faq.html est injecté à l'exécution)");
@@ -127,8 +139,29 @@ test("JSON-LD : valide, types autorisés, une Organisation dont les faits = coor
     assert.equal(g["@graph"].filter((n) => n["@type"] === "WebSite").length, f === "index.html" ? 1 : 0, f + " : WebSite sur l'accueil uniquement");
     /* Zone desservie : celle de la source unique, AFFICHÉE dans la barre du haut de la page. */
     assert.deepEqual(org[0].areaServed.map((a) => a.name), C.areaServed, f + " : areaServed = js/faq-data.js");
-    assert.match(read(f), /data-i18n="util\.badge">[^<]*Bruxelles &amp; Wallonie/, f + " : zone desservie visible");
+    assert.match(read(f), /data-i18n="util\.badge">[^<]*(Bruxelles &amp; Wallonie|Brussel &amp; Wallonië)/, f + " : zone desservie visible (fr / nl)");
     assert.equal(org[0].contactPoint.email, C.email);
+    /* identité légale : celle AFFICHÉE (pied de page « TVA BE 1027.725.391 », mentions légales « Wisy Safety ASBL ») */
+    assert.equal(org[0].legalName, SEO.LEGAL.legalName); assert.equal(org[0].vatID, SEO.LEGAL.vatID);
+    assert.equal(SEO.LEGAL.vatID, "BE" + SEO.LEGAL.vatDisplay.replace(/\D/g, ""), "vatID = numéro affiché, sans séparateurs");
+    assert.ok(read(f).includes(SEO.LEGAL.vatDisplay), f + " : numéro de TVA visible dans le pied de page");
+  });
+  assert.ok(strip(read("mentions-legales.html")).includes(SEO.LEGAL.legalName), "dénomination légale affichée dans les mentions légales");
+});
+
+test("WebPage : un nœud par page publique (sauf ContactPage), relié au site, au fil d'Ariane et à la formation décrite", () => {
+  SEO.DOCS.forEach((d) => {
+    const g = ldBlocks(read(d.file))[0]["@graph"], url = Site.absoluteUrl(d.file), meta = SEO.metaOf(read(d.file));
+    const pages = g.filter((n) => n["@type"] === "WebPage");
+    if (d.graph.includes("contactPage")) { assert.equal(pages.length, 0, d.file + " : ContactPage suffit"); return; }
+    assert.equal(pages.length, 1, d.file + " : un seul WebPage");
+    const p = pages[0];
+    assert.equal(p["@id"], url + "#webpage"); assert.equal(p.url, url); assert.equal(p.name, meta.title); assert.equal(p.description, meta.description);
+    assert.deepEqual(p.isPartOf, { "@id": ORIGIN + "/#website" });
+    assert.equal(p.primaryImageOfPage.url, metaContent(head(read(d.file)), "property", "og:image"), d.file + " : image principale = image de partage");
+    if (d.breadcrumb) assert.equal(p.breadcrumb["@id"], g.find((n) => n["@type"] === "BreadcrumbList")["@id"]);
+    if (d.graph.includes("course")) assert.equal(p.mainEntity["@id"], g.find((n) => n["@type"] === "Course")["@id"]);
+    assert.equal(p.dateModified, d.lastmod, d.file + " : dateModified = <lastmod> du sitemap (jamais inventée)");
   });
 });
 
@@ -145,7 +178,8 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   /* fils d'Ariane : mêmes libellés que ceux affichés */
   SEO.DOCS.filter((d) => d.breadcrumb).forEach((d) => {
     const html = read(d.file);
-    const nav = html.slice(html.indexOf('aria-label="Fil d'), html.indexOf("</nav>", html.indexOf('aria-label="Fil d')));
+    const at = html.search(/aria-label="(?:Fil d|Kruimelpad)/);   /* fil d'Ariane : libellé français, ou néerlandais sur la version nl */
+    const nav = html.slice(at, html.indexOf("</nav>", at));
     const visible = [...nav.matchAll(/<(?:a|span|li)\b[^>]*>([^<]+)</g)].map((m) => decode(m[1]).trim()).filter(Boolean);
     const ld = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement.map((i) => i.name);
     ld.forEach((name) => assert.ok(visible.includes(name), d.file + " : « " + name + " » absent du fil d'Ariane affiché (" + visible.join(" / ") + ")"));
@@ -170,11 +204,29 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
 test("VCA Base : la fiche Course reprend le registre (durée, aucun prix) ; langues NON confirmées → aucune `inLanguage`", () => {
   const V = Trainings.vcaBase, html = read(V.url), course = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "Course");
   assert.equal(course.name, V.fullTitle); assert.equal(course.timeRequired, "P1D");
-  assert.ok(!("offers" in course), "tarif retiré : aucune offre ni prix dans le JSON-LD");
+  /* tarif retiré : une offre « Paid » (paiement sur place AFFICHÉ) mais JAMAIS de montant */
+  assert.deepEqual(Object.keys(course.offers).sort(), ["@type", "category", "url"], "offre sans prix ni devise");
+  assert.equal(course.offers.category, "Paid"); assert.equal(course.offers.url, Site.absoluteUrl(V.signupUrl));
+  assert.match(strip(html), /Paiement sur place, le jour de la formation/, "paiement sur place affiché");
   assert.ok(!("inLanguage" in course), "langues non confirmées : aucune langue déclarée");
-  assert.ok(!("hasCourseInstance" in course), "aucune session inventée dans les données structurées");
+  /* mode et lieu (présentiel au centre, 1 jour) — AUCUNE date : les sessions sont décrites à l'exécution depuis la feuille */
+  assert.equal(course.hasCourseInstance.length, 1);
+  const inst = course.hasCourseInstance[0];
+  assert.deepEqual(Object.keys(inst).sort(), ["@type", "courseMode", "courseWorkload", "location"], "aucune date de session inventée");
+  assert.equal(inst.courseMode, "Onsite"); assert.equal(inst.courseWorkload, "P1D");
+  assert.equal(inst.location.address.streetAddress, C.street); assert.equal(inst.location.address.postalCode, C.postalCode);
+  /* autres noms, diplôme et programme : textes AFFICHÉS */
+  const text = decode(strip(html));
+  course.alternateName.forEach((n) => assert.ok(text.includes(n) || read("index.html").includes(">" + n + "<"), "nom affiché : " + n));
+  assert.ok(text.includes(course.educationalCredentialAwarded), "diplôme affiché");
+  assert.equal(course.syllabusSections.length, 4); assert.equal(course.teaches.length, 12);
+  course.teaches.forEach((t) => assert.ok(text.includes(t), "sujet affiché : " + t));
+  course.syllabusSections.forEach((s) => assert.ok(text.includes(s.name.split(" — ")[1]), "chapitre affiché : " + s.name));
   assert.doesNotMatch(strip(html), /\d\s*€/, "aucun montant affiché sur la page");
   assert.equal(course.description, SEO.metaOf(html).description, "description = meta description");
+  /* date de mise à jour affichée = <lastmod> du sitemap */
+  const lm = SEO.DOCS.find((d) => d.file === V.url).lastmod;
+  assert.ok(html.includes('<time datetime="' + lm + '">'), "date de mise à jour affichée = lastmod (" + lm + ")");
 });
 
 test("articles : og:type article, dates du registre AFFICHÉES, auteur = l'organisation, image de partage propre", () => {
@@ -274,4 +326,21 @@ test("icônes : favicon, apple-touch-icon et favicon.ico existent ; aucune page 
     assert.match(h, /<link rel="icon" href="assets\/icons\/favicon-48\.png" sizes="48x48"/, f + " : favicon 48 px (multiple de 48, requis par Google)");
     assert.match(h, /<link rel="apple-touch-icon" href="assets\/icons\/apple-touch-icon\.png">/, f);
   });
+});
+
+test("version néerlandaise de la page VCA Base : indexable, servie en néerlandais, données structurées en néerlandais", () => {
+  const f = "vca-basis-opleiding.html", html = read(f), meta = SEO.metaOf(html), g = ldBlocks(html)[0]["@graph"];
+  assert.ok(Site.publicPaths().includes(f) && read("sitemap.xml").includes("<loc>" + Site.absoluteUrl(f) + "</loc>"), "dans le registre et le sitemap");
+  assert.ok(!Site.pages().some((p) => p.url === f), "hors de la recherche et de l'assistant (ils traduisent déjà la page française)");
+  assert.match(meta.title, /^VCA Basis opleiding/); assert.match(meta.h1, /^Opleiding VCA Basis in Brussel$/);
+  assert.notEqual(meta.description, SEO.metaOf(read("formation-vca-base.html")).description, "description propre (néerlandais)");
+  assert.equal(g.find((n) => n["@type"] === "WebPage").inLanguage, "nl");
+  const c = g.find((n) => n["@type"] === "Course");
+  assert.equal(c.name, "Opleiding VCA Basis"); assert.equal(c["@id"], Site.absoluteUrl(f) + "#course");
+  assert.deepEqual(c.alternateName, ["B-VCA"], "seuls les sigles (identiques dans toutes les langues)");
+  const text = decode(strip(html));
+  c.teaches.forEach((t) => assert.ok(text.includes(t), "sujet affiché en néerlandais : " + t));
+  assert.ok(text.includes(c.educationalCredentialAwarded), "diplôme affiché en néerlandais");
+  assert.ok(!("offers" in c && "price" in c.offers), "aucun prix inventé");
+  assert.ok(!c.hasCourseInstance.some((i) => "startDate" in i), "aucune date inventée");
 });

@@ -10,6 +10,8 @@ complété, pas remplacé.
   choix mémorisé dans le navigateur (`wisy-lang`) → langue du navigateur → français.
 - **Une seule adresse par page** : la langue est appliquée dans le navigateur (le HTML servi est en français). Le choix suit
   le visiteur de page en page. Les robots d'exploration (Google, Bing, aperçus de liens) reçoivent toujours le français.
+  Exception (2026-12-03) : une page servie dans une autre langue (`<html lang="nl">`, version linguistique indexable comme
+  `vca-basis-opleiding.html`) garde SA langue pour tous, robots compris — voir « Versions linguistiques indexables » dans `docs/README-SEO.md`.
 - Les pages portent `data-i18n="clé"` (texte), `data-i18n-html="clé"` (texte avec balises) et
   `data-i18n-attr="attribut:clé"` (alt, aria-label, placeholder, title…). Les textes viennent des dictionnaires
   `js/i18n-data-*.js`, fusionnés dans `window.I18N`.

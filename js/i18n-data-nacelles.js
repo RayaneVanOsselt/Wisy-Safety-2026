@@ -25,7 +25,7 @@
     /* — Titre de l'onglet & accessibilité — */
     "nac.skip": "Aller au contenu",
     "nac.bc_label": "Fil d'Ariane",
-    "meta.title": "Formation Nacelles Élévatrices | Wisy Safety",
+    "meta.title": "Formation nacelles élévatrices (PEMP) à Bruxelles | Wisy Safety",
     /* — Hero — */
     "nac.hero_label": "Formation professionnelle",
     "nac.benefit_1": "Formation théorique + pratique",
@@ -237,7 +237,7 @@
   /* ---------------- ENGLISH ---------------- */
   m("en", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Aerial Work Platform Training | Wisy Safety",
+    "meta.title": "Aerial Work Platform (MEWP) Training in Brussels | Wisy Safety",
     "nac.skip": "Skip to content",
     "nac.bc_label": "Breadcrumb",
     /* — Hero — */
@@ -451,7 +451,7 @@
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Opleiding Hoogwerkers | Wisy Safety",
+    "meta.title": "Opleiding hoogwerkers in Brussel | Wisy Safety",
     "nac.skip": "Ga naar de inhoud",
     "nac.bc_label": "Kruimelpad",
     /* — Hero — */
@@ -665,7 +665,7 @@
   /* ---------------- AFRIKAANS ---------------- */
   m("af", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Opleiding Hoogwerkers | Wisy Safety",
+    "meta.title": "Opleiding hoogwerkers in Brussel | Wisy Safety",
     "nac.skip": "Gaan na die inhoud",
     "nac.bc_label": "Broodkrummelpad",
     /* — Hero — */
@@ -879,7 +879,7 @@
   /* ---------------- العربية ---------------- */
   m("ar", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "دورة منصات العمل المرتفعة | Wisy Safety",
+    "meta.title": "دورة منصات العمل المرتفعة في بروكسل | Wisy Safety",
     "nac.skip": "انتقل إلى المحتوى",
     "nac.bc_label": "مسار التنقل",
     /* — Hero — */
@@ -1093,7 +1093,7 @@
   /* ---------------- БЪЛГАРСКИ ---------------- */
   m("bg", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Обучение за автовишки | Wisy Safety",
+    "meta.title": "Обучение за автовишки в Брюксел | Wisy Safety",
     "nac.skip": "Към съдържанието",
     "nac.bc_label": "Навигационна пътека",
     /* — Hero — */
@@ -1307,7 +1307,7 @@
   /* ---------------- DEUTSCH ---------------- */
   m("de", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Schulung Hubarbeitsbühnen | Wisy Safety",
+    "meta.title": "Schulung Hubarbeitsbühnen in Brüssel | Wisy Safety",
     "nac.skip": "Zum Inhalt springen",
     "nac.bc_label": "Brotkrumennavigation",
     /* — Hero — */
@@ -1521,7 +1521,7 @@
   /* ---------------- ROMÂNĂ ---------------- */
   m("ro", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Formare Nacele Elevatoare | Wisy Safety",
+    "meta.title": "Formare nacele elevatoare la Bruxelles | Wisy Safety",
     "nac.skip": "Treceți la conținut",
     "nac.bc_label": "Traseu de navigare",
     /* — Hero — */
@@ -1735,7 +1735,7 @@
   /* ---------------- ITALIANO ---------------- */
   m("it", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Formazione Piattaforme Elevatrici | Wisy Safety",
+    "meta.title": "Formazione piattaforme elevatrici a Bruxelles | Wisy Safety",
     "nac.skip": "Vai al contenuto",
     "nac.bc_label": "Percorso di navigazione",
     /* — Hero — */
@@ -1949,7 +1949,7 @@
   /* ---------------- SLOVENŠČINA ---------------- */
   m("sl", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Usposabljanje za dvižne ploščadi | Wisy Safety",
+    "meta.title": "Usposabljanje za dvižne ploščadi v Bruslju | Wisy Safety",
     "nac.skip": "Preskoči na vsebino",
     "nac.bc_label": "Drobtinice",
     /* — Hero — */

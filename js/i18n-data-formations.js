@@ -9,7 +9,7 @@
   function m(lang, obj) { I[lang] = Object.assign(I[lang] || {}, obj); }
 
   m("fr", {
-    "meta.title": "Formations sécurité à Bruxelles | Wisy Safety",
+    "meta.title": "Formations sécurité à Bruxelles : VCA, nacelles, BEPS | Wisy Safety",
     "fo.hero_pill": "Centre de formation à la sécurité · Anderlecht",
     "fo.hero_title": "Nos <span class=\"mark\">formations</span>",
     "fo.hero_desc": "Six formations, de la VCA aux premiers secours. Chaque fiche dit ce qui est vérifié, et d'où vient l'information.",
@@ -39,7 +39,7 @@
   });
 
   m("en", {
-    "meta.title": "Safety training courses in Brussels | Wisy Safety",
+    "meta.title": "Safety training in Brussels: VCA, aerial platforms, BEPS | Wisy Safety",
     "fo.hero_pill": "Safety training centre · Anderlecht",
     "fo.hero_title": "Our <span class=\"mark\">courses</span>",
     "fo.hero_desc": "Six courses, from VCA to first aid. Each page states what has been checked, and where the information comes from.",
@@ -69,7 +69,7 @@
   });
 
   m("nl", {
-    "meta.title": "Veiligheidsopleidingen in Brussel | Wisy Safety",
+    "meta.title": "Veiligheidsopleidingen in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
     "fo.hero_pill": "Opleidingscentrum voor veiligheid · Anderlecht",
     "fo.hero_title": "Onze <span class=\"mark\">opleidingen</span>",
     "fo.hero_desc": "Zes opleidingen, van VCA tot eerste hulp. Elke pagina vermeldt wat gecontroleerd is en waar de informatie vandaan komt.",
@@ -99,7 +99,7 @@
   });
 
   m("af", {
-    "meta.title": "Veiligheidsopleiding in Brussel | Wisy Safety",
+    "meta.title": "Veiligheidsopleiding in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
     "fo.hero_pill": "Veiligheidsopleidingsentrum · Anderlecht",
     "fo.hero_title": "Ons <span class=\"mark\">opleiding</span>",
     "fo.hero_desc": "Ses opleidings, van VCA tot noodhulp. Elke bladsy sê wat nagegaan is en waar die inligting vandaan kom.",
@@ -129,7 +129,7 @@
   });
 
   m("ar", {
-    "meta.title": "دورات السلامة في بروكسل | Wisy Safety",
+    "meta.title": "دورات السلامة في بروكسل: VCA، المنصات المرتفعة، BEPS | Wisy Safety",
     "fo.hero_pill": "مركز تدريب على السلامة · أندرلخت",
     "fo.hero_title": "<span class=\"mark\">دوراتنا</span> التدريبية",
     "fo.hero_desc": "ست دورات، من VCA إلى الإسعافات الأولية. تذكر كل صفحة ما تم التحقق منه ومصدر المعلومات.",
@@ -159,7 +159,7 @@
   });
 
   m("bg", {
-    "meta.title": "Обучения по безопасност в Брюксел | Wisy Safety",
+    "meta.title": "Обучения по безопасност в Брюксел: VCA, автовишки, BEPS | Wisy Safety",
     "fo.hero_pill": "Учебен център по безопасност · Андерлехт",
     "fo.hero_title": "Нашите <span class=\"mark\">обучения</span>",
     "fo.hero_desc": "Шест обучения — от VCA до първа помощ. Всяка страница посочва какво е проверено и откъде идва информацията.",
@@ -189,7 +189,7 @@
   });
 
   m("de", {
-    "meta.title": "Sicherheitsschulungen in Brüssel | Wisy Safety",
+    "meta.title": "Sicherheitsschulungen in Brüssel: VCA, Hubarbeitsbühnen, BEPS | Wisy Safety",
     "fo.hero_pill": "Schulungszentrum für Sicherheit · Anderlecht",
     "fo.hero_title": "Unsere <span class=\"mark\">Schulungen</span>",
     "fo.hero_desc": "Sechs Schulungen, von VCA bis Erste Hilfe. Jede Seite sagt, was geprüft wurde und woher die Information stammt.",
@@ -219,7 +219,7 @@
   });
 
   m("ro", {
-    "meta.title": "Cursuri de securitate la Bruxelles | Wisy Safety",
+    "meta.title": "Cursuri de securitate la Bruxelles: VCA, nacele, BEPS | Wisy Safety",
     "fo.hero_pill": "Centru de formare în securitate · Anderlecht",
     "fo.hero_title": "<span class=\"mark\">Cursurile</span> noastre",
     "fo.hero_desc": "Șase cursuri, de la VCA la prim ajutor. Fiecare pagină arată ce a fost verificat și de unde provine informația.",
@@ -249,7 +249,7 @@
   });
 
   m("it", {
-    "meta.title": "Corsi sulla sicurezza a Bruxelles | Wisy Safety",
+    "meta.title": "Corsi sulla sicurezza a Bruxelles: VCA, piattaforme, BEPS | Wisy Safety",
     "fo.hero_pill": "Centro di formazione sulla sicurezza · Anderlecht",
     "fo.hero_title": "I nostri <span class=\"mark\">corsi</span>",
     "fo.hero_desc": "Sei corsi, dalla VCA al primo soccorso. Ogni pagina indica che cosa è stato verificato e da dove viene l'informazione.",
@@ -279,7 +279,7 @@
   });
 
   m("sl", {
-    "meta.title": "Varnostna usposabljanja v Bruslju | Wisy Safety",
+    "meta.title": "Varnostna usposabljanja v Bruslju: VCA, dvižne ploščadi, BEPS | Wisy Safety",
     "fo.hero_pill": "Center za varnostno usposabljanje · Anderlecht",
     "fo.hero_title": "Naša <span class=\"mark\">usposabljanja</span>",
     "fo.hero_desc": "Šest usposabljanj, od VCA do prve pomoči. Vsaka stran pove, kaj je preverjeno in od kod izvira informacija.",

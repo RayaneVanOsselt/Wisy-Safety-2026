@@ -4,9 +4,13 @@
    -------------------------------------------------------------------------
    Détection de la langue (par ordre de priorité) :
      1. paramètre d'URL ?lang=xx        (lien partageable)
-     2. choix mémorisé (localStorage)
-     3. langue du navigateur
-     4. langue par défaut (fr)
+     2. page servie dans une AUTRE langue que le français (<html lang="nl"> : version linguistique indexable,
+        ex. vca-basis-opleiding.html) → sa propre langue, pour tous (robots compris)
+     3. choix mémorisé (localStorage)
+     4. langue du navigateur
+     5. langue par défaut (fr)
+   Versions linguistiques : choisir une langue qui a sa propre adresse (<link rel="alternate" hreflang>) ouvre
+   cette adresse au lieu de traduire la page sur place.
 
    Balisage dans le HTML :
      data-i18n="cle"                 → remplace le texte (textContent)
@@ -25,6 +29,8 @@
   var DEFAULT = "fr";
   var STORE   = "wisy-lang";
   var DIC     = window.I18N || (window.I18N = {});
+  /* Langue du HTML servi (lue AVANT tout changement) : « fr » partout, sauf les versions linguistiques indexables. */
+  var SOURCE  = norm(document.documentElement.getAttribute("lang")) || DEFAULT;
 
   /* Robots d'exploration (Googlebot, Bingbot, aperçus de liens, audits…) : leur navigateur annonce
      « en-US ». Sans ce garde-fou, ils recevraient — et indexeraient — la version ANGLAISE des pages
@@ -46,6 +52,7 @@
       var u = new URLSearchParams(location.search).get("lang");
       if (norm(u)) return norm(u);
     } catch (e) {}
+    if (SOURCE !== DEFAULT) return SOURCE;
     try {
       var s = localStorage.getItem(STORE);
       if (norm(s)) return norm(s);
@@ -104,7 +111,7 @@
     root.setAttribute("lang", lang);
     root.setAttribute("dir", RTL.indexOf(lang) >= 0 ? "rtl" : "ltr");
 
-    var skip = pristine && lang === DEFAULT;
+    var skip = pristine && lang === SOURCE;
     pristine = false;
     if (!skip) translate(lang);
     // Titre de l'onglet
@@ -143,8 +150,29 @@
     });
   }
 
+  /* Adresse propre à `lang` (balise hreflang de la page), si ce n'est pas la page affichée : même origine, chemin seul
+     (l'aperçu local ou un autre domaine restent sur place). */
+  function alternatePath(lang) {
+    var links = document.querySelectorAll('link[rel="alternate"][hreflang]');
+    for (var i = 0; i < links.length; i++) {
+      if (norm(links[i].getAttribute("hreflang")) !== lang) continue;
+      try {
+        var to = new URL(links[i].getAttribute("href"), location.href).pathname.split("/").pop();
+        var here = location.pathname.split("/").pop() || "index.html";
+        if (to && to.replace(/\.html$/, "") !== here.replace(/\.html$/, "")) return location.pathname.replace(/[^\/]*$/, to);   // « /page » = « /page.html »
+      } catch (e) {}
+    }
+    return null;
+  }
+
   function set(lang) {
     lang = norm(lang) || DEFAULT;
+    var alt = alternatePath(lang);
+    if (alt) {
+      try { localStorage.setItem(STORE, lang); } catch (e) {}
+      location.href = alt;
+      return;
+    }
     // garde l'URL en phase (lien partageable) sans recharger
     try {
       var url = new URL(location.href);

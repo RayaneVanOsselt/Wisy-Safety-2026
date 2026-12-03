@@ -5,7 +5,9 @@
    Ici : ce qui est propre à la page.
 
      initAccordions()   programme + FAQ (aria-expanded / aria-controls, flèches, Début / Fin)
-     initSessions()     « Disponibilités » : lit js/sessions.js — AUCUNE date n'est écrite dans la page
+     initSessions()     « Disponibilités » : lit js/sessions.js — AUCUNE date n'est écrite dans la page ;
+                        + pastille « Prochaine session » du hero et données structurées EducationEvent des sessions réelles
+     initFaqSchema()    données structurées FAQPage tirées des questions AFFICHÉES (comme faq.html / BEPS)
      initCopyAddress()  bouton « Copier l'adresse »
      initStickyBar()    barre d'action mobile (≤ 640 px), visible seulement après le hero
      initTracking()     vca_view (bus `wisy:analytics`, consentement respecté ailleurs)
@@ -102,7 +104,12 @@
     function render() {
       if (!S || sessions === null) return;
       const now = new Date();
-      const rows = S.forTraining(sessions, training, now).slice(0, 6);
+      /* Filtre calculé UNE fois (chaque test de date passe par Intl, coûteux sur mobile) puis partagé. */
+      const upcoming = S.forTraining(sessions, training, now);
+      renderNext(S, upcoming, now);
+      /* Données structurées : hors du chemin critique (navigateur au repos). */
+      (window.requestIdleCallback || ((fn) => setTimeout(fn, 1)))(() => renderStructuredData(S, upcoming, training, now));
+      const rows = upcoming.slice(0, 6);
       if (!rows.length) { show("empty"); return; }
       const lang = currentLang();
       list.textContent = "";
@@ -121,10 +128,7 @@
         meta.appendChild(metaLine("i-pin", s.location || tr("vca.av_loc_default", "Wisy Safety, Anderlecht")));
         if (s.seatsLeft != null && bookable) {
           /* Places calculées par la feuille de réservation : « 9 places disponibles sur 10 ». */
-          const seats = s.live && s.capacity
-            ? tr(s.seatsLeft === 1 ? "sess.seats_one" : "sess.seats_of", s.seatsLeft === 1 ? "1 place disponible sur {total}" : "{n} places disponibles sur {total}").replace("{n}", String(s.seatsLeft)).replace("{total}", String(s.capacity))
-            : tr("vca.av_seats", "Places disponibles : {n}").replace("{n}", String(s.seatsLeft));
-          meta.appendChild(metaLine("i-users", seats));
+          meta.appendChild(metaLine("i-users", seatsLabel(s)));
         }
         body.appendChild(meta);
         if (bookable) {
@@ -154,6 +158,107 @@
   }
 
   /* ======================================================================
+     PROCHAINE SESSION (hero) — la première session RÉSERVABLE de la feuille de réservation ; rien sinon
+     (la pastille reste masquée et le lien « Voir les disponibilités » reste visible).
+     ====================================================================== */
+  function seatsLabel(s) {
+    if (s.seatsLeft == null) return "";
+    if (s.live && s.capacity) {
+      return tr(s.seatsLeft === 1 ? "sess.seats_one" : "sess.seats_of", s.seatsLeft === 1 ? "1 place disponible sur {total}" : "{n} places disponibles sur {total}")
+        .replace("{n}", String(s.seatsLeft)).replace("{total}", String(s.capacity));
+    }
+    return tr("vca.av_seats", "Places disponibles : {n}").replace("{n}", String(s.seatsLeft));
+  }
+  function renderNext(S, upcoming, now) {
+    const box = $("[data-vca-next]"), more = $(".vca-hero__more");
+    if (!box) return;
+    const next = upcoming.find((s) => S.isBookable(s, now)) || null;
+    if (!next) { box.hidden = true; if (more) more.classList.remove("is-replaced"); return; }
+    const f = S.format(next, currentLang());
+    $("[data-vca-next-date]", box).textContent = f.dateLong;
+    $("[data-vca-next-seats]", box).textContent = seatsLabel(next);
+    box.hidden = false;
+    if (more) more.classList.add("is-replaced");
+  }
+
+  /* ======================================================================
+     DONNÉES STRUCTURÉES DES SESSIONS — un `EducationEvent` par session réelle à venir (10 au plus), injecté APRÈS
+     lecture de la feuille de réservation : Google exécute le JavaScript et lit ces données. Uniquement des faits
+     publiés par la feuille (date, places, statut) + l'adresse du centre ; aucun horaire, prix ni langue deviné.
+     Le bloc statique du <head> (scripts/build-seo.js) décrit la formation ; celui-ci, ses dates.
+     ====================================================================== */
+  const ORIGIN = "https://wisysafety.be";
+  const ORG_ID = ORIGIN + "/#organization";
+  /* Adresse canonique de la page affichée (française OU version linguistique, ex. vca-basis-opleiding.html). */
+  const PAGE_URL = (() => { const c = document.querySelector('link[rel="canonical"]'); return c ? c.getAttribute("href") : ORIGIN + "/formation-vca-base.html"; })();
+  function eventOf(S, s, training, now) {
+    const state = S.stateOf ? S.stateOf(s, now) : "open";
+    const days = s.days && s.days.length ? s.days : [s.date];
+    const at = (day, time) => (time ? day + "T" + time : day);
+    return {
+      "@type": "EducationEvent",
+      "@id": PAGE_URL + "#session-" + s.id,
+      name: tr("vca.ld_ev_name", "Formation VCA Base (B-VCA) — formation et examen"),
+      description: tr("vca.ld_ev_desc", "Formation VCA Base d'1 jour en présentiel à Anderlecht (Bruxelles), examen inclus. Paiement sur place, le jour de la formation."),
+      url: PAGE_URL + "#disponibilites",
+      image: ORIGIN + "/assets/images/partage/formation-vca-base-1200x630.jpg",
+      inLanguage: s.language || undefined,
+      startDate: at(days[0], s.startTime),
+      endDate: at(days[days.length - 1], s.endTime),
+      eventStatus: "https://schema.org/EventScheduled",
+      eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: {
+        "@type": "Place",
+        name: "Wisy Safety",
+        address: { "@type": "PostalAddress", streetAddress: "Avenue d'Itterbeek 378", postalCode: "1070", addressLocality: "Anderlecht", addressRegion: "Bruxelles", addressCountry: "BE" }
+      },
+      organizer: { "@type": "Organization", "@id": ORG_ID, name: "Wisy Safety", url: ORIGIN + "/" },
+      maximumAttendeeCapacity: s.capacity || undefined,
+      remainingAttendeeCapacity: s.seatsLeft == null ? undefined : s.seatsLeft,
+      offers: {
+        "@type": "Offer",
+        url: ORIGIN + "/" + S.signupUrl(s, training),
+        availability: state === "open" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
+      }
+    };
+  }
+  function renderStructuredData(S, upcoming, training, now) {
+    const prev = document.getElementById("vca-sessions-ld");
+    const rows = upcoming.slice(0, 10);   // forTraining() exclut déjà les sessions annulées
+    if (!rows.length) { if (prev) prev.remove(); return; }
+    const json = JSON.stringify({ "@context": "https://schema.org", "@graph": rows.map((s) => eventOf(S, s, training, now)) }).replace(/</g, "\\u003c");
+    const node = prev || document.createElement("script");
+    node.type = "application/ld+json";
+    node.id = "vca-sessions-ld";
+    if (node.textContent !== json) node.textContent = json;
+    if (!prev) document.head.appendChild(node);
+  }
+
+  /* ======================================================================
+     FAQPage — données structurées injectées à l'exécution (même principe que faq.html et la page BEPS), à partir des
+     questions / réponses réellement AFFICHÉES dans l'accordéon FAQ (jamais de contenu dupliqué à la main).
+     Rejouée au changement de langue : le bloc décrit toujours ce que le visiteur voit.
+     ====================================================================== */
+  function initFaqSchema() {
+    const build = () => {
+      const items = $$(".vca-acc--faq .vca-acc__item").map((item) => ({
+        q: ($(".vca-acc__t", item) || {}).textContent || "",
+        a: ($(".vca-acc__body", item) || {}).textContent || ""
+      })).map((it) => ({ q: it.q.replace(/\s+/g, " ").trim(), a: it.a.replace(/\s+/g, " ").trim() })).filter((it) => it.q && it.a);
+      if (!items.length) return;
+      let node = document.getElementById("vca-faq-ld");
+      if (!node) { node = document.createElement("script"); node.type = "application/ld+json"; node.id = "vca-faq-ld"; document.head.appendChild(node); }
+      node.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": PAGE_URL + "#faq",
+        mainEntity: items.map((it) => ({ "@type": "Question", name: it.q, acceptedAnswer: { "@type": "Answer", text: it.a } }))
+      }).replace(/</g, "\\u003c");
+    };
+    try { build(); document.addEventListener("i18n:changed", build); } catch (e) { /* silencieux */ }
+  }
+
+  /* ======================================================================
      COPIER L'ADRESSE — Clipboard API, repli execCommand ; retour vocal poli (role=status).
      ====================================================================== */
   function initCopyAddress() {
@@ -179,7 +284,7 @@
   }
 
   /* ======================================================================
-     BARRE D'ACTION MOBILE — « VCA Base — En cours de préparation · S'inscrire », après le hero, jamais en même temps que le bloc
+     BARRE D'ACTION MOBILE — « VCA Base — Examen inclus · S'inscrire », après le hero, jamais en même temps que le bloc
      d'inscription (déjà un gros bouton). Lève le launcher de l'assistant (body.vca-bar-active, voir le CSS).
      ====================================================================== */
   function initStickyBar() {
@@ -204,7 +309,7 @@
      ====================================================================== */
   function initTracking() { track("vca_view", { page: "vca-base" }); }
 
-  const boot = () => { initAccordions(); initSessions(); initCopyAddress(); initStickyBar(); initTracking(); };
+  const boot = () => { initAccordions(); initSessions(); initFaqSchema(); initCopyAddress(); initStickyBar(); initTracking(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();

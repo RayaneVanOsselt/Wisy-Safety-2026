@@ -13,7 +13,8 @@
    Mouvement : seulement transform/opacity ; tout est neutralisé par prefers-reduced-motion (section 14).
 
    Sommaire : 1 base · 2 hero · 3 bande · 4 aperçu · 5 pour qui · 6 programme · 7 examen · 8 pourquoi ·
-             9 disponibilités · 10 inscription · 11 ressources · 12 FAQ · 13 contact · 14 barre mobile · 15 responsive/RTL/mouvement
+             9 disponibilités · 10 inscription · 11 ressources · 12 FAQ · 13 contact · 14 barre mobile · 15 responsive/RTL/mouvement ·
+             16 ajouts SEO & conversion (prochaine session, comparatif B-VCA / VOL-VCA, 6 atouts, mise à jour)
    ========================================================================= */
 
 /* ==================== 1. BASE ==================== */
@@ -367,4 +368,76 @@
   .vca-seal__ring, .vca-spin { animation: none; }
   .vca-card, .vca-art, .vca-art__media img, .vca-acc__panel, .vca-acc__chev, .vca-mobile-bar { transition: none; }
   .vca-card:hover, .vca-art:hover { transform: none; }
+}
+
+/* ==================== 16. AJOUTS SEO & CONVERSION (2026-12-03) ====================
+   Prochaine session en direct (hero), comparatif B-VCA / VOL-VCA, 6 atouts, date de mise à jour.
+   Mêmes règles que le reste du fichier : propriétés LOGIQUES (RTL), transform/opacity seulement. */
+.vca-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Prochaine session : pastille « en direct » alimentée par js/formation-vca.js (sessions réelles) */
+.vca-next { margin: 1.35rem 0 0; }
+.vca-next[hidden] { display: none; }
+.vca-next__link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; max-width: 100%; padding: .7rem 1.1rem .7rem .9rem; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--granit-12); box-shadow: var(--shadow-sm); color: var(--noir-jais); text-decoration: none; transition: transform var(--motion-base) var(--ease-premium), box-shadow var(--motion-base) var(--ease-premium), border-color var(--motion-base) var(--ease); }
+.vca-next__link:hover, .vca-next__link:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--brume); }
+.vca-next__pulse { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--epinette); flex-shrink: 0; }
+.vca-next__pulse::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--brume); opacity: 0; animation: vca-ping 2.2s var(--ease-premium) infinite; }
+@keyframes vca-ping { 0% { transform: scale(.4); opacity: .9; } 80%, 100% { transform: scale(1.5); opacity: 0; } }
+.vca-next__k { font-family: var(--font-titre); font-weight: 600; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--epinette); }
+.vca-next__v { font-family: var(--font-titre); font-weight: 700; font-size: 1rem; }
+.vca-next__s { padding: .2rem .65rem; border-radius: var(--radius-pill); background: var(--brume-14); font-size: .82rem; font-weight: 600; color: var(--epinette); }
+.vca-next__s:empty { display: none; }
+.vca-next__link .vca-ic { width: 1.05em; height: 1.05em; color: var(--epinette); transition: transform var(--motion-base) var(--ease-premium); }
+.vca-next__link:hover .vca-ic, .vca-next__link:focus-visible .vca-ic { transform: translateX(3px); }
+.vca-hero__more.is-replaced { display: none; }
+
+/* Comparatif B-VCA / VOL-VCA : la colonne de la page est mise en avant (bande épinette + étiquette) */
+.vca-cmp { border-radius: var(--radius-lg); background: var(--creme); border: 1px solid var(--granit-12); box-shadow: var(--shadow-md); overflow: hidden; }
+.vca-cmp__table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .98rem; }
+.vca-cmp__table th, .vca-cmp__table td { padding: 1.05rem clamp(1rem, 2.2vw, 1.6rem); text-align: start; vertical-align: top; border-block-start: 1px solid var(--granit-12); }
+.vca-cmp__table thead th { border-block-start: 0; padding-block: 1.3rem; font-family: var(--font-titre); font-weight: 700; font-size: 1.02rem; line-height: 1.25; color: var(--noir-jais); background: #fff; }
+.vca-cmp__table thead th:first-child { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--granit); }
+.vca-cmp__table tbody th { width: 22%; font-family: var(--font-titre); font-weight: 600; font-size: .92rem; color: var(--granit); }
+.vca-cmp__table td { color: var(--noir-jais); }
+.vca-cmp__table .vca-cmp__hl { position: relative; background: rgba(31, 111, 100, .07); font-weight: 600; }
+.vca-cmp__table thead .vca-cmp__hl { background: var(--epinette); color: var(--creme); }
+.vca-cmp__tag { display: block; width: max-content; margin-bottom: .45rem; padding: .2rem .6rem; border-radius: var(--radius-pill); background: var(--turquoise); color: var(--noir-jais); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+.vca-cmp__table tbody tr { transition: background-color var(--motion-fast) var(--ease); }
+.vca-cmp__table tbody tr:hover { background: rgba(255, 255, 255, .7); }
+.vca-cmp__table .vca-link { font-size: .95rem; }
+#vca-ou-vol .vca-src { max-width: 80ch; }
+
+/* 6 atouts : grille 3 × 2 sur grand écran */
+.vca-why--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.vca-why--six .vca-why__item { transition: transform var(--motion-base) var(--ease-premium), box-shadow var(--motion-base) var(--ease-premium), border-color var(--motion-base) var(--ease); }
+@media (hover: hover) and (pointer: fine) {
+  .vca-why--six .vca-why__item:hover { transform: translateY(-4px); box-shadow: var(--shadow-card); border-color: rgba(31, 111, 100, .3); }
+}
+
+/* Carte d'inscription : seconde ligne incluse ; date de mise à jour de la page */
+.vca-cta__incl--2 { margin-top: -.85rem; }
+.vca-updated { display: inline-flex; align-items: center; gap: .5rem; margin: 1.25rem 0 0; padding: .45rem .85rem; border-radius: var(--radius-pill); background: #fff; border: 1px solid var(--granit-12); font-size: .84rem; color: var(--granit); }
+.vca-updated .vca-ic { width: 1.05em; height: 1.05em; color: var(--epinette); }
+
+@media (max-width: 1199px) {
+  .vca-why--six { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Comparatif en cartes empilées sur mobile : chaque cellule affiche son en-tête (data-label) */
+@media (max-width: 720px) {
+  .vca-why--six { grid-template-columns: minmax(0, 1fr); }
+  .vca-cmp { background: transparent; border: 0; box-shadow: none; border-radius: 0; overflow: visible; }
+  .vca-cmp__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); }
+  .vca-cmp__table, .vca-cmp__table tbody, .vca-cmp__table tr, .vca-cmp__table th, .vca-cmp__table td { display: block; width: 100%; }
+  .vca-cmp__table tbody tr { margin-bottom: 1rem; border-radius: var(--radius); background: var(--creme); border: 1px solid var(--granit-12); overflow: hidden; }
+  .vca-cmp__table tbody th { width: 100%; padding-block: .85rem .55rem; border: 0; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--epinette); }
+  .vca-cmp__table td { padding-block: .75rem; }
+  .vca-cmp__table td::before { content: attr(data-label); display: block; margin-bottom: .2rem; font-family: var(--font-titre); font-size: .78rem; font-weight: 600; color: var(--granit); }
+  .vca-next__link { border-radius: var(--radius); }
+}
+[dir="rtl"] .vca-next__link .vca-ic { transform: scaleX(-1); }
+[dir="rtl"] .vca-next__link:hover .vca-ic, [dir="rtl"] .vca-next__link:focus-visible .vca-ic { transform: scaleX(-1) translateX(3px); }
+@media (prefers-reduced-motion: reduce) {
+  .vca-next__pulse::after { animation: none; opacity: 0; }
+  .vca-next__link, .vca-why--six .vca-why__item { transition: none; }
+  .vca-next__link:hover, .vca-why--six .vca-why__item:hover { transform: none; }
 }

@@ -323,6 +323,10 @@
   function formationsByCategory(cat) { return FORMATIONS.filter(function (f) { return f.category === cat; }).map(clone); }
   function services() { return SERVICES.map(clone); }
   function service(id) { return SERVICES.filter(function (x) { return x.id === id; }).map(clone)[0] || null; }
+  /* Versions linguistiques INDEXABLES (HTML servi dans une autre langue : scripts/lang-pages.js) — sitemap et hreflang,
+     jamais dans la recherche ni l'assistant (ils traduisent déjà la page source). */
+  var ALTERNATES = [{ url: "vca-basis-opleiding.html", lang: "nl", of: "formation-vca-base.html" }];
+  function alternates() { return ALTERNATES.map(clone); }
   function pages() { return PAGES.map(clone); }
   function page(id) { return PAGES.filter(function (p) { return p.id === id; }).map(clone)[0] || null; }
 
@@ -336,6 +340,7 @@
     PAGES.map(function (p) { return pathOf(p.url); })               /* articles en modale : #article-… retiré */
       .concat(FORMATIONS.filter(function (f) { return f.dedicatedPage; }).map(function (f) { return pathOf(f.url); }))
       .concat(SERVICES.map(function (x) { return pathOf(x.url); }))
+      .concat(ALTERNATES.map(function (x) { return x.url; }))
       .forEach(function (u) { if (!seen[u]) { seen[u] = 1; out.push(u); } });
     return out;
   }
@@ -361,6 +366,7 @@
     pages: pages,
     page: page,
     publicPaths: publicPaths,
+    alternates: alternates,
     absoluteUrl: absoluteUrl,
     pathOf: pathOf
   };

@@ -915,5 +915,6 @@ export const SITE_PATHS: string[] = [
   "formation-nacelles-elevatrices.html",
   "formation-fibre-optique.html",
   "formation-beps-premiers-secours.html",
-  "vca-entreprise.html"
+  "vca-entreprise.html",
+  "vca-basis-opleiding.html"
 ];

@@ -26,21 +26,25 @@ test("i18n : les 10 langues sont présentes dans chaque dictionnaire", () => {
   });
 });
 
-test("i18n : le <title> servi de chaque page = meta.title français (l'onglet ne change pas au chargement en français)", () => {
+/* Langue SOURCE de chaque page : le français, sauf les versions linguistiques indexables (registre ALTERNATES). */
+const SourceLang = Object.fromEntries(require("../js/site-content.js").alternates().map((a) => [a.url, a.lang]));
+const langOf = (page) => SourceLang[page] || "fr";
+
+test("i18n : le <title> servi de chaque page = meta.title de sa langue source (l'onglet ne change pas au chargement)", () => {
   Check.PAGES.forEach((page) => {
     const html = read(page);
     const title = Check.decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/\s+/g, " ").trim();
     const files = [...html.matchAll(/<script src="\/?(js\/i18n-data-[\w-]+\.js)"/g)].map((m) => m[1]);
-    const fr = Check.loadDict(files).fr || {};
+    const fr = Check.loadDict(files)[langOf(page)] || {};
     assert.ok(title, page + " : <title> absent");
-    assert.equal(fr["meta.title"], title, page + " : meta.title (français) ≠ <title> du HTML");
+    assert.equal(fr["meta.title"], title, page + " : meta.title (" + langOf(page) + ") ≠ <title> du HTML");
   });
 });
 
-test("i18n : <html lang> d'origine = fr, jamais de dir/lang figés dans le corps de page", () => {
+test("i18n : <html lang> d'origine = langue source (fr, ou celle de la version linguistique), jamais de dir/lang figés dans le corps de page", () => {
   Check.PAGES.forEach((page) => {
     const html = read(page);
-    assert.match(html, /<html lang="fr"/, page + " : <html lang=\"fr\"> attendu (langue source)");
+    assert.match(html, new RegExp('<html lang="' + langOf(page) + '"'), page + " : <html lang=\"" + langOf(page) + "\"> attendu (langue source)");
     const body = html.slice(html.indexOf("<body"));
     assert.doesNotMatch(body, /<(main|section|div|article)\b[^>]*\slang="fr"/, page + " : lang=\"fr\" figé dans le corps de page (resterait français quand la langue change)");
     assert.doesNotMatch(body, /<(main|section|div|article)\b[^>]*\sdir="ltr"/, page + " : dir=\"ltr\" figé dans le corps de page (casserait l'arabe)");

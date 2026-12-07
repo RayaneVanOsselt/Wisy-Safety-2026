@@ -82,6 +82,14 @@ Bruxelles + Wallonie — affichée dans la barre du haut —, `ContactPoint`), `
 - Ajouter un article : entrée `kind: "article"` (+ `published`) dans `PAGES` de `js/site-content.js`, entrée dans `DOCS` de
   `scripts/build-seo.js` (`ogType: "article"`, `image`), puis `node scripts/build-seo.js && node scripts/sync-edge.js`.
 
+## Page Inscription hors de Google (2026-12-07)
+
+Les inscriptions passent par l'agenda (décision de Wisy Safety) : `inscription.html` porte `noindex: true` dans `DOCS`.
+Le générateur lui garde son bloc complet (canonical, Open Graph pour un lien partagé), ajoute
+`<meta name="robots" content="noindex,follow">` et la retire du sitemap. Elle n'est pas bloquée dans `robots.txt` (sinon
+Google ne lirait pas le `noindex`). L'`offers.url` des pages de formation à sessions pointe désormais vers l'agenda filtré
+(`signupUrl` du registre). Tests : `tests/seo.test.js`.
+
 ## Refonte SEO « formation VCA Base » (2026-12-03)
 
 Plan d'action et constat concurrentiel : [`docs/README-SEO-VCA.md`](README-SEO-VCA.md). Côté technique :

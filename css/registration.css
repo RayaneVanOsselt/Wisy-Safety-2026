@@ -364,6 +364,11 @@
 .reg-line__select:hover { border-color: var(--epinette); }
 .reg-line__warn { grid-column: 2; display: flex; align-items: flex-start; gap: .4rem; margin-top: .45rem; padding: .5rem .65rem; border-radius: 8px; background: #FFF1D6; color: #6B4600; font-size: .8rem; font-weight: 600; line-height: 1.35; }
 .reg-line__warn svg { flex: none; width: 15px; height: 15px; margin-top: 1px; }
+/* Date obligatoire (formation avec sessions publiées, aucune choisie) : liste signalée + lien vers l'agenda filtré */
+.reg-line__select[aria-invalid="true"] { border-color: #9A6700; }
+.reg-line__warn--pick { font-weight: 500; }
+.reg-line__warn--pick a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.reg-line__warn--pick a:hover { color: var(--epinette); }
 /* Résultat de la réservation (étape 4) */
 #reg-pay-message[data-state="error"] { color: #8A2A1F !important; }
 .reg-book__line { display: inline-block; margin-top: .35rem; font-weight: 500; }

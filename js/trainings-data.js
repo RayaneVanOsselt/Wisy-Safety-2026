@@ -44,7 +44,7 @@
 
     /* Routes (convention du site : pages HTML à plat, à la racine) */
     url: "formation-nacelles-elevatrices.html",
-    signupUrl: "inscription.html?formation=nacelle",
+    signupUrl: "agenda.html?formation=nacelle#sessions-a-venir",
     catalogueUrl: "formations.html#nacelle",
 
     /* Libellés français de référence (l'assistant répond en français ; les
@@ -207,7 +207,7 @@
     category: "securite",
 
     url: "formation-vca-base.html",
-    signupUrl: "inscription.html?formation=vca-base",
+    signupUrl: "agenda.html?formation=vca-base#sessions-a-venir",
     catalogueUrl: "formations.html#vca-base",
 
     title: "VCA Base",
@@ -487,7 +487,7 @@
     slug: "diisocyanates",
     category: "securite",
     url: "formation-diisocyanates.html",
-    signupUrl: "inscription.html?formation=diisocyanates",
+    signupUrl: "agenda.html?formation=diisocyanates#sessions-a-venir",
     catalogueUrl: "formations.html#diisocyanates",
     legacyUrl: "https://wisysafety.be/produit-dangereux/",
     title: "Diisocyanates & substances dangereuses",
@@ -534,7 +534,7 @@
     slug: "conseiller-prevention",
     category: "securite",
     url: "formation-conseiller-prevention-niveau-3.html",
-    signupUrl: "inscription.html?formation=conseiller-prevention",
+    signupUrl: "agenda.html?formation=conseiller-prevention#sessions-a-venir",
     catalogueUrl: "formations.html#conseiller-prevention",
     title: "Conseiller en prévention niveau III",
     fullTitle: "Formation conseiller en prévention niveau III (cours de base)",

@@ -19,7 +19,7 @@ test("chaque entrée respecte le schéma { id, title, url, type, updatedAt }", (
   });
 });
 
-test("formations : url = fiche (ancre catalogue OU page dédiée existante), signupUrl = inscription, durée présente", () => {
+test("formations : url = fiche (ancre catalogue OU page dédiée existante), signupUrl = agenda filtré (sessions) ou inscription, durée présente", () => {
   const fs = require("node:fs");
   const path = require("node:path");
   Knowledge.formations().forEach((f) => {
@@ -27,7 +27,8 @@ test("formations : url = fiche (ancre catalogue OU page dédiée existante), sig
     if (/^formation-/.test(f.url)) {
       assert.ok(fs.existsSync(path.join(__dirname, "..", f.url)), "la page dédiée existe : " + f.url);
     }
-    assert.match(f.signupUrl, /^inscription\.html\?formation=/, "signup " + f.id);
+    /* Décision du 07/12/2026 : une formation à sessions publiées s'inscrit depuis l'agenda filtré sur elle-même. */
+    assert.ok(f.signupUrl === "inscription.html?formation=" + f.id || f.signupUrl === "agenda.html?formation=" + f.id + "#sessions-a-venir", "signup " + f.id + " : " + f.signupUrl);
     /* Durée NON confirmée (registre : durationDays/durationHours null — fiches 2026-10-01) : absente, jamais devinée. */
     const T = require("../js/trainings-data.js").get(f.id);
     if (T && T.durationDays == null && T.durationHours == null) assert.equal(f.duration, null, "durée non confirmée, jamais affirmée : " + f.id);

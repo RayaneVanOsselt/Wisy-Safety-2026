@@ -13,6 +13,10 @@
        formation, places (« 9 places disponibles sur 10 » quand la feuille de réservation les a calculées, sinon la
        capacité), inscription à UNE session (?formation=…&session=…), état vide honnête ; rafraîchie à chaque
        « wisy:sessions » (places relues toutes les 45 s). Aucune date n'est écrite dans la page.
+     • agenda.html?formation=<id>#sessions-a-venir : PORTE D'ENTRÉE des inscriptions (décision du 07/12/2026) — les boutons
+       « S'inscrire » du site arrivent ici, filtrés sur la formation de la page. Identifiant retenu seulement s'il désigne
+       une formation du registre (js/site-content.js) ; sans date ouverte pour elle, un message honnête propose une
+       demande d'inscription (inscription.html?formation=<id>, « date à convenir »).
    ========================================================================= */
 (function () {
   "use strict";
@@ -52,8 +56,9 @@
   var box = document.querySelector("[data-ag-sessions]");
   if (box && Sessions) {
     var elFilters = box.querySelector("[data-ag-sess-filters]"), elLoading = box.querySelector("[data-ag-sess-loading]"),
-      elList = box.querySelector("[data-ag-sess-list]"), elEmpty = box.querySelector("[data-ag-sess-empty]");
-    var filter = "all", ready = false;
+      elList = box.querySelector("[data-ag-sess-list]"), elEmpty = box.querySelector("[data-ag-sess-empty]"),
+      elNote = box.querySelector("[data-ag-sess-note]");
+    var filter = "all", ready = false, requested = null;
 
     var lang = function () { return (window.WisyI18N && WisyI18N.current && WisyI18N.current()) || document.documentElement.getAttribute("lang") || "fr"; };
     var t = function (key, fb) { var v = window.WisyI18N && WisyI18N.get ? WisyI18N.get(lang(), key) : null; return v == null || v === "" ? fb : v; };
@@ -61,10 +66,29 @@
     var formationOf = function (id) { return Site && Site.formation ? Site.formation(id) : null; };
     var titleOf = function (id) { var f = formationOf(id); return f ? t(f.fullTitleKey || f.titleKey, f.fullTitle || f.title) : id; };
 
+    /* Formation demandée par l'adresse (?formation=…) : simple identifiant, jamais affiché tel quel ; ignoré s'il ne
+       désigne pas une formation du registre. Elle devient le filtre de départ. */
+    try {
+      var asked = new URLSearchParams(location.search).get("formation");
+      if (asked && /^[a-z0-9-]{1,40}$/.test(asked) && formationOf(asked)) { requested = asked; filter = asked; }
+    } catch (e) { /* navigateur sans URLSearchParams : liste complète */ }
+
+    /* Aucune date ouverte à l'inscription pour la formation demandée : on le dit, et on propose une demande. */
+    var renderNote = function (all) {
+      if (!elNote) return;
+      var open = requested && all.some(function (s) { return s.training === requested && Sessions.isBookable(s); });
+      if (!requested || open) { elNote.hidden = true; return; }
+      elNote.querySelector("[data-ag-sess-note-text]").textContent =
+        t("ag.sess_none_for", "Aucune date n'est ouverte à l'inscription pour « {training} » pour le moment.").replace("{training}", titleOf(requested));
+      elNote.querySelector("[data-ag-sess-note-link]").setAttribute("href", "inscription.html?formation=" + encodeURIComponent(requested));
+      elNote.hidden = false;
+    };
+
     var render = function () {
       if (!ready) return;
       var all = Sessions.upcoming(Sessions.peek());
       elLoading.hidden = true;
+      renderNote(all);
       if (!all.length) { elList.hidden = true; elFilters.hidden = true; elEmpty.hidden = false; return; }
       elEmpty.hidden = true;
 
@@ -113,9 +137,29 @@
       render();
       var again = elFilters.querySelector('[data-ag-filter="' + filter + '"]'); if (again) again.focus();
     });
+    /* Arrivée par un bouton « S'inscrire » (…#sessions-a-venir) : le navigateur saute à l'ancre AVANT que le calendrier et
+       la liste soient remplis, puis la page grandit au-dessus — la liste finit sous l'en-tête. Une fois la liste affichée,
+       on réaligne la section (scroll-margin-top = en-tête collant), sauf si le visiteur a déjà fait défiler la page. */
+    var moved = false;
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, function () { moved = true; }, { once: true, passive: true }); });
+    var align = function () {
+      if (moved || location.hash !== "#" + box.id) return;
+      var root = document.documentElement, was = root.style.scrollBehavior;
+      var y = box.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(box).scrollMarginTop) || 0);
+      root.style.scrollBehavior = "auto";            // saut direct (le défilement doux du site suivrait une cible qui bouge)
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+      root.style.scrollBehavior = was;
+    };
+
     document.addEventListener("i18n:changed", render);
     document.addEventListener("wisy:sessions", render);
-    Sessions.load().then(function () { ready = true; render(); if (Sessions.startLive) Sessions.startLive(); });
+    Sessions.load().then(function () {
+      ready = true; render();
+      requestAnimationFrame(align);
+      setTimeout(align, 700);                         // après le repli de l'en-tête collant (« is-scrolled »)
+      if (document.readyState !== "complete") window.addEventListener("load", function () { requestAnimationFrame(align); }, { once: true });
+      if (Sessions.startLive) Sessions.startLive();
+    });
   }
 
   /* Assistant Wisy */

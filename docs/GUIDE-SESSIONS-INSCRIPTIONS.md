@@ -39,6 +39,27 @@ L'e-mail de confirmation envoyé au client dit désormais : « **Paiement : sur 
 paiement en ligne n'est demandé.** » et, tant que l'heure n'est pas fixée, « L'horaire de la session vous sera
 confirmé par e-mail avant la formation. »
 
+### Les inscriptions passent par l'agenda (décision du 07/12/2026)
+
+Demande de Wisy Safety : on ne s'inscrit plus « dans le vide » depuis la page Inscription, on choisit d'abord une date.
+
+| Avant | Maintenant |
+|---|---|
+| « S'inscrire » (en-tête, menus, fiches, articles, accueil) → `inscription.html`, « Date à convenir » par défaut | **Agenda filtré** sur la formation : `agenda.html?formation=<id>#sessions-a-venir` ; en-tête et pied de page : `agenda.html#sessions-a-venir` |
+| Session facultative dans le formulaire | **Date obligatoire** dès que la formation a au moins une session réservable : « Choisissez une date », lien « Voir l'agenda », impossible de continuer ni d'envoyer sans date |
+| — | Formation sans date ouverte : l'agenda l'écrit et propose **« Demander une date pour cette formation »** (demande « date à convenir », comme avant) |
+| Page Inscription dans Google et dans le sitemap | **`noindex,follow`**, retirée du sitemap : Google montre les fiches et l'agenda, pas le formulaire |
+| Centre d'aide et assistant : « depuis la page Inscription » | « Choisissez d'abord une date dans l'agenda », carte vers l'agenda (10 langues) |
+
+Formations concernées : celles que le planning de la feuille ouvre (VCA Base, Nacelles, Diisocyanates, CP3 ; BA4 n'a pas de
+page). Les autres (VCA ligne hiérarchique, VCA Entreprise, BEPS, fibre optique) n'ont pas de session : leur bouton mène
+toujours à l'inscription « date à convenir ». Le jour où une session est publiée pour l'une d'elles, passez son `signupUrl`
+(`js/trainings-data.js`) à `agenda.html?formation=<id>#sessions-a-venir` (le test `tests/inscriptions-agenda.test.js` le
+rappelle s'il voit la formation dans le PLANNING de la feuille).
+
+Rien ne change dans la feuille Google : les sessions affichées restent celles de l'onglet *Sessions*. Si une date est
+fausse, corrigez-la (ou annulez-la) dans la feuille : l'agenda se met à jour tout seul.
+
 ## 2. Mise en service — à faire une seule fois, dans cet ordre
 
 > ✅ **Fait le 27/11/2026** : script 1.2.0 collé et déployé, *Installer / réparer* lancé, **159 sessions** ouvertes,
@@ -149,5 +170,8 @@ facultative ; 1.3.0 : formations sur plusieurs jours, cycles CP3, durées BA4 1 
 `js/agenda.js`, `js/assistant/responder.js` (affichage des cycles) · `index.html`, `politique-de-confidentialite.html`, `js/i18n-data-home.js`, `js/i18n-data-privacy.js`,
 `js/faq-data.js`, `js/faq-i18n/*` (textes « facturation » retirés, 10 langues) ·
 `inscription.html` · `js/registration.js` · `js/registration-data.js` · `css/registration.css` ·
+(07/12/2026, inscriptions via l'agenda : `js/agenda.js`, `agenda.html`, `css/agenda.css`, `scripts/build-seo.js`,
+`js/faq-data.js` + `js/faq-i18n/`, `js/assistant/responder.js`, liens « S'inscrire » des pages ; tests :
+`tests/inscriptions-agenda.test.js`) ·
 `js/i18n-data-inscription.js` · `js/i18n-data-sessions.js` · `js/i18n-data-common.js` · `js/site-content.js` ·
 `js/sessions-ui.js` · `js/search.js` · tests (`tests/planning-inscription.test.js` et mises à jour) · ce guide et le prompt.

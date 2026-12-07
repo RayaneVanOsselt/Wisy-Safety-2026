@@ -46,7 +46,7 @@ WisyFAQ.register("de", {
  },
  "actions": {
   "formations": "Schulungen ansehen",
-  "inscription": "Zur Anmeldung",
+  "inscription": "Termin auswählen",
   "contact": "Team kontaktieren",
   "agenda": "Termine ansehen",
   "nacelle": "Schulung Hubarbeitsbühnen entdecken",
@@ -180,7 +180,7 @@ WisyFAQ.register("de", {
   },
   "faq-inscription-comment": {
    "question": "Wie melde ich mich für eine Schulung an?",
-   "answer": "Sie können sich direkt online über die Seite „Anmeldung“ anmelden: Wählen Sie Ihre Schulung, geben Sie die Teilnehmerzahl an und tragen Sie Ihre Daten ein.\n\nWenn Sie bei der Auswahl lieber begleitet werden möchten, kontaktieren Sie uns, und wir schließen die Anmeldung gemeinsam mit Ihnen ab.",
+   "answer": "Wählen Sie zuerst einen Termin auf der Seite „Termine“: Jeder Termin zeigt die freien Plätze an und führt zur Online-Anmeldung, in der Sie die Teilnehmerzahl und Ihre Daten angeben.\n\nWenn für Ihre Schulung noch kein Termin offen ist oder Sie bei der Auswahl lieber begleitet werden möchten, kontaktieren Sie uns, und wir schließen die Anmeldung gemeinsam mit Ihnen ab.",
    "keywords": [
     "anmeldung",
     "anmelden",

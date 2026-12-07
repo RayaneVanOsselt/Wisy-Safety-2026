@@ -46,7 +46,7 @@ WisyFAQ.register("en", {
  },
  "actions": {
   "formations": "See the courses",
-  "inscription": "Go to registration",
+  "inscription": "Choose a date in the schedule",
   "contact": "Contact the team",
   "agenda": "View the schedule",
   "nacelle": "Discover the Aerial work platform course",
@@ -180,7 +180,7 @@ WisyFAQ.register("en", {
   },
   "faq-inscription-comment": {
    "question": "How do I register for a course?",
-   "answer": "You can register directly online from the Registration page: choose your course, enter the number of participants and fill in your details.\n\nIf you would rather be guided in your choice, contact us and we will complete the registration with you.",
+   "answer": "First choose a date in the session schedule: each session shows its remaining seats and opens the online registration, where you enter the number of participants and your details.\n\nIf no date is open yet for your course, or if you would rather be guided in your choice, contact us and we will complete the registration with you.",
    "keywords": [
     "registration",
     "register",

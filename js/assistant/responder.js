@@ -124,10 +124,11 @@
     var a = it && it.action, p;
     if (!a || a === "assistant") return undefined;
     if (a === "contact") return [contactCard()];
-    if (a === "agenda") { var ag = agendaCard(); return ag ? [ag] : undefined; }
+    /* « inscription » mène aussi à l'agenda : on s'inscrit depuis une session (décision du 07/12/2026). */
+    if (a === "agenda" || a === "inscription") { var ag = agendaCard(); return ag ? [ag] : undefined; }
     if (a === "nacelle") { var n = Knowledge.byId("nacelle"); return n ? [trainingCard(n)] : undefined; }
     if (a === "vca") { var v = Knowledge.byId("vca-base"); return v ? [trainingCard(v)] : undefined; }
-    p = Knowledge.byId(a === "formations" ? "page-formations" : a === "inscription" ? "page-inscription" : "");
+    p = Knowledge.byId(a === "formations" ? "page-formations" : "");
     return p ? [navigationCard(p)] : undefined;
   }
   function faqResponse(it, res) {
@@ -822,10 +823,11 @@
       var signupFaq = specificFaq(rawMessage, "faq-inscription-comment");   // annulation, participants, confirmation…
       if (signupFaq) return faqResponse(signupFaq.top.item, signupFaq);
       return {
-        message: faqText("faq-inscription-comment", "Vous pouvez vous inscrire directement en ligne depuis la page Inscription, ou nous contacter si vous préférez être accompagné dans votre choix."),
-        cards: [navigationCard(Knowledge.byId("page-inscription"))],
+        /* Les inscriptions passent par l'agenda (décision du 07/12/2026) : la carte mène aux sessions, pas au formulaire. */
+        message: faqText("faq-inscription-comment", "Choisissez d'abord une date dans l'agenda des sessions, puis complétez l'inscription en ligne ; vous pouvez aussi nous contacter si vous préférez être accompagné dans votre choix."),
+        cards: [agendaCard()].filter(Boolean),
         suggestions: relatedQuestions("faq-inscription-comment", 2).concat(["Voir les formations disponibles"]).slice(0, 3),
-        sources: faqExtras("faq-inscription-comment").sources.concat([{ title: "Inscription", url: "inscription.html" }]),
+        sources: faqExtras("faq-inscription-comment").sources.concat([{ title: "Agenda", url: "agenda.html" }]),
         meta: { intent: "signup", faqId: "faq-inscription-comment" }
       };
     }

@@ -34,7 +34,7 @@ const LANGS = ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"];
 /* ------------------------------------------------------------------ registre */
 test("registre : la VCA Base est une formation à page dédiée, construite depuis js/trainings-data.js", () => {
   const f = Site.formation("vca-base");
-  assert.equal(f.url, PAGE); assert.equal(f.dedicatedPage, true); assert.equal(f.signupUrl, "inscription.html?formation=vca-base");
+  assert.equal(f.url, PAGE); assert.equal(f.dedicatedPage, true); assert.equal(f.signupUrl, "agenda.html?formation=vca-base#sessions-a-venir", "« S'inscrire » → agenda filtré (décision du 07/12/2026)");
   assert.equal(V.price, null, "tarif retiré du site : aucun montant dans le registre"); assert.equal(V.pricePending, true); assert.equal(V.priceUnit, "participant");
   assert.equal(V.durationDays, 1); assert.equal(V.exam.included, true); assert.equal(V.formatLabel, "Présentiel"); assert.equal(V.venue, "centre");
   assert.equal(V.languages, null, "langues NON confirmées (l'ancienne page citait FR/EN/NL sans preuve)");
@@ -181,9 +181,10 @@ test("suivi des conversions : chaque lien clé porte data-vca-track ; événemen
   A.doesNotMatch(chrome + vcaJs, /gtag\(|fbq\(|dataLayer|ga\('send'/, "aucun traceur codé en dur");
 });
 
-test("liens de la page : inscription avec la formation, agenda, articles, contact ; tous les liens internes existent", () => {
+test("liens de la page : agenda filtré sur la formation, articles, contact ; tous les liens internes existent", () => {
   const links = [...mainOf(html[PAGE]).matchAll(/href="([^"#]+)(#[^"]*)?"/g)].map((m) => m[1]);
-  assert.ok(links.includes("inscription.html?formation=vca-base"), "inscription pré-remplie");
+  assert.ok(links.includes("agenda.html?formation=vca-base"), "« S'inscrire » → agenda filtré sur la VCA Base");
+  assert.ok(!links.includes("inscription.html?formation=vca-base"), "plus de lien direct vers le formulaire (on choisit d'abord une date)");
   ["agenda.html", ART1, ART2, "contact.html", "faq.html", "formations.html"].forEach((l) => assert.ok(links.includes(l), "lien : " + l));
   NEW.forEach((f) => [...html[f].matchAll(/href="([^":#?]+\.html)(?:[?#][^"]*)?"/g)].forEach((m) => assert.ok(exists(m[1]), f + " : page introuvable " + m[1])));
   const ids = new Set([...html[PAGE].matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
@@ -194,13 +195,14 @@ test("liens de la page : inscription avec la formation, agenda, articles, contac
   if (D && D.resolveTrainingId) assert.equal(D.resolveTrainingId("vca-base"), "vca-base");
 });
 
-test("articles : deux pages réelles (H1, fil d'Ariane à 4 niveaux, sources, CTA vers la formation et l'inscription, article voisin)", () => {
+test("articles : deux pages réelles (H1, fil d'Ariane à 4 niveaux, sources, CTA vers la formation et l'agenda, article voisin)", () => {
   [[ART1, ART2], [ART2, ART1]].forEach(([f, other]) => {
     A.match(html[f], /<h1 class="art-h1"/);
     assert.equal((html[f].match(/<nav class="art-bc"[\s\S]*?<\/nav>/)[0].match(/<li>/g) || []).length, 4, f + " : fil d'Ariane");
-    A.match(html[f], /href="formation-vca-base\.html"[^>]*data-vca-track="signup"|data-vca-track="signup"[^>]*href="formation-vca-base\.html"|href="inscription\.html\?formation=vca-base"[^>]*data-vca-track="signup"/, f + " : CTA");
+    A.match(html[f], /href="formation-vca-base\.html"[^>]*data-vca-track="signup"|data-vca-track="signup"[^>]*href="formation-vca-base\.html"|href="agenda\.html\?formation=vca-base#sessions-a-venir"[^>]*data-vca-track="signup"/, f + " : CTA");
     assert.ok(html[f].includes('href="' + other + '"'), f + " : article voisin");
-    assert.ok(html[f].includes('href="inscription.html?formation=vca-base"'), f + " : CTA d'inscription pré-remplie");
+    assert.ok(html[f].includes('href="agenda.html?formation=vca-base#sessions-a-venir"'), f + " : CTA d'inscription → agenda filtré");
+    assert.ok(!html[f].includes('href="inscription.html?formation=vca-base"'), f + " : plus de lien direct vers le formulaire");
     A.match(TEXT[f], /Sources officielles/);
   });
   A.doesNotMatch(TEXT[ART1] + TEXT[ART2], /Pierre Martin|Sophie Leroy|Thomas Dubois/);

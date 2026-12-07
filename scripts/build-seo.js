@@ -14,6 +14,8 @@
      • dans le <head> de chaque page, entre les marqueurs « seo:start / seo:end » :
          canonical absolu · Open Graph · Twitter · theme-color · données structurées JSON-LD
        (les pages techniques — 404, admin, maquettes — reçoivent uniquement `noindex`)
+     • une page publique marquée `noindex: true` dans DOCS (formulaire d'inscription) garde son bloc complet,
+       reçoit `noindex,follow` et sort du sitemap
 
    Le <title> et la meta description restent écrits À LA MAIN dans chaque page (ils sont traduits par
    l'i18n) : le générateur les lit pour en faire le titre/la description de partage. Rien n'est inventé :
@@ -101,7 +103,10 @@ const DOCS = [
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Nacelles élévatrices", "formation-nacelles-elevatrices.html"]] },
   { file: "formation-beps-premiers-secours.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_BEPS,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["BEPS — Premier secours", "formation-beps-premiers-secours.html"]] },
-  { file: "inscription.html", graph: ["organization"] },
+  /* Formulaire d'inscription : on y arrive DEPUIS une session de l'agenda (décision du 07/12/2026). `noindex` :
+     Google ne l'affiche plus en résultat (le visiteur passerait à côté des dates) et elle sort du sitemap ;
+     `follow` : ses liens restent suivis. Le bloc de partage (Open Graph) reste, pour un lien envoyé à un collègue. */
+  { file: "inscription.html", graph: ["organization"], noindex: true },
   { file: "contact.html", graph: ["organization", "contactPage"] },
   { file: "avis.html", graph: ["organization"] },
   { file: "faq.html", graph: ["organization"] },   /* FAQPage : injecté par js/faq-page.js depuis les questions affichées */
@@ -409,6 +414,7 @@ function headBlock(doc, meta) {
   const imgUrl = ORIGIN + "/" + img.file;
   return [
     HEAD_START,
+    ...(doc.noindex ? ['<meta name="robots" content="noindex,follow">'] : []),
     '<link rel="canonical" href="' + url + '">',
     '<meta name="theme-color" content="#F4FAF9">',
     '<meta property="og:type" content="' + (doc.ogType || "website") + '">',
@@ -464,12 +470,12 @@ function withBlock(html, block) {
 function sitemap() {
   /* <lastmod> seulement quand une date RÉELLE de modification est connue (jamais une date inventée). */
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    DOCS.map((d) => "  <url><loc>" + Site.absoluteUrl(d.file) + "</loc>" + (d.lastmod ? "<lastmod>" + d.lastmod + "</lastmod>" : "") + "</url>").join("\n") + "\n</urlset>\n";
+    DOCS.filter((d) => !d.noindex).map((d) => "  <url><loc>" + Site.absoluteUrl(d.file) + "</loc>" + (d.lastmod ? "<lastmod>" + d.lastmod + "</lastmod>" : "") + "</url>").join("\n") + "\n</urlset>\n";
 }
 function robots() {
   return [
     "# Wisy Safety — tout le site public est explorable (CSS, JS et images compris : ils servent au rendu).",
-    "# Les pages techniques (admin, 404, maquettes) portent `noindex` ; rien n'est bloqué ici pour que",
+    "# Les pages techniques (admin, 404, maquettes) et le formulaire d'inscription portent `noindex` ; rien n'est bloqué ici pour que",
     "# les moteurs puissent lire cette consigne.",
     "User-agent: *",
     "Allow: /",

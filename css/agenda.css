@@ -253,7 +253,9 @@
 .ag-cal__head h2:focus { outline: none; }
 
 /* ---- Sessions publiées (liste dynamique — js/agenda.js) ---- */
-.ag-sessions { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.ag-sessions { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); scroll-margin-top: var(--ag-hh, 9.5rem); }   /* agenda.html?formation=…#sessions-a-venir : la liste arrive sous l'en-tête */
+.ag-sessions__note { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; margin: 0 0 1.1rem; padding: .9rem 1.1rem;
+  background: #fff; border: 1px solid var(--ag-line); border-inline-start: 3px solid var(--epinette); border-radius: var(--radius-lg); color: var(--noir-jais); }
 .ag-sessions__filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.1rem; }
 .ag-chipbtn {
   min-height: 44px; padding: .55rem 1rem; border: 1px solid var(--ag-line); border-radius: 999px; background: #fff; color: var(--noir-jais);

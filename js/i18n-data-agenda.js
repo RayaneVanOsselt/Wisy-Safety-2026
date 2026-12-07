@@ -113,7 +113,9 @@
     "ag.sess_empty_p": "Les prochaines sessions apparaîtront ici dès qu'elles seront confirmées. Pour connaître les prochaines disponibilités d'une formation, contactez l'équipe Wisy Safety.",
     "ag.sess_signup": "S'inscrire à cette session",
     "ag.sess_view": "Voir la formation",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Aucune date n'est ouverte à l'inscription pour « {training} » pour le moment.",
+    "ag.sess_request": "Demander une date pour cette formation"
   });
 
   /* ---------------- ENGLISH ---------------- */
@@ -219,7 +221,9 @@
     "ag.sess_empty_p": "Upcoming sessions will appear here as soon as they are confirmed. To find out the next availability for a course, contact the Wisy Safety team.",
     "ag.sess_signup": "Register for this session",
     "ag.sess_view": "View the course",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "No date is open for registration for “{training}” at the moment.",
+    "ag.sess_request": "Request a date for this course"
   });
 
   /* ---------------- NEDERLANDS ---------------- */
@@ -325,7 +329,9 @@
     "ag.sess_empty_p": "De komende sessies verschijnen hier zodra ze bevestigd zijn. Neem contact op met het team van Wisy Safety om de eerstvolgende beschikbaarheden van een opleiding te kennen.",
     "ag.sess_signup": "Inschrijven voor deze sessie",
     "ag.sess_view": "De opleiding bekijken",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Voor “{training}” staat op dit moment geen datum open voor inschrijving.",
+    "ag.sess_request": "Een datum aanvragen voor deze opleiding"
   });
 
   /* ---------------- AFRIKAANS ---------------- */
@@ -431,7 +437,9 @@
     "ag.sess_empty_p": "Komende sessies verskyn hier sodra hulle bevestig is. Kontak die Wisy Safety-span om die eersvolgende beskikbaarheid van 'n opleiding te verneem.",
     "ag.sess_signup": "Skryf in vir hierdie sessie",
     "ag.sess_view": "Bekyk die opleiding",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Daar is tans geen datum oop vir inskrywing vir “{training}” nie.",
+    "ag.sess_request": "Vra 'n datum vir hierdie opleiding aan"
   });
 
   /* ---------------- العربية ---------------- */
@@ -537,7 +545,9 @@
     "ag.sess_empty_p": "ستظهر الجلسات القادمة هنا بمجرد تأكيدها. لمعرفة أقرب المواعيد المتاحة لدورة ما، تواصل مع فريق Wisy Safety.",
     "ag.sess_signup": "التسجيل في هذه الجلسة",
     "ag.sess_view": "عرض الدورة",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "لا يوجد حاليًا أي موعد مفتوح للتسجيل في «{training}».",
+    "ag.sess_request": "اطلب موعدًا لهذه الدورة"
   });
 
   /* ---------------- БЪЛГАРСКИ ---------------- */
@@ -643,7 +653,9 @@
     "ag.sess_empty_p": "Предстоящите сесии ще се появят тук веднага щом бъдат потвърдени. За да научите най-близките възможности за дадено обучение, свържете се с екипа на Wisy Safety.",
     "ag.sess_signup": "Записване за тази сесия",
     "ag.sess_view": "Вижте обучението",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "В момента няма отворена дата за записване за „{training}“.",
+    "ag.sess_request": "Заявете дата за това обучение"
   });
 
   /* ---------------- DEUTSCH ---------------- */
@@ -749,7 +761,9 @@
     "ag.sess_empty_p": "Die nächsten Sitzungen erscheinen hier, sobald sie bestätigt sind. Um die nächsten Verfügbarkeiten einer Schulung zu erfahren, kontaktieren Sie das Wisy Safety-Team.",
     "ag.sess_signup": "Für diesen Termin anmelden",
     "ag.sess_view": "Schulung ansehen",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Für „{training}“ ist derzeit kein Termin zur Anmeldung geöffnet.",
+    "ag.sess_request": "Einen Termin für diese Schulung anfragen"
   });
 
   /* ---------------- ROMÂNĂ ---------------- */
@@ -855,7 +869,9 @@
     "ag.sess_empty_p": "Următoarele sesiuni vor apărea aici imediat ce sunt confirmate. Pentru a afla următoarele disponibilități ale unei formări, contactați echipa Wisy Safety.",
     "ag.sess_signup": "Înscrieți-vă la această sesiune",
     "ag.sess_view": "Vedeți formarea",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Momentan nu există nicio dată deschisă înscrierilor pentru „{training}”.",
+    "ag.sess_request": "Solicitați o dată pentru această formare"
   });
 
   /* ---------------- ITALIANO ---------------- */
@@ -961,7 +977,9 @@
     "ag.sess_empty_p": "Le prossime sessioni compariranno qui non appena saranno confermate. Per conoscere le prossime disponibilità di un corso, contatta il team Wisy Safety.",
     "ag.sess_signup": "Iscriviti a questa sessione",
     "ag.sess_view": "Vedi il corso",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Al momento non c'è nessuna data aperta alle iscrizioni per «{training}».",
+    "ag.sess_request": "Richiedi una data per questo corso"
   });
 
   /* ---------------- SLOVENŠČINA ---------------- */
@@ -1067,6 +1085,8 @@
     "ag.sess_empty_p": "Prihajajoče izvedbe se bodo tukaj prikazale takoj, ko bodo potrjene. Če želite izvedeti za najbližje proste termine usposabljanja, kontaktirajte ekipo Wisy Safety.",
     "ag.sess_signup": "Prijava na to izvedbo",
     "ag.sess_view": "Poglejte usposabljanje",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Za »{training}« trenutno ni odprtega termina za prijavo.",
+    "ag.sess_request": "Zaprosite za termin tega usposabljanja"
   });
 })();

@@ -46,7 +46,7 @@ WisyFAQ.register("ro", {
  },
  "actions": {
   "formations": "Vedeți formările",
-  "inscription": "Mergeți la înscriere",
+  "inscription": "Alegeți o dată din program",
   "contact": "Contactați echipa",
   "agenda": "Consultați programul",
   "nacelle": "Descoperiți formarea nacele elevatoare",
@@ -179,7 +179,7 @@ WisyFAQ.register("ro", {
   },
   "faq-inscription-comment": {
    "question": "Cum mă înscriu la o formare?",
-   "answer": "Vă puteți înscrie direct online din pagina Înscriere: alegeți formarea, indicați numărul de participanți și completați datele dumneavoastră.\n\nDacă preferați să fiți îndrumat în alegere, contactați-ne și finalizăm înscrierea împreună cu dumneavoastră.",
+   "answer": "Alegeți mai întâi o dată din programul sesiunilor: fiecare sesiune afișează locurile rămase și deschide înscrierea online, unde indicați numărul de participanți și datele dumneavoastră.\n\nDacă nu există încă nicio dată deschisă pentru formarea dorită sau preferați să fiți îndrumat în alegere, contactați-ne și finalizăm înscrierea împreună cu dumneavoastră.",
    "keywords": [
     "înscriere",
     "înscrie",

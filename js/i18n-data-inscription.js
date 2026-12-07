@@ -130,6 +130,10 @@
     "reg.session_remove": "Retirer la session",
     "reg.session_note_ok": "Session sélectionnée : {date}. Elle figure dans votre récapitulatif.",
     "reg.session_note_gone": "La session demandée n'est plus disponible. Vous pouvez poursuivre votre inscription : l'équipe Wisy Safety vous proposera une date.",
+    "reg.session_note_gone_pick": "La session demandée n'est plus disponible. Choisissez une autre date dans votre récapitulatif.",
+    "reg.session_required": "Choisissez une date pour « {training} » : les dates ouvertes sont dans la liste Session de votre récapitulatif et dans l'agenda.",
+    "reg.session_pick_hint": "Choisissez une date pour continuer.",
+    "reg.session_see_agenda": "Voir l'agenda",
     "reg.a11y_session_removed": "Session retirée."
   });
 
@@ -238,6 +242,10 @@
     "reg.session_remove": "Remove the session",
     "reg.session_note_ok": "Selected session: {date}. It appears in your summary.",
     "reg.session_note_gone": "The requested session is no longer available. You can continue your registration: the Wisy Safety team will suggest a date.",
+    "reg.session_note_gone_pick": "The requested session is no longer available. Choose another date in your summary.",
+    "reg.session_required": "Choose a date for “{training}”: open dates are in the Session list of your summary and in the schedule.",
+    "reg.session_pick_hint": "Choose a date to continue.",
+    "reg.session_see_agenda": "See the schedule",
     "reg.a11y_session_removed": "Session removed."
   });
 
@@ -346,6 +354,10 @@
     "reg.session_remove": "Sessie verwijderen",
     "reg.session_note_ok": "Gekozen sessie: {date}. Ze staat in uw overzicht.",
     "reg.session_note_gone": "De gevraagde sessie is niet meer beschikbaar. U kunt uw inschrijving voortzetten: het team van Wisy Safety stelt u een datum voor.",
+    "reg.session_note_gone_pick": "De gevraagde sessie is niet meer beschikbaar. Kies een andere datum in uw overzicht.",
+    "reg.session_required": "Kies een datum voor ‘{training}’: de open data staan in de lijst Sessie van uw overzicht en in de agenda.",
+    "reg.session_pick_hint": "Kies een datum om verder te gaan.",
+    "reg.session_see_agenda": "Bekijk de agenda",
     "reg.a11y_session_removed": "Sessie verwijderd."
   });
 
@@ -454,6 +466,10 @@
     "reg.session_remove": "Verwyder die sessie",
     "reg.session_note_ok": "Gekose sessie: {date}. Dit verskyn in u opsomming.",
     "reg.session_note_gone": "Die versoekte sessie is nie meer beskikbaar nie. U kan u inskrywing voortsit: die Wisy Safety-span sal 'n datum voorstel.",
+    "reg.session_note_gone_pick": "Die versoekte sessie is nie meer beskikbaar nie. Kies 'n ander datum in u opsomming.",
+    "reg.session_required": "Kies 'n datum vir “{training}”: die oop datums is in die Sessie-lys van u opsomming en in die agenda.",
+    "reg.session_pick_hint": "Kies 'n datum om voort te gaan.",
+    "reg.session_see_agenda": "Sien die agenda",
     "reg.a11y_session_removed": "Sessie verwyder."
   });
 
@@ -572,6 +588,10 @@
     "reg.session_remove": "إزالة الجلسة",
     "reg.session_note_ok": "الجلسة المختارة: {date}. وهي مدرجة في ملخص تسجيلك.",
     "reg.session_note_gone": "الجلسة المطلوبة لم تعد متاحة. يمكنك متابعة تسجيلك: سيقترح عليك فريق Wisy Safety موعدًا.",
+    "reg.session_note_gone_pick": "الجلسة المطلوبة لم تعد متاحة. اختاروا موعدًا آخر في ملخص تسجيلكم.",
+    "reg.session_required": "اختاروا موعدًا لـ «{training}»: المواعيد المتاحة موجودة في قائمة الجلسة في ملخص تسجيلكم وفي صفحة المواعيد.",
+    "reg.session_pick_hint": "اختاروا موعدًا للمتابعة.",
+    "reg.session_see_agenda": "عرض المواعيد",
     "reg.a11y_session_removed": "تمت إزالة الجلسة."
   });
 
@@ -680,6 +700,10 @@
     "reg.session_remove": "Премахване на сесията",
     "reg.session_note_ok": "Избрана сесия: {date}. Тя е включена в обобщението ви.",
     "reg.session_note_gone": "Заявената сесия вече не е налична. Можете да продължите записването: екипът на Wisy Safety ще ви предложи дата.",
+    "reg.session_note_gone_pick": "Заявената сесия вече не е налична. Изберете друга дата в обобщението си.",
+    "reg.session_required": "Изберете дата за „{training}“: отворените дати са в списъка „Сесия“ в обобщението ви и в графика.",
+    "reg.session_pick_hint": "Изберете дата, за да продължите.",
+    "reg.session_see_agenda": "Вижте графика",
     "reg.a11y_session_removed": "Сесията е премахната."
   });
 
@@ -788,6 +812,10 @@
     "reg.session_remove": "Termin entfernen",
     "reg.session_note_ok": "Gewählter Termin: {date}. Er steht in Ihrer Übersicht.",
     "reg.session_note_gone": "Der gewünschte Termin ist nicht mehr verfügbar. Sie können Ihre Anmeldung fortsetzen: Das Wisy Safety-Team schlägt Ihnen einen Termin vor.",
+    "reg.session_note_gone_pick": "Der gewünschte Termin ist nicht mehr verfügbar. Wählen Sie in Ihrer Übersicht ein anderes Datum.",
+    "reg.session_required": "Wählen Sie einen Termin für „{training}“: Die offenen Termine stehen in der Liste „Termin“ Ihrer Übersicht und auf der Seite Termine.",
+    "reg.session_pick_hint": "Wählen Sie einen Termin, um fortzufahren.",
+    "reg.session_see_agenda": "Termine ansehen",
     "reg.a11y_session_removed": "Termin entfernt."
   });
 
@@ -900,6 +928,10 @@
     "reg.session_remove": "Eliminați sesiunea",
     "reg.session_note_ok": "Sesiune selectată: {date}. Apare în recapitularea dumneavoastră.",
     "reg.session_note_gone": "Sesiunea solicitată nu mai este disponibilă. Puteți continua înscrierea: echipa Wisy Safety vă va propune o dată.",
+    "reg.session_note_gone_pick": "Sesiunea solicitată nu mai este disponibilă. Alegeți altă dată în recapitularea dumneavoastră.",
+    "reg.session_required": "Alegeți o dată pentru „{training}”: datele deschise se află în lista Sesiune din recapitulare și în pagina Program.",
+    "reg.session_pick_hint": "Alegeți o dată pentru a continua.",
+    "reg.session_see_agenda": "Vedeți programul",
     "reg.a11y_session_removed": "Sesiune eliminată."
   });
 
@@ -1008,6 +1040,10 @@
     "reg.session_remove": "Rimuovi la sessione",
     "reg.session_note_ok": "Sessione selezionata: {date}. È indicata nel tuo riepilogo.",
     "reg.session_note_gone": "La sessione richiesta non è più disponibile. Puoi proseguire con l'iscrizione: il team Wisy Safety ti proporrà una data.",
+    "reg.session_note_gone_pick": "La sessione richiesta non è più disponibile. Scegli un'altra data nel tuo riepilogo.",
+    "reg.session_required": "Scegli una data per «{training}»: le date aperte sono nell'elenco Sessione del tuo riepilogo e nel calendario.",
+    "reg.session_pick_hint": "Scegli una data per continuare.",
+    "reg.session_see_agenda": "Vedi il calendario",
     "reg.a11y_session_removed": "Sessione rimossa."
   });
 
@@ -1122,6 +1158,10 @@
     "reg.session_remove": "Odstrani izvedbo",
     "reg.session_note_ok": "Izbrana izvedba: {date}. Prikazana je v vašem povzetku.",
     "reg.session_note_gone": "Zahtevana izvedba ni več na voljo. Prijavo lahko nadaljujete: ekipa Wisy Safety vam bo predlagala datum.",
+    "reg.session_note_gone_pick": "Zahtevana izvedba ni več na voljo. V povzetku izberite drug datum.",
+    "reg.session_required": "Izberite datum za »{training}«: odprti datumi so na seznamu Izvedba v povzetku in v urniku.",
+    "reg.session_pick_hint": "Za nadaljevanje izberite datum.",
+    "reg.session_see_agenda": "Oglejte si urnik",
     "reg.a11y_session_removed": "Izvedba odstranjena."
   });
 

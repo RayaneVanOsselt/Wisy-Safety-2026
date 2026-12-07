@@ -18,6 +18,8 @@ const exists = (f) => fs.existsSync(path.join(ROOT, f));
 const ORIGIN = Site.ORIGIN;
 const C = FAQ.CONTACT;
 const PUBLIC = SEO.DOCS.map((d) => d.file);
+/* Pages publiques indexables (sitemap) : toutes sauf celles marquées `noindex` (formulaire d'inscription, 07/12/2026). */
+const INDEXABLE = SEO.DOCS.filter((d) => !d.noindex).map((d) => d.file);
 /* Versions linguistiques indexables (HTML servi dans une autre langue : scripts/lang-pages.js) */
 const LangPages = require("../scripts/lang-pages.js");
 const langOf = (f) => (SEO.DOCS.find((d) => d.file === f) || {}).lang || "fr";
@@ -59,7 +61,8 @@ test("pages publiques : <html lang> = langue de la page (fr, ou celle de sa vers
     assert.equal(canon.length, 1, f + " : un seul canonical");
     assert.equal(canon[0].match(/href="([^"]+)"/)[1], Site.absoluteUrl(f), f + " : canonical = URL du registre");
     assert.match(canon[0], /href="https:\/\/wisysafety\.be\//, f + " : URL absolue (https, domaine canonique)");
-    assert.doesNotMatch(h, /<meta name="robots"[^>]*noindex/, f + " : indexable");
+    if (INDEXABLE.includes(f)) assert.doesNotMatch(h, /<meta name="robots"[^>]*noindex/, f + " : indexable");
+    else assert.equal((h.match(/<meta name="robots" content="noindex,follow">/g) || []).length, 1, f + " : noindex,follow (une seule fois)");
   });
 });
 
@@ -108,7 +111,7 @@ test("hreflang : UNIQUEMENT entre une page et ses versions linguistiques (URLs a
     else {
       const want = group.map((g) => g.hreflang + " " + Site.absoluteUrl(g.file)).concat(["x-default " + Site.absoluteUrl(group[0].file)]);
       assert.deepEqual(tags, want, f + " : hreflang réciproques du groupe (" + group.map((g) => g.file).join(", ") + ")");
-      tags.forEach((t) => assert.ok(PUBLIC.includes(t.split(" ")[1].slice(ORIGIN.length + 1)) || t.endsWith(ORIGIN + "/"), f + " : cible hreflang publiée (sitemap) : " + t));
+      tags.forEach((t) => assert.ok(INDEXABLE.includes(t.split(" ")[1].slice(ORIGIN.length + 1)) || t.endsWith(ORIGIN + "/"), f + " : cible hreflang publiée (sitemap) : " + t));
     }
     assert.equal((h.match(/property="og:title"/g) || []).length, 1, f + " : og:title unique");
     assert.equal((h.match(/name="theme-color"/g) || []).length, 1, f + " : theme-color unique");
@@ -261,10 +264,21 @@ test("sitemap.xml : exactement les URLs canoniques des pages indexables, sans do
   assert.match(xml, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(new Set(locs).size, locs.length, "aucun doublon");
-  assert.deepEqual(locs, PUBLIC.map((f) => Site.absoluteUrl(f)), "URLs canoniques, dans l'ordre du registre");
+  assert.deepEqual(locs, INDEXABLE.map((f) => Site.absoluteUrl(f)), "URLs canoniques, dans l'ordre du registre");
+  PUBLIC.filter((f) => !INDEXABLE.includes(f)).forEach((f) => assert.ok(!locs.includes(Site.absoluteUrl(f)), "page noindex exclue du sitemap : " + f));
   locs.forEach((u) => assert.ok(u.startsWith("https://wisysafety.be/") && !/[?#]/.test(u), "URL propre : " + u));
   SEO.TECHNICAL.forEach((f) => assert.ok(!xml.includes(f), "page technique exclue : " + f));
   assert.doesNotMatch(xml, /\?lang=|search|\/admin\//, "ni variantes de langue, ni recherche, ni admin");
+});
+
+test("formulaire d'inscription : hors de Google (noindex,follow, hors sitemap) — on s'inscrit depuis l'agenda (décision du 07/12/2026)", () => {
+  assert.deepEqual(SEO.DOCS.filter((d) => d.noindex).map((d) => d.file), ["inscription.html"], "seule page publique noindex");
+  const h = head(read("inscription.html"));
+  assert.match(h, /<meta name="robots" content="noindex,follow">/, "noindex mais liens suivis");
+  assert.doesNotMatch(read("sitemap.xml"), /inscription\.html/, "absente du sitemap");
+  assert.doesNotMatch(read("robots.txt"), /^Disallow:.*inscription/m, "jamais bloquée dans robots.txt (sinon le noindex ne serait pas lu)");
+  /* la page reste utilisable : le formulaire et ses scripts sont toujours là */
+  assert.match(read("inscription.html"), /js\/registration\.js/, "parcours d'inscription toujours chargé");
 });
 
 test("robots.txt : rien de public n'est bloqué, le sitemap est référencé", () => {

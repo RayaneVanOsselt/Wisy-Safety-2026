@@ -103,3 +103,16 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
     minimum légal (art. II.4-25, 3°). La liste du SPF indique « français » pour Wisy asbl : non repris tant que non confirmé session par session.
 25. **Contrôle des sources** : `scripts/check-sources.js` ignore aussi `https://wisysafety.be/` (canonical sans « www » depuis le 23/10) ; il
     échouait sur les 5 fiches existantes. Focus clavier de la page : anneau épinette (5,7:1) au lieu de l'anneau « brume » du socle (2,8:1).
+
+## Inscriptions via l'agenda (07/12/2026)
+
+26. **On s'inscrit depuis une date, pas depuis le formulaire.** Demande de Wisy Safety, option « Oui, tout le parcours » :
+    les boutons « S'inscrire » des formations à sessions mènent à `agenda.html?formation=<id>#sessions-a-venir` ; le
+    formulaire exige une date dès qu'une session réservable existe ; `inscription.html` sort de Google (`noindex,follow`,
+    hors sitemap). Raison : 200 liens menaient au formulaire avec « Date à convenir » par défaut, si bien que les sessions
+    publiées ne se remplissaient pas. Pour revenir en arrière : remettre `signupUrl` à `inscription.html?formation=<id>`
+    dans `js/trainings-data.js`, retirer `noindex: true` de `scripts/build-seo.js` et relancer `node scripts/build-seo.js`.
+27. **Ce qui reste volontairement vers le formulaire** : les formations sans session (VCA ligne hiérarchique, VCA Entreprise,
+    BEPS, fibre optique), la demande « Demander une date » de l'agenda, le lien de la politique de confidentialité (page où
+    les données sont collectées) et la page 404. BA4 garde `inscription.html?formation=ba4` comme « Page du site » dans la
+    feuille (`google-sheets/reservations.gs` non modifié : rien ne change côté feuille).

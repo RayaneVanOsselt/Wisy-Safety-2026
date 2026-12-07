@@ -61,7 +61,8 @@
   /* ---------------------------------------------------------------------
      Formations
        url        fiche : ancre du catalogue (formations.html#id) ou page dédiée
-       signupUrl  pré-remplissage du parcours d'inscription
+       signupUrl  bouton « S'inscrire » : l'agenda filtré sur la formation quand elle a des sessions publiées
+                  (agenda.html?formation=…#sessions-a-venir, décision du 07/12/2026), sinon l'inscription pré-remplie
        registrationId  identifiant dans js/registration-data.js (catalogue de prix)
        titleKey / taglineKey / descKey : clés i18n (titre · accroche courte · description)
        keywords   mots-clés de recherche et de l'assistant (sans accents, minuscules)

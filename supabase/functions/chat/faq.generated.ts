@@ -153,7 +153,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-inscription-comment",
     "category": "inscription",
     "question": "Comment s'inscrire à une formation ?",
-    "answer": "Vous pouvez vous inscrire directement en ligne depuis la page Inscription : choisissez votre formation, indiquez le nombre de participants et renseignez vos coordonnées.\n\nSi vous préférez être accompagné dans votre choix, contactez-nous et nous finalisons l'inscription avec vous.",
+    "answer": "Choisissez d'abord une date dans l'agenda des sessions : chaque session indique ses places restantes et ouvre l'inscription en ligne, où vous précisez le nombre de participants et vos coordonnées.\n\nSi aucune date n'est encore ouverte pour votre formation, ou si vous préférez être accompagné dans votre choix, contactez-nous et nous finalisons l'inscription avec vous.",
     "keywords": [
       "inscription",
       "inscrire",

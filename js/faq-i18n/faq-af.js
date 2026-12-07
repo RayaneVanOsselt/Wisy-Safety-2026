@@ -46,7 +46,7 @@ WisyFAQ.register("af", {
  },
  "actions": {
   "formations": "Bekyk die opleidings",
-  "inscription": "Gaan na die inskrywing",
+  "inscription": "Kies 'n datum in die agenda",
   "contact": "Kontak die span",
   "agenda": "Raadpleeg die agenda",
   "nacelle": "Ontdek die Hoogwerker-opleiding",
@@ -180,7 +180,7 @@ WisyFAQ.register("af", {
   },
   "faq-inscription-comment": {
    "question": "Hoe skryf ek in vir 'n opleiding?",
-   "answer": "U kan direk aanlyn inskryf op die inskrywingsbladsy: kies u opleiding, dui die aantal deelnemers aan en vul u besonderhede in.\n\nAs u verkies om by u keuse bygestaan te word, kontak ons en ons voltooi die inskrywing saam met u.",
+   "answer": "Kies eers 'n datum in die sessiekalender: elke sessie wys die oorblywende plekke en open die aanlyn inskrywing, waar u die aantal deelnemers en u besonderhede invul.\n\nAs daar nog geen datum vir u opleiding oop is nie, of as u verkies om by u keuse bygestaan te word, kontak ons en ons voltooi die inskrywing saam met u.",
    "keywords": [
     "inskrywing",
     "inskryf",

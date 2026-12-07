@@ -209,6 +209,9 @@ test("registre : chaque page publique et chaque fiche formation pointe vers une 
     const [p0, frag] = f.url.split("#");
     assert.equal(existsExact(p0), true, "fiche " + f.id);
     if (frag) assert.ok(idsOf(p0).has(frag), "ancre de la fiche " + f.id + " : #" + frag);
-    assert.match(f.signupUrl, /^inscription\.html\?formation=[a-z-]+$/, "inscription " + f.id);
+    /* « S'inscrire » : l'agenda filtré sur la formation (sessions publiées, décision du 07/12/2026) ou l'inscription pré-remplie */
+    assert.match(f.signupUrl, /^(inscription\.html\?formation=[a-z-]+|agenda\.html\?formation=[a-z-]+#sessions-a-venir)$/, "inscription " + f.id);
+    assert.equal(f.signupUrl.match(/formation=([a-z-]+)/)[1], f.id, "le lien vise la formation elle-même : " + f.id);
+    if (/^agenda/.test(f.signupUrl)) assert.ok(idsOf("agenda.html").has("sessions-a-venir"), "ancre des sessions de l'agenda");
   });
 });

@@ -220,11 +220,11 @@
 
     /* Faits confirmés */
     durationDays: 1,
-    /* Tarif : retiré du site (en cours de préparation) — voir `pricePending`. */
-    price: null,
-    pricePending: true,
+    /* Tarif : 250 € TVA comprise (TVAC) par participant, examen inclus — communiqué par Wisy Safety le 07/12/2026.
+       Repris tel quel par la page, le catalogue, l'accueil, la recherche, l'assistant, l'inscription et les données structurées. */
+    price: { amountCents: 25000, currency: "EUR", vatIncluded: true },
     priceUnit: "participant",
-    /* Règlement sur place, le jour de la formation (décision du 27/11/2026, affichée sur la page) → offre « Paid » sans montant. */
+    /* Règlement sur place, le jour de la formation (décision du 27/11/2026, affichée sur la page). */
     payment: "on-site",
     /* Autres noms AFFICHÉS sur le site (menu « VCA de base », page « B-VCA ») — données structurées `alternateName`. */
     alternateNames: ["VCA de base", "B-VCA"],
@@ -650,13 +650,18 @@
     if (hours == null) return null;
     return hours + (hours > 1 ? " heures" : " heure");
   }
-  /* { amountCents, vatIncluded } -> libellé du montant ; null (tarif retiré / non confirmé) -> null : aucun prix n'est affiché */
-  function formatPrice(p) {
+  /* { amountCents, vatIncluded } -> libellé du montant ; null (tarif retiré / non confirmé) -> null : aucun prix n'est affiché.
+     formatAmount : le montant seul (« 250 € »), pour les écrans qui traduisent la mention TVA (recherche).
+     Mentions belges (07/12/2026) : « TVAC » (TVA comprise) / « HTVA » (hors TVA) ; statut inconnu → aucune mention. */
+  function formatAmount(p) {
     if (!p) return null;
     var euros = p.amountCents / 100;
-    var s = (euros % 1 === 0) ? String(euros) : euros.toFixed(2).replace(".", ",");
-    var suffix = p.vatIncluded === true ? " TTC" : p.vatIncluded === false ? " HT" : "";
-    return s + " €" + suffix;
+    return ((euros % 1 === 0) ? String(euros) : euros.toFixed(2).replace(".", ",")) + " €";
+  }
+  function formatPrice(p) {
+    if (!p) return null;
+    var suffix = p.vatIncluded === true ? " TVAC" : p.vatIncluded === false ? " HTVA" : "";
+    return formatAmount(p) + suffix;
   }
   function get(id) { return TRAININGS[id] || null; }
   function all() { return Object.keys(TRAININGS).map(function (k) { return TRAININGS[k]; }); }
@@ -671,6 +676,7 @@
     all: all,
     formatDuration: formatDuration,
     formatDurationHours: formatDurationHours,
+    formatAmount: formatAmount,
     formatPrice: formatPrice,
     pagePath: pagePath,
     hasDedicatedPage: hasDedicatedPage,

@@ -377,7 +377,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-tva": {
    "question": "I prezzi indicati includono l'IVA?",
-   "answer": "Dipende dal corso. La tariffa del corso piattaforma elevatrice è indicata IVA esclusa. Per le altre tariffe pubblicate, lo stato dell'IVA (esclusa o inclusa) non è precisato online: contattaci per conoscere l'importo applicabile IVA inclusa.\n\nL'aliquota IVA non è ancora visualizzata nel percorso di iscrizione online.",
+   "answer": "Sì per il corso VCA base: la tariffa indicata nella sua pagina è IVA inclusa, esame incluso. È l'importo che paghi sul posto, il giorno del corso.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
    "keywords": [
     "iva",
     "iva esclusa",

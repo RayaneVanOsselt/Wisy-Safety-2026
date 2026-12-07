@@ -204,12 +204,14 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   });
 });
 
-test("VCA Base : la fiche Course reprend le registre (durée, aucun prix) ; langues NON confirmées → aucune `inLanguage`", () => {
+test("VCA Base : la fiche Course reprend le registre (durée, prix TVAC) ; langues NON confirmées → aucune `inLanguage`", () => {
   const V = Trainings.vcaBase, html = read(V.url), course = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "Course");
   assert.equal(course.name, V.fullTitle); assert.equal(course.timeRequired, "P1D");
-  /* tarif retiré : une offre « Paid » (paiement sur place AFFICHÉ) mais JAMAIS de montant */
-  assert.deepEqual(Object.keys(course.offers).sort(), ["@type", "category", "url"], "offre sans prix ni devise");
+  /* tarif publié (07/12/2026) : offre « Paid » avec le montant, la devise et la mention TVA du registre — rien d'autre */
+  assert.deepEqual(Object.keys(course.offers).sort(), ["@type", "category", "price", "priceCurrency", "priceSpecification", "url"]);
   assert.equal(course.offers.category, "Paid"); assert.equal(course.offers.url, Site.absoluteUrl(V.signupUrl));
+  assert.equal(course.offers.price, String(V.price.amountCents / 100)); assert.equal(course.offers.priceCurrency, V.price.currency);
+  assert.equal(course.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise (TVAC)");
   assert.match(strip(html), /Paiement sur place, le jour de la formation/, "paiement sur place affiché");
   assert.ok(!("inLanguage" in course), "langues non confirmées : aucune langue déclarée");
   /* mode et lieu (présentiel au centre, 1 jour) — AUCUNE date : les sessions sont décrites à l'exécution depuis la feuille */
@@ -225,7 +227,7 @@ test("VCA Base : la fiche Course reprend le registre (durée, aucun prix) ; lang
   assert.equal(course.syllabusSections.length, 4); assert.equal(course.teaches.length, 12);
   course.teaches.forEach((t) => assert.ok(text.includes(t), "sujet affiché : " + t));
   course.syllabusSections.forEach((s) => assert.ok(text.includes(s.name.split(" — ")[1]), "chapitre affiché : " + s.name));
-  assert.doesNotMatch(strip(html), /\d\s*€/, "aucun montant affiché sur la page");
+  (strip(html).match(/\d+\s*€/g) || []).forEach((a) => assert.equal(parseInt(a, 10), V.price.amountCents / 100, "seul montant affiché = registre : " + a));
   assert.equal(course.description, SEO.metaOf(html).description, "description = meta description");
   /* date de mise à jour affichée = <lastmod> du sitemap */
   const lm = SEO.DOCS.find((d) => d.file === V.url).lastmod;
@@ -355,6 +357,8 @@ test("version néerlandaise de la page VCA Base : indexable, servie en néerland
   const text = decode(strip(html));
   c.teaches.forEach((t) => assert.ok(text.includes(t), "sujet affiché en néerlandais : " + t));
   assert.ok(text.includes(c.educationalCredentialAwarded), "diplôme affiché en néerlandais");
-  assert.ok(!("offers" in c && "price" in c.offers), "aucun prix inventé");
+  assert.equal(c.offers.price, String(Trainings.vcaBase.price.amountCents / 100), "prix = registre");
+  assert.equal(c.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
+  assert.match(text, /€ 250 incl\. btw/, "prix affiché en néerlandais");
   assert.ok(!c.hasCourseInstance.some((i) => "startDate" in i), "aucune date inventée");
 });

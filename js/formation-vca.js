@@ -184,13 +184,18 @@
   /* ======================================================================
      DONNÉES STRUCTURÉES DES SESSIONS — un `EducationEvent` par session réelle à venir (10 au plus), injecté APRÈS
      lecture de la feuille de réservation : Google exécute le JavaScript et lit ces données. Uniquement des faits
-     publiés par la feuille (date, places, statut) + l'adresse du centre ; aucun horaire, prix ni langue deviné.
+     publiés par la feuille (date, places, statut) + l'adresse du centre ; aucun horaire, prix ni langue deviné (le prix vient du registre).
      Le bloc statique du <head> (scripts/build-seo.js) décrit la formation ; celui-ci, ses dates.
      ====================================================================== */
   const ORIGIN = "https://wisysafety.be";
   const ORG_ID = ORIGIN + "/#organization";
   /* Adresse canonique de la page affichée (française OU version linguistique, ex. vca-basis-opleiding.html). */
   const PAGE_URL = (() => { const c = document.querySelector('link[rel="canonical"]'); return c ? c.getAttribute("href") : ORIGIN + "/formation-vca-base.html"; })();
+  /* Tarif publié du registre (js/trainings-data.js) : 250 € TVAC depuis le 07/12/2026 ; absent → aucun prix dans l'offre. */
+  function priceOf() {
+    const p = window.WisyTrainings && window.WisyTrainings.vcaBase && window.WisyTrainings.vcaBase.price;
+    return p ? { price: String(p.amountCents / 100), priceCurrency: p.currency } : {};
+  }
   function eventOf(S, s, training, now) {
     const state = S.stateOf ? S.stateOf(s, now) : "open";
     const days = s.days && s.days.length ? s.days : [s.date];
@@ -215,11 +220,11 @@
       organizer: { "@type": "Organization", "@id": ORG_ID, name: "Wisy Safety", url: ORIGIN + "/" },
       maximumAttendeeCapacity: s.capacity || undefined,
       remainingAttendeeCapacity: s.seatsLeft == null ? undefined : s.seatsLeft,
-      offers: {
+      offers: Object.assign({
         "@type": "Offer",
         url: ORIGIN + "/" + S.signupUrl(s, training),
         availability: state === "open" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
-      }
+      }, priceOf())
     };
   }
   function renderStructuredData(S, upcoming, training, now) {

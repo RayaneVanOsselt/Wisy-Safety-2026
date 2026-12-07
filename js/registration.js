@@ -377,6 +377,17 @@
   function onSiteTotalLabel() { return t("reg.pay_onsite_total", "Sur place, le jour de la formation"); }
   /* Libellé de prix unitaire : le tarif s'il est publié, sinon « Paiement le jour de la formation » */
   function priceLabel(item) { return isPriced(item) ? money(item.priceCents) : onSiteLabel(); }
+  /* Mention TVA d'un tarif publié, reprise du registre (« TVAC » / « HTVA ») ; non précisée → rien (jamais devinée).
+     Le total n'en porte une que si tous les tarifs sélectionnés ont la même. */
+  function vatFlag(item) { return isPriced(item) && typeof item.vatIncluded === "boolean" ? item.vatIncluded : null; }
+  function totalVatFlag() {
+    var f = selectedIds().map(function (id) { return DATA.getTraining(id); }).filter(isPriced).map(vatFlag);
+    return f.length && f.every(function (x) { return x !== null && x === f[0]; }) ? f[0] : null;
+  }
+  function vatText(flag) { return flag === true ? t("price.vat_incl", "TVAC") : flag === false ? t("price.vat_excl", "HTVA") : ""; }
+  function vatTextFr(flag) { return flag === true ? " TVAC" : flag === false ? " HTVA" : ""; }
+  function vatMention(item) { return vatText(vatFlag(item)); }
+  function totalVatMention() { return vatText(totalVatFlag()); }
   /* Libellé du total général : montant indicatif s'il existe des tarifs publiés, sinon « Sur place, le jour de la formation » */
   function grandTotalLabel(totals) {
     if (totals.subtotalCents > 0) return money(totals.totalCents);
@@ -564,7 +575,7 @@
           '<span class="reg-module__ref">' + t("reg.ref", "RÉF") + ' <span class="sep">·</span> ' + escapeHtml(item.code || "") + "</span>" +
           '<span class="reg-module__price">' +
             '<span class="reg-module__amount' + (priced ? "" : " is-quote") + '">' + priceLabel(item) + "</span>" +
-            (priced ? '<span class="reg-module__unit">/ ' + t("reg.unit_participant", "participant") + "</span>" : "") +
+            (priced ? '<span class="reg-module__unit">' + (vatMention(item) ? escapeHtml(vatMention(item)) + " " : "") + "/ " + t("reg.unit_participant", "participant") + "</span>" : "") +
           "</span>" +
         "</div>" +
         '<h3 class="reg-module__name">' + escapeHtml(loc(item.name)) + "</h3>" +
@@ -679,7 +690,7 @@
     var totals = computeTotals(), pcount = participantsCount();
     var cartouche = '<dl class="reg-cartouche">' +
       '<div class="reg-cartouche__row"><dt>' + t("reg.journey_2", "Participants") + "</dt><dd>" + pcount + "</dd></div>" +
-      (totals.subtotalCents > 0 ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + "</dd></div>" : "") +
+      (totals.subtotalCents > 0 ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + (totalVatMention() ? " " + escapeHtml(totalVatMention()) : "") + "</dd></div>" : "") +
       '<div class="reg-cartouche__row reg-cartouche__row--total"><dt>' + t("reg.settlement", "Règlement") + '</dt><dd class="is-text" data-grandtotal>' + onSiteTotalLabel() + "</dd></div>" +
     "</dl>" +
     '<p class="reg-quote-note">' + icon("info") + t("reg.pay_onsite_note", "Aucun paiement en ligne : vous réglez votre formation sur place, le jour de la formation.") + "</p>";
@@ -935,11 +946,11 @@
     selectedIds().forEach(function (id) {
       var tr = DATA.getTraining(id), q = state.trainings[id], s = sessionOf(id);
       lines.push("- " + (tr.name && tr.name.fr || id) + " (" + (tr.code || id) + ") × " + q + " — " +
-        (isPriced(tr) ? moneyFr(tr.priceCents) + " par participant" : "paiement sur place le jour de la formation") +
+        (isPriced(tr) ? moneyFr(tr.priceCents) + vatTextFr(vatFlag(tr)) + " par participant" : "paiement sur place le jour de la formation") +
         (s ? " — session : " + Sessions.format(s, "fr").dateLong + (s.location ? ", " + s.location : "") : " — session : à convenir"));
     });
     var totals = computeTotals();
-    if (totals.subtotalCents) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents));
+    if (totals.subtotalCents) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents) + vatTextFr(totalVatFlag()));
     lines.push("RÈGLEMENT : sur place, le jour de la formation (aucun paiement en ligne).");
     lines.push("", "PARTICIPANTS");
     selectedIds().forEach(function (id) {

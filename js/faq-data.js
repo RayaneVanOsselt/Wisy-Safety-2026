@@ -312,10 +312,10 @@
       id: "faq-tarifs-tva",
       category: "tarifs",
       question: "Les prix affichés incluent-ils la TVA ?",
-      answer: "Cela dépend de la formation. Le tarif de la formation Nacelles élévatrices est indiqué hors TVA (HT). Pour les autres tarifs publiés, le statut TVA (HT ou TTC) n'est pas précisé en ligne : contactez-nous pour connaître le montant TTC applicable.\n\n" +
-        "Le taux de TVA n'est pas encore affiché dans le parcours d'inscription en ligne.",
-      keywords: ["tva", "ht", "ttc", "hors taxe"],
-      synonyms: ["taxe", "prix ttc", "montant ttc", "taux de tva", "toutes taxes comprises", "hors tva"],
+      answer: "Oui pour la formation VCA Base : le tarif affiché sur sa page est TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\n" +
+        "Les tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
+      keywords: ["tva", "tvac", "htva", "ht", "ttc", "hors taxe"],
+      synonyms: ["taxe", "prix ttc", "montant ttc", "taux de tva", "toutes taxes comprises", "hors tva", "tva comprise", "tva incluse"],
       relatedQuestions: ["faq-tarifs-prix", "faq-tarifs-paiement", "faq-tarifs-financement"],
       action: "contact"
     },

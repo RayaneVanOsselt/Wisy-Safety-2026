@@ -881,17 +881,18 @@
   m("it", {"dd.cp3": "Consulente in prevenzione livello III", "dd.cp3_desc": "Corso di base sul benessere al lavoro", "dd.cp3_full": "Corso consulente in prevenzione livello III (corso di base)", "dd.cp3_summary": "Il corso di base richiesto al consulente in prevenzione: analisi dei rischi, coordinamento, primo soccorso. Almeno 40 ore.", "dd.cp3_f1": "Almeno 40 ore", "dd.cp3_f2": "Codice del benessere al lavoro, art. II.1-20"});
   m("sl", {"dd.cp3": "Svetovalec za preventivo, raven III", "dd.cp3_desc": "Osnovni tečaj o dobrem počutju pri delu", "dd.cp3_full": "Usposabljanje svetovalec za preventivo, raven III (osnovni tečaj)", "dd.cp3_summary": "Osnovni tečaj, ki ga potrebuje svetovalec za preventivo: analiza tveganj, usklajevanje, prva pomoč. Najmanj 40 ur.", "dd.cp3_f1": "Najmanj 40 ur", "dd.cp3_f2": "Zakonik o dobrem počutju pri delu, čl. II.1-20"});
 
-  /* Tarifs retirés du site : « En cours de préparation » à la place du prix (parcours d'inscription, recherche, VCA Entreprise, BEPS…). */
-  m("fr", { "price.pending": "En cours de préparation" });
-  m("en", { "price.pending": "In preparation" });
-  m("nl", { "price.pending": "In voorbereiding" });
-  m("af", { "price.pending": "In voorbereiding" });
-  m("ar", { "price.pending": "قيد الإعداد" });
-  m("bg", { "price.pending": "В процес на подготовка" });
-  m("de", { "price.pending": "In Vorbereitung" });
-  m("ro", { "price.pending": "În curs de pregătire" });
-  m("it", { "price.pending": "In preparazione" });
-  m("sl", { "price.pending": "V pripravi" });
+  /* Tarifs retirés du site : « En cours de préparation » à la place du prix (parcours d'inscription, recherche, VCA Entreprise, BEPS…).
+     price.vat_incl / price.vat_excl : mention TVA traduite d'un tarif confirmé (recherche) — « TVAC » / « HTVA » en français (07/12/2026). */
+  m("fr", { "price.pending": "En cours de préparation", "price.vat_incl": "TVAC", "price.vat_excl": "HTVA" });
+  m("en", { "price.pending": "In preparation", "price.vat_incl": "incl. VAT", "price.vat_excl": "excl. VAT" });
+  m("nl", { "price.pending": "In voorbereiding", "price.vat_incl": "incl. btw", "price.vat_excl": "excl. btw" });
+  m("af", { "price.pending": "In voorbereiding", "price.vat_incl": "insl. BTW", "price.vat_excl": "uitgesluit BTW" });
+  m("ar", { "price.pending": "قيد الإعداد", "price.vat_incl": "شاملة الضريبة", "price.vat_excl": "دون الضريبة" });
+  m("bg", { "price.pending": "В процес на подготовка", "price.vat_incl": "с ДДС", "price.vat_excl": "без ДДС" });
+  m("de", { "price.pending": "In Vorbereitung", "price.vat_incl": "inkl. MwSt.", "price.vat_excl": "zzgl. MwSt." });
+  m("ro", { "price.pending": "În curs de pregătire", "price.vat_incl": "cu TVA inclus", "price.vat_excl": "fără TVA" });
+  m("it", { "price.pending": "In preparazione", "price.vat_incl": "IVA inclusa", "price.vat_excl": "IVA esclusa" });
+  m("sl", { "price.pending": "V pripravi", "price.vat_incl": "z DDV", "price.vat_excl": "brez DDV" });
 
   /* BA4 : formation ouverte à l'inscription sans page dédiée (27/11/2026, js/site-content.js INSCRIPTION_ONLY) — nom de ses sessions
      (agenda, calendrier, recherche). BA4 = « personne avertie » au sens du RGIE (AREI en néerlandais). */

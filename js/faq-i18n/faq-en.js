@@ -379,7 +379,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-tva": {
    "question": "Do the displayed prices include VAT?",
-   "answer": "It depends on the course. The price of the Aerial work platform course is shown excluding VAT (excl. VAT). For the other published prices, the VAT status (excl. or incl. VAT) is not specified online: contact us to find out the applicable amount including VAT.\n\nThe VAT rate is not yet displayed in the online registration process.",
+   "answer": "Yes for the VCA Basic course: the price shown on its page includes VAT, exam included. This is the amount you pay on site, on the day of the course.\n\nPrices for the other courses are in preparation or available on request: contact us to find out the applicable amount.",
    "keywords": [
     "vat",
     "excl. vat",

@@ -116,3 +116,21 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
     BEPS, fibre optique), la demande « Demander une date » de l'agenda, le lien de la politique de confidentialité (page où
     les données sont collectées) et la page 404. BA4 garde `inscription.html?formation=ba4` comme « Page du site » dans la
     feuille (`google-sheets/reservations.gs` non modifié : rien ne change côté feuille).
+
+## Tarif VCA Base (07/12/2026)
+
+28. **VCA Base : 250 € TVA comprise (TVAC), par participant, examen inclus.** Tarif communiqué par Wisy Safety le
+    07/12/2026. Il est saisi une seule fois, dans `js/trainings-data.js` (`price: { amountCents: 25000, vatIncluded: true }`),
+    et repris tel quel par la page, le catalogue, l'accueil, les deux articles VCA, la recherche, l'assistant, le parcours
+    d'inscription (carte, total et e-mail à l'équipe) et les données structurées (`Course` et `EducationEvent`). Les textes
+    traduits (10 langues) disent la même chose dans chaque langue ; la FAQ « TVA » renvoie au tarif de la page, sans
+    montant écrit en dur. Pour changer le prix : modifier `amountCents` dans `js/trainings-data.js`, les textes
+    `vca.gl_price_v`, `vca.cta_price`, `vca.faq_3_a`, `fo.f1c`, `home.vca_price`, `a1.tarif_p1`, `a1.cta_p`, `a2.cta_p`
+    (`js/i18n-data-*.js`) et le HTML français correspondant, puis `node scripts/build-seo.js && node scripts/sync-edge.js`.
+29. **Mentions belges « TVAC » / « HTVA »** (au lieu de TTC / HT) dans `Trainings.formatPrice`. La recherche et
+    l'inscription traduisent la mention (`price.vat_incl` / `price.vat_excl`) ; un tarif sans statut TVA n'en affiche aucune.
+    La TVA n'est pas recalculée (`vatRate: null`) : le montant affiché est déjà TVA comprise.
+30. **Feuille Google** : la colonne « Tarif » de la ligne `vca-base` devient « 250 € TVAC — paiement le jour de la
+    formation » dans `google-sheets/reservations.gs`. Ce texte est informatif (le site lit son prix dans le registre) ; il
+    ne change dans la feuille que si le script est recollé puis `installer` relancé (les lignes existantes sont gardées).
+    Les sessions et les réservations ne sont pas touchées.

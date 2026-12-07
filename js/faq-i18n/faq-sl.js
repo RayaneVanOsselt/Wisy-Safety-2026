@@ -378,7 +378,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-tva": {
    "question": "Ali navedene cene vključujejo DDV?",
-   "answer": "Odvisno od usposabljanja. Cena usposabljanja za dvižne ploščadi je navedena brez DDV. Pri drugih objavljenih cenah spletno ni navedeno, ali vključujejo DDV ali ne: nas kontaktirajte, če želite izvedeti veljavni znesek z DDV.\n\nStopnja DDV v postopku spletne prijave še ni prikazana.",
+   "answer": "Da, za usposabljanje VCA osnovni: cena na njegovi strani vključuje DDV, izpit je vključen. To je znesek, ki ga plačate na kraju samem, na dan usposabljanja.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
    "keywords": [
     "ddv",
     "brez ddv",

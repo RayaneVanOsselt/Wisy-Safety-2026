@@ -44,8 +44,8 @@
     }
   };
 
-  /* Formations « Nacelles élévatrices », BEPS, VCA Base et service VCA Entreprise : leurs tarifs ont été RETIRÉS du site
-     (« En cours de préparation »). Leurs faits viennent du registre central js/trainings-data.js (chargé AVANT ce
+  /* VCA Base : 250 € TVAC par participant (communiqué le 07/12/2026). Formations « Nacelles élévatrices », BEPS et service
+     VCA Entreprise : leurs tarifs ont été RETIRÉS du site (« En cours de préparation »). Leurs faits viennent du registre central js/trainings-data.js (chargé AVANT ce
      fichier) — une seule définition partagée avec la page dédiée, la recherche et l'assistant. Sans registre ou sans
      tarif : jamais de prix inventé. */
   /* VCA Ligne hiérarchique, Diisocyanates, Fibre optique : AUCUN tarif confirmé (l'ancien site se contredisait —
@@ -55,6 +55,11 @@
   function registryPriceCents(key) {
     var t = window.WisyTrainings && window.WisyTrainings[key];
     return (t && t.price && t.price.amountCents) || null;
+  }
+  /* Mention TVA du tarif publié : true = TVA comprise (TVAC), false = hors TVA (HTVA), null = non précisée (aucune mention). */
+  function registryVatIncluded(key) {
+    var t = window.WisyTrainings && window.WisyTrainings[key];
+    return t && t.price && typeof t.price.vatIncluded === "boolean" ? t.price.vatIncluded : null;
   }
   /* Tarif retiré en attendant sa publication : « En cours de préparation » à la place du prix. */
   function registryPending(key) {
@@ -79,7 +84,8 @@
     {
       id: "vca-base",
       code: "VCA-B",
-      priceCents: registryPriceCents("vcaBase"),   /* tarif retiré du site — registre central */
+      priceCents: registryPriceCents("vcaBase"),   /* 250 € TVAC (07/12/2026) — registre central */
+      vatIncluded: registryVatIncluded("vcaBase"),
       onQuote: !registryPriceCents("vcaBase") && !registryPending("vcaBase"),
       pricePending: registryPending("vcaBase"),
       unit: "participant",
@@ -107,6 +113,7 @@
       id: "vca-ligne-hierarchique",
       code: "VCA-LH",
       priceCents: registryPriceCents("vcaLigneHierarchique"),   /* tarif non confirmé → « Sur devis » */
+      vatIncluded: registryVatIncluded("vcaLigneHierarchique"),
       onQuote: !registryPriceCents("vcaLigneHierarchique"),
       unit: "participant",
       category: "certification",
@@ -134,6 +141,7 @@
       id: "vca-entreprise",
       code: "VCA-E",
       priceCents: registryPriceCents("vcaEntreprise"),   /* tarif retiré du site — registre central */
+      vatIncluded: registryVatIncluded("vcaEntreprise"),
       onQuote: !registryPriceCents("vcaEntreprise") && !registryPending("vcaEntreprise"),
       pricePending: registryPending("vcaEntreprise"),
       unit: "participant",
@@ -162,6 +170,7 @@
       id: "nacelle-elevatrice",
       code: "NAC",
       priceCents: registryPriceCents("nacelles"),   /* tarif retiré du site — registre central */
+      vatIncluded: registryVatIncluded("nacelles"),
       onQuote: !registryPriceCents("nacelles") && !registryPending("nacelles"),
       pricePending: registryPending("nacelles"),
       unit: "participant",
@@ -190,6 +199,7 @@
       id: "fibre-optique",
       code: "FIB",
       priceCents: registryPriceCents("fibreOptique"),   /* tarif non confirmé → « Sur devis » */
+      vatIncluded: registryVatIncluded("fibreOptique"),
       onQuote: !registryPriceCents("fibreOptique"),
       unit: "participant",
       category: "telecom",
@@ -216,6 +226,7 @@
       id: "beps",
       code: "BEPS",
       priceCents: registryPriceCents("beps"),   /* tarif retiré du site — registre central */
+      vatIncluded: registryVatIncluded("beps"),
       onQuote: !registryPriceCents("beps") && !registryPending("beps"),
       pricePending: registryPending("beps"),
       unit: "participant",
@@ -244,6 +255,7 @@
       id: "diisocyanates",
       code: "DIISO",
       priceCents: registryPriceCents("diisocyanates"),   /* tarif non confirmé → « Sur devis » */
+      vatIncluded: registryVatIncluded("diisocyanates"),
       onQuote: !registryPriceCents("diisocyanates"),
       unit: "participant",
       category: "securite",
@@ -280,6 +292,7 @@
       id: "conseiller-prevention",
       code: "CP3",
       priceCents: registryPriceCents("conseillerPrevention"),   /* tarif non confirmé → « Sur devis » */
+      vatIncluded: registryVatIncluded("conseillerPrevention"),
       onQuote: !registryPriceCents("conseillerPrevention"),
       unit: "participant",
       category: "securite",

@@ -28,7 +28,7 @@ tout cela maintenant.** Ce qui manque encore à Wisy face à eux : **le prix** (
 
 ### Page VCA Base (`formation-vca-base.html`)
 - **Titre Google** : « Formation VCA Base à Bruxelles – 1 jour, examen inclus | Wisy Safety » (mot-clé en tête, bénéfices visibles dans le résultat).
-- **Description Google** : 1 jour, examen inclus, places limitées, réservation en ligne immédiate, paiement sur place.
+- **Description Google** : 1 jour, 250 € TVAC, examen inclus, places limitées, réservation en ligne immédiate, paiement sur place.
 - **Hero** : pastille « Prochaine session : dimanche 6 décembre 2026 · 5 places disponibles sur 5 » lue EN DIRECT dans la
   feuille de réservation (rien n'est écrit en dur) ; « Paiement sur place, le jour de la formation » remplace « Tarif en cours de préparation » dans les points forts.
 - **Nouvelle section « VCA Base ou VCA Ligne hiérarchique : lequel choisir ? »** : tableau comparatif (public, examen,

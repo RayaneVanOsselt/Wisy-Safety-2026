@@ -377,7 +377,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-tva": {
    "question": "Prețurile afișate includ TVA?",
-   "answer": "Depinde de formare. Tariful formării nacele elevatoare este indicat fără TVA. Pentru celelalte tarife publicate, statutul TVA (cu sau fără TVA) nu este precizat online: contactați-ne pentru a afla suma aplicabilă cu TVA inclus.\n\nCota de TVA nu este încă afișată în parcursul de înscriere online.",
+   "answer": "Da, pentru formarea VCA de bază: tariful afișat pe pagina ei include TVA, examen inclus. Aceasta este suma pe care o plătiți la fața locului, în ziua formării.\n\nTarifele celorlalte formări sunt în curs de pregătire sau disponibile la cerere: contactați-ne pentru a afla suma aplicabilă.",
    "keywords": [
     "tva",
     "fără tva",

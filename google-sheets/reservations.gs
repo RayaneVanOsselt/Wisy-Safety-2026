@@ -73,12 +73,12 @@ var TAB = {
 };
 
 /* Formations du site (registre js/site-content.js — tests/reservations.test.js vérifie que la liste est identique).
-   [identifiant du site, nom, type, tarif affiché, durée, page du site]. Aucun tarif inventé : aucun montant n'est publié ;
-   le règlement se fait sur place, le jour de la formation (aucun paiement en ligne).
+   [identifiant du site, nom, type, tarif affiché, durée, page du site]. Aucun tarif inventé : seul le VCA Base a un montant
+   publié (250 € TVAC, 07/12/2026) ; le règlement se fait sur place, le jour de la formation (aucun paiement en ligne).
    BA4 (ajoutée le 27/11/2026) n'a pas encore de page : son lien mène au parcours d'inscription. */
 var PAY_ON_SITE = "Paiement le jour de la formation";
 var FORMATIONS = [
-  ["vca-base", "VCA Base", "Formation", PAY_ON_SITE, "1 jour", "formation-vca-base.html"],
+  ["vca-base", "VCA Base", "Formation", "250 € TVAC — " + PAY_ON_SITE.toLowerCase(), "1 jour", "formation-vca-base.html"],
   ["vca-hierarchique", "VCA Ligne hiérarchique", "Formation", PAY_ON_SITE, "", "formation-vca-ligne-hierarchique.html"],
   ["diisocyanates", "Diisocyanates & substances dangereuses", "Formation", PAY_ON_SITE, "", "formation-diisocyanates.html"],
   ["conseiller-prevention", "Conseiller en prévention niveau III", "Formation", PAY_ON_SITE, "7 jours", "formation-conseiller-prevention-niveau-3.html"],

@@ -87,9 +87,8 @@ blocage du navigateur (TBT) 20 ms → 10–30 ms. En conditions réelles, le con
    lien de la page, photos de la salle et d'une session. Publier chaque semaine un post « Prochaine session VCA Base ».
 4. **Avis Google** : le facteur n° 1 du référencement local. Après chaque examen, demander un avis (QR code imprimé
    en salle + lien dans l'e-mail de confirmation). Objectif : 20 avis réels en 3 mois. Jamais d'avis achetés ou rédigés.
-5. **Le prix.** Les 3 concurrents les mieux placés affichent leur prix (200 à 263 € HTVA). Google et les visiteurs le
-   cherchent : « prix VCA » est d'ailleurs une recherche suggérée sur votre propre site. Dès que vous donnez le tarif
-   (et s'il est HTVA ou TVAC), il s'affiche partout et entre dans les données Google (`offers.price`).
+5. ✅ **Le prix** — fait le 07/12/2026 : **250 € TVAC** par participant, affiché partout (pages FR et NL, catalogue,
+   accueil, articles, inscription) et déclaré à Google (`offers.price`, TVA comprise).
 
 ### 3.2 Ce mois-ci : liens d'autres sites (notoriété)
 - **Calendrier du SPF Emploi** (evenements.emploi.belgique.be) : il publie des sessions « VCA base (formation + examen) »
@@ -116,7 +115,7 @@ Indicateurs : impressions → position moyenne → clics → réservations (feui
 Premiers effets attendus après indexation : 2 à 4 semaines ; positions stables : 2 à 6 mois.
 
 ## 5. Points à confirmer par Wisy Safety (rien n'a été inventé)
-- **Tarif** VCA Base et statut TVA (HTVA / TVAC).
+- ✅ **Tarif** VCA Base : 250 € TVAC (confirmé le 07/12/2026).
 - **Langue(s)** des sessions (colonne « Langue » de la feuille : elle s'affiche alors sur la page et dans les données Google).
 - **Centre d'examen reconnu** par BeSaCC-VCA / CSM ? (si oui : argument fort, à afficher avec la preuve).
 - **Planning après le 31/03/2027** : la pastille « Prochaine session » et les données Google suivent la feuille ; sans

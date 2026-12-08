@@ -378,7 +378,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-tva": {
    "question": "Zijn de getoonde prijzen inclusief btw?",
-   "answer": "Dat hangt af van de opleiding. Het tarief van de opleiding Hoogwerker wordt exclusief btw vermeld. Voor de andere gepubliceerde tarieven is de btw-status (excl. of incl. btw) online niet gepreciseerd: neem contact met ons op om het toepasselijke bedrag inclusief btw te kennen.\n\nHet btw-tarief wordt nog niet getoond in het online inschrijvingstraject.",
+   "answer": "Ja voor de opleiding VCA Basis: het tarief op de pagina van de opleiding is inclusief btw, examen inbegrepen. Dat is het bedrag dat u ter plaatse betaalt, op de dag van de opleiding.\n\nDe tarieven van de andere opleidingen zijn in voorbereiding of op aanvraag: neem contact met ons op om het toepasselijke bedrag te kennen.",
    "keywords": [
     "btw",
     "excl. btw",

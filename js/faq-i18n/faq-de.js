@@ -378,7 +378,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-tva": {
    "question": "Enthalten die angezeigten Preise die MwSt.?",
-   "answer": "Das hängt von der Schulung ab. Der Preis der Schulung Hubarbeitsbühnen wird ohne MwSt. angegeben. Bei den übrigen veröffentlichten Preisen ist online nicht angegeben, ob sie mit oder ohne MwSt. gelten: Kontaktieren Sie uns, um den geltenden Betrag inklusive MwSt. zu erfahren.\n\nDer MwSt.-Satz wird im Online-Anmeldeprozess noch nicht angezeigt.",
+   "answer": "Ja, bei der Schulung VCA Grundlagen: Der Preis auf ihrer Seite versteht sich inkl. MwSt., Prüfung inbegriffen. Diesen Betrag zahlen Sie vor Ort, am Tag der Schulung.\n\nDie Preise der übrigen Schulungen sind in Vorbereitung oder auf Anfrage erhältlich: Kontaktieren Sie uns, um den geltenden Betrag zu erfahren.",
    "keywords": [
     "mwst",
     "ohne mwst",

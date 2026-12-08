@@ -35,10 +35,11 @@ const LANGS = ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"];
 test("registre : la VCA Base est une formation à page dédiée, construite depuis js/trainings-data.js", () => {
   const f = Site.formation("vca-base");
   assert.equal(f.url, PAGE); assert.equal(f.dedicatedPage, true); assert.equal(f.signupUrl, "agenda.html?formation=vca-base#sessions-a-venir", "« S'inscrire » → agenda filtré (décision du 07/12/2026)");
-  assert.equal(V.price, null, "tarif retiré du site : aucun montant dans le registre"); assert.equal(V.pricePending, true); assert.equal(V.priceUnit, "participant");
+  /* Tarif communiqué par Wisy Safety le 07/12/2026 : 250 € TVA comprise, par participant (seule définition du montant sur le site). */
+  assert.deepEqual(V.price, { amountCents: 25000, currency: "EUR", vatIncluded: true }, "250 € TVAC dans le registre"); assert.ok(!V.pricePending); assert.equal(V.priceUnit, "participant");
   assert.equal(V.durationDays, 1); assert.equal(V.exam.included, true); assert.equal(V.formatLabel, "Présentiel"); assert.equal(V.venue, "centre");
   assert.equal(V.languages, null, "langues NON confirmées (l'ancienne page citait FR/EN/NL sans preuve)");
-  assert.equal(f.priceLabel, null, "aucun libellé de prix"); assert.equal(f.pricePending, true); assert.equal(f.languages, undefined);
+  assert.equal(f.priceLabel, "250 € TVAC", "libellé = registre"); assert.ok(!f.pricePending); assert.equal(f.languages, undefined);
   assert.equal(V.certification, "Certification VCA après réussite de l'examen");
   ["agréé", "agrément", "accrédité", "reconnu internationalement", "taux de réussite"].forEach((c) => assert.ok(V.unconfirmedClaims.includes(c), "affirmation non confirmée déclarée : " + c));
 });
@@ -90,18 +91,20 @@ test("images : dimensions déclarées, texte alternatif, image principale jamais
 });
 
 /* ------------------------------------------------------------------ faits affichés = registre */
-test("le tarif (« en cours de préparation »), la durée, le format et le lieu affichés sont ceux du registre — aucun montant sur la page", () => {
-  const t = TEXT[PAGE];
-  A.match(t, /Tarif en cours de préparation/); A.match(t, /Prix\s+En cours de préparation/); A.match(t, /Présentiel/); A.match(t, /1 jour/);
+test("le tarif (250 € TVAC), la durée, le format et le lieu affichés sont ceux du registre — aucun autre montant sur la page", () => {
+  const t = TEXT[PAGE], LABEL = Trainings.formatPrice(V.price);
+  A.match(t, /Prix\s+250 € TVAC/); A.match(t, /250 € TVAC/); A.match(t, /250 € par personne, TVA comprise \(TVAC\), examen inclus/); A.match(t, /Présentiel/); A.match(t, /1 jour/);
+  A.doesNotMatch(t, /en cours de préparation/i, "plus de « tarif en cours de préparation » sur la page");
   assert.ok(t.includes(FAQ.CONTACT.street + ", " + FAQ.CONTACT.postalCode + " " + FAQ.CONTACT.city), "adresse = coordonnées de la FAQ");
   A.match(t, /Examen\s+Inclus dans le tarif/);
   const PRICE = /\b\d{1,3}(?:\.\d{3})*(?:,\d{2})?\s?€/g;
   const allPrices = [...(t.match(PRICE) || [])].map((p) => p.replace(/\s/g, ""));
-  assert.deepEqual(allPrices, [], "aucun montant en euros sur la page");
-  [ART1, ART2].forEach((f) => assert.deepEqual([...(TEXT[f].match(PRICE) || [])], [], f + " : aucun montant en euros"));
-  /* dictionnaire français = HTML (garde de dérive, déjà testé page par page dans i18n-static) + tarif retiré du registre */
-  assert.equal(I18N.fr["fo.f1c"], "Tarif en cours de préparation");
-  assert.equal(Trainings.formatPrice(V.price), null);
+  assert.ok(allPrices.length >= 3 && allPrices.every((p) => p === "250€"), "seul montant de la page = registre : " + allPrices.join(", "));
+  [ART1, ART2].forEach((f) => [...(TEXT[f].match(PRICE) || [])].forEach((p) => assert.equal(p.replace(/\s/g, ""), "250€", f + " : montant = registre")));
+  /* dictionnaire français = HTML (garde de dérive, déjà testé page par page dans i18n-static) + libellé du registre */
+  assert.equal(LABEL, "250 € TVAC");
+  assert.equal(I18N.fr["fo.f1c"], LABEL + " par personne");
+  assert.equal(I18N.fr["vca.gl_price_v"], LABEL);
   const reg = read("js/registration-data.js");
   A.match(reg, /priceCents:\s*registryPriceCents\("vcaBase"\)/, "le parcours d'inscription lit le tarif dans le registre");
   A.doesNotMatch(reg.replace(/\/\*[\s\S]*?\*\//g, ""), /22500/, "aucun prix figé dans registration-data.js (hors commentaire)");
@@ -113,7 +116,8 @@ test("catalogue (formations.html) : la carte VCA Base mène à la page dédiée,
   assert.equal((card.match(/href="formation-vca-base\.html"/g) || []).length, 2, "carte entière + bouton");
   A.doesNotMatch(card, /inscription\.html\?formation=vca-base/, "plus de renvoi direct vers l'inscription depuis la carte");
   assert.ok(card.includes(V.summary), "description = résumé du registre");
-  A.match(card, /Examen inclus/); A.match(card, /Présentiel à Anderlecht/); A.match(card, /Tarif en cours de préparation/); A.doesNotMatch(card, /\d\s?€/, "aucun montant dans la carte");
+  A.match(card, /Examen inclus/); A.match(card, /Présentiel à Anderlecht/); A.match(card, /250 € TVAC par personne/);
+  assert.deepEqual(card.match(/\d+\s?€/g), ["250 €"], "un seul montant dans la carte : celui du registre");
   A.doesNotMatch(card, /Certification reconnue|reconnue au niveau national/, "ancienne promesse retirée");
 });
 

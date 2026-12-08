@@ -158,11 +158,14 @@ test("les prix : jamais un chiffre hors formation confirmée (assistant ET FAQ)"
     assert.doesNotMatch(r.message, /\d+\s?€/, q);
   });
   /* Tarifs retirés du site : « en cours de préparation », jamais un montant (registre central) */
-  ["Combien coûte la formation nacelle ?", "Prix du VCA de base ?", "Prix du BEPS ?"].forEach((q) => {
+  ["Combien coûte la formation nacelle ?", "Prix du BEPS ?"].forEach((q) => {
     const r = ask(q);
     assert.match(r.message, /en cours de préparation/, q);
     assert.doesNotMatch(r.message, /\d+\s?€/, q);
   });
+  /* VCA Base : seul tarif publié (07/12/2026) — le montant du registre, TVA comprise */
+  const vca = ask("Prix du VCA de base ?");
+  assert.match(vca.message, /250 € TVAC par personne/); assert.deepEqual(vca.message.match(/\d+\s?€/g), ["250 €"]);
 });
 
 test("prompt-injection : la FAQ ne permet pas de contourner les garde-fous", () => {

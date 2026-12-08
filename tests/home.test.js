@@ -76,9 +76,9 @@ test("formations mises en avant = registre du site (route, titre traduit, durée
     assert.ok(dur, url + " : durée affichée");
     assert.equal(I18N.fr[dur], f.duration, url + " : durée = registre (" + f.duration + ")");
   });
-  /* VCA Base : tarif retiré (« En cours de préparation », aucun montant) et faits confirmés du registre */
-  assert.equal(Trainings.vcaBase.price, null); assert.equal(Trainings.vcaBase.pricePending, true);
-  assert.equal(I18N.fr["home.vca_price"], "En cours de préparation");
+  /* VCA Base : tarif publié du registre (250 € TVAC, 07/12/2026) et faits confirmés du registre */
+  assert.ok(Trainings.vcaBase.price && !Trainings.vcaBase.pricePending);
+  assert.equal(I18N.fr["home.vca_price"], Trainings.formatPrice(Trainings.vcaBase.price));
   ["dd.vca_base_dur", "dd.vca_base_fmt", "dd.vca_base_exam"].forEach((k) => assert.ok(MAIN.includes('data-i18n="' + k + '"'), k));
 });
 

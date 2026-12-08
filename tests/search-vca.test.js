@@ -61,9 +61,9 @@ test("accès rapides (état vide) : VCA Base, prix, dates, examen, adresse — d
   assert.match(SRC, /itemHTML\(\{ icon: IC\[q\.icon\], title: esc\(t\(q\.labelKey\)\), href: q\.href[,}]/, "chaque accès rapide est une option (role=option)");
 });
 
-test("tarif : celui du registre dans les résultats (« 250 € TVAC / personne », mention TVA traduite) — « En cours de préparation » s'il est retiré, jamais une mention TVA inventée", () => {
+test("tarif : celui du registre dans les résultats (« 300 € TVAC / personne », mention TVA traduite) — « En cours de préparation » s'il est retiré, jamais une mention TVA inventée", () => {
   const f = Site.formation("vca-base");
-  assert.equal(f.priceLabel, "250 € TVAC"); assert.ok(!f.pricePending); assert.equal(f.priceUnit, "participant"); assert.equal(f.price.vatIncluded, true);
+  assert.equal(f.priceLabel, "300 € TVAC"); assert.ok(!f.pricePending); assert.equal(f.priceUnit, "participant"); assert.equal(f.price.vatIncluded, true);
   assert.match(SRC, /f\.pricePending \? \[esc\(t\("price\.pending"\)\)\]/);
   assert.match(SRC, /price: f\.price, priceLabel: f\.priceLabel, priceUnit: f\.priceUnit, pricePending: f\.pricePending === true/);
   assert.match(SRC, /p\.vatIncluded === true \? amount \+ " " \+ t\("price\.vat_incl"\) : p\.vatIncluded === false \? amount \+ " " \+ t\("price\.vat_excl"\) : amount/, "mention TVA seulement si le registre la donne");

@@ -354,7 +354,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-prix": {
    "question": "Wie hoch sind die Preise der Schulungen?",
-   "answer": "Die Preise variieren je nach Schulung und Kontext (Einzelteilnehmer oder Unternehmen). Der Preis steht auf der Seite der Schulung und in der Online-Anmeldung, sobald er bestätigt ist; einige Schulungen werden auf Anfrage angeboten.\n\nFür einen Preis, der zu Ihrem Bedarf passt, kontaktieren Sie uns.",
+   "answer": "Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen. Diesen Betrag zahlen Sie vor Ort, am Tag der Schulung.\n\nDie Preise variieren je nach Schulung und Kontext (Einzelteilnehmer oder Unternehmen). Der Preis steht auf der Seite der Schulung und in der Online-Anmeldung, sobald er bestätigt ist; einige Schulungen werden auf Anfrage angeboten.\n\nFür einen Preis, der zu Ihrem Bedarf passt, kontaktieren Sie uns.",
    "keywords": [
     "preis",
     "preise",
@@ -378,7 +378,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-tva": {
    "question": "Enthalten die angezeigten Preise die MwSt.?",
-   "answer": "Ja, bei der Schulung VCA Grundlagen: Der Preis auf ihrer Seite versteht sich inkl. MwSt., Prüfung inbegriffen. Diesen Betrag zahlen Sie vor Ort, am Tag der Schulung.\n\nDie Preise der übrigen Schulungen sind in Vorbereitung oder auf Anfrage erhältlich: Kontaktieren Sie uns, um den geltenden Betrag zu erfahren.",
+   "answer": "Ja, bei der Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen. Diesen Betrag zahlen Sie vor Ort, am Tag der Schulung.\n\nDie Preise der übrigen Schulungen sind in Vorbereitung oder auf Anfrage erhältlich: Kontaktieren Sie uns, um den geltenden Betrag zu erfahren.",
    "keywords": [
     "mwst",
     "ohne mwst",

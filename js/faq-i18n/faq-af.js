@@ -353,7 +353,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-prix": {
    "question": "Wat is die tariewe van die opleidings?",
-   "answer": "Die tariewe wissel volgens die opleiding en die konteks (individuele deelnemer of maatskappy). Die tarief verskyn op die bladsy van die opleiding en in die aanlyn inskrywing sodra dit bevestig is; sommige opleidings word op aanvraag aangebied.\n\nKontak ons vir 'n tarief wat by u behoefte pas.",
+   "answer": "VCA Basis-opleiding: €300 per persoon, BTW ingesluit, eksamen ingesluit. U betaal hierdie bedrag ter plaatse, op die dag van die opleiding.\n\nDie tariewe wissel volgens die opleiding en die konteks (individuele deelnemer of maatskappy). Die tarief verskyn op die bladsy van die opleiding en in die aanlyn inskrywing sodra dit bevestig is; sommige opleidings word op aanvraag aangebied.\n\nKontak ons vir 'n tarief wat by u behoefte pas.",
    "keywords": [
     "tarief",
     "tariewe",
@@ -377,7 +377,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-tva": {
    "question": "Sluit die getoonde pryse BTW in?",
-   "answer": "Ja vir die VCA Basis-opleiding: die tarief op die bladsy van die opleiding sluit BTW in, eksamen ingesluit. Dit is die bedrag wat u ter plaatse betaal, op die dag van die opleiding.\n\nDie tariewe van die ander opleidings word voorberei of is op aanvraag beskikbaar: kontak ons om die toepaslike bedrag te verneem.",
+   "answer": "Ja vir die VCA Basis-opleiding: €300 per persoon, BTW ingesluit, eksamen ingesluit. Dit is die bedrag wat u ter plaatse betaal, op die dag van die opleiding.\n\nDie tariewe van die ander opleidings word voorberei of is op aanvraag beskikbaar: kontak ons om die toepaslike bedrag te verneem.",
    "keywords": [
     "btw",
     "eks. btw",

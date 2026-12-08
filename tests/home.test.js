@@ -76,10 +76,14 @@ test("formations mises en avant = registre du site (route, titre traduit, durée
     assert.ok(dur, url + " : durée affichée");
     assert.equal(I18N.fr[dur], f.duration, url + " : durée = registre (" + f.duration + ")");
   });
-  /* VCA Base : tarif publié du registre (250 € TVAC, 07/12/2026) et faits confirmés du registre */
+  /* VCA Base : tarif publié du registre (300 € TVAC, 08/12/2026) et faits confirmés du registre */
   assert.ok(Trainings.vcaBase.price && !Trainings.vcaBase.pricePending);
   assert.equal(I18N.fr["home.vca_price"], Trainings.formatPrice(Trainings.vcaBase.price));
   ["dd.vca_base_dur", "dd.vca_base_fmt", "dd.vca_base_exam"].forEach((k) => assert.ok(MAIN.includes('data-i18n="' + k + '"'), k));
+  /* Prix bien visible (08/12/2026) : carte flottante du hero, tuile « formations », carte billet (fait + étiquette) */
+  const P = 'data-i18n="home.vca_price">' + Trainings.formatPrice(Trainings.vcaBase.price) + "<";
+  ['<span class="home-float__price" ' + P, '<span class="home-chip home-chip--price"><svg aria-hidden="true"><use href="#i-tag"/></svg><span ' + P,
+   '<div class="home-pass__price"><dt data-i18n="home.fact_price_k">Prix</dt><dd ' + P, '<span class="home-pass__stamp" aria-hidden="true"><span ' + P].forEach((s) => assert.ok(MAIN.includes(s), "prix affiché : " + s));
 });
 
 test("VCA : formation VCA Base + ressources ; pas de section VCA Entreprise sur l'accueil (retirée), parcours entreprise → devis réel", () => {

@@ -139,8 +139,13 @@ test("garde-fou : aucun prix chiffré, aucun taux de TVA, aucune promesse chiffr
   /* Seule exception : le seuil de réussite OFFICIEL de l'examen B-VCA (BeSaCC-VCA), lu dans le registre
      (VCA Base → official.exam.passPercent). Tout autre pourcentage reste interdit. */
   const OFFICIAL_PASS = String(require("../js/trainings-data.js").vcaBase.official.exam.passPercent).replace(".", ",") + " %";
+  /* Seconde exception (08/12/2026) : le tarif PUBLIÉ de la VCA Base (registre js/trainings-data.js), cité dans les réponses
+     « Tarifs » et « TVA » pour que le client le trouve sans chercher. Si le registre change, ce test échoue tant que la FAQ
+     (et ses 9 traductions, test suivant) n'est pas mise à jour. */
+  const T = require("../js/trainings-data.js"), VCA_PRICE = "VCA Base : " + T.formatAmount(T.vcaBase.price) + " par personne, TVA comprise (TVAC)";
+  ["faq-tarifs-prix", "faq-tarifs-tva"].forEach((id) => assert.ok(FAQ.get(id).answer.includes(VCA_PRICE), id + " : « " + VCA_PRICE + " »"));
   FAQ.items().forEach((it) => {
-    assert.doesNotMatch(it.answer, /€|\beur\b|\beuros?\b/i, "aucun prix codé en dur (registre d'inscription = source des prix) : " + it.id);
+    assert.doesNotMatch(it.answer.split(VCA_PRICE).join(""), /€|\beur\b|\beuros?\b/i, "aucun autre prix codé en dur (registre = source des prix) : " + it.id);
     assert.doesNotMatch(it.answer.split(OFFICIAL_PASS).join(""), /\d\s?%/, "aucun pourcentage / taux de TVA inventé : " + it.id);
     assert.doesNotMatch(it.answer, /garanti|100 ?%|satisfait ou remboursé|\bgratuit\b/i, "aucune garantie commerciale : " + it.id);
   });

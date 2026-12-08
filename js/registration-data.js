@@ -44,7 +44,7 @@
     }
   };
 
-  /* VCA Base : 250 € TVAC par participant (communiqué le 07/12/2026). Formations « Nacelles élévatrices », BEPS et service
+  /* VCA Base : 300 € TVAC par participant (précisé le 08/12/2026). Formations « Nacelles élévatrices », BEPS et service
      VCA Entreprise : leurs tarifs ont été RETIRÉS du site (« En cours de préparation »). Leurs faits viennent du registre central js/trainings-data.js (chargé AVANT ce
      fichier) — une seule définition partagée avec la page dédiée, la recherche et l'assistant. Sans registre ou sans
      tarif : jamais de prix inventé. */
@@ -84,7 +84,7 @@
     {
       id: "vca-base",
       code: "VCA-B",
-      priceCents: registryPriceCents("vcaBase"),   /* 250 € TVAC (07/12/2026) — registre central */
+      priceCents: registryPriceCents("vcaBase"),   /* 300 € TVAC (08/12/2026) — registre central */
       vatIncluded: registryVatIncluded("vcaBase"),
       onQuote: !registryPriceCents("vcaBase") && !registryPending("vcaBase"),
       pricePending: registryPending("vcaBase"),

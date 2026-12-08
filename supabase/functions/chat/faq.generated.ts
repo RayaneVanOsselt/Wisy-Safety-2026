@@ -393,7 +393,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-prix",
     "category": "tarifs",
     "question": "Quels sont les tarifs des formations ?",
-    "answer": "Les tarifs varient selon la formation et le contexte (participant individuel ou entreprise). Le tarif figure sur la page de la formation et dans l'inscription en ligne lorsqu'il est confirmé ; certaines formations sont proposées sur devis.\n\nPour un tarif adapté à votre besoin, contactez-nous.",
+    "answer": "Formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. Vous réglez ce montant sur place, le jour de la formation.\n\nLes tarifs varient selon la formation et le contexte (participant individuel ou entreprise). Le tarif figure sur la page de la formation et dans l'inscription en ligne lorsqu'il est confirmé ; certaines formations sont proposées sur devis.\n\nPour un tarif adapté à votre besoin, contactez-nous.",
     "keywords": [
       "tarif",
       "tarifs",
@@ -424,7 +424,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-tva",
     "category": "tarifs",
     "question": "Les prix affichés incluent-ils la TVA ?",
-    "answer": "Oui pour la formation VCA Base : le tarif affiché sur sa page est TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\nLes tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
+    "answer": "Oui pour la formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\nLes tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
     "keywords": [
       "tva",
       "tvac",

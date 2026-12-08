@@ -278,6 +278,11 @@
 .ag-sess-card__meta, .ag-sess-card__seats { margin: .2rem 0 0; color: var(--granit); font-size: .94rem; }
 .ag-sess-card__seats { font-weight: 600; color: var(--noir-jais); }
 .ag-sess-card__seats.is-full { color: var(--granit); }
+/* Prix publié de la formation (VCA Base : 300 € TVAC / personne) — étiquette bien visible sur chaque date */
+.ag-sess-card__price { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 0 .35rem; margin: .55rem 0 0; padding: .3rem .8rem .32rem; border-radius: 10px 10px 10px 3px; background: var(--noir-jais); color: var(--creme); font: 700 .8rem/1.2 var(--font-titre); letter-spacing: .05em; }
+.ag-sess-card__price b { font-size: 1.15rem; letter-spacing: -.01em; color: #fff; }
+.ag-sess-card__price span { font-weight: 600; letter-spacing: 0; color: rgba(244, 250, 249, .78); }
+.ag-sess-card.is-full .ag-sess-card__price { opacity: .6; }
 .ag-sess-card__actions { display: grid; justify-items: end; gap: .1rem; }
 .ag-sessions__empty { padding: clamp(1.25rem, 3vw, 2rem); background: #fff; border: 1px dashed var(--ag-line); border-radius: var(--radius-lg); }
 .ag-sessions__empty h3 { margin: 0 0 .5rem; font-size: 1.15rem; }

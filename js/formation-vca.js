@@ -191,7 +191,7 @@
   const ORG_ID = ORIGIN + "/#organization";
   /* Adresse canonique de la page affichée (française OU version linguistique, ex. vca-basis-opleiding.html). */
   const PAGE_URL = (() => { const c = document.querySelector('link[rel="canonical"]'); return c ? c.getAttribute("href") : ORIGIN + "/formation-vca-base.html"; })();
-  /* Tarif publié du registre (js/trainings-data.js) : 250 € TVAC depuis le 07/12/2026 ; absent → aucun prix dans l'offre. */
+  /* Tarif publié du registre (js/trainings-data.js) : 300 € TVAC depuis le 08/12/2026 ; absent → aucun prix dans l'offre. */
   function priceOf() {
     const p = window.WisyTrainings && window.WisyTrainings.vcaBase && window.WisyTrainings.vcaBase.price;
     return p ? { price: String(p.amountCents / 100), priceCurrency: p.currency } : {};

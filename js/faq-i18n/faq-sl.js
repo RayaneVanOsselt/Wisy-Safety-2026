@@ -354,7 +354,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-prix": {
    "question": "Kakšne so cene usposabljanj?",
-   "answer": "Cene se razlikujejo glede na usposabljanje in okoliščine (posamezni udeleženec ali podjetje). Cena je navedena na strani usposabljanja in v spletni prijavi, ko je potrjena; nekatera usposabljanja so na voljo na podlagi ponudbe.\n\nZa ceno, prilagojeno vaši potrebi, nas kontaktirajte.",
+   "answer": "Usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen. Ta znesek plačate na kraju samem, na dan usposabljanja.\n\nCene se razlikujejo glede na usposabljanje in okoliščine (posamezni udeleženec ali podjetje). Cena je navedena na strani usposabljanja in v spletni prijavi, ko je potrjena; nekatera usposabljanja so na voljo na podlagi ponudbe.\n\nZa ceno, prilagojeno vaši potrebi, nas kontaktirajte.",
    "keywords": [
     "cena",
     "cene",
@@ -378,7 +378,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-tva": {
    "question": "Ali navedene cene vključujejo DDV?",
-   "answer": "Da, za usposabljanje VCA osnovni: cena na njegovi strani vključuje DDV, izpit je vključen. To je znesek, ki ga plačate na kraju samem, na dan usposabljanja.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
+   "answer": "Da, za usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen. To je znesek, ki ga plačate na kraju samem, na dan usposabljanja.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
    "keywords": [
     "ddv",
     "brez ddv",

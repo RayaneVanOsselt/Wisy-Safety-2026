@@ -224,7 +224,7 @@ WisyFAQ.register("sl", {
   },
   "faq-inscription-informations": {
    "question": "Katere podatke moram navesti za prijavo?",
-   "answer": "Spletna prijava zahteva:\n- želena usposabljanja in število udeležencev;\n- kontaktne podatke osebe, odgovorne za prijavo (priimek, ime, e-pošta, telefon).\n\nNaslov za račun ni potreben: plačilo poteka na kraju samem, na dan usposabljanja. Te podatke najdete na potrditvi rezervacije.",
+   "answer": "Spletna prijava zahteva:\n- želena usposabljanja in število udeležencev;\n- kontaktne podatke osebe, odgovorne za prijavo (priimek, ime, e-pošta, telefon).\n\nNaslov za račun ni potreben. VCA osnovni: plačilo z bančnim nakazilom po prijavi; druga usposabljanja: plačilo na kraju samem, na dan usposabljanja. Te podatke najdete na potrditvi rezervacije.",
    "keywords": [
     "podatki",
     "informacije",
@@ -354,7 +354,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-prix": {
    "question": "Kakšne so cene usposabljanj?",
-   "answer": "Usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen. Ta znesek plačate na kraju samem, na dan usposabljanja.\n\nCene se razlikujejo glede na usposabljanje in okoliščine (posamezni udeleženec ali podjetje). Cena je navedena na strani usposabljanja in v spletni prijavi, ko je potrjena; nekatera usposabljanja so na voljo na podlagi ponudbe.\n\nZa ceno, prilagojeno vaši potrebi, nas kontaktirajte.",
+   "answer": "Usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen, plačljivo z bančnim nakazilom po spletni prijavi.\n\nCene se razlikujejo glede na usposabljanje in okoliščine (posamezni udeleženec ali podjetje). Cena je navedena na strani usposabljanja in v spletni prijavi, ko je potrjena; nekatera usposabljanja so na voljo na podlagi ponudbe.\n\nZa ceno, prilagojeno vaši potrebi, nas kontaktirajte.",
    "keywords": [
     "cena",
     "cene",
@@ -378,7 +378,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-tva": {
    "question": "Ali navedene cene vključujejo DDV?",
-   "answer": "Da, za usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen. To je znesek, ki ga plačate na kraju samem, na dan usposabljanja.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
+   "answer": "Da, za usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen. To je znesek vašega bančnega nakazila po spletni prijavi.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
    "keywords": [
     "ddv",
     "brez ddv",
@@ -395,7 +395,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-paiement": {
    "question": "Kako poteka plačilo?",
-   "answer": "Spletno plačilo še ni na voljo: ob spletni prijavi se ne obremeni noben znesek.\n\nČe želite izvedeti pogoje plačila in izdajanja računov, nas kontaktirajte.",
+   "answer": "Spletnega plačila ni: na spletni strani ne zahtevamo bančne kartice.\n\n- VCA osnovni: plačilo z bančnim nakazilom. Po spletni prijavi prejmete (na zaslonu in po e-pošti) IBAN, znesek in strukturirano sporočilo ter QR-kodo za skeniranje z aplikacijo banke. Nakazilo opravite v 3 dneh. Mesto je rezervirano ob prejemu plačila, po vrstnem redu prejetih plačil, nato prejmete potrditveno e-sporočilo.\n- Druga usposabljanja: plačilo na kraju samem, na dan usposabljanja.\n\nZa vprašanja o računih nas kontaktirajte.",
    "keywords": [
     "plačilo",
     "plačati",

@@ -613,3 +613,104 @@ select.reg-input { appearance: none; -webkit-appearance: none; background-image:
 #reg-pay-message[data-state="error"] { color: var(--noir-jais) !important; font-weight: 500 !important; border-inline-start: 3px solid var(--sarcelle); padding-inline-start: .85rem; text-align: start; }
 #reg-pay-message[data-state="ok"] { border-inline-start: 3px solid var(--epinette); padding-inline-start: .85rem; text-align: start; }
 .reg-req-mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: .35rem; color: var(--epinette); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* =========================================================================
+   12. VIREMENT — « Dernière étape : faites votre virement » (VCA Base, 08/12/2026, js/transfer.js)
+   Un bordereau : bandeau sombre avec le MONTANT en grand, bord perforé, champs à copier (monospace),
+   communication structurée mise en avant, QR code bancaire dans un cadre à marques d'angle (langage « plan »).
+   Turquoise réservé aux accents (filet de la communication, marques d'angle).
+   ========================================================================= */
+.reg-transfer { margin-top: 1.5rem; text-align: start; }
+.wtr {
+  position: relative; overflow: hidden; border-radius: var(--reg-radius-lg);
+  background: var(--reg-surface); border: 1px solid var(--granit-12); box-shadow: var(--shadow-card);
+  animation: wtr-in .6s var(--ease-premium, ease) both;
+}
+@keyframes wtr-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.wtr__head {
+  position: relative; padding: clamp(1.3rem, 3.2vw, 2rem) clamp(1.2rem, 3.2vw, 2rem) clamp(1.6rem, 3.6vw, 2.3rem);
+  color: var(--creme);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(72, 214, 194, .2), transparent 55%),
+    repeating-linear-gradient(135deg, rgba(244, 250, 249, .035) 0 2px, transparent 2px 12px),
+    linear-gradient(135deg, #0E221E 0%, var(--noir-jais) 55%, #1E3B35 100%);
+}
+/* Bord perforé du bordereau */
+.wtr__head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 14px;
+  background: radial-gradient(circle at 7px 7px, var(--reg-surface) 5px, transparent 5.5px) 0 0 / 18px 14px repeat-x;
+}
+.wtr__eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .55rem;
+  font-family: var(--reg-mono); font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #8BE9DC;
+}
+.wtr__eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--turquoise); border-radius: 1px; transform: rotate(45deg); }
+.wtr__title { font-family: var(--font-titre); font-weight: 700; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.15; margin: 0; color: #fff; }
+.wtr__title:focus { outline: none; }
+.wtr__amount {
+  margin: .45rem 0 0; font-family: var(--reg-mono); font-weight: 800; letter-spacing: -.03em; line-height: 1;
+  font-size: clamp(2.6rem, 8vw, 3.8rem); color: #fff; text-shadow: 0 8px 30px rgba(72, 214, 194, .25);
+}
+.wtr__deadline {
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: .5rem .85rem;
+  border: 1px solid rgba(244, 250, 249, .2); border-radius: 999px; background: rgba(244, 250, 249, .07);
+  font-size: var(--fs-small); color: var(--creme);
+}
+.wtr__deadline b { color: #fff; }
+.wtr__deadline svg, .wtr__warn svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.wtr__body {
+  display: grid; gap: clamp(1.1rem, 3vw, 1.8rem); align-items: start;
+  padding: clamp(1.5rem, 3.4vw, 2.1rem) clamp(1.1rem, 3.2vw, 2rem) 1rem;
+  background-image: linear-gradient(var(--reg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--reg-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+@media (min-width: 700px) { .wtr__body { grid-template-columns: minmax(0, 1fr) auto; } }
+.wtr__fields { margin: 0; display: grid; gap: 0; background: var(--reg-surface); border: 1px solid var(--granit-12); border-radius: 12px; overflow: hidden; }
+.wtr-row { display: grid; gap: .2rem; padding: .75rem .9rem; border-top: 1px dashed var(--granit-20); }
+.wtr-row:first-child { border-top: 0; }
+.wtr-row dt { font-family: var(--reg-mono); font-size: .66rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--granit); }
+.wtr-row dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.wtr-v { font-weight: 600; color: var(--noir-jais); overflow-wrap: anywhere; }
+.wtr-row--mono .wtr-v { font-family: var(--reg-mono); font-size: 1.02rem; letter-spacing: .02em; }
+.wtr-row--key { position: relative; background: linear-gradient(90deg, var(--brume-14), transparent 85%); }
+.wtr-row--key::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--turquoise); }
+.wtr-row--key .wtr-v { font-size: clamp(1.05rem, 2.6vw, 1.25rem); font-weight: 800; color: var(--epinette); }
+.wtr-copy {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: var(--reg-tap); padding: .4rem .8rem;
+  border: 1px solid var(--granit-20); border-radius: 9px; background: var(--reg-surface); color: var(--epinette);
+  font-family: var(--reg-mono); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+  transition: background var(--motion-fast, .2s), color var(--motion-fast, .2s), border-color var(--motion-fast, .2s);
+}
+.wtr-copy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.wtr-copy:hover { border-color: var(--epinette); background: var(--brume-08); }
+.wtr-copy:focus-visible { outline: 3px solid var(--brume); outline-offset: 2px; }
+.wtr-copy.is-copied { background: var(--epinette); border-color: var(--epinette); color: var(--creme); }
+.wtr-qr { margin: 0; display: grid; justify-items: center; gap: .6rem; max-width: 230px; justify-self: center; }
+.wtr-qr__frame { position: relative; padding: .7rem; background: #fff; border-radius: 10px; box-shadow: var(--shadow-md); }
+.wtr-qr__frame::before, .wtr-qr__frame::after {
+  content: ""; position: absolute; width: 18px; height: 18px; border: 2.5px solid var(--turquoise); pointer-events: none;
+}
+.wtr-qr__frame::before { top: -6px; left: -6px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+.wtr-qr__frame::after { bottom: -6px; right: -6px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+.wtr-qr__svg { display: block; width: 176px; height: 176px; }
+.wtr-qr figcaption { font-size: .8rem; line-height: 1.4; color: var(--granit); text-align: center; }
+.wtr__warn {
+  display: flex; gap: .6rem; align-items: flex-start; margin: .4rem clamp(1.1rem, 3.2vw, 2rem) 0; padding: .8rem .95rem;
+  border-radius: 10px; background: #FFF4DC; color: #6B4600; font-size: var(--fs-small); font-weight: 600;
+}
+.wtr__steps { list-style: none; counter-reset: wtr; margin: 1.1rem clamp(1.1rem, 3.2vw, 2rem) 0; padding: 0; display: grid; gap: .65rem; }
+.wtr__steps li { counter-increment: wtr; display: grid; grid-template-columns: 2.1rem 1fr; gap: .6rem; align-items: start; font-size: var(--fs-small); color: var(--noir-jais); }
+.wtr__steps li::before {
+  content: counter(wtr, decimal-leading-zero); display: grid; place-items: center; height: 1.75rem; border-radius: 6px;
+  background: var(--brume-14); color: var(--epinette); font-family: var(--reg-mono); font-size: .72rem; font-weight: 800;
+}
+.wtr__steps li:first-child { font-weight: 700; }
+.wtr__mail { margin: 1rem clamp(1.1rem, 3.2vw, 2rem) clamp(1.2rem, 3vw, 1.6rem); padding-top: .9rem; border-top: 1px dashed var(--granit-20); font-size: .8rem; color: var(--granit); }
+@media (max-width: 699px) { .wtr-qr { order: 2; } .wtr-qr__svg { width: 150px; height: 150px; } }
+@media (prefers-reduced-motion: reduce) { .wtr { animation: none; } }
+@media print {
+  .wtr { box-shadow: none; border-color: #999; }
+  .wtr__head { background: #fff; color: #000; }
+  .wtr__title, .wtr__amount, .wtr__deadline b { color: #000; text-shadow: none; }
+  .wtr-copy { display: none; }
+}

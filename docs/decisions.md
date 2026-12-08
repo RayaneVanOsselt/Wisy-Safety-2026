@@ -159,3 +159,31 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
     réponses FAQ (10 langues), le HTML français, puis `node scripts/build-seo.js && node scripts/sync-edge.js &&
     node scripts/sync-faq-edge.js`.
 
+
+## VCA Base payée par virement (08/12/2026)
+
+34. **Moyen de paiement de la VCA Base : virement** sur le compte de **Wisy Safety ASBL**, BE55 7350 8023 4344 (titulaire
+    choisi par Wisy Safety le 08/12/2026). **VCA Base seulement** : les autres formations restent payées sur place, le
+    jour de la formation. Pas de paiement en ligne (la décision du 27/11/2026 tient toujours).
+35. **Aucune place bloquée avant le paiement.** L'inscription arrive « En attente de paiement » et ne compte pas dans
+    les places ; la place est prise quand Wisy Safety valide le virement (menu *💶 Paiement reçu*), donc **dans l'ordre
+    des paiements reçus**. Une même demande ne peut jamais dépasser la capacité de la session.
+36. **Délai : 3 jours** après l'inscription, au plus tard la fin des inscriptions de la session. Ensuite l'inscription
+    passe « Expirée » (sans e-mail) ; un virement arrivé en retard est accepté s'il reste de la place.
+37. **Session complète avant le paiement → e-mail automatique** aux inscrits non payés : « Session complète : ne faites
+    pas le virement » (lien vers les autres dates). Si quelqu'un paie quand même, le menu refuse de dépasser la
+    capacité et propose : autre date, remboursement ou capacité augmentée.
+38. **Communication structurée belge** (`+++123/4567/89012+++`, clé modulo 97) **unique par inscription** : c'est elle qui
+    relie le virement à la ligne de la feuille. **QR code EPC** (norme européenne « SEPA Credit Transfer », lu par les
+    apps bancaires belges) avec bénéficiaire, IBAN, montant et communication. Encodeur écrit dans `js/transfer.js`
+    (aucune bibliothèque externe), relu par un vrai lecteur de QR code (CoreImage, macOS) le 08/12/2026.
+39. **L'IBAN n'est affiché qu'APRÈS l'inscription** (écran + e-mail), jamais sur la page VCA ni dans la FAQ : chaque
+    virement porte ainsi une communication structurée. Les textes de la page VCA, de l'article « coût », de la FAQ et de
+    l'assistant disent « paiement par virement, place réservée au paiement » (10 langues). Ceci remplace la phrase de la
+    décision 32 « c'est le montant que vous réglez sur place » pour la VCA Base.
+40. **Mêmes réglages des deux côtés** : bloc `TRANSFER` du script (`google-sheets/reservations.gs`, version 1.4.0) et
+    `BANK_TRANSFER` de `js/trainings-data.js`. `tests/transfer.test.js` vérifie qu'ils sont identiques et que le montant
+    = le prix du registre. **Mise en ligne : script 1.4.0 d'abord** (Installer / réparer + Nouvelle version), site ensuite.
+41. **À confirmer par Wisy Safety** : nom EXACT du titulaire tel qu'enregistré à la banque (vérification du bénéficiaire
+    dans les apps bancaires) ; textes juridiques (CGU `cgu.tool_insc_l`, confidentialité `pp.insc_where`, `pp.s11_p1`)
+    qui décrivent encore l'inscription sans paiement — non modifiés (textes juridiques : à valider par Wisy Safety).

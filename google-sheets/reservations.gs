@@ -20,11 +20,14 @@
  *     période selon le jour de la semaine, voir PLANNING), fermer / annuler, annuler une réservation, liste des
  *     participants, vérifications, Outlook.
  *
- * Paiement : AUCUN paiement en ligne. Le participant règle sa formation sur place, le jour de la formation (décision de
- * Wisy Safety du 27/11/2026) — c'est ce que disent le site et les e-mails de confirmation.
+ * Paiement : AUCUN paiement en ligne. VCA Base (CONFIG.TRANSFER, décision de Wisy Safety du 08/12/2026) : paiement par
+ * VIREMENT ; l'inscription est enregistrée « En attente de paiement » et NE BLOQUE AUCUNE PLACE ; la place est confirmée
+ * quand Wisy Safety valide le paiement (menu « 💶 Paiement reçu »), dans l'ordre des paiements reçus. Les autres formations
+ * se règlent sur place, le jour de la formation (décision du 27/11/2026).
  *
  * Règle d'or : les places restantes ne sont JAMAIS saisies à la main. Elles sont recalculées à chaque demande à partir
- * des lignes de l'onglet « Réservations » (statut Confirmée, ou En attente non expirée).
+ * des lignes de l'onglet « Réservations » (statut Confirmée, ou En attente non expirée). « En attente de paiement » ne
+ * compte PAS : une place n'est prise qu'au paiement validé.
  *
  * @OnlyCurrentDoc : le script n'a accès qu'à CETTE feuille (aucun autre fichier de votre Google Drive).
  * La feuille doit rester PRIVÉE (partage « Accès limité ») : le site ne la lit jamais directement.
@@ -32,7 +35,7 @@
  * =========================================================================
  */
 
-var VERSION = "1.3.0";
+var VERSION = "1.4.0";
 
 var CONFIG = {
   FILE_NAME: "Réservations - Wisy Safety",
@@ -62,8 +65,19 @@ var CONFIG = {
   CONTACT_GLOBAL_PER_HOUR: 40,              // demandes par heure, tous visiteurs confondus
   CONTACT_GLOBAL_PER_6_HOURS: 150,
   CONTACT_MIN_FILL_MS: 2500,                // formulaire envoyé moins de 2,5 s après l'ouverture de la page = robot (ignoré)
-  REQUEST_RETENTION_MONTHS: 0               // > 0 : les demandes plus anciennes sont anonymisées automatiquement (durée à
+  REQUEST_RETENTION_MONTHS: 0,              // > 0 : les demandes plus anciennes sont anonymisées automatiquement (durée à
                                             // reporter dans la politique de confidentialité ; 0 = désactivé)
+  /* PAIEMENT PAR VIREMENT (décision de Wisy Safety du 08/12/2026). Les formations listées dans TRAININGS se paient par
+     virement : l'inscription est enregistrée « En attente de paiement » SANS bloquer de place ; la place est confirmée au
+     paiement validé (menu « 💶 Paiement reçu »), s'il en reste. Mêmes valeurs que le site (js/trainings-data.js →
+     WisyTrainings.BANK_TRANSFER) : tests/transfer.test.js vérifie qu'elles sont identiques. */
+  TRANSFER: {
+    TRAININGS: { "vca-base": 30000 },       // formation → montant par participant, en CENTIMES (300 € TVAC)
+    BENEFICIARY: "Wisy Safety ASBL",        // nom EXACT du titulaire du compte (la banque du payeur le compare à l'IBAN)
+    IBAN: "BE55 7350 8023 4344",
+    DAYS: 3,                                // délai pour payer ; au plus tard à la fin des inscriptions de la session
+    NOTIFY_WHEN_FULL: true                  // session complète → e-mail « ne payez pas » aux inscrits qui n'ont pas payé
+  }
 };
 
 /* Onglets */
@@ -74,11 +88,12 @@ var TAB = {
 
 /* Formations du site (registre js/site-content.js — tests/reservations.test.js vérifie que la liste est identique).
    [identifiant du site, nom, type, tarif affiché, durée, page du site]. Aucun tarif inventé : seul le VCA Base a un montant
-   publié (300 € TVAC, 08/12/2026) ; le règlement se fait sur place, le jour de la formation (aucun paiement en ligne).
+   publié (300 € TVAC, 08/12/2026), payé par virement (CONFIG.TRANSFER) ; les autres se règlent sur place, le jour de la
+   formation (aucun paiement en ligne).
    BA4 (ajoutée le 27/11/2026) n'a pas encore de page : son lien mène au parcours d'inscription. */
 var PAY_ON_SITE = "Paiement le jour de la formation";
 var FORMATIONS = [
-  ["vca-base", "VCA Base", "Formation", "300 € TVAC — " + PAY_ON_SITE.toLowerCase(), "1 jour", "formation-vca-base.html"],
+  ["vca-base", "VCA Base", "Formation", "300 € TVAC — virement (place réservée au paiement)", "1 jour", "formation-vca-base.html"],
   ["vca-hierarchique", "VCA Ligne hiérarchique", "Formation", PAY_ON_SITE, "", "formation-vca-ligne-hierarchique.html"],
   ["diisocyanates", "Diisocyanates & substances dangereuses", "Formation", PAY_ON_SITE, "", "formation-diisocyanates.html"],
   ["conseiller-prevention", "Conseiller en prévention niveau III", "Formation", PAY_ON_SITE, "7 jours", "formation-conseiller-prevention-niveau-3.html"],
@@ -130,7 +145,8 @@ var SEED_SESSIONS = [
 var S_OPEN = "Ouverte", S_CLOSED = "Fermée", S_CANCELLED = "Annulée";
 var SESSION_STATUSES = [S_OPEN, S_CLOSED, S_CANCELLED];
 var B_CONFIRMED = "Confirmée", B_PENDING = "En attente", B_CANCELLED = "Annulée", B_REQUEST = "Demande (date à convenir)", B_EXPIRED = "Expirée";
-var BOOKING_STATUSES = [B_CONFIRMED, B_PENDING, B_CANCELLED, B_REQUEST, B_EXPIRED];
+var B_AWAITING = "En attente de paiement";   // virement attendu : AUCUNE place bloquée (CONFIG.TRANSFER)
+var BOOKING_STATUSES = [B_CONFIRMED, B_AWAITING, B_PENDING, B_CANCELLED, B_REQUEST, B_EXPIRED];
 var Q_TODO = "À envoyer", Q_SENT = "Envoyé", Q_FAILED = "Échec";
 var R_NEW = "Nouvelle", R_DOING = "En cours", R_DONE = "Traitée", R_SPAM = "Indésirable", R_ERASED = "Effacée";
 var REQUEST_STATUSES = [R_NEW, R_DOING, R_DONE, R_SPAM, R_ERASED];
@@ -179,7 +195,10 @@ COLS[TAB.BOOKINGS] = [
   ["training", "Formation", "", 210, false],
   ["when", "Date de la session", "", 165, false],
   ["seats", "Places", "Places prises par cette ligne.", 70, false],
-  ["status", "Statut", "Confirmée et En attente (non expirée) comptent dans les places. Annulée / Expirée / Demande ne comptent pas. Pour annuler : menu Wisy Safety (jamais supprimer la ligne).", 165, false],
+  ["status", "Statut", "Confirmée et En attente (non expirée) comptent dans les places. En attente de paiement / Annulée / Expirée / Demande ne comptent pas. Virement reçu : menu Wisy Safety › 💶 Paiement reçu. Pour annuler : menu Wisy Safety (jamais supprimer la ligne).", 165, false],
+  ["amount", "Montant à payer", "Virement : montant attendu pour cette ligne (TVA comprise).", 110, false],
+  ["comm", "Communication structurée", "Virement : communication à retrouver sur votre extrait de compte. Une seule par référence (toutes ses lignes).", 190, false],
+  ["paid", "Paiement reçu le", "Rempli par le menu « 💶 Paiement reçu ».", 135, false],
   ["name", "Demandeur", "", 170, false],
   ["email", "E-mail", "", 210, false],
   ["phone", "Téléphone", "", 130, false],
@@ -188,7 +207,7 @@ COLS[TAB.BOOKINGS] = [
   ["address", "Adresse de facturation", "", 260, false],
   ["participants", "Participants", "Noms transmis (détail : onglet « Participants »).", 260, false],
   ["lang", "Langue du site", "", 80, false],
-  ["expires", "Expire le", "Mode « validation manuelle » : sans validation, les places sont libérées à cette date.", 135, false],
+  ["expires", "Expire le", "Virement : date limite de paiement (passée, l'inscription devient « Expirée » ; un paiement en retard reste acceptable s'il reste de la place). Mode « validation manuelle » : sans validation, les places sont libérées à cette date.", 135, false],
   ["cancelled", "Annulée le", "", 135, false],
   ["notes", "Notes", "Libre.", 220, false],
   ["request", "Clé de requête (technique)", "", 120, true]
@@ -527,10 +546,11 @@ function sessionDays_(v, first) {
   return { days: days.length > 1 ? days : [], problem: null };
 }
 
-/** Statut d'une ligne de réservation → confirmed | pending | cancelled | request | expired | null. */
+/** Statut d'une ligne de réservation → confirmed | awaiting | pending | cancelled | request | expired | null. */
 function bookingStatus_(v) {
   var s = normalizeHeader_(v);
   if (["confirmee", "confirme", "confirmed", "ok"].indexOf(s) >= 0) return "confirmed";
+  if (["en_attente_de_paiement", "attente_de_paiement", "attente_paiement", "awaiting_payment", "awaiting"].indexOf(s) >= 0) return "awaiting";
   if (["en_attente", "attente", "pending"].indexOf(s) >= 0) return "pending";
   if (["annulee", "annule", "cancelled"].indexOf(s) >= 0) return "cancelled";
   if (s.indexOf("demande") === 0 || s === "request") return "request";
@@ -559,6 +579,8 @@ function readBookings_() {
       company: clean_(get_(t, row, "company"), 160),
       phone: clean_(get_(t, row, "phone"), 60),
       participants: clean_(get_(t, row, "participants"), 2000),
+      amount: Number(get_(t, row, "amount")) || 0,
+      comm: clean_(get_(t, row, "comm"), 40),
       expires: isDate_(exp) ? exp : cellDateTime_(exp) || null,
       request: clean_(get_(t, row, "request"), 80)
     });
@@ -566,7 +588,8 @@ function readBookings_() {
   return { t: t, rows: rows };
 }
 
-/** Une ligne de réservation occupe-t-elle des places ? (Confirmée, ou En attente non expirée.) */
+/** Une ligne de réservation occupe-t-elle des places ? (Confirmée, ou En attente non expirée.) « En attente de paiement »
+    (virement) n'en occupe AUCUNE : la place n'est prise qu'au paiement validé. */
 function holdsSeats_(b, now) {
   if (b.status === "confirmed") return true;
   return b.status === "pending" && (!b.expires || b.expires.getTime() > now.getTime());
@@ -670,7 +693,7 @@ function health_() {
   var quotaLow = false;
   try { quotaLow = !msConfig_() && MailApp.getRemainingDailyQuota() < CONFIG.CONTACT_ACK_MIN_QUOTA; } catch (e) { quotaLow = null; }
   return {
-    status: "ok", version: VERSION, features: ["sessions", "book", "contact", "planning", "cycles"], outlook: !!msConfig_(), timezone: CONFIG.TIMEZONE,
+    status: "ok", version: VERSION, features: ["sessions", "book", "contact", "planning", "cycles", "transfer"], outlook: !!msConfig_(), timezone: CONFIG.TIMEZONE,
     tabs: tabs, automaticTask: hasTrigger,
     mail: { sender: msConfig_() ? "microsoft365" : "google", notify: !!CONFIG.NOTIFY_EMAIL, quotaLow: quotaLow, outbox: outbox },
     requests: requests,
@@ -797,7 +820,70 @@ function newReference_(taken, prefix) {
   return pre + "-" + year + "-" + now_().getTime().toString(36).toUpperCase().slice(-6);
 }
 
-function itemStatus_(statusCode) { return statusCode === "confirmed" ? "confirmed" : statusCode === "pending" ? "pending" : "request"; }
+function itemStatus_(statusCode) {
+  return statusCode === "confirmed" ? "confirmed" : statusCode === "pending" ? "pending" : statusCode === "awaiting" ? "awaiting_payment" : "request";
+}
+
+/* ======================================================================= virement (CONFIG.TRANSFER) */
+
+/** Montant par participant, en centimes, si la formation se paie par virement ; sinon 0. */
+function transferPrice_(trainingId) {
+  var p = CONFIG.TRANSFER && CONFIG.TRANSFER.TRAININGS ? CONFIG.TRANSFER.TRAININGS[trainingId] : 0;
+  return p > 0 ? Math.round(p) : 0;
+}
+
+/** Clé de la communication structurée belge : les 10 premiers chiffres modulo 97 (0 → 97). */
+function ogmCheck_(ten) { var m = Number(ten) % 97; return m === 0 ? 97 : m; }
+
+/** 12 chiffres → « +++123/4567/89012+++ ». */
+function ogmFormat_(d) { return "+++" + d.slice(0, 3) + "/" + d.slice(3, 7) + "/" + d.slice(7, 12) + "+++"; }
+
+/** Communication structurée valide ? (format et clé modulo 97) */
+function isOgm_(v) {
+  var m = /^\+\+\+(\d{3})\/(\d{4})\/(\d{5})\+\+\+$/.exec(String(v || "").trim());
+  if (!m) return false;
+  var d = m[1] + m[2] + m[3];
+  return ogmCheck_(d.slice(0, 10)) === Number(d.slice(10));
+}
+
+/** Nouvelle communication structurée, différente de celles déjà dans la feuille (`used` : { "+++…+++": true }). */
+function newOgm_(used) {
+  for (var tries = 0; tries < 100; tries++) {
+    var ten = String(1 + Math.floor(Math.random() * 9));
+    for (var i = 1; i < 10; i++) ten += Math.floor(Math.random() * 10);
+    var c = ogmCheck_(ten), out = ogmFormat_(ten + (c < 10 ? "0" : "") + c);
+    if (!used[out]) return out;
+  }
+  throw new Error("communication structurée : aucune valeur libre");
+}
+
+/** Date limite du virement : CONFIG.TRANSFER.DAYS jours après l'inscription, au plus tard à la fin des inscriptions. */
+function transferDeadline_(s, now) {
+  var d = new Date(now.getTime() + (CONFIG.TRANSFER.DAYS || 3) * 86400000);
+  var closes = closesOf_(s);
+  return closes.getTime() < d.getTime() ? closes : d;
+}
+
+/** 30000 → « 300,00 € » (format belge). */
+function money_(cents) {
+  var n = Math.round(cents) / 100, parts = n.toFixed(2).split(".");
+  return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + "," + parts[1] + " €";
+}
+
+/** Bloc « virement à effectuer » des e-mails (montant, bénéficiaire, IBAN, communication, date limite). */
+function transferBoxHtml_(p) {
+  var row = function (k, v, big) {
+    return '<tr><td style="padding:4px 14px 4px 0;color:#5E6D6A;white-space:nowrap">' + esc_(k) + '</td><td style="padding:4px 0;' +
+      (big ? "font-size:18px;" : "") + 'font-weight:bold;font-family:Consolas,Menlo,monospace">' + esc_(v) + "</td></tr>";
+  };
+  return '<div style="border:2px solid #1F6F64;border-radius:12px;padding:16px 18px;margin:18px 0;background:#F4FAF9">' +
+    '<p style="margin:0 0 10px;font-size:16px"><b>Virement à effectuer avant le ' + esc_(fmt_(p.deadline, "dd/MM/yyyy")) + " à " + esc_(fmt_(p.deadline, "HH:mm")) + "</b></p>" +
+    '<table style="border-collapse:collapse">' +
+      row("Bénéficiaire", CONFIG.TRANSFER.BENEFICIARY) + row("IBAN", CONFIG.TRANSFER.IBAN) +
+      row("Montant", money_(p.amountCents), true) + row("Communication", p.communication, true) +
+    "</table>" +
+    '<p style="margin:10px 0 0;font-size:13px">Indiquez exactement cette communication structurée : c\'est elle qui relie votre paiement à votre inscription.</p></div>';
+}
 
 /**
  * Enregistre une demande. Les places sont vérifiées puis écrites SOUS VERROU : deux demandes simultanées passent l'une
@@ -823,9 +909,16 @@ function submitBooking_(body) {
     if (!bookings.t) { setupTabs_(); bookings = readBookings_(); }
     var already = bookings.rows.filter(function (b) { return b.request && b.request === order.requestId; });
     if (already.length) {
-      return { status: "ok", reference: already[0].ref, duplicate: true, items: already.map(function (b) {
+      var dup = { status: "ok", reference: already[0].ref, duplicate: true, items: already.map(function (b) {
         return { training: (formations.find(b.training) || {}).id || null, sessionId: b.session || null, seats: b.seats, status: itemStatus_(b.status) };
       }) };
+      var paidBy = already.filter(function (b) { return b.comm; });
+      if (paidBy.length) dup.payment = paymentOut_({
+        amountCents: paidBy.reduce(function (n, b) { return n + Math.round(b.amount * 100); }, 0),
+        communication: paidBy[0].comm,
+        deadline: paidBy.reduce(function (d, b) { return b.expires && (!d || b.expires < d) ? b.expires : d; }, null)
+      });
+      return dup;
     }
     var wait = rateLimit_(order.customer.email);
     if (wait > 0) return { status: "rate_limited", retryAfter: wait };
@@ -847,9 +940,19 @@ function submitBooking_(body) {
     });
     if (problems.length) return { status: "unavailable", problems: problems };
 
-    var refs = {};
-    bookings.rows.forEach(function (b) { if (b.ref) refs[b.ref] = true; });
+    var refs = {}, ogms = {};
+    bookings.rows.forEach(function (b) { if (b.ref) refs[b.ref] = true; if (b.comm) ogms[b.comm] = true; });
     var ref = newReference_(refs);
+    /* Virement (CONFIG.TRANSFER) : UNE communication structurée pour toute la référence ; aucune place bloquée. */
+    var payment = null;
+    order.items.forEach(function (it) {
+      var s = it.sessionId ? sessions.byId[it.sessionId] : null, price = s ? transferPrice_(it.training) : 0;
+      if (!price) return;
+      if (!payment) payment = { amountCents: 0, communication: newOgm_(ogms), deadline: null };
+      payment.amountCents += price * it.quantity;
+      var d = transferDeadline_(s, now);
+      if (!payment.deadline || d.getTime() < payment.deadline.getTime()) payment.deadline = d;
+    });
     var people = table_(TAB.PEOPLE);
     var manual = CONFIG.CONFIRMATION === "manual";
     var c = order.customer, bi = order.billing;
@@ -857,7 +960,8 @@ function submitBooking_(body) {
     var bookingRows = [], peopleRows = [], items = [];
     order.items.forEach(function (it) {
       var s = it.sessionId ? sessions.byId[it.sessionId] : null;
-      var status = s ? (manual ? B_PENDING : B_CONFIRMED) : B_REQUEST;
+      var price = s ? transferPrice_(it.training) : 0;
+      var status = s ? (price ? B_AWAITING : manual ? B_PENDING : B_CONFIRMED) : B_REQUEST;
       var names = it.participants === null ? "À communiquer" :
         it.participants.map(function (p) { return [p.firstName, p.lastName].join(" ").trim(); }).join(" · ") || "À communiquer";
       bookingRows.push(rowFor_(bookings.t, {
@@ -865,13 +969,16 @@ function submitBooking_(body) {
         seats: it.quantity, status: status,
         name: asText_([c.firstName, c.lastName].join(" ")), email: asText_(c.email), phone: asText_(c.phone),
         company: asText_(bi.company), vat: asText_(bi.vat), address: asText_(address), participants: asText_(names),
-        lang: order.lang, expires: s && manual ? new Date(now.getTime() + CONFIG.PENDING_HOURS * 3600000) : "",
+        lang: order.lang,
+        expires: price ? transferDeadline_(s, now) : s && manual ? new Date(now.getTime() + CONFIG.PENDING_HOURS * 3600000) : "",
+        amount: price ? price * it.quantity / 100 : "", comm: price ? asText_(payment.communication) : "",
         request: order.requestId
       }));
       (it.participants || []).forEach(function (p) {
         if (people) peopleRows.push(rowFor_(people, { ref: ref, session: s ? s.id : "", training: it.trainingName, first: asText_(p.firstName), last: asText_(p.lastName), email: asText_(p.email) }));
       });
-      items.push({ training: it.training, sessionId: s ? s.id : null, seats: it.quantity, status: s ? (manual ? "pending" : "confirmed") : "request" });
+      items.push({ training: it.training, sessionId: s ? s.id : null, seats: it.quantity,
+        status: s ? (price ? "awaiting_payment" : manual ? "pending" : "confirmed") : "request" });
     });
     appendRows_(bookings.t, bookingRows);
     if (people) appendRows_(people, peopleRows);
@@ -880,7 +987,8 @@ function submitBooking_(body) {
     refreshCounts_(sessions, takenAfter);
     SpreadsheetApp.flush();   // la demande suivante (après le verrou) voit ces lignes
     result = { status: "ok", reference: ref, items: items };
-    written = { ref: ref, order: order, items: items, sessions: sessions, taken: takenAfter };
+    if (payment) result.payment = paymentOut_(payment);
+    written = { ref: ref, order: order, items: items, sessions: sessions, taken: takenAfter, payment: payment };
   } finally {
     lock.releaseLock();
   }
@@ -892,6 +1000,13 @@ function submitBooking_(body) {
     log_("E-mail", written.ref, "Erreur", "Envoi différé : " + String(err && err.message || err).slice(0, 300));
   }
   return result;
+}
+
+/** Virement tel que le site le reçoit (le site affiche son propre bénéficiaire / IBAN, identiques — tests/transfer.test.js). */
+function paymentOut_(p) {
+  return { method: "transfer", amountCents: p.amountCents, communication: p.communication,
+    deadline: p.deadline ? fmt_(p.deadline, "yyyy-MM-dd'T'HH:mm") : null,
+    beneficiary: CONFIG.TRANSFER.BENEFICIARY, iban: CONFIG.TRANSFER.IBAN.replace(/\s+/g, "") };
 }
 
 /** Appel du site : POST { action: "book", … } (réservation) ou { action: "contact", … } (demande d'un formulaire). */
@@ -1164,7 +1279,9 @@ function emailFrame_(title, inner) {
 function itemsHtml_(w) {
   return "<ul>" + w.order.items.map(function (it, i) {
     var s = it.sessionId ? w.sessions.byId[it.sessionId] : null;
-    var status = w.items[i].status === "confirmed" ? "places réservées" : w.items[i].status === "pending" ? "en attente de confirmation" : "date à convenir avec l'équipe";
+    var st = w.items[i].status;
+    var status = st === "confirmed" ? "places réservées" : st === "awaiting_payment" ? "place réservée à la réception du paiement" :
+      st === "pending" ? "en attente de confirmation" : "date à convenir avec l'équipe";
     return "<li><b>" + esc_(it.trainingName) + "</b> — " + it.quantity + (it.quantity > 1 ? " participants" : " participant") +
       (s ? " — " + esc_(longWhen_(s)) + (s.start ? ", " + esc_(s.start) + (s.end ? "–" + esc_(s.end) : "") : ", horaire à confirmer") + (s.location ? ", " + esc_(s.location) : "") : "") +
       " <i>(" + status + ")</i></li>";
@@ -1180,33 +1297,46 @@ function billingHtml_(b) {
 
 function queueBookingEmails_(w) {
   if (!w) return;
-  var c = w.order.customer, b = w.order.billing;
+  var c = w.order.customer, b = w.order.billing, p = w.payment;
   var anyConfirmed = w.items.some(function (i) { return i.status === "confirmed"; });
-  var title = anyConfirmed ? "Votre réservation est confirmée" : "Votre demande est bien reçue";
+  var onSite = w.items.some(function (i) { return i.status !== "awaiting_payment"; });
+  var title = p ? "Dernière étape : votre virement" : anyConfirmed ? "Votre réservation est confirmée" : "Votre demande est bien reçue";
   var client = emailFrame_(title,
     "<p>Bonjour " + esc_(c.firstName) + ",</p>" +
-    "<p>" + (anyConfirmed ? "Vos places sont réservées." : "Nous avons bien reçu votre demande.") + " Votre référence : <b>" + esc_(w.ref) + "</b>.</p>" +
+    "<p>" + (p ? "Nous avons bien reçu votre inscription." : anyConfirmed ? "Vos places sont réservées." : "Nous avons bien reçu votre demande.") +
+      " Votre référence : <b>" + esc_(w.ref) + "</b>.</p>" +
     itemsHtml_(w) +
-    "<p><b>Paiement :</b> sur place, le jour de la formation. Aucun paiement en ligne n'est demandé.</p>" +
+    (p ? transferBoxHtml_(p) +
+      "<p><b>Important :</b> votre place n'est réservée qu'à la réception de votre paiement. Les places sont attribuées dans l'ordre des paiements reçus : " +
+      "dès que votre virement est reçu, vous recevez un e-mail de confirmation. Si la session est complète avant votre paiement, nous vous prévenons par " +
+      "e-mail : ne payez pas, choisissez une autre date.</p>" : "") +
+    (onSite ? "<p><b>Paiement" + (p ? " des autres formations" : "") + " :</b> sur place, le jour de la formation. Aucun paiement en ligne n'est demandé.</p>" : "") +
     (w.order.items.some(function (it) { var s = it.sessionId ? w.sessions.byId[it.sessionId] : null; return s && !s.start; })
       ? "<p>L'horaire de la session vous sera confirmé par e-mail avant la formation.</p>" : "") +
     "<p>Pour modifier ou annuler, répondez à cet e-mail en indiquant votre référence.</p>");
-  queue_("Confirmation client", c.email, "Wisy Safety — " + (anyConfirmed ? "réservation confirmée " : "demande reçue ") + w.ref, client, w.ref);
+  queue_(p ? "Instructions de virement" : "Confirmation client", c.email,
+    "Wisy Safety — " + (p ? "inscription " + w.ref + " : virement à effectuer" : (anyConfirmed ? "réservation confirmée " : "demande reçue ") + w.ref), client, w.ref);
   if (CONFIG.NOTIFY_EMAIL) {
     var lines = w.order.items.map(function (it) {
       var s = it.sessionId ? w.sessions.byId[it.sessionId] : null;
       if (!s) return "";
       var left = Math.max(0, s.capacity - (w.taken[s.id] || 0));
-      return "<li>" + esc_(it.trainingName) + " " + esc_(whenText_(s)) + " : " + left + " place(s) restante(s) sur " + s.capacity + "</li>";
+      return "<li>" + esc_(it.trainingName) + " " + esc_(whenText_(s)) + " : " + left + " place(s) restante(s) sur " + s.capacity +
+        (transferPrice_(it.training) ? " (places PAYÉES : cette inscription n'en prend aucune tant que le virement n'est pas validé)" : "") + "</li>";
     }).join("");
-    var team = emailFrame_("Nouvelle réservation " + w.ref,
+    var team = emailFrame_((p ? "Nouvelle inscription " + w.ref + " — virement attendu" : "Nouvelle réservation " + w.ref),
       "<p><b>" + esc_([c.firstName, c.lastName].join(" ")) + "</b> — " + esc_(c.email) + " — " + esc_(c.phone) + "</p>" +
       billingHtml_(b) +
-      itemsHtml_(w) + (lines ? "<p>Places après cette réservation :</p><ul>" + lines + "</ul>" : "") +
+      itemsHtml_(w) +
+      (p ? "<p><b>Virement attendu :</b> " + esc_(money_(p.amountCents)) + " — communication <b>" + esc_(p.communication) + "</b> — avant le " +
+        esc_(fmt_(p.deadline, "dd/MM/yyyy HH:mm")) + ".<br>À la réception : onglet Réservations › cliquez sur la ligne › menu Wisy Safety › " +
+        "💶 Paiement reçu (la place est alors confirmée et le client reçoit un e-mail).</p>" : "") +
+      (lines ? "<p>Places après cette réservation :</p><ul>" + lines + "</ul>" : "") +
       "<p>Détail dans la feuille « " + esc_(CONFIG.FILE_NAME) + " », onglet Réservations.</p>");
     var subjectSessions = w.order.items.map(function (it) { return it.trainingName + " ×" + it.quantity; }).join(", ");
     /* « Répondre » depuis la messagerie de l'équipe écrit directement au client. */
-    queue_("Avis Wisy Safety", CONFIG.NOTIFY_EMAIL, "Nouvelle réservation " + w.ref + " — " + subjectSessions, team, w.ref, c.email);
+    queue_("Avis Wisy Safety", CONFIG.NOTIFY_EMAIL, (p ? "Nouvelle inscription " + w.ref + " (virement attendu " + money_(p.amountCents) + ") — " : "Nouvelle réservation " + w.ref + " — ") +
+      subjectSessions, team, w.ref, c.email);
   }
 }
 
@@ -1451,7 +1581,7 @@ function syncOutlook_() {
 
 /* ======================================================================= tâche automatique */
 
-/** Toutes les 10 minutes : e-mails en attente, réservations expirées, compteurs, Outlook. */
+/** Toutes les 10 minutes : e-mails en attente, réservations expirées (dont les virements non reçus), compteurs, Outlook. */
 function tick() {
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) return;
@@ -1462,6 +1592,10 @@ function tick() {
         if (r.status === "pending" && r.expires && r.expires.getTime() <= now.getTime()) {
           setCell_(b.t, r.line, "status", B_EXPIRED);
           log_("Réservation", r.ref, "Info", "Réservation en attente expirée : places libérées.");
+        }
+        if (r.status === "awaiting" && r.expires && r.expires.getTime() <= now.getTime()) {
+          setCell_(b.t, r.line, "status", B_EXPIRED);
+          log_("Réservation", r.ref, "Info", "Virement non reçu dans le délai : inscription expirée (elle ne bloquait aucune place). Un paiement en retard reste acceptable : menu 💶 Paiement reçu.");
         }
       });
     }
@@ -1489,6 +1623,7 @@ function onOpen() {
     .addItem("📣 Prévenir les inscrits d'un changement d'horaire…", "prevenirLesInscrits")
     .addItem("📋 Liste des participants (session sélectionnée)", "listeDesParticipants")
     .addSeparator()
+    .addItem("💶 Paiement reçu → confirmer la place (réservation sélectionnée)", "paiementRecu")
     .addItem("✔ Confirmer la réservation sélectionnée", "confirmerLaReservation")
     .addItem("✖ Annuler la réservation sélectionnée…", "annulerLaReservation")
     .addSeparator()
@@ -1791,9 +1926,12 @@ function fermerLesInscriptions() { setSessionStatus_(S_CLOSED, "Inscriptions fer
 function rouvrirLesInscriptions() { setSessionStatus_(S_OPEN, "Inscriptions rouvertes (dans la limite des places restantes)."); }
 
 /** Réservations actives (Confirmée / En attente) d'une session, une par référence. */
+/** Inscription concernée par une session : elle occupe des places, ou elle attend son virement (on la prévient aussi). */
+function concerned_(b, now) { return holdsSeats_(b, now) || b.status === "awaiting"; }
+
 function activeBookingsOf_(sessionId, rows, now) {
   var byRef = {};
-  rows.forEach(function (b) { if (b.session === sessionId && holdsSeats_(b, now) && !byRef[b.ref]) byRef[b.ref] = b; });
+  rows.forEach(function (b) { if (b.session === sessionId && concerned_(b, now) && !byRef[b.ref]) byRef[b.ref] = b; });
   return Object.keys(byRef).map(function (k) { return byRef[k]; });
 }
 
@@ -1811,7 +1949,7 @@ function annulerLaSession() {
     if (answer !== ui.Button.YES) return;
     setCell_(sel.sessions.t, s.line, "status", S_CANCELLED);
     b.rows.forEach(function (r) {
-      if (r.session !== s.id || !holdsSeats_(r, now)) return;
+      if (r.session !== s.id || !concerned_(r, now)) return;
       setCell_(b.t, r.line, "status", B_CANCELLED);
       setCell_(b.t, r.line, "cancelled", now);
       setCell_(b.t, r.line, "notes", "Session annulée par Wisy Safety");
@@ -1819,7 +1957,8 @@ function annulerLaSession() {
     active.forEach(function (r) {
       queue_("Session annulée", r.email, "Wisy Safety — session annulée (" + r.ref + ")", emailFrame_("Session annulée",
         "<p>Bonjour,</p><p>Nous sommes désolés : la session <b>" + esc_(s.trainingName) + "</b> (" + esc_(longWhen_(s)) + ") est annulée.</p>" +
-        "<p>Votre réservation " + esc_(r.ref) + " est annulée. L'équipe Wisy Safety vous contacte pour vous proposer une autre date.</p>"), r.ref);
+        "<p>Votre réservation " + esc_(r.ref) + " est annulée. L'équipe Wisy Safety vous contacte pour vous proposer une autre date.</p>" +
+        (r.status === "awaiting" ? "<p><b>Ne faites pas le virement</b> pour cette session. Si vous avez déjà payé, nous vous proposons une autre date ou nous vous remboursons.</p>" : "")), r.ref);
       notified++;
     });
     log_("Session", s.id, "Info", "Session annulée (" + active.length + " réservation(s) annulée(s)).");
@@ -1860,11 +1999,12 @@ function listeDesParticipants() {
   if (old) ss.deleteSheet(old);
   var sh = ss.insertSheet(name);
   var rows = [[s.trainingName + " — " + longWhen_(s) + (s.start ? ", " + s.start + (s.end ? "–" + s.end : "") : ""), "", "", "", "", "", ""],
-    ["Places réservées : " + (taken_(b.rows, now)[s.id] || 0) + " / " + s.capacity + " · liste créée le " + fmt_(now, "dd/MM/yyyy HH:mm"), "", "", "", "", "", ""],
+    ["Places réservées : " + (taken_(b.rows, now)[s.id] || 0) + " / " + s.capacity + " · liste créée le " + fmt_(now, "dd/MM/yyyy HH:mm") +
+      " · « " + B_AWAITING + " » = virement pas encore reçu (aucune place prise)", "", "", "", "", "", ""],
     ["", "", "", "", "", "", ""],
     ["Référence", "Statut", "Demandeur", "Entreprise", "E-mail", "Téléphone", "Places / participants"]];
   b.rows.forEach(function (r) {
-    if (r.session !== s.id || !holdsSeats_(r, now)) return;
+    if (r.session !== s.id || !concerned_(r, now)) return;
     rows.push([r.ref, r.statusRaw, r.name, r.company, r.email, r.phone, r.seats + " — " + r.participants]);
   });
   rows.push(["", "", "", "", "", "", ""]);
@@ -1872,7 +2012,7 @@ function listeDesParticipants() {
   rows.push(["Référence", "Prénom", "Nom", "E-mail", "", "", ""]);
   if (people) {
     var active = {};
-    b.rows.forEach(function (r) { if (r.session === s.id && holdsSeats_(r, now)) active[r.ref] = true; });
+    b.rows.forEach(function (r) { if (r.session === s.id && concerned_(r, now)) active[r.ref] = true; });
     for (var i = 1; i < people.values.length; i++) {
       var p = people.values[i];
       if (clean_(get_(people, p, "session")) !== s.id || !active[clean_(get_(people, p, "ref"))]) continue;
@@ -1942,7 +2082,7 @@ function confirmerLaReservation() {
   var ui = ui_(), sel = selectedBookings_();
   if (!sel) return;
   var targets = sel.rows.filter(function (r) { return r.status === "pending"; });
-  if (!targets.length) { ui.alert("Sélectionnez une ligne « " + B_PENDING + " »."); return; }
+  if (!targets.length) { ui.alert("Sélectionnez une ligne « " + B_PENDING + " ».\n\nUn virement est arrivé ? Menu Wisy Safety › 💶 Paiement reçu."); return; }
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) { ui.alert("Une réservation est en cours d'enregistrement : réessayez dans quelques secondes."); return; }
   try {
@@ -1960,6 +2100,100 @@ function confirmerLaReservation() {
   clearCache_();
   processOutbox_(20);
   ui.alert(targets.length + " ligne(s) confirmée(s), e-mail préparé.");
+}
+
+/**
+ * 💶 PAIEMENT REÇU — le propriétaire a vu le virement sur son compte. Toutes les lignes « En attente de paiement » (ou
+ * « Expirée » : paiement en retard) des références sélectionnées sont confirmées SOUS VERROU, s'il reste de la place
+ * (places attribuées dans l'ordre des paiements validés). Le client reçoit un e-mail « place confirmée ». Une session qui
+ * devient complète prévient les inscrits qui n'ont pas encore payé (CONFIG.TRANSFER.NOTIFY_WHEN_FULL).
+ */
+function paiementRecu() {
+  var ui = ui_(), sel = selectedBookings_();
+  if (!sel) return;
+  var refs = {};
+  sel.rows.forEach(function (r) { refs[r.ref] = true; });
+  var waiting = function (r) { return refs[r.ref] && (r.status === "awaiting" || (r.status === "expired" && !!r.comm)); };
+  var targets = sel.b.rows.filter(waiting);
+  if (!targets.length) {
+    ui.alert("Sélectionnez une ligne « " + B_AWAITING + " » (ou « " + B_EXPIRED + " » si le virement est arrivé après la date limite).");
+    return;
+  }
+  var total = targets.reduce(function (n, r) { return n + Math.round(r.amount * 100); }, 0);
+  var answer = ui.alert("Paiement reçu ?", targets.map(function (r) {
+      return r.ref + " — " + r.name + " — " + r.training + ", " + r.when + " (" + r.seats + " place(s))";
+    }).join("\n") + "\n\nMontant attendu : " + money_(total) + " — communication " + (targets[0].comm || "—") +
+    "\n\nLa place sera confirmée (s'il en reste) et le client recevra un e-mail de confirmation.", ui.ButtonSet.YES_NO);
+  if (answer !== ui.Button.YES) return;
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(30000)) { ui.alert("Une réservation est en cours d'enregistrement : réessayez dans quelques secondes."); return; }
+  var confirmed = [], refused = [], fullNotices = [];
+  try {
+    var now = now_(), sessions = readSessions_(readFormations_()), fresh = readBookings_();
+    var taken = taken_(fresh.rows, now), touched = {};
+    fresh.rows.filter(waiting).forEach(function (r) {
+      var s = sessions.byId[r.session];
+      if (!s || s.status === "cancelled") { refused.push({ r: r, why: "session annulée ou introuvable" }); return; }
+      var left = Math.max(0, s.capacity - (taken[s.id] || 0));
+      if (r.seats > left) { refused.push({ r: r, why: left ? "il ne reste que " + left + " place(s)" : "session complète" }); return; }
+      setCell_(fresh.t, r.line, "status", B_CONFIRMED);
+      setCell_(fresh.t, r.line, "paid", now);
+      setCell_(fresh.t, r.line, "expires", "");
+      taken[s.id] = (taken[s.id] || 0) + r.seats;
+      touched[s.id] = s;
+      confirmed.push({ r: r, s: s });
+      log_("Réservation", r.ref, "Info", "Paiement reçu : place(s) confirmée(s) (" + r.training + ", " + r.seats + " place(s)).");
+    });
+    /* Sessions devenues complètes : les inscrits qui n'ont pas payé sont prévenus (« ne payez pas »). */
+    if (CONFIG.TRANSFER.NOTIFY_WHEN_FULL) Object.keys(touched).forEach(function (id) {
+      var s = touched[id];
+      if (s.capacity - (taken[id] || 0) > 0) return;
+      fresh.rows.forEach(function (r) {
+        if (r.session !== id || r.status !== "awaiting" || refs[r.ref]) return;
+        setCell_(fresh.t, r.line, "status", B_EXPIRED);
+        setCell_(fresh.t, r.line, "notes", "Session complète le " + fmt_(now, "dd/MM/yyyy HH:mm") + " : prévenu(e) par e-mail de ne pas payer.");
+        fullNotices.push({ r: r, s: s });
+        log_("Réservation", r.ref, "Info", "Session complète : inscription non payée expirée, client prévenu.");
+      });
+    });
+    refreshAll_();
+    SpreadsheetApp.flush();
+  } finally {
+    lock.releaseLock();
+  }
+  clearCache_();
+  var sent = {};
+  confirmed.forEach(function (c) {
+    if (sent[c.r.ref + c.r.email]) return;
+    sent[c.r.ref + c.r.email] = true;
+    var mine = confirmed.filter(function (x) { return x.r.ref === c.r.ref; });
+    var paidCents = mine.reduce(function (n, x) { return n + Math.round(x.r.amount * 100); }, 0);
+    queue_("Paiement reçu", c.r.email, "Wisy Safety — paiement reçu, place confirmée (" + c.r.ref + ")", emailFrame_("Paiement reçu : votre place est confirmée",
+      "<p>Bonjour,</p><p>Nous avons bien reçu votre paiement" + (paidCents ? " de <b>" + esc_(money_(paidCents)) + "</b>" : "") + ". Merci !</p>" +
+      "<p>Votre place est <b>confirmée</b> (référence <b>" + esc_(c.r.ref) + "</b>) :</p><ul>" + mine.map(function (x) {
+        return "<li><b>" + esc_(x.r.training) + "</b> — " + esc_(longWhen_(x.s)) + (x.s.start ? ", " + esc_(x.s.start) + (x.s.end ? "–" + esc_(x.s.end) : "") : ", horaire à confirmer") +
+          (x.s.location ? ", " + esc_(x.s.location) : "") + " — " + x.r.seats + (x.r.seats > 1 ? " participants" : " participant") + "</li>";
+      }).join("") + "</ul>" +
+      (mine.some(function (x) { return !x.s.start; }) ? "<p>L'horaire de la session vous sera confirmé par e-mail avant la formation.</p>" : "") +
+      "<p>Pour toute question, répondez à cet e-mail en indiquant votre référence.</p>"), c.r.ref);
+  });
+  var told = {};
+  fullNotices.forEach(function (n) {
+    if (told[n.r.ref + n.r.email]) return;
+    told[n.r.ref + n.r.email] = true;
+    queue_("Session complète", n.r.email, "Wisy Safety — session complète : ne faites pas le virement (" + n.r.ref + ")", emailFrame_("Session complète : ne faites pas le virement",
+      "<p>Bonjour,</p><p>La session <b>" + esc_(n.s.trainingName) + "</b> du " + esc_(longWhen_(n.s)) + " est désormais <b>complète</b> : les places sont attribuées " +
+      "dans l'ordre des paiements reçus. Votre inscription " + esc_(n.r.ref) + " n'a pas pu être confirmée.</p>" +
+      "<p><b>Ne faites pas le virement pour cette date.</b> Choisissez une autre date : <a href=\"" + esc_(CONFIG.SITE_URL + "agenda.html?formation=" + n.s.training + "#sessions-a-venir") +
+      "\">voir les prochaines sessions</a>.</p>" +
+      "<p>Vous avez déjà payé ? Répondez à cet e-mail : nous vous proposons une autre date ou nous vous remboursons.</p>"), n.r.ref);
+  });
+  processOutbox_(20);
+  var msg = confirmed.length + " ligne(s) confirmée(s) : e-mail « paiement reçu » préparé.";
+  if (fullNotices.length) msg += "\n\nSession complète : " + Object.keys(told).length + " inscrit(s) non payé(s) prévenu(s) de ne pas payer.";
+  if (refused.length) msg += "\n\n⚠ NON confirmé :\n" + refused.map(function (x) { return x.r.ref + " — " + x.r.training + ", " + x.r.when + " : " + x.why; }).join("\n") +
+    "\n\nLe client a payé : proposez-lui une autre date ou remboursez-le. Vous pouvez aussi augmenter « Places (total) » de la session (onglet Sessions) puis relancer ce menu.";
+  ui.alert(msg);
 }
 
 function synchroniserMaintenant() {
@@ -2189,10 +2423,14 @@ function installer() {
   bt.sheet.getRange(2, bt.col.received + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
   bt.sheet.getRange(2, bt.col.expires + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
   bt.sheet.getRange(2, bt.col.cancelled + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
+  if (bt.col.paid !== undefined) bt.sheet.getRange(2, bt.col.paid + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
+  if (bt.col.amount !== undefined) bt.sheet.getRange(2, bt.col.amount + 1, bRows, 1).setNumberFormat("#,##0.00 €");
   bt.sheet.setConditionalFormatRules([
     byText(B_CONFIRMED, "#DDF4EE", "#1F6F64", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
+    byText(B_AWAITING, "#E3EEFC", "#1D4E89", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
     byText(B_PENDING, "#FFF1D6", "#8A5A00", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
-    byText(B_CANCELLED, "#ECEFEE", "#5E6D6A", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1))
+    byText(B_CANCELLED, "#ECEFEE", "#5E6D6A", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
+    byText(B_EXPIRED, "#ECEFEE", "#5E6D6A", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1))
   ]);
   formatRequestsTab_();
   var gt = table_(TAB.GAPS);
@@ -2207,7 +2445,8 @@ function installer() {
   refreshAll_();
   clearCache_();
   var done = "Feuille prête ✔ (version " + VERSION + ")\n\n• Formations : " + readFormations_().list.length + " formations du site.\n• Sessions : la liste des sessions (une ligne = une date).\n" +
-    "• Les places restantes sont calculées automatiquement.\n\nPour créer les sessions du planning : menu Wisy Safety › 📅 Ouvrir les sessions du planning…\n" +
+    "• Les places restantes sont calculées automatiquement.\n• VCA Base : paiement par virement — l'inscription reste « " + B_AWAITING + " » (aucune place prise) jusqu'au menu 💶 Paiement reçu.\n\n" +
+    "Pour créer les sessions du planning : menu Wisy Safety › 📅 Ouvrir les sessions du planning…\n" +
     "Après une mise à jour du script : Déployer › Gérer les déploiements › ✏ › Nouvelle version (voir docs/README-RESERVATIONS.md).";
   try { ui_().alert(done); } catch (e) { try { ss.toast("Feuille prête ✔ — voir docs/README-RESERVATIONS.md", "Wisy Safety", 10); } catch (e2) { /* lancé depuis l'éditeur */ } }
 }

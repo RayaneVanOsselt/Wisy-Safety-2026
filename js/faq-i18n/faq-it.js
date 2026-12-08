@@ -224,7 +224,7 @@ WisyFAQ.register("it", {
   },
   "faq-inscription-informations": {
    "question": "Quali informazioni devo fornire per iscrivermi?",
-   "answer": "L'iscrizione online richiede:\n- i corsi desiderati e il numero di partecipanti;\n- i recapiti della persona responsabile dell'iscrizione (cognome, nome, e-mail, telefono).\n\nNon è richiesto alcun indirizzo di fatturazione: il pagamento avviene sul posto, il giorno del corso. Queste informazioni compaiono sulla tua conferma di prenotazione.",
+   "answer": "L'iscrizione online richiede:\n- i corsi desiderati e il numero di partecipanti;\n- i recapiti della persona responsabile dell'iscrizione (cognome, nome, e-mail, telefono).\n\nNon è richiesto alcun indirizzo di fatturazione. VCA base: pagamento con bonifico dopo l'iscrizione; altri corsi: pagamento sul posto, il giorno del corso. Queste informazioni compaiono sulla tua conferma di prenotazione.",
    "keywords": [
     "informazioni",
     "dati",
@@ -353,7 +353,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-prix": {
    "question": "Quali sono le tariffe dei corsi?",
-   "answer": "Corso VCA base: 300 € a persona, IVA inclusa, esame incluso. Paghi questo importo sul posto, il giorno del corso.\n\nLe tariffe variano in base al corso e al contesto (partecipante singolo o azienda). La tariffa compare nella pagina del corso e nell'iscrizione online quando è confermata; alcuni corsi sono proposti su preventivo.\n\nPer una tariffa adatta alle tue esigenze, contattaci.",
+   "answer": "Corso VCA base: 300 € a persona, IVA inclusa, esame incluso, da pagare con bonifico dopo l'iscrizione online.\n\nLe tariffe variano in base al corso e al contesto (partecipante singolo o azienda). La tariffa compare nella pagina del corso e nell'iscrizione online quando è confermata; alcuni corsi sono proposti su preventivo.\n\nPer una tariffa adatta alle tue esigenze, contattaci.",
    "keywords": [
     "tariffa",
     "tariffe",
@@ -377,7 +377,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-tva": {
    "question": "I prezzi indicati includono l'IVA?",
-   "answer": "Sì per il corso VCA base: 300 € a persona, IVA inclusa, esame incluso. È l'importo che paghi sul posto, il giorno del corso.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
+   "answer": "Sì per il corso VCA base: 300 € a persona, IVA inclusa, esame incluso. È l'importo del tuo bonifico, dopo l'iscrizione online.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
    "keywords": [
     "iva",
     "iva esclusa",
@@ -395,7 +395,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-paiement": {
    "question": "Come funziona il pagamento?",
-   "answer": "Il pagamento online non è ancora disponibile: nessun importo viene addebitato al momento dell'iscrizione online.\n\nPer conoscere le modalità di pagamento e di fatturazione, contattaci.",
+   "answer": "Nessun pagamento online: sul sito non viene richiesta alcuna carta.\n\n- VCA base: pagamento con bonifico. Dopo l'iscrizione online ricevi (sullo schermo e via e-mail) IBAN, importo e una comunicazione strutturata, oltre a un codice QR da scansionare con l'app della tua banca. Il bonifico va effettuato entro 3 giorni. Il posto viene riservato alla ricezione del pagamento, in ordine di arrivo dei pagamenti, e ricevi allora un'e-mail di conferma.\n- Altri corsi: pagamento sul posto, il giorno del corso.\n\nPer qualsiasi domanda sulla fatturazione, contattaci.",
    "keywords": [
     "pagamento",
     "pagare",

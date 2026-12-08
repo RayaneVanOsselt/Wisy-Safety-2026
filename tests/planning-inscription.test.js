@@ -143,7 +143,7 @@ test("feuille déjà utilisée : les sessions s'écrivent juste sous la dernièr
   assert.equal(grid[2][t.col.id], "2026-11-28-nacelle", "1re session du planning en ligne 3");
   assert.equal(grid[1][t.col.id], "2026-10-18-nacelle", "la session existante est intacte");
   const h = plain(G.get({ action: "health" }));
-  assert.equal(h.version, "1.3.0"); assert.ok(h.features.includes("planning")); assert.ok(h.features.includes("cycles"));
+  assert.equal(h.version, "1.4.0"); assert.ok(h.features.includes("planning")); assert.ok(h.features.includes("cycles"));
   assert.deepEqual(h.sessions.problems, {}, "les lignes de cases vides ne sont plus signalées comme sessions incomplètes");
 });
 

@@ -135,10 +135,18 @@
       '<div class="wss-card__seats">' + big + '<p class="wss-card__seatstxt">' + esc(seats) + "</p>" + gaugeHtml(s) + "</div>" +
       (bookable
         ? '<a class="btn btn--cta wss-card__cta" href="' + esc(signupHref(S, s)) + '">' + esc(s.live ? t("sess.book_session", "Réserver cette session") : t("sess.signup", "S'inscrire à cette session")) + ' <span class="btn__arrow" aria-hidden="true">→</span></a>' +
-          (s.live ? '<p class="wss-card__note">' + esc(t("sess.indicative", "Disponibilité indicative : votre place est réservée au moment où vous confirmez.")) + "</p>" : "")
+          (s.live ? '<p class="wss-card__note">' + esc(byTransfer(s.training)
+            ? t("sess.indicative_tr", "Disponibilité indicative : votre place est réservée à la réception de votre virement, dans l'ordre des paiements reçus.")
+            : t("sess.indicative", "Disponibilité indicative : votre place est réservée au moment où vous confirmez.")) + "</p>" : "")
         : '<a class="btn btn--outline wss-card__cta" href="contact.html">' + esc(t("sess.contact", "Nous contacter")) + "</a>") +
       (f && f.url && !(opts && opts.noTitle) ? '<a class="wss-card__more" href="' + esc(f.url) + '">' + esc(t("sess.view", "Voir la formation")) + ' <span aria-hidden="true">→</span></a>' : "") +
     "</article>";
+  }
+
+  /* Formation payée par virement (VCA Base, 08/12/2026 — registre js/trainings-data.js) : place réservée au paiement. */
+  function byTransfer(training) {
+    var b = root.WisyTrainings && root.WisyTrainings.bankTransfer;
+    return !!b && b.trainings.indexOf(training) >= 0;
   }
 
   /* ---------- calendrier mensuel */

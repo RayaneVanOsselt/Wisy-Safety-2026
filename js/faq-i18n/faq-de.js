@@ -224,7 +224,7 @@ WisyFAQ.register("de", {
   },
   "faq-inscription-informations": {
    "question": "Welche Angaben muss ich für die Anmeldung machen?",
-   "answer": "Die Online-Anmeldung verlangt:\n- die gewünschten Schulungen und die Teilnehmerzahl;\n- die Kontaktdaten der für die Anmeldung verantwortlichen Person (Name, Vorname, E-Mail, Telefon).\n\nEine Rechnungsadresse wird nicht verlangt: Die Bezahlung erfolgt vor Ort, am Tag der Schulung. Diese Angaben erscheinen auf Ihrer Buchungsbestätigung.",
+   "answer": "Die Online-Anmeldung verlangt:\n- die gewünschten Schulungen und die Teilnehmerzahl;\n- die Kontaktdaten der für die Anmeldung verantwortlichen Person (Name, Vorname, E-Mail, Telefon).\n\nEine Rechnungsadresse wird nicht verlangt. VCA Grundlagen: Zahlung per Überweisung nach der Anmeldung; andere Schulungen: Zahlung vor Ort, am Tag der Schulung. Diese Angaben erscheinen auf Ihrer Buchungsbestätigung.",
    "keywords": [
     "angaben",
     "informationen",
@@ -354,7 +354,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-prix": {
    "question": "Wie hoch sind die Preise der Schulungen?",
-   "answer": "Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen. Diesen Betrag zahlen Sie vor Ort, am Tag der Schulung.\n\nDie Preise variieren je nach Schulung und Kontext (Einzelteilnehmer oder Unternehmen). Der Preis steht auf der Seite der Schulung und in der Online-Anmeldung, sobald er bestätigt ist; einige Schulungen werden auf Anfrage angeboten.\n\nFür einen Preis, der zu Ihrem Bedarf passt, kontaktieren Sie uns.",
+   "answer": "Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen, zahlbar per Überweisung nach Ihrer Online-Anmeldung.\n\nDie Preise variieren je nach Schulung und Kontext (Einzelteilnehmer oder Unternehmen). Der Preis steht auf der Seite der Schulung und in der Online-Anmeldung, sobald er bestätigt ist; einige Schulungen werden auf Anfrage angeboten.\n\nFür einen Preis, der zu Ihrem Bedarf passt, kontaktieren Sie uns.",
    "keywords": [
     "preis",
     "preise",
@@ -378,7 +378,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-tva": {
    "question": "Enthalten die angezeigten Preise die MwSt.?",
-   "answer": "Ja, bei der Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen. Diesen Betrag zahlen Sie vor Ort, am Tag der Schulung.\n\nDie Preise der übrigen Schulungen sind in Vorbereitung oder auf Anfrage erhältlich: Kontaktieren Sie uns, um den geltenden Betrag zu erfahren.",
+   "answer": "Ja, bei der Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen. Das ist der Betrag Ihrer Überweisung nach der Online-Anmeldung.\n\nDie Preise der übrigen Schulungen sind in Vorbereitung oder auf Anfrage erhältlich: Kontaktieren Sie uns, um den geltenden Betrag zu erfahren.",
    "keywords": [
     "mwst",
     "ohne mwst",
@@ -395,7 +395,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-paiement": {
    "question": "Wie läuft die Zahlung ab?",
-   "answer": "Die Online-Zahlung ist noch nicht verfügbar: Bei Ihrer Online-Anmeldung wird kein Betrag abgebucht.\n\nUm die Zahlungs- und Rechnungsbedingungen zu erfahren, kontaktieren Sie uns.",
+   "answer": "Es gibt keine Online-Zahlung: Auf der Website wird keine Bankkarte verlangt.\n\n- VCA Grundlagen: Zahlung per Überweisung. Nach Ihrer Online-Anmeldung erhalten Sie (auf dem Bildschirm und per E-Mail) IBAN, Betrag und eine strukturierte Mitteilung sowie einen QR-Code für Ihre Banking-App. Die Überweisung ist innerhalb von 3 Tagen zu tätigen. Ihr Platz wird bei Zahlungseingang reserviert, in der Reihenfolge der Zahlungseingänge, und Sie erhalten dann eine Bestätigung per E-Mail.\n- Andere Schulungen: Zahlung vor Ort, am Tag der Schulung.\n\nBei Fragen zur Rechnungsstellung kontaktieren Sie uns.",
    "keywords": [
     "zahlung",
     "zahlen",

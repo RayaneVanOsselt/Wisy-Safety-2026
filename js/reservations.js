@@ -40,6 +40,22 @@
     return out;
   }
 
+  /* Virement (VCA Base, 08/12/2026) : montant, communication structurée belge (clé modulo 97 vérifiée), date limite.
+     Le bénéficiaire et l'IBAN AFFICHÉS viennent du registre du site (js/trainings-data.js), jamais de cette réponse. */
+  function isOgm(v) {
+    var m = /^\+\+\+(\d{3})\/(\d{4})\/(\d{5})\+\+\+$/.exec(String(v || ""));
+    if (!m) return false;
+    var d = m[1] + m[2] + m[3], c = Number(d.slice(0, 10)) % 97;
+    return (c === 0 ? 97 : c) === Number(d.slice(10));
+  }
+  function normalizePayment(p) {
+    if (!p || typeof p !== "object" || p.method !== "transfer") return null;
+    var amount = int(p.amountCents, 1, 10000000);
+    if (amount === null || !isOgm(p.communication)) return null;
+    return { method: "transfer", amountCents: amount, communication: String(p.communication),
+      deadline: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(String(p.deadline || "")) ? String(p.deadline) : null };
+  }
+
   function int(v, min, max) { var n = Number(v); return isFinite(n) && Math.floor(n) === n && n >= min && n <= max ? n : null; }
 
   /** Réponse de la feuille → résultat sûr, ou null si elle est inattendue. */
@@ -52,10 +68,11 @@
           training: TRAINING_RE.test(String(it.training || "")) ? String(it.training) : null,
           sessionId: SESSION_RE.test(String(it.sessionId || "")) ? String(it.sessionId) : null,
           seats: int(it.seats, 1, 500),
-          status: ["confirmed", "pending", "request"].indexOf(it.status) >= 0 ? it.status : "request"
+          status: ["confirmed", "pending", "awaiting_payment", "request"].indexOf(it.status) >= 0 ? it.status : "request"
         };
       });
-      return { kind: "ok", reference: /^WSR-\d{4}-[A-Z0-9]{5,6}$/.test(json.reference) ? json.reference : null, items: items, duplicate: json.duplicate === true };
+      return { kind: "ok", reference: /^WSR-\d{4}-[A-Z0-9]{5,6}$/.test(json.reference) ? json.reference : null, items: items, duplicate: json.duplicate === true,
+        payment: normalizePayment(json.payment) };
     }
     if (json.status === "unavailable") {
       var problems = (Array.isArray(json.problems) ? json.problems : []).slice(0, 20).map(function (p) {
@@ -82,7 +99,7 @@
 
   /**
    * Envoie une demande de réservation. Jamais d'exception :
-   *   ok (reference, items[], duplicate) | seats (problems[]) | invalid (fields) | rate_limited | busy | not_configured | unavailable
+   *   ok (reference, items[], duplicate, payment|null) | seats (problems[]) | invalid (fields) | rate_limited | busy | not_configured | unavailable
    * @param {{config:object, fetch:Function, order:object, timeout?:number}} opts
    *   order = { requestId, lang, customer{firstName,lastName,email,phone}, billing{…} (facultatif, plus envoyé par le site depuis le 27/11/2026), items[{training, sessionId, quantity, participants|null}], website }
    */

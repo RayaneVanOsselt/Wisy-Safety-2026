@@ -214,7 +214,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-inscription-informations",
     "category": "inscription",
     "question": "Quelles informations dois-je fournir pour m'inscrire ?",
-    "answer": "L'inscription en ligne vous demande :\n- les formations souhaitées et le nombre de participants ;\n- les coordonnées de la personne responsable de l'inscription (nom, prénom, e-mail, téléphone).\n\nAucune adresse de facturation n'est demandée : le règlement se fait sur place, le jour de la formation. Ces informations figurent sur votre confirmation de réservation.",
+    "answer": "L'inscription en ligne vous demande :\n- les formations souhaitées et le nombre de participants ;\n- les coordonnées de la personne responsable de l'inscription (nom, prénom, e-mail, téléphone).\n\nAucune adresse de facturation n'est demandée. VCA Base : paiement par virement après l'inscription ; autres formations : règlement sur place, le jour de la formation. Ces informations figurent sur votre confirmation de réservation.",
     "keywords": [
       "informations",
       "données",
@@ -393,7 +393,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-prix",
     "category": "tarifs",
     "question": "Quels sont les tarifs des formations ?",
-    "answer": "Formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. Vous réglez ce montant sur place, le jour de la formation.\n\nLes tarifs varient selon la formation et le contexte (participant individuel ou entreprise). Le tarif figure sur la page de la formation et dans l'inscription en ligne lorsqu'il est confirmé ; certaines formations sont proposées sur devis.\n\nPour un tarif adapté à votre besoin, contactez-nous.",
+    "answer": "Formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus, à payer par virement après votre inscription en ligne.\n\nLes tarifs varient selon la formation et le contexte (participant individuel ou entreprise). Le tarif figure sur la page de la formation et dans l'inscription en ligne lorsqu'il est confirmé ; certaines formations sont proposées sur devis.\n\nPour un tarif adapté à votre besoin, contactez-nous.",
     "keywords": [
       "tarif",
       "tarifs",
@@ -424,7 +424,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-tva",
     "category": "tarifs",
     "question": "Les prix affichés incluent-ils la TVA ?",
-    "answer": "Oui pour la formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\nLes tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
+    "answer": "Oui pour la formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. C'est le montant de votre virement, à faire après votre inscription en ligne.\n\nLes tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
     "keywords": [
       "tva",
       "tvac",
@@ -454,19 +454,22 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-paiement",
     "category": "tarifs",
     "question": "Comment se passe le paiement ?",
-    "answer": "Le paiement en ligne n'est pas encore disponible : aucun montant n'est débité lors de votre inscription en ligne.\n\nPour connaître les modalités de règlement et de facturation, contactez-nous.",
+    "answer": "Aucun paiement en ligne : aucune carte bancaire n'est demandée sur le site.\n\n- VCA Base : paiement par virement. Après votre inscription en ligne, vous recevez (à l'écran et par e-mail) l'IBAN, le montant et une communication structurée, ainsi qu'un QR code à scanner avec l'app de votre banque. Le virement est à faire dans les 3 jours. Votre place est réservée à la réception du paiement, dans l'ordre des paiements reçus, et vous recevez alors un e-mail de confirmation.\n- Autres formations : règlement sur place, le jour de la formation.\n\nPour toute question sur la facturation, contactez-nous.",
     "keywords": [
       "paiement",
       "payer",
       "règlement",
       "facture",
-      "facturation"
+      "facturation",
+      "virement"
     ],
     "synonyms": [
       "comment payer",
       "payement",
       "modalités de paiement",
-      "virement",
+      "iban",
+      "numéro de compte",
+      "communication structurée",
       "carte bancaire",
       "acompte",
       "paiement en ligne",
@@ -478,8 +481,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       "faq-tarifs-financement",
       "faq-inscription-confirmation"
     ],
-    "action": "contact",
-    "provisional": true
+    "action": "contact"
   },
   {
     "id": "faq-tarifs-financement",

@@ -27,7 +27,7 @@ const Site = require("../js/site-content.js");
 const EXTRA = {
   "vca-basis-opleiding.html": {
     hreflang: "nl-BE", ogLocale: "nl_BE",
-    description: "Opleiding VCA Basis (B-VCA) in Brussel: 1 dag op locatie in Anderlecht, € 250 incl. btw, examen inbegrepen. Beperkte plaatsen, direct online reserveren, ter plaatse betalen."
+    description: "Opleiding VCA Basis (B-VCA) in Brussel: 1 dag op locatie in Anderlecht, € 300 incl. btw, examen inbegrepen. Beperkte plaatsen, direct online reserveren, ter plaatse betalen."
   }
 };
 const PAGES = Site.alternates().map((a) => {

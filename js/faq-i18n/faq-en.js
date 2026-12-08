@@ -355,7 +355,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-prix": {
    "question": "How much do the courses cost?",
-   "answer": "Prices vary depending on the course and the context (individual participant or company). The price is shown on the course page and in the online registration when it is confirmed; some courses are offered on request.\n\nFor a price suited to your needs, contact us.",
+   "answer": "VCA Basic course: €300 per person, VAT included, exam included. You pay this amount on site, on the day of the course.\n\nPrices vary depending on the course and the context (individual participant or company). The price is shown on the course page and in the online registration when it is confirmed; some courses are offered on request.\n\nFor a price suited to your needs, contact us.",
    "keywords": [
     "fee",
     "fees",
@@ -379,7 +379,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-tva": {
    "question": "Do the displayed prices include VAT?",
-   "answer": "Yes for the VCA Basic course: the price shown on its page includes VAT, exam included. This is the amount you pay on site, on the day of the course.\n\nPrices for the other courses are in preparation or available on request: contact us to find out the applicable amount.",
+   "answer": "Yes for the VCA Basic course: €300 per person, VAT included, exam included. This is the amount you pay on site, on the day of the course.\n\nPrices for the other courses are in preparation or available on request: contact us to find out the applicable amount.",
    "keywords": [
     "vat",
     "excl. vat",

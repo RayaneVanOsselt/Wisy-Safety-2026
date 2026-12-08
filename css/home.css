@@ -299,6 +299,7 @@ html:not(.js) .home-hero__toggle, .home-still .home-hero__toggle { display: none
 .home-float__body { display: grid; gap: .1rem; min-width: 0; }
 .home-float__title { font-family: var(--font-titre); font-weight: 600; font-size: .95rem; line-height: 1.25; }
 .home-float__meta { font-size: .8rem; line-height: 1.35; color: var(--home-muted); }
+.home-float__price { margin-top: .15rem; font-family: var(--font-titre); font-weight: 700; font-size: .98rem; line-height: 1.2; letter-spacing: -.01em; color: var(--home-primary); }
 .home-float .home-arrow { color: var(--home-primary); margin-inline-start: auto; }
 .home-float--vca { inset-inline-start: -2.75rem; bottom: 12%; }
 .home-float--centre { inset-inline-end: -1.5rem; top: 10%; }
@@ -593,6 +594,9 @@ html.home-intro .home-entrance { display: block; position: fixed; inset: 0; z-in
 .home-tr--feature .home-tr__desc { max-width: 40ch; font-size: 1.02rem; color: rgba(244, 250, 249, .82); }
 .home-tr--feature .home-chip { background: rgba(244, 250, 249, .12); border-color: rgba(244, 250, 249, .2); color: var(--creme, #F4FAF9); }
 .home-tr--feature .home-chip svg { color: var(--home-accent); }
+/* Puce de prix (VCA Base) : pleine, couleur d'accent — repérable au premier coup d'œil */
+.home-tr--feature .home-chip--price { background: var(--home-accent); border-color: var(--home-accent); color: var(--home-ink); font-weight: 700; }
+.home-tr--feature .home-chip--price svg { color: var(--home-ink); }
 .home-tr--feature .home-tr__go { border-color: rgba(244, 250, 249, .4); color: var(--creme, #F4FAF9); }
 .home-tr--feature:hover .home-tr__go, .home-tr--feature:focus-visible .home-tr__go { background: var(--home-accent); border-color: var(--home-accent); color: var(--home-ink); }
 .home-tr--feature:hover { border-color: transparent; }
@@ -673,6 +677,7 @@ html.home-intro .home-entrance { display: block; position: fixed; inset: 0; z-in
 .home-pass__facts > div { padding: .8rem 0; border-block-start: 1px solid rgba(244, 250, 249, .12); }
 .home-pass__facts dt { font-family: var(--font-titre); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(244, 250, 249, .56); }
 .home-pass__facts dd { margin: .25rem 0 0; font-family: var(--font-titre); font-weight: 600; font-size: 1.02rem; line-height: 1.3; color: var(--creme, #F4FAF9); }
+.home-pass__facts .home-pass__price dd { font-size: 1.3rem; font-weight: 700; line-height: 1.15; color: var(--home-accent); }
 .home-pass__cta { display: inline-flex; align-items: center; gap: .85rem; margin-top: auto; padding-top: 1rem; font-family: var(--font-titre); font-weight: 600; font-size: 1rem; color: var(--creme, #F4FAF9); }
 .home-pass__go { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--home-accent); color: var(--home-ink); transition: background-color var(--home-motion) var(--home-ease); }
 .home-pass:hover .home-pass__go { background: var(--creme, #F4FAF9); }
@@ -694,6 +699,16 @@ html.home-intro .home-entrance { display: block; position: fixed; inset: 0; z-in
   font-family: var(--font-titre); font-size: .76rem; font-weight: 500; color: var(--creme, #F4FAF9);
 }
 .home-pass__chip svg { width: 15px; height: 15px; color: var(--home-accent); }
+/* Étiquette de prix sur le talon du billet : pastille d'accent inclinée */
+.home-pass__stamp {
+  position: absolute; z-index: 2; inset-inline-end: 1.6rem; top: 1.7rem; rotate: -6deg;
+  display: inline-flex; align-items: center; padding: .55rem 1rem .5rem;
+  border-radius: 14px 14px 14px 4px; background: var(--home-accent); color: var(--home-ink);
+  box-shadow: 0 14px 30px -10px rgba(11, 22, 19, .55), 0 0 0 3px rgba(244, 250, 249, .9);
+  font-family: var(--font-titre); font-weight: 800; font-size: 1.15rem; line-height: 1; letter-spacing: -.01em; white-space: nowrap;
+  transition: rotate var(--home-motion) var(--home-ease);
+}
+.home-pass:hover .home-pass__stamp { rotate: -2deg; }
 
 /* Examen officiel : jauge du seuil de réussite + chiffres */
 .home-exam { grid-column: span 5; grid-row: span 2; display: flex; flex-direction: column; gap: 1.2rem; padding: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem); border-radius: var(--home-radius-lg); }

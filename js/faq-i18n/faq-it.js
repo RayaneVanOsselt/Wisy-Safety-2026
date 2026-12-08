@@ -353,7 +353,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-prix": {
    "question": "Quali sono le tariffe dei corsi?",
-   "answer": "Le tariffe variano in base al corso e al contesto (partecipante singolo o azienda). La tariffa compare nella pagina del corso e nell'iscrizione online quando è confermata; alcuni corsi sono proposti su preventivo.\n\nPer una tariffa adatta alle tue esigenze, contattaci.",
+   "answer": "Corso VCA base: 300 € a persona, IVA inclusa, esame incluso. Paghi questo importo sul posto, il giorno del corso.\n\nLe tariffe variano in base al corso e al contesto (partecipante singolo o azienda). La tariffa compare nella pagina del corso e nell'iscrizione online quando è confermata; alcuni corsi sono proposti su preventivo.\n\nPer una tariffa adatta alle tue esigenze, contattaci.",
    "keywords": [
     "tariffa",
     "tariffe",
@@ -377,7 +377,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-tva": {
    "question": "I prezzi indicati includono l'IVA?",
-   "answer": "Sì per il corso VCA base: la tariffa indicata nella sua pagina è IVA inclusa, esame incluso. È l'importo che paghi sul posto, il giorno del corso.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
+   "answer": "Sì per il corso VCA base: 300 € a persona, IVA inclusa, esame incluso. È l'importo che paghi sul posto, il giorno del corso.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
    "keywords": [
     "iva",
     "iva esclusa",

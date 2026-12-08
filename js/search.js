@@ -515,7 +515,7 @@
      liste : « par personne » seulement, « indicatif » signalé), boutons « Voir le détail » / « S'inscrire ».
      ----------------------------------------------------------------------- */
   var pvList = [], pvDefault = null, pvShown = -2;
-  /* Montant du registre + mention TVA dans la langue affichée (« 250 € TVAC », « 250 € incl. VAT »…) ; statut TVA inconnu → montant seul. */
+  /* Montant du registre + mention TVA dans la langue affichée (« 300 € TVAC », « 300 € incl. VAT »…) ; statut TVA inconnu → montant seul. */
   function priceText(x) {
     var p = x.price, amount = p && window.WisyTrainings ? window.WisyTrainings.formatAmount(p) : null;
     if (!amount) return x.priceLabel;

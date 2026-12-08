@@ -65,6 +65,16 @@
     var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var formationOf = function (id) { return Site && Site.formation ? Site.formation(id) : null; };
     var titleOf = function (id) { var f = formationOf(id); return f ? t(f.fullTitleKey || f.titleKey, f.fullTitle || f.title) : id; };
+    /* Prix publié de la formation (registre js/trainings-data.js), mention TVA traduite : « 300 € TVAC / personne ».
+       Formation sans tarif publié → rien (jamais de montant deviné). */
+    var priceHtml = function (f) {
+      var T = window.WisyTrainings, p = f && f.price;
+      var amount = p && T && T.formatAmount ? T.formatAmount(p) : null;
+      if (!amount) return "";
+      var vat = p.vatIncluded === true ? t("price.vat_incl", "TVAC") : p.vatIncluded === false ? t("price.vat_excl", "HTVA") : "";
+      var unit = f.priceUnit === "participant" ? t("search.per_person", "/ personne") : "";
+      return '<p class="ag-sess-card__price"><b>' + esc(amount) + "</b>" + (vat ? " " + esc(vat) : "") + (unit ? ' <span>' + esc(unit) + "</span>" : "") + "</p>";
+    };
 
     /* Formation demandée par l'adresse (?formation=…) : simple identifiant, jamais affiché tel quel ; ignoré s'il ne
        désigne pas une formation du registre. Elle devient le filtre de départ. */
@@ -122,6 +132,7 @@
             (days ? '<p class="ag-sess-card__meta">' + esc(days) + "</p>" : "") +
             (meta.length ? '<p class="ag-sess-card__meta">' + meta.map(esc).join(" · ") + "</p>" : "") +
             (seats ? '<p class="ag-sess-card__seats' + (full ? " is-full" : "") + '">' + esc(seats) + "</p>" : "") +
+            priceHtml(f) +
           "</div>" +
           '<div class="ag-sess-card__actions">' + action +
             (f ? '<a class="ag-link ag-sess-card__more" href="' + esc(f.url) + '">' + esc(t("ag.sess_view", "Voir la formation")) + "</a>" : "") +

@@ -359,6 +359,6 @@ test("version néerlandaise de la page VCA Base : indexable, servie en néerland
   assert.ok(text.includes(c.educationalCredentialAwarded), "diplôme affiché en néerlandais");
   assert.equal(c.offers.price, String(Trainings.vcaBase.price.amountCents / 100), "prix = registre");
   assert.equal(c.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
-  assert.match(text, /€ 250 incl\. btw/, "prix affiché en néerlandais");
+  assert.match(text, /€ 300 incl\. btw/, "prix affiché en néerlandais");
   assert.ok(!c.hasCourseInstance.some((i) => "startDate" in i), "aucune date inventée");
 });

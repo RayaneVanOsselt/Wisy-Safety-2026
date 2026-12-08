@@ -28,7 +28,7 @@ tout cela maintenant.** Ce qui manque encore à Wisy face à eux : **le prix** (
 
 ### Page VCA Base (`formation-vca-base.html`)
 - **Titre Google** : « Formation VCA Base à Bruxelles – 1 jour, examen inclus | Wisy Safety » (mot-clé en tête, bénéfices visibles dans le résultat).
-- **Description Google** : 1 jour, 250 € TVAC, examen inclus, places limitées, réservation en ligne immédiate, paiement sur place.
+- **Description Google** : 1 jour, 300 € TVAC, examen inclus, places limitées, réservation en ligne immédiate, paiement sur place.
 - **Hero** : pastille « Prochaine session : dimanche 6 décembre 2026 · 5 places disponibles sur 5 » lue EN DIRECT dans la
   feuille de réservation (rien n'est écrit en dur) ; « Paiement sur place, le jour de la formation » remplace « Tarif en cours de préparation » dans les points forts.
 - **Nouvelle section « VCA Base ou VCA Ligne hiérarchique : lequel choisir ? »** : tableau comparatif (public, examen,
@@ -87,8 +87,9 @@ blocage du navigateur (TBT) 20 ms → 10–30 ms. En conditions réelles, le con
    lien de la page, photos de la salle et d'une session. Publier chaque semaine un post « Prochaine session VCA Base ».
 4. **Avis Google** : le facteur n° 1 du référencement local. Après chaque examen, demander un avis (QR code imprimé
    en salle + lien dans l'e-mail de confirmation). Objectif : 20 avis réels en 3 mois. Jamais d'avis achetés ou rédigés.
-5. ✅ **Le prix** — fait le 07/12/2026 : **250 € TVAC** par participant, affiché partout (pages FR et NL, catalogue,
-   accueil, articles, inscription) et déclaré à Google (`offers.price`, TVA comprise).
+5. ✅ **Le prix** — corrigé le 08/12/2026 : **300 € TVAC** par participant (250 € HTVA), affiché partout et bien en vue
+   (haut de la page VCA, barre mobile, catalogue, accueil, agenda, articles, FAQ, inscription) et déclaré à Google
+   (`offers.price` = 300, TVA comprise). Le 07/12, « 250 € » avait été publié à tort comme prix TVA comprise.
 
 ### 3.2 Ce mois-ci : liens d'autres sites (notoriété)
 - **Calendrier du SPF Emploi** (evenements.emploi.belgique.be) : il publie des sessions « VCA base (formation + examen) »
@@ -115,7 +116,7 @@ Indicateurs : impressions → position moyenne → clics → réservations (feui
 Premiers effets attendus après indexation : 2 à 4 semaines ; positions stables : 2 à 6 mois.
 
 ## 5. Points à confirmer par Wisy Safety (rien n'a été inventé)
-- ✅ **Tarif** VCA Base : 250 € TVAC (confirmé le 07/12/2026).
+- ✅ **Tarif** VCA Base : 300 € TVAC (250 € HTVA, précisé le 08/12/2026).
 - **Langue(s)** des sessions (colonne « Langue » de la feuille : elle s'affiche alors sur la page et dans les données Google).
 - **Centre d'examen reconnu** par BeSaCC-VCA / CSM ? (si oui : argument fort, à afficher avec la preuve).
 - **Planning après le 31/03/2027** : la pastille « Prochaine session » et les données Google suivent la feuille ; sans

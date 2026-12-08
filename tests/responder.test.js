@@ -184,11 +184,19 @@ test("VÉRACITÉ : aucune réponse « nacelle » n'affirme certification / CACES
   assert.doesNotMatch(Responder.welcome({ page: "formation", formationId: "nacelle" }).message, banned);
 });
 
-test("prix : une formation SANS prix confirmé reste « non indiqué » (aucun chiffre)", () => {
-  ["Combien coûte une formation ?", "Quel est le tarif de la formation fibre optique ?", "Prix de la VCA hiérarchique ?", "Quel est le tarif ?"].forEach((q) => {
+test("prix : une formation SANS prix confirmé reste « non indiqué » (aucun chiffre) ; une question générique ne cite que le tarif publié de la VCA Base", () => {
+  const T = require("../js/trainings-data.js"), AMOUNT = T.formatAmount(T.vcaBase.price);
+  ["Quel est le tarif de la formation fibre optique ?", "Prix de la VCA hiérarchique ?"].forEach((q) => {
     const r = Responder.respond(q);
     assert.equal(r.meta.intent, "price_unavailable", q);
     assert.ok(!/\d+\s?€/.test(r.message), "aucun chiffre pour : " + q);
+  });
+  /* Question générique : la réponse « Tarifs » de la FAQ — le seul montant est celui de la VCA Base, nommée devant le montant. */
+  ["Combien coûte une formation ?", "Quel est le tarif ?"].forEach((q) => {
+    const r = Responder.respond(q);
+    assert.equal(r.meta.intent, "price_unavailable", q);
+    assert.deepEqual(r.message.match(/\d+\s?€/g), [AMOUNT], "seul montant : le tarif publié de la VCA Base : " + q);
+    assert.ok(r.message.includes("VCA Base : " + AMOUNT), "montant rattaché à la VCA Base : " + q);
   });
 });
 
@@ -234,13 +242,13 @@ const FAKE = [
   { id: "2099-03-24-nl", training: "vca-base", date: "2099-03-24", startTime: null, endTime: null, language: "nl", status: "full", seatsLeft: 0, signupUrl: null }
 ];
 
-test("VCA Base : tarif du registre (250 € TVAC par personne) — aucun autre montant, et JAMAIS « hors TVA »", () => {
+test("VCA Base : tarif du registre (300 € TVAC par personne) — aucun autre montant, et JAMAIS « hors TVA »", () => {
   const LABEL = require("../js/trainings-data.js").formatPrice(require("../js/trainings-data.js").vcaBase.price);
   ["Prix du VCA de base ?", "Combien coûte la VCA Base ?", "Quel est le tarif ?"].forEach((q) => {
     const r = Responder.respond(q, q === "Quel est le tarif ?" ? VCA_CTX : undefined);
     assert.equal(r.meta.intent, "formation_price", q);
     assert.ok(r.message.includes(LABEL + " par personne"), q + " → " + r.message);
-    assert.deepEqual(r.message.match(/\d+\s?€/g), ["250 €"], "un seul montant, celui du registre : " + q);
+    assert.deepEqual(r.message.match(/\d+\s?€/g), ["300 €"], "un seul montant, celui du registre : " + q);
     assert.doesNotMatch(r.message, /hors TVA|HTVA|HT\)|en cours de préparation/, q + " → " + r.message);
     r.cards.forEach((c) => assert.ok(!c.priceLabel || c.priceLabel === LABEL, "prix des cartes = registre : " + q));
   });

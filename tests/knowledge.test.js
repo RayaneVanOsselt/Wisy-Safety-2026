@@ -44,11 +44,11 @@ test("byId + formationsByCategory", () => {
 });
 
 test("HONNÊTETÉ : seul le tarif publié (VCA Base) est affiché ; les tarifs retirés sont « en cours de préparation » (registre central)", () => {
-  /* VCA Base : 250 € TVAC (07/12/2026), repris du registre ; aucune autre formation n'a de montant. */
+  /* VCA Base : 300 € TVAC (08/12/2026), repris du registre ; aucune autre formation n'a de montant. */
   const PENDING = ["nacelle", "beps"], PRICED = { "vca-base": require("../js/trainings-data.js").vcaBase.price };
   Knowledge.formations().forEach((f) => {
     assert.ok(!("prix" in f), "pas de champ « prix » sur " + f.id);
-    if (PRICED[f.id]) { assert.deepEqual(f.price, PRICED[f.id], "prix = registre : " + f.id); assert.equal(f.priceLabel, "250 € TVAC"); }
+    if (PRICED[f.id]) { assert.deepEqual(f.price, PRICED[f.id], "prix = registre : " + f.id); assert.equal(f.priceLabel, "300 € TVAC"); }
     else assert.ok(!("price" in f) && !f.priceLabel, "aucun prix sur " + f.id);
     assert.equal(f.pricePending === true, PENDING.includes(f.id), "tarif en cours de préparation : " + f.id);
   });

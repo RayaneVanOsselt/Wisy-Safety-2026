@@ -220,9 +220,10 @@
 
     /* Faits confirmés */
     durationDays: 1,
-    /* Tarif : 250 € TVA comprise (TVAC) par participant, examen inclus — communiqué par Wisy Safety le 07/12/2026.
-       Repris tel quel par la page, le catalogue, l'accueil, la recherche, l'assistant, l'inscription et les données structurées. */
-    price: { amountCents: 25000, currency: "EUR", vatIncluded: true },
+    /* Tarif : 300 € TVA comprise (TVAC) par participant, examen inclus — précisé par Wisy Safety le 08/12/2026
+       (le « 250 € » du 07/12 était le prix HORS TVA ; le site affiche le prix TVA comprise, sans montant HTVA).
+       Repris tel quel par la page, le catalogue, l'accueil, l'agenda, la recherche, l'assistant, l'inscription et les données structurées. */
+    price: { amountCents: 30000, currency: "EUR", vatIncluded: true },
     priceUnit: "participant",
     /* Règlement sur place, le jour de la formation (décision du 27/11/2026, affichée sur la page). */
     payment: "on-site",
@@ -651,7 +652,7 @@
     return hours + (hours > 1 ? " heures" : " heure");
   }
   /* { amountCents, vatIncluded } -> libellé du montant ; null (tarif retiré / non confirmé) -> null : aucun prix n'est affiché.
-     formatAmount : le montant seul (« 250 € »), pour les écrans qui traduisent la mention TVA (recherche).
+     formatAmount : le montant seul (« 300 € »), pour les écrans qui traduisent la mention TVA (recherche).
      Mentions belges (07/12/2026) : « TVAC » (TVA comprise) / « HTVA » (hors TVA) ; statut inconnu → aucune mention. */
   function formatAmount(p) {
     if (!p) return null;

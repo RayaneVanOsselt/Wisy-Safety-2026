@@ -115,7 +115,7 @@ test("miroir serveur (Edge Function) : la nacelle du fichier généré .ts = reg
   assert.match(n.content, /AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer/, "consigne d'interdiction");
   assert.doesNotMatch(n.content.replace(/AUCUNE certification[^.]*\./i, ""), /caces|certifi/i, "aucune affirmation non confirmée");
   assert.doesNotMatch(n.keywords.join(" "), /caces|certifi/i, "mots-clés");
-  /* Seul tarif publié : VCA Base (250 € TVAC, 07/12/2026) — copie serveur = registre ; aucune autre formation n'a de prix. */
+  /* Seul tarif publié : VCA Base (300 € TVAC, 08/12/2026) — copie serveur = registre ; aucune autre formation n'a de prix. */
   formations.forEach((f) => {
     if (f.id === "vca-base") assert.equal(f.priceLabel, Trainings.formatPrice(Trainings.vcaBase.price), "prix de la copie serveur = registre : " + f.id);
     else assert.ok(!("priceLabel" in f), "aucun prix dans la copie serveur : " + f.id);

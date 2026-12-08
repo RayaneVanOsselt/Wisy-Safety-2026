@@ -134,3 +134,28 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
     formation » dans `google-sheets/reservations.gs`. Ce texte est informatif (le site lit son prix dans le registre) ; il
     ne change dans la feuille que si le script est recollé puis `installer` relancé (les lignes existantes sont gardées).
     Les sessions et les réservations ne sont pas touchées.
+
+## Tarif VCA Base corrigé et mis en avant (08/12/2026)
+
+31. **VCA Base : 300 € TVA comprise (TVAC), par participant, examen inclus.** Wisy Safety a précisé le 08/12/2026 que
+    « 250 € » est le prix **hors TVA** : le site affiche le prix TVA comprise, 300 €, montant donné par Wisy Safety
+    (remplace la décision 28 : le 07/12, 250 € avait été publié à tort comme prix TVAC). Registre :
+    `price: { amountCents: 30000, vatIncluded: true }`. Aucun montant HTVA n'est affiché : 250 € + 21 % = 302,50 €, et
+    300 € TVAC = 247,93 € HTVA — afficher les deux montants côte à côte serait incohérent tant que Wisy Safety n'a pas
+    choisi lequel fait foi.
+32. **Prix visible sans chercher.** Demande de Wisy Safety : le client doit voir le prix TVA comprise tout de suite. Le prix
+    apparaît désormais : en haut de la page VCA (bloc sombre « Prix par personne · 300 € TVAC · TVA comprise · Examen
+    inclus », avant la liste des atouts), dans la ligne « Prix » surlignée du résumé, dans la carte d'inscription (montant
+    en grand), dans la barre d'action mobile, sur la carte du catalogue, à trois endroits de l'accueil (carte flottante du
+    hero, tuile « formations », carte billet + étiquette), sur chaque date de l'agenda (lu dans le registre par
+    `js/agenda.js`, mention TVA traduite) et dans les réponses « Tarifs » et « TVA » du Centre d'aide (10 langues).
+    Les phrases qui renvoyaient vers le Centre d'aide « pour la TVA » (`vca.gl_note`, `vca.cta_note`, `a1.tarif_p2`)
+    disent maintenant « TVA comprise : c'est le montant que vous réglez sur place ». Tests : `tests/vca-base.test.js`
+    (« prix bien visible »), `tests/home.test.js`.
+33. **FAQ : un seul montant autorisé**, celui de la VCA Base, dans `faq-tarifs-prix` et `faq-tarifs-tva` (exception
+    au garde-fou « aucun prix codé en dur », comme le seuil officiel de l'examen). `tests/faq.test.js` exige que ces deux
+    réponses citent exactement le montant du registre ; `tests/faq-i18n.test.js` exige les mêmes chiffres dans les 9
+    traductions. Si le prix change : `amountCents`, les textes listés en 28 + `vca.cta_price`, `fo.f1c`, les deux
+    réponses FAQ (10 langues), le HTML français, puis `node scripts/build-seo.js && node scripts/sync-edge.js &&
+    node scripts/sync-faq-edge.js`.
+

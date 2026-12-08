@@ -78,13 +78,13 @@ const OG_ART_FIB2 = { file: "assets/images/partage/article-fibre-expert-1200x630
 /* Pages indexables. `graph` = nœuds JSON-LD ; `breadcrumb` = fil d'Ariane AFFICHÉ sur la page (les
    données structurées ne décrivent que ce que le visiteur voit). */
 const DOCS = [
-  { file: "index.html", lastmod: "2026-12-03", graph: ["organization", "website"] },
-  { file: "formations.html", lastmod: "2026-12-03", graph: ["organization", "courseList"] },
-  { file: "formation-vca-base.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+  { file: "index.html", lastmod: "2026-12-08", graph: ["organization", "website"] },
+  { file: "formations.html", lastmod: "2026-12-08", graph: ["organization", "courseList"] },
+  { file: "formation-vca-base.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["VCA Base", "formation-vca-base.html"]] },
   /* Version NÉERLANDAISE indexable de la page VCA Base (rendue depuis la page française : scripts/lang-pages.js).
      `lang` → <html lang>, og:locale, inLanguage ; fil d'Ariane = libellés néerlandais AFFICHÉS (dictionnaire). */
-  { file: "vca-basis-opleiding.html", lang: "nl", source: "formation-vca-base.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+  { file: "vca-basis-opleiding.html", lang: "nl", source: "formation-vca-base.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
     breadcrumb: ["vca.bc_home", "vca.bc_formations", "vca.bc_current"].map((k, i) => [LangPages.text("formation-vca-base.html", "nl", k), ["index.html", "formations.html", "vca-basis-opleiding.html"][i]]) },
   /* VCA Entreprise : SERVICE d'accompagnement (nœud `service`, jamais `course`) — le tarif du registre y figure parce qu'il est affiché sur la page. */
   { file: "vca-entreprise.html", graph: ["organization", "breadcrumb", "service"], image: OG_VCAE,
@@ -110,7 +110,7 @@ const DOCS = [
   { file: "contact.html", graph: ["organization", "contactPage"] },
   { file: "avis.html", graph: ["organization"] },
   { file: "faq.html", graph: ["organization"] },   /* FAQPage : injecté par js/faq-page.js depuis les questions affichées */
-  { file: "agenda.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb"], breadcrumb: [["Accueil", "index.html"], ["Agenda", "agenda.html"]] },
+  { file: "agenda.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb"], breadcrumb: [["Accueil", "index.html"], ["Agenda", "agenda.html"]] },
   { file: "peb-wallonie-bruxelles.html", graph: ["organization", "breadcrumb", "pebCourses"],
     breadcrumb: [["Accueil", "index.html"], ["Certificateur PEB", "peb-wallonie-bruxelles.html"]] },
   /* WiSy Coordination : SERVICE de coordination sécurité-santé de chantier (nœud dédié `coordinationService`,

@@ -212,7 +212,8 @@ test("VCA Base : la fiche Course reprend le registre (durée, prix TVAC) ; langu
   assert.equal(course.offers.category, "Paid"); assert.equal(course.offers.url, Site.absoluteUrl(V.signupUrl));
   assert.equal(course.offers.price, String(V.price.amountCents / 100)); assert.equal(course.offers.priceCurrency, V.price.currency);
   assert.equal(course.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise (TVAC)");
-  assert.match(strip(html), /Paiement sur place, le jour de la formation/, "paiement sur place affiché");
+  assert.match(strip(html), /Paiement par virement : place réservée au paiement/, "paiement par virement affiché (08/12/2026)");
+  assert.doesNotMatch(strip(html), /Paiement sur place|réglez sur place/, "plus de « paiement sur place » pour la VCA Base");
   assert.ok(!("inLanguage" in course), "langues non confirmées : aucune langue déclarée");
   /* mode et lieu (présentiel au centre, 1 jour) — AUCUNE date : les sessions sont décrites à l'exécution depuis la feuille */
   assert.equal(course.hasCourseInstance.length, 1);

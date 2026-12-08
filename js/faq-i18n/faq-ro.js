@@ -223,7 +223,7 @@ WisyFAQ.register("ro", {
   },
   "faq-inscription-informations": {
    "question": "Ce informații trebuie să furnizez pentru a mă înscrie?",
-   "answer": "Înscrierea online vă solicită:\n- formările dorite și numărul de participanți;\n- datele de contact ale persoanei responsabile de înscriere (nume, prenume, e-mail, telefon).\n\nNu se solicită nicio adresă de facturare: plata se face la fața locului, în ziua formării. Aceste informații apar pe confirmarea rezervării dumneavoastră.",
+   "answer": "Înscrierea online vă solicită:\n- formările dorite și numărul de participanți;\n- datele de contact ale persoanei responsabile de înscriere (nume, prenume, e-mail, telefon).\n\nNu se solicită nicio adresă de facturare. VCA de bază: plată prin transfer bancar după înscriere; celelalte formări: plata la fața locului, în ziua formării. Aceste informații apar pe confirmarea rezervării dumneavoastră.",
    "keywords": [
     "informații",
     "date",
@@ -353,7 +353,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-prix": {
    "question": "Care sunt tarifele formărilor?",
-   "answer": "Formarea VCA de bază: 300 € de persoană, cu TVA inclus, examen inclus. Plătiți această sumă la fața locului, în ziua formării.\n\nTarifele variază în funcție de formare și de context (participant individual sau companie). Tariful apare pe pagina formării și în înscrierea online atunci când este confirmat; unele formări sunt propuse pe bază de ofertă.\n\nPentru un tarif adaptat nevoii dumneavoastră, contactați-ne.",
+   "answer": "Formarea VCA de bază: 300 € de persoană, cu TVA inclus, examen inclus, de plătit prin transfer bancar după înscrierea online.\n\nTarifele variază în funcție de formare și de context (participant individual sau companie). Tariful apare pe pagina formării și în înscrierea online atunci când este confirmat; unele formări sunt propuse pe bază de ofertă.\n\nPentru un tarif adaptat nevoii dumneavoastră, contactați-ne.",
    "keywords": [
     "tarif",
     "tarife",
@@ -377,7 +377,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-tva": {
    "question": "Prețurile afișate includ TVA?",
-   "answer": "Da, pentru formarea VCA de bază: 300 € de persoană, cu TVA inclus, examen inclus. Aceasta este suma pe care o plătiți la fața locului, în ziua formării.\n\nTarifele celorlalte formări sunt în curs de pregătire sau disponibile la cerere: contactați-ne pentru a afla suma aplicabilă.",
+   "answer": "Da, pentru formarea VCA de bază: 300 € de persoană, cu TVA inclus, examen inclus. Aceasta este suma transferului bancar, după înscrierea online.\n\nTarifele celorlalte formări sunt în curs de pregătire sau disponibile la cerere: contactați-ne pentru a afla suma aplicabilă.",
    "keywords": [
     "tva",
     "fără tva",
@@ -394,7 +394,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-paiement": {
    "question": "Cum se face plata?",
-   "answer": "Plata online nu este încă disponibilă: nicio sumă nu este debitată la înscrierea online.\n\nPentru a afla modalitățile de plată și de facturare, contactați-ne.",
+   "answer": "Nu există plată online: pe site nu se cere niciun card bancar.\n\n- VCA de bază: plată prin transfer bancar. După înscrierea online primiți (pe ecran și prin e-mail) IBAN-ul, suma și o comunicare structurată, plus un cod QR de scanat cu aplicația băncii. Transferul trebuie făcut în 3 zile. Locul se rezervă la primirea plății, în ordinea plăților primite, iar apoi primiți un e-mail de confirmare.\n- Celelalte formări: plata la fața locului, în ziua formării.\n\nPentru orice întrebare despre facturare, contactați-ne.",
    "keywords": [
     "plată",
     "a plăti",

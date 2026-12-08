@@ -225,8 +225,8 @@
        Repris tel quel par la page, le catalogue, l'accueil, l'agenda, la recherche, l'assistant, l'inscription et les données structurées. */
     price: { amountCents: 30000, currency: "EUR", vatIncluded: true },
     priceUnit: "participant",
-    /* Règlement sur place, le jour de la formation (décision du 27/11/2026, affichée sur la page). */
-    payment: "on-site",
+    /* Règlement par VIREMENT (08/12/2026) : la place n'est réservée qu'au paiement validé — voir BANK_TRANSFER. */
+    payment: "transfer",
     /* Autres noms AFFICHÉS sur le site (menu « VCA de base », page « B-VCA ») — données structurées `alternateName`. */
     alternateNames: ["VCA de base", "B-VCA"],
     format: "in-person",
@@ -664,6 +664,9 @@
     var suffix = p.vatIncluded === true ? " TVAC" : p.vatIncluded === false ? " HTVA" : "";
     return formatAmount(p) + suffix;
   }
+  /* Virement (décision du 08/12/2026) : titulaire EXACT du compte (vérifié par la banque du payeur), IBAN, délai en jours.
+     Identique à CONFIG.TRANSFER de google-sheets/reservations.gs (tests/transfer.test.js). */
+  var BANK_TRANSFER = { beneficiary: "Wisy Safety ASBL", iban: "BE55 7350 8023 4344", deadlineDays: 3, trainings: ["vca-base"] };
   function get(id) { return TRAININGS[id] || null; }
   function all() { return Object.keys(TRAININGS).map(function (k) { return TRAININGS[k]; }); }
 
@@ -679,6 +682,7 @@
     formatDurationHours: formatDurationHours,
     formatAmount: formatAmount,
     formatPrice: formatPrice,
+    bankTransfer: BANK_TRANSFER,
     pagePath: pagePath,
     hasDedicatedPage: hasDedicatedPage,
     nacelles: NACELLES,

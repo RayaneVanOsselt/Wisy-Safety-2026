@@ -234,7 +234,7 @@
       answer: "L'inscription en ligne vous demande :\n" +
         "- les formations souhaitées et le nombre de participants ;\n" +
         "- les coordonnées de la personne responsable de l'inscription (nom, prénom, e-mail, téléphone).\n\n" +
-        "Aucune adresse de facturation n'est demandée : le règlement se fait sur place, le jour de la formation. " +
+        "Aucune adresse de facturation n'est demandée. VCA Base : paiement par virement après l'inscription ; autres formations : règlement sur place, le jour de la formation. " +
         "Ces informations figurent sur votre confirmation de réservation.",
       keywords: ["informations", "données", "coordonnées", "facturation", "tva", "documents", "renseignements"],
       synonyms: ["documents à fournir", "ce qu'il faut fournir", "papiers", "numéro de tva", "adresse de facturation", "champs du formulaire", "dossier", "pièces"],
@@ -301,7 +301,7 @@
       category: "tarifs",
       featured: true,
       question: "Quels sont les tarifs des formations ?",
-      answer: "Formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. Vous réglez ce montant sur place, le jour de la formation.\n\n" +
+      answer: "Formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus, à payer par virement après votre inscription en ligne.\n\n" +
         "Les tarifs varient selon la formation et le contexte (participant individuel ou entreprise). Le tarif figure sur la page de la formation et dans l'inscription en ligne lorsqu'il est confirmé ; certaines formations sont proposées sur devis.\n\n" +
         "Pour un tarif adapté à votre besoin, contactez-nous.",
       keywords: ["tarif", "tarifs", "prix", "coût", "combien", "devis"],
@@ -313,7 +313,7 @@
       id: "faq-tarifs-tva",
       category: "tarifs",
       question: "Les prix affichés incluent-ils la TVA ?",
-      answer: "Oui pour la formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\n" +
+      answer: "Oui pour la formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. C'est le montant de votre virement, à faire après votre inscription en ligne.\n\n" +
         "Les tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
       keywords: ["tva", "tvac", "htva", "ht", "ttc", "hors taxe"],
       synonyms: ["taxe", "prix ttc", "montant ttc", "taux de tva", "toutes taxes comprises", "hors tva", "tva comprise", "tva incluse"],
@@ -323,13 +323,14 @@
     {
       id: "faq-tarifs-paiement",
       category: "tarifs",
-      provisional: true,
-      note: "PROVISOIRE — le paiement en ligne n'est pas encore actif (js/registration-data.js → payment.ready = false ; « aucun montant n'est débité pour le moment »). Mettre à jour dès que le paiement sera disponible.",
+      /* Décidé par Wisy Safety le 08/12/2026 : VCA Base par virement (place réservée au paiement), autres formations sur place. */
       question: "Comment se passe le paiement ?",
-      answer: "Le paiement en ligne n'est pas encore disponible : aucun montant n'est débité lors de votre inscription en ligne.\n\n" +
-        "Pour connaître les modalités de règlement et de facturation, contactez-nous.",
-      keywords: ["paiement", "payer", "règlement", "facture", "facturation"],
-      synonyms: ["comment payer", "payement", "modalités de paiement", "virement", "carte bancaire", "acompte", "paiement en ligne", "régler", "facturer"],
+      answer: "Aucun paiement en ligne : aucune carte bancaire n'est demandée sur le site.\n\n" +
+        "- VCA Base : paiement par virement. Après votre inscription en ligne, vous recevez (à l'écran et par e-mail) l'IBAN, le montant et une communication structurée, ainsi qu'un QR code à scanner avec l'app de votre banque. Le virement est à faire dans les 3 jours. Votre place est réservée à la réception du paiement, dans l'ordre des paiements reçus, et vous recevez alors un e-mail de confirmation.\n" +
+        "- Autres formations : règlement sur place, le jour de la formation.\n\n" +
+        "Pour toute question sur la facturation, contactez-nous.",
+      keywords: ["paiement", "payer", "règlement", "facture", "facturation", "virement"],
+      synonyms: ["comment payer", "payement", "modalités de paiement", "iban", "numéro de compte", "communication structurée", "carte bancaire", "acompte", "paiement en ligne", "régler", "facturer"],
       relatedQuestions: ["faq-tarifs-tva", "faq-tarifs-financement", "faq-inscription-confirmation"],
       action: "contact"
     },

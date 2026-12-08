@@ -122,6 +122,12 @@
   }
   var Booking = window.WisyReservations || null;
   function bookingMode() { return !!(Booking && Booking.isConfigured(window.WISY_CONFIG || {})); }
+  /* VIREMENT (VCA Base, décision du 08/12/2026 — registre js/trainings-data.js → bankTransfer) : la formation se paie par
+     virement APRÈS l'inscription ; la place n'est réservée qu'au paiement validé par Wisy Safety. */
+  function bank() { return window.WisyTrainings && window.WisyTrainings.bankTransfer || null; }
+  function isTransfer(regId) { var b = bank(); return !!b && b.trainings.indexOf(siteIdOf(regId)) >= 0; }
+  function transferIds() { return selectedIds().filter(isTransfer); }
+  function hasOnSiteItems() { return selectedIds().some(function (id) { return !isTransfer(id); }); }
   /* « Jeudi 5 novembre 2026 · 09:00 – 16:30 · Français » (Intl, langue du site) */
   function sessionText(s) {
     var f = Sessions.format(s, lang()), UI = window.WisySessionsUI;
@@ -389,6 +395,17 @@
   function vatMention(item) { return vatText(vatFlag(item)); }
   function totalVatMention() { return vatText(totalVatFlag()); }
   /* Libellé du total général : montant indicatif s'il existe des tarifs publiés, sinon « Sur place, le jour de la formation » */
+  /* Règlement du panier : virement (VCA Base), sur place (autres formations), ou les deux. */
+  function settlementLabel() {
+    var tr = transferIds().length > 0, os = hasOnSiteItems();
+    if (tr && os) return t("reg.settle_transfer", "Par virement, après l'envoi") + " · " + onSiteTotalLabel();
+    return tr ? t("reg.settle_transfer", "Par virement, après l'envoi") : onSiteTotalLabel();
+  }
+  function settlementNote() {
+    if (!transferIds().length) return t("reg.pay_onsite_note", "Aucun paiement en ligne : vous réglez votre formation sur place, le jour de la formation.");
+    return t("reg.pay_transfer_note", "VCA Base : paiement par virement. Après l'envoi, vous recevez l'IBAN et une communication structurée ; votre place est réservée à la réception du paiement.") +
+      (hasOnSiteItems() ? " " + t("reg.pay_others_note", "Les autres formations se règlent sur place, le jour de la formation.") : "");
+  }
   function grandTotalLabel(totals) {
     if (totals.subtotalCents > 0) return money(totals.totalCents);
     return onSiteTotalLabel();
@@ -691,9 +708,9 @@
     var cartouche = '<dl class="reg-cartouche">' +
       '<div class="reg-cartouche__row"><dt>' + t("reg.journey_2", "Participants") + "</dt><dd>" + pcount + "</dd></div>" +
       (totals.subtotalCents > 0 ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + (totalVatMention() ? " " + escapeHtml(totalVatMention()) : "") + "</dd></div>" : "") +
-      '<div class="reg-cartouche__row reg-cartouche__row--total"><dt>' + t("reg.settlement", "Règlement") + '</dt><dd class="is-text" data-grandtotal>' + onSiteTotalLabel() + "</dd></div>" +
+      '<div class="reg-cartouche__row reg-cartouche__row--total"><dt>' + t("reg.settlement", "Règlement") + '</dt><dd class="is-text" data-grandtotal>' + settlementLabel() + "</dd></div>" +
     "</dl>" +
-    '<p class="reg-quote-note">' + icon("info") + t("reg.pay_onsite_note", "Aucun paiement en ligne : vous réglez votre formation sur place, le jour de la formation.") + "</p>";
+    '<p class="reg-quote-note">' + icon("info") + settlementNote() + "</p>";
 
     var cta = compact ? "" : (
       '<div class="reg-summary__cta">' +
@@ -846,12 +863,13 @@
     var totals = computeTotals();
     var tv = document.getElementById("reg-final-total");
     if (tv) { tv.textContent = grandTotalLabel(totals); tv.classList.toggle("is-text", !(totals.subtotalCents > 0)); }
-    var booking = bookingMode();
-    applyStep4Mode(booking ? "booking" : "request");
+    var booking = bookingMode(), transfer = booking && transferIds().some(function (id) { return !!state.sessions[id]; });
+    applyStep4Mode(transfer ? "transfer" : booking ? "booking" : "request");
     var st = document.getElementById("reg-pay-status");
     if (st) {
-      st.innerHTML = icon(booking ? "check" : "info") + (booking
-        ? escapeHtml(t("sess.book_status", "Places vérifiées en direct au moment de l'envoi"))
+      st.innerHTML = icon(booking ? "check" : "info") + (transfer
+        ? escapeHtml(t("sess.book_status_tr", "Place réservée à la réception de votre virement"))
+        : booking ? escapeHtml(t("sess.book_status", "Places vérifiées en direct au moment de l'envoi"))
         : t("reg.req_status", "Réponse de l'équipe par e-mail"));
     }
     var btn = document.getElementById("reg-pay-btn");
@@ -863,7 +881,9 @@
      donne la clé de traduction du mode — le moteur i18n la retraduit ensuite à chaque changement de langue. */
   var STEP4_MODES = {
     request: { label: "reg.step_request", sub: "reg.req_sub", title: "reg.req_title", desc: "reg.req_desc", action: "reg.req_action", journeySub: "reg.req_journey_s" },
-    booking: { label: "sess.step_booking", sub: "sess.s4_sub", title: "sess.book_title", desc: "sess.book_desc", action: "sess.book_action", journeySub: "sess.journey_s" }
+    booking: { label: "sess.step_booking", sub: "sess.s4_sub", title: "sess.book_title", desc: "sess.book_desc", action: "sess.book_action", journeySub: "sess.journey_s" },
+    /* VCA Base (virement) dans le panier : l'envoi INSCRIT, la place est réservée au paiement validé. */
+    transfer: { label: "sess.step_booking", sub: "sess.s4_sub_tr", title: "sess.book_title_tr", desc: "sess.book_desc_tr", action: "sess.book_action_tr", journeySub: "sess.journey_s_tr" }
   };
   function applyStep4Mode(mode) {
     var map = STEP4_MODES[mode] || STEP4_MODES.request;
@@ -946,12 +966,15 @@
     selectedIds().forEach(function (id) {
       var tr = DATA.getTraining(id), q = state.trainings[id], s = sessionOf(id);
       lines.push("- " + (tr.name && tr.name.fr || id) + " (" + (tr.code || id) + ") × " + q + " — " +
-        (isPriced(tr) ? moneyFr(tr.priceCents) + vatTextFr(vatFlag(tr)) + " par participant" : "paiement sur place le jour de la formation") +
+        (isPriced(tr) ? moneyFr(tr.priceCents) + vatTextFr(vatFlag(tr)) + " par participant" + (isTransfer(id) ? ", par virement (instructions à envoyer au client)" : "") : "paiement sur place le jour de la formation") +
         (s ? " — session : " + Sessions.format(s, "fr").dateLong + (s.location ? ", " + s.location : "") : " — session : à convenir"));
     });
     var totals = computeTotals();
     if (totals.subtotalCents) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents) + vatTextFr(totalVatFlag()));
-    lines.push("RÈGLEMENT : sur place, le jour de la formation (aucun paiement en ligne).");
+    lines.push(transferIds().length
+      ? "RÈGLEMENT : VCA Base par VIREMENT (" + bank().beneficiary + ", " + bank().iban + ") — place réservée à la réception du paiement ; envoyez au client le montant et une communication." +
+        (hasOnSiteItems() ? " Autres formations : sur place, le jour de la formation." : "")
+      : "RÈGLEMENT : sur place, le jour de la formation (aucun paiement en ligne).");
     lines.push("", "PARTICIPANTS");
     selectedIds().forEach(function (id) {
       var tr = DATA.getTraining(id);
@@ -963,7 +986,7 @@
     });
     var c = state.customer;
     lines.push("", "DEMANDEUR", [c.firstName, c.lastName].join(" ").trim() + " — " + c.email + " — " + c.phone);
-    lines.push("", "Langue du site : " + lang() + " · Aucun paiement en ligne : règlement sur place, le jour de la formation.");
+    lines.push("", "Langue du site : " + lang() + " · Aucun paiement en ligne.");
     return lines.join("\n");
   }
   function requestBox() { return document.getElementById("reg-pay-message"); }
@@ -1087,16 +1110,22 @@
           if (onlyRequests) { label.setAttribute("data-i18n", "reg.req_sent_btn"); label.textContent = t("reg.req_sent_btn", "Demande envoyée"); }
           else { label.setAttribute("data-i18n", "sess.book_sent_btn"); label.textContent = t("sess.book_sent_btn", "Réservation enregistrée"); }
         }
-        var lines = [(onlyRequests
+        var pay = res.payment && window.WisyTransfer ? window.WisyTransfer.normalize(res.payment, bank()) : null;
+        if (pay && label) { label.setAttribute("data-i18n", "sess.book_sent_btn_tr"); label.textContent = t("sess.book_sent_btn_tr", "Inscription enregistrée"); }
+        var lines = [(pay
+          ? t("sess.book_ok_tr", "Inscription enregistrée. Votre référence : {ref}. Il reste une étape : le virement.")
+          : onlyRequests
           ? t("sess.book_ok_request", "Demande enregistrée. Votre référence : {ref}. L'équipe vous propose une date par e-mail ; un accusé de réception vous est envoyé.")
           : t("sess.book_ok", "Réservation enregistrée. Votre référence : {ref}. Un e-mail de confirmation vous est envoyé.")).replace("{ref}", res.reference || "—")];
         res.items.forEach(function (it) {
           var s = it.sessionId ? findSession(it.sessionId) : null;
-          var key = it.status === "confirmed" ? "sess.book_line_confirmed" : it.status === "pending" ? "sess.book_line_pending" : "sess.book_line_request";
-          var fb = it.status === "confirmed" ? "{training} — {n} place(s) réservée(s) · {date}" : it.status === "pending" ? "{training} — {n} place(s) en attente de confirmation · {date}" : "{training} — demande enregistrée ({n} participant(s)), date à convenir";
+          var key = { confirmed: "sess.book_line_confirmed", pending: "sess.book_line_pending", awaiting_payment: "sess.book_line_awaiting" }[it.status] || "sess.book_line_request";
+          var fb = { confirmed: "{training} — {n} place(s) réservée(s) · {date}", pending: "{training} — {n} place(s) en attente de confirmation · {date}",
+            awaiting_payment: "{training} — {n} place(s) · {date} : réservée(s) à la réception du paiement" }[it.status] || "{training} — demande enregistrée ({n} participant(s)), date à convenir";
           lines.push(t(key, fb).replace("{training}", trainingLabel(it.training)).replace("{n}", String(it.seats || "")).replace("{date}", s ? sessionText(s) : ""));
         });
         bookingBox("ok", lines);
+        showTransfer(pay);
         clearStorage();   /* les données personnelles ne restent pas dans le navigateur une fois transmises */
         track("registration_booked", { items: res.items.length, sessions: res.items.filter(function (i) { return i.sessionId; }).length });
         if (Sessions && Sessions.refresh) Sessions.refresh();
@@ -1126,6 +1155,32 @@
       /* Coupure réseau : on ne sait pas si la feuille a enregistré — le même identifiant est gardé pour le nouvel essai. */
       bookingBox("error", [t("sess.book_error", "La réservation n'a pas pu être confirmée (problème de connexion). Réessayez : vous ne serez pas inscrit deux fois.")]);
     });
+  }
+
+  /* Carte « Dernière étape : le virement » (js/transfer.js) : montant, IBAN, communication structurée, QR code bancaire. */
+  var shownTransfer = null;     // dernier virement affiché : redessiné au changement de langue (date + montant)
+  function renderTransfer(host, pay) {
+    host.innerHTML = window.WisyTransfer.cardHtml(pay, t, LOCALE_MAP[lang()] || CONFIG.locale);
+  }
+  function showTransfer(pay) {
+    var host = document.getElementById("reg-transfer");
+    if (!host || !pay || !window.WisyTransfer) return;
+    shownTransfer = pay;
+    renderTransfer(host, pay);
+    host.hidden = false;
+    if (!host.getAttribute("data-wired")) { window.WisyTransfer.wireCopy(host, t, announce); host.setAttribute("data-wired", "1"); }
+    var title = host.querySelector(".wtr__title");
+    if (title) { title.setAttribute("tabindex", "-1"); try { title.focus({ preventScroll: true }); } catch (e) { /* ancien navigateur */ } }
+    /* Défiler jusqu'à la référence + la carte, SOUS l'en-tête et la barre des étapes, qui restent collés en haut. */
+    var anchor = document.getElementById("reg-pay-message") || host, covered = 0;
+    [".site-header", ".reg-stepper-wrap"].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      /* bas de l'élément UNE FOIS collé (top CSS + hauteur), quelle que soit la position actuelle de la page */
+      if (el && el.offsetParent !== null) covered = Math.max(covered, (parseFloat(getComputedStyle(el).top) || 0) + el.getBoundingClientRect().height);
+    });
+    var y = anchor.getBoundingClientRect().top + window.scrollY - covered - 16;
+    try { window.scrollTo({ top: Math.max(0, y), behavior: prefersReduce ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
+    track("registration_transfer_shown", { amount: pay.amountCents / 100 });
   }
 
   /* Conversion comptée quand la réservation (ou la demande) est BIEN transmise — il n'y a plus d'étape de paiement. */
@@ -1418,6 +1473,8 @@
       renderSessionNote();
       renderAll();
       if (state.step === 3) fillBillingInputs();
+      var tr = document.getElementById("reg-transfer");
+      if (tr && shownTransfer && !tr.hidden && window.WisyTransfer) renderTransfer(tr, shownTransfer);
     });
   }
 

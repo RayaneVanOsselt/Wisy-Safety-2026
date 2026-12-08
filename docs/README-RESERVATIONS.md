@@ -19,11 +19,14 @@ de serveur à louer, pas de mot de passe supplémentaire.
 >
 > 📅 **Planning des sessions, inscription sans paiement en ligne, e-mails vers info@ (27/11/2026, version 1.2.0)** :
 > [GUIDE-SESSIONS-INSCRIPTIONS.md](GUIDE-SESSIONS-INSCRIPTIONS.md).
+>
+> 💶 **VCA Base payée par VIREMENT (08/12/2026, version 1.4.0)** : voir « Virement VCA Base » ci-dessous (section 3 bis).
 
 ## 1. Ce qui est garanti
 
 - **Les places ne sont jamais saisies à la main.** « Réservées » et « Restantes » sont recalculées à chaque demande à
-  partir des lignes de l'onglet *Réservations* (statut **Confirmée**, ou **En attente** non expirée).
+  partir des lignes de l'onglet *Réservations* (statut **Confirmée**, ou **En attente** non expirée). Une inscription
+  **En attente de paiement** (VCA Base, virement pas encore reçu) ne prend **aucune** place.
 - **Jamais au-delà de la capacité.** Chaque réservation est vérifiée et écrite *sous verrou* : si deux personnes
   demandent la dernière place en même temps, l'une l'obtient, l'autre reçoit « la session est complète ».
 - **Tout ou rien.** Une demande pour plusieurs formations est refusée en entier si une session n'a plus assez de places
@@ -81,9 +84,37 @@ par e-mail, comme avant.
 | Forcer l'envoi / la synchronisation | *🔄 Synchroniser maintenant* (sinon c'est fait automatiquement toutes les 10 minutes). |
 | Valider à la main chaque réservation | Dans le script, `CONFIRMATION: "manual"` : les réservations arrivent « En attente » (places bloquées 72 h) ; *✔ Confirmer la réservation sélectionnée* envoie la confirmation. |
 
+| **Un virement VCA Base est arrivé** | Onglet *Réservations*, sélectionnez la ligne (cherchez la *Communication structurée* du virement) › *💶 Paiement reçu → confirmer la place*. Voir section 3 bis. |
+
 Statuts d'une réservation : **Confirmée** (compte dans les places) · **En attente** (compte jusqu'à « Expire le ») ·
-**Annulée** / **Expirée** (ne comptent plus) · **Demande (date à convenir)** (formation choisie sans date : aucune
-place prise, l'équipe propose une date).
+**En attente de paiement** (VCA Base : virement attendu, **aucune place prise**) · **Annulée** / **Expirée** (ne
+comptent plus) · **Demande (date à convenir)** (formation choisie sans date : aucune place prise, l'équipe propose une
+date).
+
+## 3 bis. Virement VCA Base (version 1.4.0, décision du 08/12/2026)
+
+La **VCA Base** se paie **par virement** (300 € TVAC par participant) sur le compte de **Wisy Safety ASBL**
+(BE55 7350 8023 4344). Les autres formations restent payées **sur place, le jour de la formation**.
+
+1. **La personne s'inscrit sur le site.** Sa ligne arrive dans *Réservations* avec le statut **En attente de
+   paiement**, le *Montant à payer* et une **communication structurée** unique (`+++123/4567/89012+++`). **Aucune place
+   n'est bloquée.**
+2. **Elle voit tout de suite (et reçoit par e-mail)** : bénéficiaire, IBAN, montant, communication structurée, un
+   **QR code** à scanner avec l'app de sa banque, et la date limite : **3 jours**, au plus tard la fin des inscriptions.
+   L'équipe reçoit « Nouvelle inscription … — virement attendu ».
+3. **Le virement arrive sur votre compte** : retrouvez la ligne grâce à la communication structurée › sélectionnez-la ›
+   *💶 Paiement reçu → confirmer la place*. La place est alors **prise** (si elle est encore libre), la date est notée
+   dans *Paiement reçu le* et la personne reçoit « Paiement reçu : votre place est confirmée ».
+4. **Les places vont aux premiers qui PAIENT.** Si la session devient complète, les inscrits qui n'ont pas encore payé
+   passent en **Expirée** et reçoivent automatiquement « Session complète : ne faites pas le virement ».
+5. **Pas de paiement dans les 3 jours** : la tâche automatique passe l'inscription en **Expirée** (sans e-mail). Si le
+   virement arrive quand même et qu'il reste de la place, *💶 Paiement reçu* la confirme quand même.
+6. **Virement reçu mais plus de place** : le menu refuse et vous le dit. Proposez une autre date, remboursez, ou
+   augmentez *Places (total)* puis relancez *💶 Paiement reçu*.
+
+Les réglages sont dans le script, bloc `TRANSFER` (formations concernées et montant en centimes, bénéficiaire, IBAN,
+délai en jours, e-mail « session complète »), et côté site dans `js/trainings-data.js` (`BANK_TRANSFER`) : **les deux
+doivent rester identiques** (un test le vérifie).
 
 ## 4. Outlook (Microsoft 365) — à brancher ensuite
 
@@ -132,6 +163,15 @@ par jour avec Gmail, 1 500 avec Google Workspace) et rien n'est envoyé à Outlo
 
 ## 5. Mettre à jour le script
 
+> **Version 1.4.0 (08/12/2026)** : **VCA Base payée par virement** (section 3 bis) — statut *En attente de paiement*
+> (aucune place prise), colonnes *Montant à payer*, *Communication structurée*, *Paiement reçu le* ; menu
+> *💶 Paiement reçu → confirmer la place* ; e-mails « virement à effectuer », « paiement reçu », « session complète :
+> ne faites pas le virement » ; expiration après 3 jours ; réponse du site : champ `payment` ; `features` : `transfer`.
+> **ORDRE DE MISE EN LIGNE OBLIGATOIRE** : 1) coller la version 1.4.0 › Enregistrer › *🛠 Installer / réparer la
+> feuille* (ajoute les 3 colonnes et le nouveau statut, rien n'est effacé) › **Gérer les déploiements › Nouvelle
+> version** ; 2) **ensuite seulement**, fusionner le site dans `main`. Dans l'autre ordre, le site annoncerait un
+> virement que l'ancien script ne demande pas.
+>
 > **Version 1.3.0 (27/11/2026, soir)** : formations sur **plusieurs jours** — colonne *Jours de la formation* (toutes les
 > dates, la colonne Date = le 1er jour ; une session = une inscription pour tous les jours) ; liste publique : champ `days`
 > (null = un jour) ; une session reste « à venir » jusqu'à son dernier jour ; e-mails avec toutes les dates ;
@@ -177,6 +217,10 @@ Relancez *🛠 Installer / réparer la feuille* si la nouvelle version ajoute de
 - Les e-mails aux clients sont en français.
 - **Pas de paiement en ligne** (décision du 27/11/2026) : le participant paie **sur place, le jour de la formation** ;
   le site et les e-mails le disent. Les moyens de paiement (Stripe / Mollie / PayPal) ont été retirés de l'inscription.
+  **Exception depuis le 08/12/2026 : la VCA Base se paie par virement** (section 3 bis).
+- **Le virement est vérifié à la main** : la feuille ne lit pas votre compte bancaire. C'est vous qui cliquez
+  *💶 Paiement reçu* quand l'argent est arrivé. Le nom du bénéficiaire (« Wisy Safety ASBL ») doit être **exactement**
+  celui du compte, sinon l'app bancaire du client affiche un avertissement (« vérification du bénéficiaire »).
 - GitHub Pages n'est pas prévu pour le commerce en ligne : avant un paiement en ligne, déplacer l'hébergement (ex.
   Cloudflare Pages, gratuit, même dépôt).
 - **Politique de confidentialité** : à compléter par Wisy Safety (traitement « réservations » : données, finalité,
@@ -188,6 +232,9 @@ Relancez *🛠 Installer / réparer la feuille* si la nouvelle version ajoute de
 |---|---|
 | `google-sheets/reservations.gs` | Script à coller dans la feuille : liste publique, réservation sous verrou, e-mails, Outlook, menu |
 | `js/supabase-config.js` | `RESERVATIONS_API_URL` (adresse `/exec`) et `SESSIONS_SOURCE: "sheets"` |
+| `js/transfer.js` | Carte « Dernière étape : faites votre virement » (IBAN, montant, communication structurée, QR code, boutons Copier) |
+| `js/trainings-data.js` (`BANK_TRANSFER`) | Bénéficiaire, IBAN, délai, formations payées par virement (identiques au bloc `TRANSFER` du script) |
+| `tests/transfer.test.js` | Virement : aucune place bloquée, expiration, *💶 Paiement reçu*, session complète, carte et QR code |
 | `js/sessions.js` | Lit les sessions et leurs places dans la feuille (repli : `js/sessions-data.js`), actualisation toutes les 45 s |
 | `js/sessions-ui.js` · `css/sessions.css` | Calendrier de la page Agenda, bloc « Prochaines sessions » des pages formation, jauge de places |
 | `js/reservations.js` | Envoi d'une réservation à la feuille (réponses vérifiées, identifiant de requête) |

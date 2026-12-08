@@ -225,7 +225,7 @@ WisyFAQ.register("en", {
   },
   "faq-inscription-informations": {
    "question": "What information do I need to provide to register?",
-   "answer": "Online registration asks for:\n- the courses you want and the number of participants;\n- the contact details of the person in charge of the registration (last name, first name, email, phone).\n\nNo billing address is required: payment is made on site, on the day of the course. This information appears on your booking confirmation.",
+   "answer": "Online registration asks for:\n- the courses you want and the number of participants;\n- the contact details of the person in charge of the registration (last name, first name, email, phone).\n\nNo billing address is required. VCA Basic: payment by bank transfer after registering; other courses: payment on site, on the day of the course. This information appears on your booking confirmation.",
    "keywords": [
     "information",
     "data",
@@ -355,7 +355,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-prix": {
    "question": "How much do the courses cost?",
-   "answer": "VCA Basic course: €300 per person, VAT included, exam included. You pay this amount on site, on the day of the course.\n\nPrices vary depending on the course and the context (individual participant or company). The price is shown on the course page and in the online registration when it is confirmed; some courses are offered on request.\n\nFor a price suited to your needs, contact us.",
+   "answer": "VCA Basic course: €300 per person, VAT included, exam included, to be paid by bank transfer after you register online.\n\nPrices vary depending on the course and the context (individual participant or company). The price is shown on the course page and in the online registration when it is confirmed; some courses are offered on request.\n\nFor a price suited to your needs, contact us.",
    "keywords": [
     "fee",
     "fees",
@@ -379,7 +379,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-tva": {
    "question": "Do the displayed prices include VAT?",
-   "answer": "Yes for the VCA Basic course: €300 per person, VAT included, exam included. This is the amount you pay on site, on the day of the course.\n\nPrices for the other courses are in preparation or available on request: contact us to find out the applicable amount.",
+   "answer": "Yes for the VCA Basic course: €300 per person, VAT included, exam included. This is the amount of your bank transfer, made after you register online.\n\nPrices for the other courses are in preparation or available on request: contact us to find out the applicable amount.",
    "keywords": [
     "vat",
     "excl. vat",
@@ -397,7 +397,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-paiement": {
    "question": "How does payment work?",
-   "answer": "Online payment is not yet available: no amount is charged when you register online.\n\nTo find out the payment and invoicing terms, contact us.",
+   "answer": "There is no online payment: no bank card is requested on the website.\n\n- VCA Basic: payment by bank transfer. After registering online, you receive (on screen and by email) the IBAN, the amount and a structured communication, plus a QR code to scan with your banking app. The transfer must be made within 3 days. Your seat is booked when payment is received, in the order payments arrive, and you then receive a confirmation email.\n- Other courses: payment on site, on the day of the course.\n\nFor any question about invoicing, contact us.",
    "keywords": [
     "payment",
     "pay",

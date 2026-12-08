@@ -453,7 +453,7 @@ test("client : POST text/plain (sans pré-vérification CORS) ; réponses normal
   assert.equal(seen.init.credentials, "omit"); assert.equal(seen.init.redirect, "follow");
   const body = JSON.parse(seen.init.body);
   assert.equal(body.action, "book"); assert.equal(body.requestId, ORDER.requestId); assert.equal(body.items[0].quantity, 2);
-  assert.deepEqual(r, { kind: "ok", reference: "WSR-2026-ABCDE", items: [{ training: "nacelle", sessionId: SESSION, seats: 2, status: "confirmed" }], duplicate: false });
+  assert.deepEqual(r, { kind: "ok", reference: "WSR-2026-ABCDE", items: [{ training: "nacelle", sessionId: SESSION, seats: 2, status: "confirmed" }], duplicate: false, payment: null });
   r = await R.book({ config: { RESERVATIONS_API_URL: API }, order: ORDER, fetch: fakeFetch(200, { status: "unavailable", problems: [{ sessionId: SESSION, reason: "insufficient", remaining: 1 }, { sessionId: "<x>", reason: "?" }] }) });
   assert.deepEqual(r, { kind: "seats", problems: [{ sessionId: SESSION, reason: "insufficient", remaining: 1 }] });
   assert.deepEqual(await R.book({ config: { RESERVATIONS_API_URL: API }, order: ORDER, fetch: fakeFetch(200, { status: "invalid", fields: { email: "invalid", evil: "x" } }) }), { kind: "invalid", fields: { email: "invalid" } });
@@ -592,8 +592,8 @@ test("heure gardée avec son apostrophe par Google (« '10:00 ») : la session r
 test("diagnostic à distance (?action=health) : onglets, tâche automatique, nombre de sessions et raisons — sans aucune donnée personnelle", () => {
   const fresh = loadGas("google-sheets/reservations.gs", { now: NOW });
   let h = fresh.get({ action: "health" });
-  assert.equal(h.version, "1.3.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
-  assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles)");
+  assert.equal(h.version, "1.4.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
+  assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles", "transfer"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles, et le virement VCA)");
   assert.equal(h.sessions.rows, 0); assert.equal(h.automaticTask, false);
   const G = sheetGas();
   G.post(order(2));

@@ -224,7 +224,7 @@ WisyFAQ.register("nl", {
   },
   "faq-inscription-informations": {
    "question": "Welke gegevens moet ik opgeven om me in te schrijven?",
-   "answer": "De online inschrijving vraagt:\n- de gewenste opleidingen en het aantal deelnemers;\n- de contactgegevens van de verantwoordelijke voor de inschrijving (naam, voornaam, e-mail, telefoon).\n\nEr wordt geen facturatieadres gevraagd: u betaalt ter plaatse, op de dag van de opleiding. Deze gegevens staan op uw reservatiebevestiging.",
+   "answer": "De online inschrijving vraagt:\n- de gewenste opleidingen en het aantal deelnemers;\n- de contactgegevens van de verantwoordelijke voor de inschrijving (naam, voornaam, e-mail, telefoon).\n\nEr wordt geen facturatieadres gevraagd. VCA Basis: betaling per overschrijving na de inschrijving; andere opleidingen: betaling ter plaatse, op de dag van de opleiding. Deze gegevens staan op uw reservatiebevestiging.",
    "keywords": [
     "gegevens",
     "informatie",
@@ -354,7 +354,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-prix": {
    "question": "Wat zijn de tarieven van de opleidingen?",
-   "answer": "Opleiding VCA Basis: € 300 per persoon, inclusief btw, examen inbegrepen. U betaalt dit bedrag ter plaatse, op de dag van de opleiding.\n\nDe tarieven verschillen naargelang de opleiding en de context (individuele deelnemer of bedrijf). Het tarief staat op de pagina van de opleiding en in de online inschrijving zodra het bevestigd is; sommige opleidingen worden op offerte aangeboden.\n\nNeem contact met ons op voor een tarief dat bij uw behoefte past.",
+   "answer": "Opleiding VCA Basis: € 300 per persoon, inclusief btw, examen inbegrepen, te betalen per overschrijving na uw online inschrijving.\n\nDe tarieven verschillen naargelang de opleiding en de context (individuele deelnemer of bedrijf). Het tarief staat op de pagina van de opleiding en in de online inschrijving zodra het bevestigd is; sommige opleidingen worden op offerte aangeboden.\n\nNeem contact met ons op voor een tarief dat bij uw behoefte past.",
    "keywords": [
     "tarief",
     "tarieven",
@@ -378,7 +378,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-tva": {
    "question": "Zijn de getoonde prijzen inclusief btw?",
-   "answer": "Ja voor de opleiding VCA Basis: € 300 per persoon, inclusief btw, examen inbegrepen. Dat is het bedrag dat u ter plaatse betaalt, op de dag van de opleiding.\n\nDe tarieven van de andere opleidingen zijn in voorbereiding of op aanvraag: neem contact met ons op om het toepasselijke bedrag te kennen.",
+   "answer": "Ja voor de opleiding VCA Basis: € 300 per persoon, inclusief btw, examen inbegrepen. Dat is het bedrag van uw overschrijving, na uw online inschrijving.\n\nDe tarieven van de andere opleidingen zijn in voorbereiding of op aanvraag: neem contact met ons op om het toepasselijke bedrag te kennen.",
    "keywords": [
     "btw",
     "excl. btw",
@@ -396,7 +396,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-paiement": {
    "question": "Hoe verloopt de betaling?",
-   "answer": "Online betalen is nog niet beschikbaar: bij uw online inschrijving wordt geen bedrag afgeschreven.\n\nNeem contact met ons op om de betalings- en facturatievoorwaarden te kennen.",
+   "answer": "Er is geen online betaling: op de website wordt geen bankkaart gevraagd.\n\n- VCA Basis: betaling per overschrijving. Na uw online inschrijving krijgt u (op het scherm en per e-mail) het IBAN, het bedrag en een gestructureerde mededeling, plus een QR-code om te scannen met de app van uw bank. De overschrijving gebeurt binnen 3 dagen. Uw plaats wordt gereserveerd bij ontvangst van de betaling, in volgorde van de ontvangen betalingen, en u krijgt dan een bevestigingsmail.\n- Andere opleidingen: betaling ter plaatse, op de dag van de opleiding.\n\nVoor vragen over de facturatie kunt u contact met ons opnemen.",
    "keywords": [
     "betaling",
     "betalen",

@@ -331,7 +331,7 @@ a.f-c-value:hover{color:var(--turquoise)}
         <p class="reg-hero__lead" data-i18n="reg.hero_lead">Sélectionnez vos formations, indiquez le nombre de participants et obtenez immédiatement votre récapitulatif.</p>
         <span class="reg-hero__chip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 8-7 10-4-2-7-5.6-7-10V6l7-3z"/><path d="M9 11.5l2 2 4-4"/></svg>
-          <span data-i18n="reg.hero_chip">Places limitées · Paiement le jour de la formation</span>
+          <span data-i18n="reg.hero_chip">Places limitées · Aucun paiement en ligne</span>
         </span>
       </div>
 
@@ -408,7 +408,7 @@ a.f-c-value:hover{color:var(--turquoise)}
           <div class="reg-step__head">
             <p class="reg-step__eyebrow" data-i18n="reg.step_choose">Choisir</p>
             <h2 class="reg-step__title" data-i18n="reg.s1_title">Choisissez vos formations</h2>
-            <p class="reg-step__sub" data-i18n="reg.s1_sub">Ajoutez une ou plusieurs formations, choisissez votre date de session et le nombre de participants. Aucun paiement en ligne : vous réglez le jour de la formation.</p>
+            <p class="reg-step__sub" data-i18n="reg.s1_sub">Ajoutez une ou plusieurs formations, choisissez votre date de session et le nombre de participants. Aucun paiement en ligne : la VCA Base se paie par virement, les autres formations le jour de la formation.</p>
           </div>
           <div class="reg-toolbar">
             <div class="reg-search">
@@ -498,7 +498,8 @@ a.f-c-value:hover{color:var(--turquoise)}
             <div id="reg-final-summary"></div>
           </div>
 
-          <!-- Confirmation : la feuille de réservation vérifie et réserve les places (sinon : demande par e-mail). Aucun moyen de paiement. -->
+          <!-- Confirmation : la feuille de réservation vérifie et réserve les places (sinon : demande par e-mail). Aucun paiement en ligne ;
+               VCA Base : virement après l'envoi, place réservée au paiement validé. -->
           <div class="reg-payment" id="reg-payment">
             <div class="reg-payment__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2"/><path d="M3 9.5h18M8 3v3M16 3v3M8.5 14.5l2.2 2.2 4.8-4.8"/></svg></div>
             <h3 class="reg-payment__title" data-i18n="sess.book_title" data-step4="title">Réservation des places</h3>
@@ -506,6 +507,8 @@ a.f-c-value:hover{color:var(--turquoise)}
             <button type="button" class="reg-cta reg-pay-btn" id="reg-pay-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span data-i18n="sess.book_action" data-step4="action">Confirmer ma réservation</span></button>
             <p class="reg-payment__status" id="reg-pay-status"></p>
             <p id="reg-pay-message" class="reg-payment__text" role="status" hidden style="margin-top:1rem;color:var(--epinette);font-weight:600"></p>
+            <!-- VCA Base : « Dernière étape : le virement » (js/transfer.js) — IBAN, communication structurée, QR code bancaire. -->
+            <div id="reg-transfer" class="reg-transfer" hidden></div>
           </div>
         </div>
 
@@ -610,6 +613,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 <script src="js/reservations.js"></script>
 
 <!-- Parcours d'inscription (données + moteur) -->
+<script src="js/transfer.js"></script>
 <script src="js/registration-data.js"></script>
 <script src="js/registration.js"></script>
 <!-- EmailJS : transmet la demande d'inscription à l'équipe si la feuille de réservation ne répond pas (js/registration.js) -->

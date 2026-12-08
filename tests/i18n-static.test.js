@@ -92,3 +92,77 @@ test("retour au français APRÈS une autre langue : le DOM (devenu étranger) es
   r.win.WisyI18N.set("fr");
   ["[data-i18n]", "[data-i18n-html]", "[data-i18n-attr]"].forEach((s) => assert.ok(r.calls.includes(s), "restauration attendue : " + s));
 });
+
+/* ------------------------------------------------------------------ versions linguistiques indexables (2026-12-03) */
+/* La copie servie dans une autre langue (ex. vca-basis-opleiding.html) = dictionnaire de CETTE langue, binding par binding. */
+const Alternates = require("../js/site-content.js").alternates();
+Alternates.forEach((alt) => {
+  test("[" + alt.url + "] HTML statique = dictionnaire « " + alt.lang + " » (texte, HTML, attributs) ; même structure que " + alt.of, () => {
+    const html = read(alt.url).replace(/<!--[\s\S]*?-->/g, ""), src = read(alt.of).replace(/<!--[\s\S]*?-->/g, "");
+    const ctx = { window: {} }; ctx.window.I18N = {}; vm.createContext(ctx);
+    [...html.matchAll(/<script[^>]*\bsrc="\/?(js\/i18n-data-[^"]+)"/g)].forEach((m) => vm.runInContext(read(m[1]), ctx, { filename: m[1] }));
+    const D = ctx.window.I18N[alt.lang], bad = [];
+    for (const m of html.matchAll(/<([a-z0-9]+)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi)) if (text(String(D[m[2]])) !== text(m[3])) bad.push("[texte] " + m[2]);
+    for (const m of html.matchAll(/<([a-z0-9]+)\b[^>]*?\sdata-i18n-html="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi)) if (norm(String(D[m[2]])) !== norm(m[3])) bad.push("[html] " + m[2]);
+    for (const m of html.matchAll(/<[a-z0-9]+\b[^>]*\sdata-i18n-attr="([^"]+)"[^>]*>/gi)) for (const pair of m[1].split(",")) {
+      const [attr, ...k] = pair.split(":"), got = m[0].match(new RegExp("\\s" + attr.trim() + '="([^"]*)"'));
+      if (!got || decode(got[1]) !== String(D[k.join(":").trim()])) bad.push("[attr] " + pair);
+    }
+    assert.deepEqual(bad, [], alt.url + " : régénérer avec `node scripts/build-seo.js`");
+    /* même page, autre langue : mêmes liaisons i18n, mêmes scripts, même nombre d'éléments */
+    const keys = (h) => [...h.matchAll(/data-i18n(?:-html|-attr)?="([^"]+)"/g)].map((m) => m[1]).join("|");
+    assert.equal(keys(html), keys(src), "mêmes textes liés, dans le même ordre");
+    assert.equal((html.match(/<script\b/g) || []).length, (src.match(/<script\b/g) || []).length, "mêmes scripts");
+    assert.match(html, new RegExp('<html lang="' + alt.lang + '">'));
+    assert.match(html, /<span class="lang-btn__name" data-lang-current>Nederlands<\/span>/, "sélecteur : langue servie affichée sans JavaScript");
+    assert.match(html, new RegExp('href="' + alt.of.replace(".", "\\.") + '" data-lang-option="fr"'), "sans JavaScript, « FR » mène à la page française");
+    assert.doesNotMatch(html, /placeholder="Rechercher|aria-label="Rechercher sur le site"/, "bandeau de recherche servi dans la langue");
+  });
+});
+
+/* js/i18n.js : une page servie en néerlandais reste en néerlandais (robots compris) ; les langues qui ont leur propre
+   adresse (hreflang) ouvrent cette adresse au lieu de traduire sur place. */
+function bootPage({ served = "fr", path = "/formation-vca-base.html", search = "", stored = null, ua = "Mozilla/5.0", languages = ["fr-BE"] } = {}) {
+  const calls = [], attrs = { lang: served }, loc = { search, pathname: path, href: "https://wisysafety.be" + path + search };
+  const links = [["fr-BE", "https://wisysafety.be/formation-vca-base.html"], ["nl-BE", "https://wisysafety.be/vca-basis-opleiding.html"], ["x-default", "https://wisysafety.be/formation-vca-base.html"]]
+    .map(([h, href]) => ({ getAttribute: (k) => (k === "hreflang" ? h : href) }));
+  const doc = {
+    readyState: "complete", title: "",
+    documentElement: { setAttribute: (k, v) => { attrs[k] = v; }, getAttribute: (k) => attrs[k] },
+    querySelectorAll: (sel) => { calls.push(sel); return /hreflang/.test(sel) ? links : []; }, addEventListener: () => {}, dispatchEvent: () => {}
+  };
+  const win = { I18N: { fr: { "meta.title": "Titre" }, nl: { "meta.title": "Titel" }, de: { "meta.title": "Titel DE" }, __names__: {} } };
+  const store = { v: stored };
+  const ctx = { window: win, document: doc, CustomEvent: function () {}, navigator: { userAgent: ua, languages },
+    location: loc, history: { replaceState: () => {} },
+    localStorage: { getItem: () => store.v, setItem: (k, v) => { store.v = v; } }, URL, URLSearchParams };
+  vm.createContext(ctx); vm.runInContext(SRC, ctx);
+  return { calls, attrs, win, doc, loc, store };
+}
+
+test("page servie en néerlandais : reste en néerlandais (choix mémorisé « fr », navigateur français, robot) sans réécrire le DOM", () => {
+  [{ stored: "fr" }, { languages: ["fr-BE"] }, { ua: "Mozilla/5.0 (compatible; Googlebot/2.1)" }].forEach((o) => {
+    const r = bootPage(Object.assign({ served: "nl", path: "/vca-basis-opleiding.html" }, o));
+    assert.equal(r.attrs.lang, "nl", JSON.stringify(o));
+    assert.ok(!r.calls.includes("[data-i18n]"), "HTML déjà néerlandais : aucune réécriture au premier rendu");
+    assert.equal(r.doc.title, "Titel");
+  });
+  const de = bootPage({ served: "nl", path: "/vca-basis-opleiding.html", search: "?lang=de" });
+  assert.equal(de.attrs.lang, "de", "?lang=xx reste prioritaire");
+  assert.ok(de.calls.includes("[data-i18n]"), "autre langue : traduction sur place");
+});
+
+test("sélecteur : une langue qui a sa propre adresse (hreflang) l'ouvre ; les autres traduisent sur place", () => {
+  const nl = bootPage({ served: "nl", path: "/vca-basis-opleiding.html" });
+  nl.win.WisyI18N.set("fr");
+  assert.equal(nl.loc.href, "/formation-vca-base.html", "NL → FR : page française"); assert.equal(nl.store.v, "fr", "choix mémorisé");
+  const fr = bootPage({ served: "fr", path: "/formation-vca-base.html" });
+  fr.win.WisyI18N.set("nl");
+  assert.equal(fr.loc.href, "/vca-basis-opleiding.html", "FR → NL : page néerlandaise");
+  const same = bootPage({ served: "fr", path: "/formation-vca-base" });   // adresse sans « .html » (GitHub Pages)
+  same.win.WisyI18N.set("fr");
+  assert.equal(same.loc.href, "https://wisysafety.be/formation-vca-base", "FR sur la page française : aucune navigation");
+  const de = bootPage({ served: "fr", path: "/formation-vca-base.html" });
+  de.calls.length = 0; de.win.WisyI18N.set("de");
+  assert.equal(de.attrs.lang, "de"); assert.ok(de.calls.includes("[data-i18n]"), "allemand : traduit sur place (pas d'adresse dédiée)");
+});

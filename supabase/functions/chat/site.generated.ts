@@ -43,9 +43,10 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "title": "VCA Base",
     "category": "securite",
     "url": "formation-vca-base.html",
-    "signupUrl": "inscription.html?formation=vca-base",
+    "signupUrl": "agenda.html?formation=vca-base#sessions-a-venir",
     "duration": "1 jour",
     "level": "Base",
+    "priceLabel": "250 € TVAC",
     "format": "Présentiel",
     "audience": [
       "ouvriers et personnel opérationnel",
@@ -55,7 +56,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
       "sous-traitants",
       "toute personne travaillant dans un environnement présentant des risques"
     ],
-    "content": "Maîtrisez les règles fondamentales de sécurité au travail et préparez votre examen VCA Base, en présentiel à Anderlecht (Bruxelles), examen inclus. Objectif : Acquérir les règles fondamentales de sécurité au travail et se préparer à l'examen VCA Base, dans un cadre professionnel. Le tarif est EN COURS DE PRÉPARATION : aucun montant n'est affiché sur le site, ne jamais en citer ni en deviner un. L'examen est inclus dans le tarif. Examen officiel (source BeSaCC-VCA, vérifié le 2026-09-26) : 40 questions, 60 minutes, seuil de réussite 64,5 %. Un diplôme de sécurité de base est considéré comme valable s'il date de moins de 10 ans à compter de la date de l'examen. Certification VCA après réussite de l'examen. La formation se déroule au centre Wisy Safety d'Anderlecht. NON CONFIRMÉ (ne jamais l'affirmer) : agréé ; agrément ; accrédité ; reconnu internationalement ; centre d'examen reconnu ; langues FR/NL/EN ; 8 heures ; horaires de la journée ; 12 participants maximum ; taux de réussite ; financement / aides applicables à cette formation.",
+    "content": "Maîtrisez les règles fondamentales de sécurité au travail et préparez votre examen VCA Base, en présentiel à Anderlecht (Bruxelles), examen inclus. Objectif : Acquérir les règles fondamentales de sécurité au travail et se préparer à l'examen VCA Base, dans un cadre professionnel. Tarif : 250 € TVAC (TVA comprise) par personne, réglé sur place le jour de la formation (aucun paiement en ligne). L'examen est inclus dans le tarif. Examen officiel (source BeSaCC-VCA, vérifié le 2026-09-26) : 40 questions, 60 minutes, seuil de réussite 64,5 %. Un diplôme de sécurité de base est considéré comme valable s'il date de moins de 10 ans à compter de la date de l'examen. Certification VCA après réussite de l'examen. La formation se déroule au centre Wisy Safety d'Anderlecht. NON CONFIRMÉ (ne jamais l'affirmer) : agréé ; agrément ; accrédité ; reconnu internationalement ; centre d'examen reconnu ; langues FR/NL/EN ; 8 heures ; horaires de la journée ; 12 participants maximum ; taux de réussite ; financement / aides applicables à cette formation.",
     "keywords": [
       "vca",
       "vca base",
@@ -121,7 +122,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "title": "Diisocyanates & substances dangereuses",
     "category": "securite",
     "url": "formation-diisocyanates.html",
-    "signupUrl": "inscription.html?formation=diisocyanates",
+    "signupUrl": "agenda.html?formation=diisocyanates#sessions-a-venir",
     "duration": null,
     "level": "Spécialisée",
     "audience": [
@@ -170,7 +171,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "title": "Conseiller en prévention niveau III",
     "category": "securite",
     "url": "formation-conseiller-prevention-niveau-3.html",
-    "signupUrl": "inscription.html?formation=conseiller-prevention",
+    "signupUrl": "agenda.html?formation=conseiller-prevention#sessions-a-venir",
     "duration": null,
     "level": "Base",
     "audience": [
@@ -210,7 +211,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "title": "Nacelles élévatrices",
     "category": "technique",
     "url": "formation-nacelles-elevatrices.html",
-    "signupUrl": "inscription.html?formation=nacelle",
+    "signupUrl": "agenda.html?formation=nacelle#sessions-a-venir",
     "duration": "1 jour",
     "level": "Spécialisée",
     "format": "Théorie + pratique",
@@ -915,5 +916,6 @@ export const SITE_PATHS: string[] = [
   "formation-nacelles-elevatrices.html",
   "formation-fibre-optique.html",
   "formation-beps-premiers-secours.html",
-  "vca-entreprise.html"
+  "vca-entreprise.html",
+  "vca-basis-opleiding.html"
 ];

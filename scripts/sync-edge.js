@@ -32,7 +32,10 @@ function contentOf(f) {
   let c = f.description;
   if (f.objective) c += " Objectif : " + f.objective;
   if (f.pricePending) c += " Le tarif est EN COURS DE PRÉPARATION : aucun montant n'est affiché sur le site, ne jamais en citer ni en deviner un.";
-  else if (f.priceUnit === "participant") c += " Le tarif est indiqué par personne.";
+  else if (f.priceLabel && f.priceUnit === "participant") {
+    const vat = f.price && f.price.vatIncluded === true ? " (TVA comprise)" : f.price && f.price.vatIncluded === false ? " (hors TVA)" : "";
+    c += " Tarif : " + f.priceLabel + vat + " par personne, réglé sur place le jour de la formation (aucun paiement en ligne).";
+  } else if (f.priceUnit === "participant") c += " Le tarif est indiqué par personne.";
   if (f.price && f.price.vatIncluded !== true && f.price.vatIncluded !== false) c += " Le statut TVA (HT ou TTC) du tarif n'est PAS précisé : ne jamais écrire « HT », « TTC » ni « hors TVA ».";
   if (f.exam && f.exam.included) c += " L'examen est inclus dans le tarif.";
   if (f.official && f.official.exam) {

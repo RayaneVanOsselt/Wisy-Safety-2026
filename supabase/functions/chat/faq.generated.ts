@@ -153,7 +153,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-inscription-comment",
     "category": "inscription",
     "question": "Comment s'inscrire à une formation ?",
-    "answer": "Vous pouvez vous inscrire directement en ligne depuis la page Inscription : choisissez votre formation, indiquez le nombre de participants et renseignez vos coordonnées.\n\nSi vous préférez être accompagné dans votre choix, contactez-nous et nous finalisons l'inscription avec vous.",
+    "answer": "Choisissez d'abord une date dans l'agenda des sessions : chaque session indique ses places restantes et ouvre l'inscription en ligne, où vous précisez le nombre de participants et vos coordonnées.\n\nSi aucune date n'est encore ouverte pour votre formation, ou si vous préférez être accompagné dans votre choix, contactez-nous et nous finalisons l'inscription avec vous.",
     "keywords": [
       "inscription",
       "inscrire",
@@ -424,9 +424,11 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-tva",
     "category": "tarifs",
     "question": "Les prix affichés incluent-ils la TVA ?",
-    "answer": "Cela dépend de la formation. Le tarif de la formation Nacelles élévatrices est indiqué hors TVA (HT). Pour les autres tarifs publiés, le statut TVA (HT ou TTC) n'est pas précisé en ligne : contactez-nous pour connaître le montant TTC applicable.\n\nLe taux de TVA n'est pas encore affiché dans le parcours d'inscription en ligne.",
+    "answer": "Oui pour la formation VCA Base : le tarif affiché sur sa page est TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\nLes tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
     "keywords": [
       "tva",
+      "tvac",
+      "htva",
       "ht",
       "ttc",
       "hors taxe"
@@ -437,7 +439,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       "montant ttc",
       "taux de tva",
       "toutes taxes comprises",
-      "hors tva"
+      "hors tva",
+      "tva comprise",
+      "tva incluse"
     ],
     "relatedQuestions": [
       "faq-tarifs-prix",

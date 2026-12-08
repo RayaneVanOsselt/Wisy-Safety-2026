@@ -475,7 +475,7 @@ test("inscription : coupure réseau → MÊME identifiant au nouvel essai ; refu
   assert.match(js, /function save\(\) \{\s*if \(transmitted\) return;/, "après l'envoi, rien n'est réécrit dans le navigateur (bug vu dans le navigateur le 15/10/2026)");
   assert.match(js, /bookingSent = true;\s*transmitted = true;/); assert.match(js, /requestSent = true;\s*transmitted = true;/);
   assert.match(js, /"wisy:sessions", function \(\) \{\s*if \(transmitted\) return;/, "pas d'alerte « session plus disponible » juste après avoir réservé la dernière place");
-  assert.match(js, /return selectedIds\(\)\.length > 0 && !over\.length;/, "étape 1 bloquée si plus de participants que de places restantes");
+  assert.match(js, /return selectedIds\(\)\.length > 0 && !over\.length && !missing\.length;/, "étape 1 bloquée si plus de participants que de places restantes, ou sans date quand des sessions existent");
   assert.match(js, /\(lim != null && qty >= lim\) \? " disabled"/, "bouton + désactivé à la limite des places");
 });
 

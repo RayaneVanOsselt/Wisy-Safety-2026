@@ -11,7 +11,7 @@ const Site = require("../js/site-content.js");
 const FAQ = require("../js/faq-data.js");
 
 const ROOT = path.join(__dirname, "..");
-const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles", "formation-vca-base", "vca-entreprise", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "article-vca-cout-financement", "article-vca-erreurs-examen", "inscription", "contact", "avis", "faq", "agenda", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats"].map((n) => n + ".html");
+const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles", "formation-vca-base", "vca-entreprise", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "article-vca-cout-financement", "article-vca-erreurs-examen", "inscription", "contact", "avis", "faq", "agenda", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding"].map((n) => n + ".html");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 /* Existence sensible à la casse. Renvoie true, false, ou le vrai nom si seule la casse diffère. */
@@ -209,6 +209,9 @@ test("registre : chaque page publique et chaque fiche formation pointe vers une 
     const [p0, frag] = f.url.split("#");
     assert.equal(existsExact(p0), true, "fiche " + f.id);
     if (frag) assert.ok(idsOf(p0).has(frag), "ancre de la fiche " + f.id + " : #" + frag);
-    assert.match(f.signupUrl, /^inscription\.html\?formation=[a-z-]+$/, "inscription " + f.id);
+    /* « S'inscrire » : l'agenda filtré sur la formation (sessions publiées, décision du 07/12/2026) ou l'inscription pré-remplie */
+    assert.match(f.signupUrl, /^(inscription\.html\?formation=[a-z-]+|agenda\.html\?formation=[a-z-]+#sessions-a-venir)$/, "inscription " + f.id);
+    assert.equal(f.signupUrl.match(/formation=([a-z-]+)/)[1], f.id, "le lien vise la formation elle-même : " + f.id);
+    if (/^agenda/.test(f.signupUrl)) assert.ok(idsOf("agenda.html").has("sessions-a-venir"), "ancre des sessions de l'agenda");
   });
 });

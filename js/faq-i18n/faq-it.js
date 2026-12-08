@@ -46,7 +46,7 @@ WisyFAQ.register("it", {
  },
  "actions": {
   "formations": "Vedi i corsi",
-  "inscription": "Vai all'iscrizione",
+  "inscription": "Scegli una data nel calendario",
   "contact": "Contatta il team",
   "agenda": "Consulta il calendario",
   "nacelle": "Scopri il corso piattaforma elevatrice",
@@ -180,7 +180,7 @@ WisyFAQ.register("it", {
   },
   "faq-inscription-comment": {
    "question": "Come mi iscrivo a un corso?",
-   "answer": "Puoi iscriverti direttamente online dalla pagina Iscrizione: scegli il tuo corso, indica il numero di partecipanti e inserisci i tuoi dati.\n\nSe preferisci essere accompagnato nella scelta, contattaci e completiamo l'iscrizione insieme a te.",
+   "answer": "Scegli prima una data nel calendario delle sessioni: ogni sessione indica i posti rimasti e apre l'iscrizione online, dove indichi il numero di partecipanti e inserisci i tuoi dati.\n\nSe per il tuo corso non c'è ancora una data aperta, o se preferisci essere accompagnato nella scelta, contattaci e completiamo l'iscrizione insieme a te.",
    "keywords": [
     "iscrizione",
     "iscriversi",
@@ -377,7 +377,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-tva": {
    "question": "I prezzi indicati includono l'IVA?",
-   "answer": "Dipende dal corso. La tariffa del corso piattaforma elevatrice è indicata IVA esclusa. Per le altre tariffe pubblicate, lo stato dell'IVA (esclusa o inclusa) non è precisato online: contattaci per conoscere l'importo applicabile IVA inclusa.\n\nL'aliquota IVA non è ancora visualizzata nel percorso di iscrizione online.",
+   "answer": "Sì per il corso VCA base: la tariffa indicata nella sua pagina è IVA inclusa, esame incluso. È l'importo che paghi sul posto, il giorno del corso.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
    "keywords": [
     "iva",
     "iva esclusa",

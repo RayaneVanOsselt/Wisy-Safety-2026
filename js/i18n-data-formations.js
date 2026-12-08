@@ -9,7 +9,7 @@
   function m(lang, obj) { I[lang] = Object.assign(I[lang] || {}, obj); }
 
   m("fr", {
-    "meta.title": "Formations sécurité à Bruxelles | Wisy Safety",
+    "meta.title": "Formations sécurité à Bruxelles : VCA, nacelles, BEPS | Wisy Safety",
     "fo.hero_pill": "Centre de formation à la sécurité · Anderlecht",
     "fo.hero_title": "Nos <span class=\"mark\">formations</span>",
     "fo.hero_desc": "Six formations, de la VCA aux premiers secours. Chaque fiche dit ce qui est vérifié, et d'où vient l'information.",
@@ -23,7 +23,7 @@
     "fo.level_base": "Base", "fo.level_advanced": "Avancé", "fo.level_specialised": "Spécialisée",
     "fo.level_technical": "Technique", "fo.level_intermediate": "Moyen",
     "fo.cta": "Découvrir la formation",
-    "fo.f1a": "Examen inclus", "fo.f1b": "Présentiel à Anderlecht", "fo.f1c": "Tarif en cours de préparation",
+    "fo.f1a": "Examen inclus", "fo.f1b": "Présentiel à Anderlecht", "fo.f1c": "250 € TVAC par personne",
     "fo.f2_desc": "Pour les chefs d'équipe et les encadrants : préparation à l'examen officiel VOL-VCA.",
     "fo.f2a": "Diplôme VOL-VCA", "fo.f2b": "14 thèmes officiels", "fo.f2c": "Valable 10 ans",
     "fo.f3_desc": "Exigée depuis le 24 août 2023 pour l'usage industriel ou professionnel de produits à 0,1 % ou plus de diisocyanates.",
@@ -39,7 +39,7 @@
   });
 
   m("en", {
-    "meta.title": "Safety training courses in Brussels | Wisy Safety",
+    "meta.title": "Safety training in Brussels: VCA, aerial platforms, BEPS | Wisy Safety",
     "fo.hero_pill": "Safety training centre · Anderlecht",
     "fo.hero_title": "Our <span class=\"mark\">courses</span>",
     "fo.hero_desc": "Six courses, from VCA to first aid. Each page states what has been checked, and where the information comes from.",
@@ -53,7 +53,7 @@
     "fo.level_base": "Basic", "fo.level_advanced": "Advanced", "fo.level_specialised": "Specialised",
     "fo.level_technical": "Technical", "fo.level_intermediate": "Intermediate",
     "fo.cta": "Discover the course",
-    "fo.f1a": "Exam included", "fo.f1b": "In person in Anderlecht", "fo.f1c": "Price in preparation",
+    "fo.f1a": "Exam included", "fo.f1b": "In person in Anderlecht", "fo.f1c": "€250 incl. VAT per person",
     "fo.f2_desc": "For team leaders and supervisors: preparation for the official VOL-VCA exam.",
     "fo.f2a": "VOL-VCA diploma", "fo.f2b": "14 official topics", "fo.f2c": "Valid for 10 years",
     "fo.f3_desc": "Required since 24 August 2023 for industrial or professional use of products containing 0.1% or more diisocyanates.",
@@ -69,7 +69,7 @@
   });
 
   m("nl", {
-    "meta.title": "Veiligheidsopleidingen in Brussel | Wisy Safety",
+    "meta.title": "Veiligheidsopleidingen in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
     "fo.hero_pill": "Opleidingscentrum voor veiligheid · Anderlecht",
     "fo.hero_title": "Onze <span class=\"mark\">opleidingen</span>",
     "fo.hero_desc": "Zes opleidingen, van VCA tot eerste hulp. Elke pagina vermeldt wat gecontroleerd is en waar de informatie vandaan komt.",
@@ -83,7 +83,7 @@
     "fo.level_base": "Basis", "fo.level_advanced": "Gevorderd", "fo.level_specialised": "Gespecialiseerd",
     "fo.level_technical": "Technisch", "fo.level_intermediate": "Gemiddeld",
     "fo.cta": "Ontdek de opleiding",
-    "fo.f1a": "Examen inbegrepen", "fo.f1b": "Op locatie in Anderlecht", "fo.f1c": "Prijs in voorbereiding",
+    "fo.f1a": "Examen inbegrepen", "fo.f1b": "Op locatie in Anderlecht", "fo.f1c": "€ 250 incl. btw per persoon",
     "fo.f2_desc": "Voor ploegbazen en leidinggevenden: voorbereiding op het officiële VOL-VCA-examen.",
     "fo.f2a": "VOL-VCA-diploma", "fo.f2b": "14 officiële thema's", "fo.f2c": "10 jaar geldig",
     "fo.f3_desc": "Vereist sinds 24 augustus 2023 voor industrieel of beroepsmatig gebruik van producten met 0,1 % of meer di-isocyanaten.",
@@ -99,7 +99,7 @@
   });
 
   m("af", {
-    "meta.title": "Veiligheidsopleiding in Brussel | Wisy Safety",
+    "meta.title": "Veiligheidsopleiding in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
     "fo.hero_pill": "Veiligheidsopleidingsentrum · Anderlecht",
     "fo.hero_title": "Ons <span class=\"mark\">opleiding</span>",
     "fo.hero_desc": "Ses opleidings, van VCA tot noodhulp. Elke bladsy sê wat nagegaan is en waar die inligting vandaan kom.",
@@ -113,7 +113,7 @@
     "fo.level_base": "Basis", "fo.level_advanced": "Gevorderd", "fo.level_specialised": "Gespesialiseer",
     "fo.level_technical": "Tegnies", "fo.level_intermediate": "Middel",
     "fo.cta": "Ontdek die opleiding",
-    "fo.f1a": "Eksamen ingesluit", "fo.f1b": "In persoon in Anderlecht", "fo.f1c": "Prys in voorbereiding",
+    "fo.f1a": "Eksamen ingesluit", "fo.f1b": "In persoon in Anderlecht", "fo.f1c": "€250 insl. BTW per persoon",
     "fo.f2_desc": "Vir spanleiers en toesighouers: voorbereiding vir die amptelike VOL-VCA-eksamen.",
     "fo.f2a": "VOL-VCA-diploma", "fo.f2b": "14 amptelike temas", "fo.f2c": "10 jaar geldig",
     "fo.f3_desc": "Vereis sedert 24 Augustus 2023 vir industriële of professionele gebruik van produkte met 0,1 % of meer di-isosianate.",
@@ -129,7 +129,7 @@
   });
 
   m("ar", {
-    "meta.title": "دورات السلامة في بروكسل | Wisy Safety",
+    "meta.title": "دورات السلامة في بروكسل: VCA، المنصات المرتفعة، BEPS | Wisy Safety",
     "fo.hero_pill": "مركز تدريب على السلامة · أندرلخت",
     "fo.hero_title": "<span class=\"mark\">دوراتنا</span> التدريبية",
     "fo.hero_desc": "ست دورات، من VCA إلى الإسعافات الأولية. تذكر كل صفحة ما تم التحقق منه ومصدر المعلومات.",
@@ -143,7 +143,7 @@
     "fo.level_base": "أساسي", "fo.level_advanced": "متقدم", "fo.level_specialised": "متخصص",
     "fo.level_technical": "تقني", "fo.level_intermediate": "متوسط",
     "fo.cta": "اكتشف الدورة",
-    "fo.f1a": "الامتحان مشمول", "fo.f1b": "حضوري في أندرلخت", "fo.f1c": "السعر قيد الإعداد",
+    "fo.f1a": "الامتحان مشمول", "fo.f1b": "حضوري في أندرلخت", "fo.f1c": "250 € شاملة الضريبة للشخص",
     "fo.f2_desc": "لرؤساء الفرق والمشرفين: التحضير للامتحان الرسمي VOL-VCA.",
     "fo.f2a": "شهادة VOL-VCA", "fo.f2b": "14 موضوعًا رسميًا", "fo.f2c": "صالحة لمدة 10 سنوات",
     "fo.f3_desc": "مطلوبة منذ 24 أغسطس 2023 للاستخدام الصناعي أو المهني لمنتجات تحتوي على 0,1 % أو أكثر من ثنائي الأيزوسيانات.",
@@ -159,7 +159,7 @@
   });
 
   m("bg", {
-    "meta.title": "Обучения по безопасност в Брюксел | Wisy Safety",
+    "meta.title": "Обучения по безопасност в Брюксел: VCA, автовишки, BEPS | Wisy Safety",
     "fo.hero_pill": "Учебен център по безопасност · Андерлехт",
     "fo.hero_title": "Нашите <span class=\"mark\">обучения</span>",
     "fo.hero_desc": "Шест обучения — от VCA до първа помощ. Всяка страница посочва какво е проверено и откъде идва информацията.",
@@ -173,7 +173,7 @@
     "fo.level_base": "Основно", "fo.level_advanced": "Напреднало", "fo.level_specialised": "Специализирано",
     "fo.level_technical": "Техническо", "fo.level_intermediate": "Средно",
     "fo.cta": "Разгледайте обучението",
-    "fo.f1a": "Включен изпит", "fo.f1b": "Присъствено в Андерлехт", "fo.f1c": "Цената е в процес на подготовка",
+    "fo.f1a": "Включен изпит", "fo.f1b": "Присъствено в Андерлехт", "fo.f1c": "250 € с ДДС на човек",
     "fo.f2_desc": "За бригадири и ръководители: подготовка за официалния изпит VOL-VCA.",
     "fo.f2a": "Диплома VOL-VCA", "fo.f2b": "14 официални теми", "fo.f2c": "Валидна 10 години",
     "fo.f3_desc": "Изисква се от 24 август 2023 г. за промишлена или професионална употреба на продукти с 0,1 % или повече диизоцианати.",
@@ -189,7 +189,7 @@
   });
 
   m("de", {
-    "meta.title": "Sicherheitsschulungen in Brüssel | Wisy Safety",
+    "meta.title": "Sicherheitsschulungen in Brüssel: VCA, Hubarbeitsbühnen, BEPS | Wisy Safety",
     "fo.hero_pill": "Schulungszentrum für Sicherheit · Anderlecht",
     "fo.hero_title": "Unsere <span class=\"mark\">Schulungen</span>",
     "fo.hero_desc": "Sechs Schulungen, von VCA bis Erste Hilfe. Jede Seite sagt, was geprüft wurde und woher die Information stammt.",
@@ -203,7 +203,7 @@
     "fo.level_base": "Grundlagen", "fo.level_advanced": "Fortgeschritten", "fo.level_specialised": "Spezialisiert",
     "fo.level_technical": "Technisch", "fo.level_intermediate": "Mittel",
     "fo.cta": "Schulung entdecken",
-    "fo.f1a": "Prüfung inklusive", "fo.f1b": "In Präsenz in Anderlecht", "fo.f1c": "Preis in Vorbereitung",
+    "fo.f1a": "Prüfung inklusive", "fo.f1b": "In Präsenz in Anderlecht", "fo.f1c": "250 € inkl. MwSt. pro Person",
     "fo.f2_desc": "Für Vorarbeiter und Führungskräfte: Vorbereitung auf die offizielle VOL-VCA-Prüfung.",
     "fo.f2a": "VOL-VCA-Diplom", "fo.f2b": "14 offizielle Themen", "fo.f2c": "10 Jahre gültig",
     "fo.f3_desc": "Seit dem 24. August 2023 vorgeschrieben für die industrielle oder gewerbliche Verwendung von Produkten mit 0,1 % oder mehr Diisocyanaten.",
@@ -219,7 +219,7 @@
   });
 
   m("ro", {
-    "meta.title": "Cursuri de securitate la Bruxelles | Wisy Safety",
+    "meta.title": "Cursuri de securitate la Bruxelles: VCA, nacele, BEPS | Wisy Safety",
     "fo.hero_pill": "Centru de formare în securitate · Anderlecht",
     "fo.hero_title": "<span class=\"mark\">Cursurile</span> noastre",
     "fo.hero_desc": "Șase cursuri, de la VCA la prim ajutor. Fiecare pagină arată ce a fost verificat și de unde provine informația.",
@@ -233,7 +233,7 @@
     "fo.level_base": "Bază", "fo.level_advanced": "Avansat", "fo.level_specialised": "Specializat",
     "fo.level_technical": "Tehnic", "fo.level_intermediate": "Mediu",
     "fo.cta": "Descoperiți cursul",
-    "fo.f1a": "Examen inclus", "fo.f1b": "Față în față la Anderlecht", "fo.f1c": "Preț în curs de pregătire",
+    "fo.f1a": "Examen inclus", "fo.f1b": "Față în față la Anderlecht", "fo.f1c": "250 € cu TVA inclus de persoană",
     "fo.f2_desc": "Pentru șefii de echipă și cadrele de conducere: pregătire pentru examenul oficial VOL-VCA.",
     "fo.f2a": "Diplomă VOL-VCA", "fo.f2b": "14 teme oficiale", "fo.f2c": "Valabilă 10 ani",
     "fo.f3_desc": "Necesar din 24 august 2023 pentru utilizarea industrială sau profesională a produselor cu 0,1 % sau mai mult diizocianați.",
@@ -249,7 +249,7 @@
   });
 
   m("it", {
-    "meta.title": "Corsi sulla sicurezza a Bruxelles | Wisy Safety",
+    "meta.title": "Corsi sulla sicurezza a Bruxelles: VCA, piattaforme, BEPS | Wisy Safety",
     "fo.hero_pill": "Centro di formazione sulla sicurezza · Anderlecht",
     "fo.hero_title": "I nostri <span class=\"mark\">corsi</span>",
     "fo.hero_desc": "Sei corsi, dalla VCA al primo soccorso. Ogni pagina indica che cosa è stato verificato e da dove viene l'informazione.",
@@ -263,7 +263,7 @@
     "fo.level_base": "Base", "fo.level_advanced": "Avanzato", "fo.level_specialised": "Specializzato",
     "fo.level_technical": "Tecnico", "fo.level_intermediate": "Intermedio",
     "fo.cta": "Scopri il corso",
-    "fo.f1a": "Esame incluso", "fo.f1b": "In presenza ad Anderlecht", "fo.f1c": "Prezzo in preparazione",
+    "fo.f1a": "Esame incluso", "fo.f1b": "In presenza ad Anderlecht", "fo.f1c": "250 € IVA inclusa a persona",
     "fo.f2_desc": "Per capisquadra e responsabili: preparazione all'esame ufficiale VOL-VCA.",
     "fo.f2a": "Diploma VOL-VCA", "fo.f2b": "14 temi ufficiali", "fo.f2c": "Valido 10 anni",
     "fo.f3_desc": "Richiesta dal 24 agosto 2023 per l'uso industriale o professionale di prodotti con lo 0,1 % o più di diisocianati.",
@@ -279,7 +279,7 @@
   });
 
   m("sl", {
-    "meta.title": "Varnostna usposabljanja v Bruslju | Wisy Safety",
+    "meta.title": "Varnostna usposabljanja v Bruslju: VCA, dvižne ploščadi, BEPS | Wisy Safety",
     "fo.hero_pill": "Center za varnostno usposabljanje · Anderlecht",
     "fo.hero_title": "Naša <span class=\"mark\">usposabljanja</span>",
     "fo.hero_desc": "Šest usposabljanj, od VCA do prve pomoči. Vsaka stran pove, kaj je preverjeno in od kod izvira informacija.",
@@ -293,7 +293,7 @@
     "fo.level_base": "Osnovno", "fo.level_advanced": "Napredno", "fo.level_specialised": "Specializirano",
     "fo.level_technical": "Tehnično", "fo.level_intermediate": "Srednje",
     "fo.cta": "Odkrijte usposabljanje",
-    "fo.f1a": "Izpit vključen", "fo.f1b": "V živo v Anderlechtu", "fo.f1c": "Cena v pripravi",
+    "fo.f1a": "Izpit vključen", "fo.f1b": "V živo v Anderlechtu", "fo.f1c": "250 € z DDV na osebo",
     "fo.f2_desc": "Za vodje skupin in nadzornike: priprava na uradni izpit VOL-VCA.",
     "fo.f2a": "Diploma VOL-VCA", "fo.f2b": "14 uradnih tem", "fo.f2c": "Veljavna 10 let",
     "fo.f3_desc": "Zahtevano od 24. avgusta 2023 za industrijsko ali poklicno uporabo izdelkov z 0,1 % ali več diizocianatov.",

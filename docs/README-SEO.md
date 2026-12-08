@@ -81,3 +81,46 @@ Bruxelles + Wallonie — affichée dans la barre du haut —, `ContactPoint`), `
   auteur et éditeur = l'organisation Wisy Safety — aucune personne inventée), image de partage propre à chaque article.
 - Ajouter un article : entrée `kind: "article"` (+ `published`) dans `PAGES` de `js/site-content.js`, entrée dans `DOCS` de
   `scripts/build-seo.js` (`ogType: "article"`, `image`), puis `node scripts/build-seo.js && node scripts/sync-edge.js`.
+
+## Page Inscription hors de Google (2026-12-07)
+
+Les inscriptions passent par l'agenda (décision de Wisy Safety) : `inscription.html` porte `noindex: true` dans `DOCS`.
+Le générateur lui garde son bloc complet (canonical, Open Graph pour un lien partagé), ajoute
+`<meta name="robots" content="noindex,follow">` et la retire du sitemap. Elle n'est pas bloquée dans `robots.txt` (sinon
+Google ne lirait pas le `noindex`). L'`offers.url` des pages de formation à sessions pointe désormais vers l'agenda filtré
+(`signupUrl` du registre). Tests : `tests/seo.test.js`.
+
+## Refonte SEO « formation VCA Base » (2026-12-03)
+
+Plan d'action et constat concurrentiel : [`docs/README-SEO-VCA.md`](README-SEO-VCA.md). Côté technique :
+
+- **WebPage** sur chaque page publique (sauf `contact.html`, déjà `ContactPage`) : `isPartOf` → `#website`, `breadcrumb` →
+  `#breadcrumb`, `mainEntity` → `#course` (pages de formation), `primaryImageOfPage` = image de partage, `dateModified` =
+  `lastmod` de `DOCS` (jamais inventée). Organisation : `legalName` « Wisy Safety ASBL » + `vatID` (constante `LEGAL`,
+  testées comme AFFICHÉES : pied de page et mentions légales).
+- **Course** (registre `js/trainings-data.js`) : `@id`, `alternateName` (`alternateNames`), `hasCourseInstance` SANS date
+  (présentiel au centre : `format: "in-person"` + `venue: "centre"`), `educationalCredentialAwarded` (examen inclus),
+  `syllabusSections` / `teaches` (VCA Base : libellés FR `vca.prog_*`), `offers` `category: "Paid"` SANS prix quand
+  `payment: "on-site"` et `price: null`.
+- **À l'exécution** (`js/formation-vca.js`) : `FAQPage` tiré de l'accordéon affiché (comme BEPS/PEB/faq.html) et un
+  `EducationEvent` par session RÉELLE à venir (10 max, feuille de réservation) — hors chemin critique (`requestIdleCallback`).
+- Pastille « Prochaine session » du hero : même source (`WisySessions`), masquée s'il n'y a aucune session réservable.
+
+### Versions linguistiques indexables (2026-12-03)
+
+Le site traduit ses pages en JavaScript sur la même adresse (Google n'en indexe que le français). Une page stratégique peut
+AUSSI exister servie dans une autre langue, à sa propre adresse — aujourd'hui `vca-basis-opleiding.html` (néerlandais) :
+
+- **Registre** : `ALTERNATES` de `js/site-content.js` (adresse, langue, page source) → `publicPaths()` / sitemap, jamais
+  `pages()` (recherche, assistant). Rendu : `scripts/lang-pages.js` (description de la copie + petit analyseur HTML qui applique
+  data-i18n / data-i18n-html / data-i18n-attr dans la langue cible, `<html lang>`, `<title>`, sélecteur, bandeau de recherche).
+- **Génération** : `node scripts/build-seo.js` rend la copie depuis la page source FRAÇAISE déjà régénérée, puis pose son bloc
+  SEO (canonical propre, `og:locale` nl_BE, hreflang fr-BE / nl-BE / x-default RÉCIPROQUES sur les deux pages, JSON-LD en
+  néerlandais : WebPage `inLanguage: "nl"`, Course « Opleiding VCA Basis », fil d'Ariane affiché). Ne jamais éditer la copie.
+- **js/i18n.js** : la langue du HTML servi (`<html lang>`) est la langue de la page pour tous, robots compris (seul `?lang=`
+  la remplace) ; le premier rendu dans cette langue ne réécrit rien. Dans le sélecteur, une langue qui a sa propre adresse
+  (`<link rel="alternate" hreflang>`) OUVRE cette adresse (même origine) au lieu de traduire sur place.
+- **Tests** : `tests/i18n-static.test.js` (copie = dictionnaire nl, mêmes liaisons, comportement de i18n.js), `tests/seo.test.js`
+  (hreflang uniquement sur le groupe, réciproques ; données structurées néerlandaises), `tests/i18n-coverage.test.js`.
+- **Ajouter une version** : une entrée dans `ALTERNATES` + sa description dans `EXTRA` (`scripts/lang-pages.js`) + une entrée
+  dans `DOCS` de `scripts/build-seo.js` (avec `lang`, `source`, fil d'Ariane), puis `node scripts/build-seo.js && node scripts/sync-edge.js`.

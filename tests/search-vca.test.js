@@ -61,12 +61,15 @@ test("accès rapides (état vide) : VCA Base, prix, dates, examen, adresse — d
   assert.match(SRC, /itemHTML\(\{ icon: IC\[q\.icon\], title: esc\(t\(q\.labelKey\)\), href: q\.href[,}]/, "chaque accès rapide est une option (role=option)");
 });
 
-test("tarif : « En cours de préparation » dans les résultats (registre) à la place du prix — jamais un montant ni une mention HT / TTC inventée", () => {
+test("tarif : celui du registre dans les résultats (« 250 € TVAC / personne », mention TVA traduite) — « En cours de préparation » s'il est retiré, jamais une mention TVA inventée", () => {
   const f = Site.formation("vca-base");
-  assert.equal(f.priceLabel, null); assert.equal(f.pricePending, true); assert.equal(f.priceUnit, "participant");
+  assert.equal(f.priceLabel, "250 € TVAC"); assert.ok(!f.pricePending); assert.equal(f.priceUnit, "participant"); assert.equal(f.price.vatIncluded, true);
   assert.match(SRC, /f\.pricePending \? \[esc\(t\("price\.pending"\)\)\]/);
-  assert.match(SRC, /priceLabel: f\.priceLabel, priceUnit: f\.priceUnit, pricePending: f\.pricePending === true/);
+  assert.match(SRC, /price: f\.price, priceLabel: f\.priceLabel, priceUnit: f\.priceUnit, pricePending: f\.pricePending === true/);
+  assert.match(SRC, /p\.vatIncluded === true \? amount \+ " " \+ t\("price\.vat_incl"\) : p\.vatIncluded === false \? amount \+ " " \+ t\("price\.vat_excl"\) : amount/, "mention TVA seulement si le registre la donne");
   LANGS.forEach((l) => assert.ok(I18N[l]["price.pending"], l + " price.pending"));
+  LANGS.forEach((l) => ["price.vat_incl", "price.vat_excl"].forEach((k) => assert.ok(I18N[l][k], l + " " + k)));
+  assert.equal(I18N.fr["price.vat_incl"], "TVAC"); assert.equal(I18N.fr["price.vat_excl"], "HTVA");
   LANGS.forEach((l) => assert.ok(I18N[l]["search.per_person"], l + " search.per_person"));
   assert.ok(!Site.formation("nacelle").priceUnit, "aucune unité inventée pour les autres formations");
 });

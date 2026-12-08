@@ -14,6 +14,8 @@
      • dans le <head> de chaque page, entre les marqueurs « seo:start / seo:end » :
          canonical absolu · Open Graph · Twitter · theme-color · données structurées JSON-LD
        (les pages techniques — 404, admin, maquettes — reçoivent uniquement `noindex`)
+     • une page publique marquée `noindex: true` dans DOCS (formulaire d'inscription) garde son bloc complet,
+       reçoit `noindex,follow` et sort du sitemap
 
    Le <title> et la meta description restent écrits À LA MAIN dans chaque page (ils sont traduits par
    l'i18n) : le générateur les lit pour en faire le titre/la description de partage. Rien n'est inventé :
@@ -32,10 +34,16 @@ const FAQ = require("../js/faq-data.js");
 const Trainings = require("../js/trainings-data.js");
 const Peb = require("../js/peb-data.js");
 const Sources = require("../js/sources-data.js");
+/* Versions linguistiques indexables (ex. vca-basis-opleiding.html, néerlandais) : rendu statique + hreflang. */
+const LangPages = require("./lang-pages.js");
 
 const ORIGIN = Site.ORIGIN;
 const C = FAQ.CONTACT;
 const ORG_ID = ORIGIN + "/#organization";
+const WEBSITE_ID = ORIGIN + "/#website";
+/* Identité légale AFFICHÉE : « Wisy Safety ASBL » (mentions-legales.html) et « TVA BE 1027.725.391 » (pied de page de
+   chaque page) — tests/seo.test.js vérifie qu'elles restent visibles. */
+const LEGAL = { legalName: "Wisy Safety ASBL", vatID: "BE1027725391", vatDisplay: "BE 1027.725.391" };
 const HEAD_START = "<!-- seo:start — bloc généré par scripts/build-seo.js (registre du site + coordonnées) ; ne pas éditer à la main -->";
 const HEAD_END = "<!-- seo:end -->";
 
@@ -70,10 +78,14 @@ const OG_ART_FIB2 = { file: "assets/images/partage/article-fibre-expert-1200x630
 /* Pages indexables. `graph` = nœuds JSON-LD ; `breadcrumb` = fil d'Ariane AFFICHÉ sur la page (les
    données structurées ne décrivent que ce que le visiteur voit). */
 const DOCS = [
-  { file: "index.html", graph: ["organization", "website"] },
-  { file: "formations.html", graph: ["organization", "courseList"] },
-  { file: "formation-vca-base.html", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+  { file: "index.html", lastmod: "2026-12-03", graph: ["organization", "website"] },
+  { file: "formations.html", lastmod: "2026-12-03", graph: ["organization", "courseList"] },
+  { file: "formation-vca-base.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["VCA Base", "formation-vca-base.html"]] },
+  /* Version NÉERLANDAISE indexable de la page VCA Base (rendue depuis la page française : scripts/lang-pages.js).
+     `lang` → <html lang>, og:locale, inLanguage ; fil d'Ariane = libellés néerlandais AFFICHÉS (dictionnaire). */
+  { file: "vca-basis-opleiding.html", lang: "nl", source: "formation-vca-base.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+    breadcrumb: ["vca.bc_home", "vca.bc_formations", "vca.bc_current"].map((k, i) => [LangPages.text("formation-vca-base.html", "nl", k), ["index.html", "formations.html", "vca-basis-opleiding.html"][i]]) },
   /* VCA Entreprise : SERVICE d'accompagnement (nœud `service`, jamais `course`) — le tarif du registre y figure parce qu'il est affiché sur la page. */
   { file: "vca-entreprise.html", graph: ["organization", "breadcrumb", "service"], image: OG_VCAE,
     breadcrumb: [["Accueil", "index.html"], ["VCA Entreprise", "vca-entreprise.html"]] },
@@ -87,15 +99,18 @@ const DOCS = [
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Conseiller en prévention niveau III", "formation-conseiller-prevention-niveau-3.html"]] },
   { file: "formation-fibre-optique.html", graph: ["organization", "breadcrumb", "course"], image: OG_FIB, lastmod: "2026-10-01",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"]] },
-  { file: "formation-nacelles-elevatrices.html", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
+  { file: "formation-nacelles-elevatrices.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Nacelles élévatrices", "formation-nacelles-elevatrices.html"]] },
-  { file: "formation-beps-premiers-secours.html", graph: ["organization", "breadcrumb", "course"], image: OG_BEPS,
+  { file: "formation-beps-premiers-secours.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_BEPS,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["BEPS — Premier secours", "formation-beps-premiers-secours.html"]] },
-  { file: "inscription.html", graph: ["organization"] },
+  /* Formulaire d'inscription : on y arrive DEPUIS une session de l'agenda (décision du 07/12/2026). `noindex` :
+     Google ne l'affiche plus en résultat (le visiteur passerait à côté des dates) et elle sort du sitemap ;
+     `follow` : ses liens restent suivis. Le bloc de partage (Open Graph) reste, pour un lien envoyé à un collègue. */
+  { file: "inscription.html", graph: ["organization"], noindex: true },
   { file: "contact.html", graph: ["organization", "contactPage"] },
   { file: "avis.html", graph: ["organization"] },
   { file: "faq.html", graph: ["organization"] },   /* FAQPage : injecté par js/faq-page.js depuis les questions affichées */
-  { file: "agenda.html", graph: ["organization", "breadcrumb"], breadcrumb: [["Accueil", "index.html"], ["Agenda", "agenda.html"]] },
+  { file: "agenda.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb"], breadcrumb: [["Accueil", "index.html"], ["Agenda", "agenda.html"]] },
   { file: "peb-wallonie-bruxelles.html", graph: ["organization", "breadcrumb", "pebCourses"],
     breadcrumb: [["Accueil", "index.html"], ["Certificateur PEB", "peb-wallonie-bruxelles.html"]] },
   /* WiSy Coordination : SERVICE de coordination sécurité-santé de chantier (nœud dédié `coordinationService`,
@@ -136,14 +151,22 @@ const exists = (f) => fs.existsSync(path.join(ROOT, f));
 
 /* Textes français AFFICHÉS sur le site (clés i18n) : les données structurées reprennent ces libellés
    mot pour mot (ex. « VCA de base », titre visible de la carte), pas ceux de l'assistant. */
-let FR = null;
+let FR = null, ALL = null;
 function fr(key) {
   if (!FR) {
     const ctx = { window: {} }; ctx.window.I18N = {}; vm.createContext(ctx);
-    ["common", "search", "formations", "home", "nacelles"].forEach((n) => vm.runInContext(read("js/i18n-data-" + n + ".js"), ctx));
-    FR = ctx.window.I18N.fr;
+    ["common", "search", "formations", "home", "nacelles", "vca"].forEach((n) => vm.runInContext(read("js/i18n-data-" + n + ".js"), ctx));
+    ALL = ctx.window.I18N; FR = ALL.fr;
   }
   return FR[key];
+}
+/* Même chose dans la langue d'une version linguistique (texte AFFICHÉ sur cette version). */
+function trl(lang, key) {
+  if (!lang || lang === "fr") return fr(key);
+  fr("meta.title");
+  const v = ALL[lang] && ALL[lang][key];
+  if (v == null) throw new Error("clé « " + key + " » absente en " + lang);
+  return v;
 }
 
 function metaOf(html) {
@@ -160,6 +183,8 @@ function organization() {
     "@type": ["EducationalOrganization", "LocalBusiness"],
     "@id": ORG_ID,
     name: C.company,
+    legalName: LEGAL.legalName,
+    vatID: LEGAL.vatID,
     url: ORIGIN + "/",
     logo: ORIGIN + "/assets/images/logo/logo.png",
     image: ORIGIN + "/" + OG_DEFAULT.file,
@@ -176,32 +201,86 @@ const providerOf = () => ({ "@type": "EducationalOrganization", name: C.company,
 
 const NODES = {
   organization,
-  website: () => ({ "@type": "WebSite", "@id": ORIGIN + "/#website", url: ORIGIN + "/", name: Site.SITE_NAME, inLanguage: "fr", publisher: { "@id": ORG_ID } }),
+  website: () => ({ "@type": "WebSite", "@id": WEBSITE_ID, url: ORIGIN + "/", name: Site.SITE_NAME, inLanguage: "fr", publisher: { "@id": ORG_ID } }),
+  /* Page web (ajoutée à CHAQUE page publique, sauf la page Contact qui a déjà son nœud ContactPage) : relie la page au site,
+     à son fil d'Ariane, à son image de partage et — pour une page de formation — à la formation décrite (`mainEntity`).
+     `dateModified` uniquement quand une date réelle de modification est connue (DOCS → lastmod). */
+  webPage: (doc, meta) => {
+    const url = Site.absoluteUrl(doc.file), img = doc.image || OG_DEFAULT;
+    const node = {
+      "@type": "WebPage",
+      "@id": url + "#webpage",
+      url,
+      name: meta.title,
+      description: meta.description,
+      inLanguage: doc.lang || "fr",
+      isPartOf: { "@id": WEBSITE_ID },
+      primaryImageOfPage: { "@type": "ImageObject", url: ORIGIN + "/" + img.file, width: img.width, height: img.height }
+    };
+    if (doc.breadcrumb) node.breadcrumb = { "@id": url + "#breadcrumb" };
+    if (doc.graph.includes("course")) node.mainEntity = { "@id": url + "#course" };
+    if (doc.lastmod) node.dateModified = doc.lastmod;
+    return node;
+  },
   breadcrumb: (doc) => ({
     "@type": "BreadcrumbList",
+    "@id": Site.absoluteUrl(doc.file) + "#breadcrumb",
     itemListElement: doc.breadcrumb.map(([name, file], i) => ({ "@type": "ListItem", position: i + 1, name, item: Site.absoluteUrl(file) }))
   }),
   /* Généralisé à TOUTES les formations à page dédiée (registre js/trainings-data.js) : la fiche
      correspond au fichier de la page (doc.file), pas à une formation figée. */
   course: (doc, meta) => {
-    const t = Trainings.all().filter((x) => x.url === doc.file)[0];
+    /* Version linguistique : même formation que sa page source, textes dans la langue de la page. */
+    const t = Trainings.all().filter((x) => x.url === (doc.source || doc.file))[0];
+    const L = doc.lang || "fr", T = (k) => trl(L, k);
     const node = {
       "@type": "Course",
-      name: t.fullTitle,
+      "@id": Site.absoluteUrl(doc.file) + "#course",
+      name: L === "fr" ? t.fullTitle : T(t.fullTitleKey),
       description: meta.description,
       url: Site.absoluteUrl(doc.file),
       image: ORIGIN + "/" + t.images.og
     };
+    /* Autres noms affichés sur le site (VCA Base : « VCA de base », « B-VCA »). */
+    /* (dans une autre langue : seuls les sigles, identiques partout — « B-VCA ») */
+    const alt = (t.alternateNames || []).filter((n) => L === "fr" || /^[A-Z0-9-]+$/.test(n));
+    if (alt.length) node.alternateName = alt;
     /* Langues : uniquement si confirmées (VCA Base : `languages: null` → aucune `inLanguage`, jamais devinée). */
     if (t.languages && t.languages.length) node.inLanguage = t.languages.slice();
     /* Durée et prix : uniquement s'ils sont confirmés (fiches 2026-10-01 : null → aucun timeRequired, aucune offre). */
     if (t.durationDays != null) node.timeRequired = "P" + t.durationDays + "D";
     else if (t.durationHours != null) node.timeRequired = "PT" + t.durationHours + "H";
     node.provider = providerOf();
+    /* Format CONFIRMÉ (présentiel, dans le centre Wisy Safety) : une `CourseInstance` qui décrit le mode et le lieu — JAMAIS de
+       date (les sessions datées viennent de la feuille de réservation et sont décrites à l'exécution par js/formation-vca.js). */
+    if (t.format === "in-person" && t.venue === "centre") {
+      const instance = {
+        "@type": "CourseInstance",
+        courseMode: "Onsite",
+        location: { "@type": "Place", name: C.company, address: { "@type": "PostalAddress", streetAddress: C.street, postalCode: C.postalCode, addressLocality: C.city, addressCountry: "BE" } }
+      };
+      if (t.durationDays != null) instance.courseWorkload = "P" + t.durationDays + "D";
+      node.hasCourseInstance = [instance];
+    }
+    /* Ce que la formation prépare / délivre, tel qu'AFFICHÉ (« Certification VCA après réussite de l'examen »). */
+    if (t.exam && t.exam.included === true && t.certification) node.educationalCredentialAwarded = (L !== "fr" && t.id === "vca-base") ? T("vca.gl_cert_v") : t.certification;
+    /* Programme officiel (VCA Base : 4 chapitres, 12 sujets) — libellés FRANÇAIS affichés (clés vca.prog_*). */
+    if (t.id === "vca-base" && t.programme) {
+      node.syllabusSections = t.programme.map((ch) => ({
+        "@type": "Syllabus",
+        name: ch.id + " — " + T("vca.prog_" + ch.id.toLowerCase() + "_t"),
+        description: ch.subjects.map((s) => T("vca.prog_" + s.id.toLowerCase().replace(".", "") + "_t")).join(" · ")
+      }));
+      node.teaches = t.programme.reduce((all, ch) => all.concat(ch.subjects.map((s) => T("vca.prog_" + s.id.toLowerCase().replace(".", "") + "_t"))), []);
+    }
+    /* Formation payante réglée sur place (aucun montant publié) : offre de catégorie « Paid », sans prix inventé. */
+    if (!t.price && t.payment === "on-site") {
+      node.offers = { "@type": "Offer", category: "Paid", url: Site.absoluteUrl(t.signupUrl || doc.file) };
+    }
     if (t.price) {
       const priceSpec = { "@type": "PriceSpecification", price: String(t.price.amountCents / 100), priceCurrency: t.price.currency };
       if (t.price.vatIncluded === true || t.price.vatIncluded === false) priceSpec.valueAddedTaxIncluded = t.price.vatIncluded;
-      node.offers = { "@type": "Offer", url: Site.absoluteUrl(doc.file), price: String(t.price.amountCents / 100), priceCurrency: t.price.currency, priceSpecification: priceSpec };
+      node.offers = { "@type": "Offer", category: "Paid", url: Site.absoluteUrl(t.signupUrl || doc.file), price: String(t.price.amountCents / 100), priceCurrency: t.price.currency, priceSpecification: priceSpec };
     }
     return node;
   },
@@ -303,7 +382,9 @@ function citationOf(pageId) {
 }
 
 function graphFor(doc, meta) {
-  return { "@context": "https://schema.org", "@graph": doc.graph.map((k) => NODES[k](doc, meta)) };
+  /* Nœud WebPage ajouté à chaque page (juste après l'organisation), sauf si la page a déjà son type de page (ContactPage). */
+  const keys = doc.graph.includes("contactPage") ? doc.graph : [doc.graph[0], "webPage"].concat(doc.graph.slice(1));
+  return { "@context": "https://schema.org", "@graph": keys.map((k) => NODES[k](doc, meta)) };
 }
 
 /* ------------------------------------------------------------------ bloc <head> */
@@ -316,17 +397,30 @@ function articleMeta(doc) {
     '<meta property="article:modified_time" content="' + (p.modified || p.published) + '">'
   ];
 }
+/* hreflang RÉCIPROQUES (URLs absolues) entre une page et ses versions linguistiques indexables + x-default (français) ;
+   og:locale:alternate pour les autres langues du groupe. Aucune autre page n'en reçoit : les 10 langues du sélecteur sont
+   la MÊME adresse traduite en JavaScript, pas des pages distinctes. */
+function alternateTags(doc) {
+  const group = LangPages.alternatesOf(doc.file);
+  if (!group) return [];
+  const self = group.find((g) => g.file === doc.file);
+  return group.map((g) => '<link rel="alternate" hreflang="' + g.hreflang + '" href="' + Site.absoluteUrl(g.file) + '">')
+    .concat(['<link rel="alternate" hreflang="x-default" href="' + Site.absoluteUrl(group[0].file) + '">'])
+    .concat(group.filter((g) => g !== self).map((g) => '<meta property="og:locale:alternate" content="' + g.ogLocale + '">'));
+}
 function headBlock(doc, meta) {
   const url = Site.absoluteUrl(doc.file);
   const img = doc.image || OG_DEFAULT;
   const imgUrl = ORIGIN + "/" + img.file;
   return [
     HEAD_START,
+    ...(doc.noindex ? ['<meta name="robots" content="noindex,follow">'] : []),
     '<link rel="canonical" href="' + url + '">',
     '<meta name="theme-color" content="#F4FAF9">',
     '<meta property="og:type" content="' + (doc.ogType || "website") + '">',
     '<meta property="og:site_name" content="' + esc(Site.SITE_NAME) + '">',
-    '<meta property="og:locale" content="fr_BE">',
+    '<meta property="og:locale" content="' + ((LangPages.PAGES.find((p) => p.file === doc.file) || {}).ogLocale || "fr_BE") + '">',
+    ...alternateTags(doc),
     '<meta property="og:title" content="' + esc(meta.title) + '">',
     '<meta property="og:description" content="' + esc(meta.description) + '">',
     '<meta property="og:url" content="' + url + '">',
@@ -376,12 +470,12 @@ function withBlock(html, block) {
 function sitemap() {
   /* <lastmod> seulement quand une date RÉELLE de modification est connue (jamais une date inventée). */
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    DOCS.map((d) => "  <url><loc>" + Site.absoluteUrl(d.file) + "</loc>" + (d.lastmod ? "<lastmod>" + d.lastmod + "</lastmod>" : "") + "</url>").join("\n") + "\n</urlset>\n";
+    DOCS.filter((d) => !d.noindex).map((d) => "  <url><loc>" + Site.absoluteUrl(d.file) + "</loc>" + (d.lastmod ? "<lastmod>" + d.lastmod + "</lastmod>" : "") + "</url>").join("\n") + "\n</urlset>\n";
 }
 function robots() {
   return [
     "# Wisy Safety — tout le site public est explorable (CSS, JS et images compris : ils servent au rendu).",
-    "# Les pages techniques (admin, 404, maquettes) portent `noindex` ; rien n'est bloqué ici pour que",
+    "# Les pages techniques (admin, 404, maquettes) et le formulaire d'inscription portent `noindex` ; rien n'est bloqué ici pour que",
     "# les moteurs puissent lire cette consigne.",
     "User-agent: *",
     "Allow: /",
@@ -395,7 +489,8 @@ function robots() {
 function generate() {
   const out = {};
   DOCS.forEach((doc) => {
-    const html = read(doc.file);
+    /* Version linguistique : TOUJOURS rendue depuis sa page source (déjà régénérée plus haut dans DOCS). */
+    const html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : read(doc.file);
     out[doc.file] = withBlock(html, headBlock(doc, metaOf(html)));
   });
   TECHNICAL.forEach((f) => { if (exists(f)) out[f] = withBlock(read(f), technicalBlock()); });
@@ -421,4 +516,4 @@ if (require.main === module) {
   } else if (!stale) console.log("✓ déjà à jour.");
 }
 
-module.exports = { generate, DOCS, TECHNICAL, HEAD_START, HEAD_END, metaOf, ORG_ID };
+module.exports = { generate, DOCS, TECHNICAL, HEAD_START, HEAD_END, metaOf, ORG_ID, LEGAL };

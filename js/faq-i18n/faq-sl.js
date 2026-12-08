@@ -46,7 +46,7 @@ WisyFAQ.register("sl", {
  },
  "actions": {
   "formations": "Poglejte usposabljanja",
-  "inscription": "Na prijavo",
+  "inscription": "Izberite datum v urniku",
   "contact": "Kontaktirajte ekipo",
   "agenda": "Oglejte si urnik",
   "nacelle": "Odkrijte usposabljanje za dvižne ploščadi",
@@ -180,7 +180,7 @@ WisyFAQ.register("sl", {
   },
   "faq-inscription-comment": {
    "question": "Kako se prijavim na usposabljanje?",
-   "answer": "Prijavite se lahko neposredno prek spleta na strani Prijava: izberite usposabljanje, navedite število udeležencev in vnesite svoje podatke.\n\nČe raje želite pomoč pri izbiri, nas kontaktirajte in prijavo bomo dokončali skupaj z vami.",
+   "answer": "Najprej izberite datum v urniku izvedb: vsaka izvedba prikazuje preostala mesta in odpre spletno prijavo, kjer navedete število udeležencev in vnesete svoje podatke.\n\nČe za vaše usposabljanje še ni odprtega datuma ali raje želite pomoč pri izbiri, nas kontaktirajte in prijavo bomo dokončali skupaj z vami.",
    "keywords": [
     "prijava",
     "prijaviti",
@@ -378,7 +378,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-tva": {
    "question": "Ali navedene cene vključujejo DDV?",
-   "answer": "Odvisno od usposabljanja. Cena usposabljanja za dvižne ploščadi je navedena brez DDV. Pri drugih objavljenih cenah spletno ni navedeno, ali vključujejo DDV ali ne: nas kontaktirajte, če želite izvedeti veljavni znesek z DDV.\n\nStopnja DDV v postopku spletne prijave še ni prikazana.",
+   "answer": "Da, za usposabljanje VCA osnovni: cena na njegovi strani vključuje DDV, izpit je vključen. To je znesek, ki ga plačate na kraju samem, na dan usposabljanja.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
    "keywords": [
     "ddv",
     "brez ddv",

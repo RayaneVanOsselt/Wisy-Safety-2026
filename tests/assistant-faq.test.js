@@ -72,9 +72,12 @@ test("questions liées : 1 à 3, cliquables, et chacune mène à SA propre répo
 });
 
 test("action pertinente proposée quand la FAQ en déclare une (routes réelles uniquement)", () => {
-  assert.ok(hasCard(ask("Comment s'inscrire à une formation ?"), "navigation"), "inscription → carte vers la page Inscription");
+  /* les inscriptions passent par l'agenda (décision du 07/12/2026) : la carte mène aux sessions, plus au formulaire */
+  assert.ok(hasCard(ask("Comment s'inscrire à une formation ?"), "navigation"), "inscription → carte vers l'agenda");
   const nav = ask("Comment s'inscrire à une formation ?").cards.find((c) => c.type === "navigation");
-  assert.equal(nav.url, "inscription.html");
+  assert.equal(nav.url, "agenda.html");
+  const generic = ask("Je veux m'inscrire");
+  assert.ok(!(generic.cards || []).some((c) => c.url === "inscription.html"), "jamais de carte directe vers le formulaire d'inscription");
   assert.ok(hasCard(ask("Puis-je annuler ou reporter mon inscription ?"), "contact"), "annulation → contact");
   assert.ok(hasCard(ask("Combien de temps dure une formation ?"), "navigation"), "durée → page Formations");
   const nac = ask("La formation Nacelles élévatrices est-elle certifiante ?");
@@ -155,11 +158,14 @@ test("les prix : jamais un chiffre hors formation confirmée (assistant ET FAQ)"
     assert.doesNotMatch(r.message, /\d+\s?€/, q);
   });
   /* Tarifs retirés du site : « en cours de préparation », jamais un montant (registre central) */
-  ["Combien coûte la formation nacelle ?", "Prix du VCA de base ?", "Prix du BEPS ?"].forEach((q) => {
+  ["Combien coûte la formation nacelle ?", "Prix du BEPS ?"].forEach((q) => {
     const r = ask(q);
     assert.match(r.message, /en cours de préparation/, q);
     assert.doesNotMatch(r.message, /\d+\s?€/, q);
   });
+  /* VCA Base : seul tarif publié (07/12/2026) — le montant du registre, TVA comprise */
+  const vca = ask("Prix du VCA de base ?");
+  assert.match(vca.message, /250 € TVAC par personne/); assert.deepEqual(vca.message.match(/\d+\s?€/g), ["250 €"]);
 });
 
 test("prompt-injection : la FAQ ne permet pas de contourner les garde-fous", () => {

@@ -105,7 +105,8 @@
      --------------------------------------------------------------------- */
   var ACTIONS = {
     formations:  { label: "Voir les formations",             href: "formations.html" },
-    inscription: { label: "Accéder à l'inscription",         href: "inscription.html" },
+    /* Les inscriptions passent par l'agenda (décision du 07/12/2026) : on choisit une date, puis on s'inscrit. */
+    inscription: { label: "Choisir une date dans l'agenda",  href: "agenda.html#sessions-a-venir" },
     contact:     { label: "Contacter l'équipe",              href: "contact.html" },
     agenda:      { label: "Consulter l'agenda",              href: "agenda.html" },
     nacelle:     { label: "Découvrir la formation Nacelles", href: "formation-nacelles-elevatrices.html" },
@@ -206,8 +207,8 @@
       id: "faq-inscription-comment",
       category: "inscription",
       question: "Comment s'inscrire à une formation ?",
-      answer: "Vous pouvez vous inscrire directement en ligne depuis la page Inscription : choisissez votre formation, indiquez le nombre de participants et renseignez vos coordonnées.\n\n" +
-        "Si vous préférez être accompagné dans votre choix, contactez-nous et nous finalisons l'inscription avec vous.",
+      answer: "Choisissez d'abord une date dans l'agenda des sessions : chaque session indique ses places restantes et ouvre l'inscription en ligne, où vous précisez le nombre de participants et vos coordonnées.\n\n" +
+        "Si aucune date n'est encore ouverte pour votre formation, ou si vous préférez être accompagné dans votre choix, contactez-nous et nous finalisons l'inscription avec vous.",
       keywords: ["inscription", "inscrire", "s'inscrire", "réserver", "formulaire", "en ligne"],
       synonyms: ["m'inscrire", "je veux m'inscrire", "réservation", "enregistrer", "participer", "comment faire", "procédure", "démarches"],
       relatedQuestions: ["faq-inscription-informations", "faq-inscription-participants", "faq-tarifs-paiement"],
@@ -311,10 +312,10 @@
       id: "faq-tarifs-tva",
       category: "tarifs",
       question: "Les prix affichés incluent-ils la TVA ?",
-      answer: "Cela dépend de la formation. Le tarif de la formation Nacelles élévatrices est indiqué hors TVA (HT). Pour les autres tarifs publiés, le statut TVA (HT ou TTC) n'est pas précisé en ligne : contactez-nous pour connaître le montant TTC applicable.\n\n" +
-        "Le taux de TVA n'est pas encore affiché dans le parcours d'inscription en ligne.",
-      keywords: ["tva", "ht", "ttc", "hors taxe"],
-      synonyms: ["taxe", "prix ttc", "montant ttc", "taux de tva", "toutes taxes comprises", "hors tva"],
+      answer: "Oui pour la formation VCA Base : le tarif affiché sur sa page est TVA comprise (TVAC), examen inclus. C'est le montant que vous réglez sur place, le jour de la formation.\n\n" +
+        "Les tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
+      keywords: ["tva", "tvac", "htva", "ht", "ttc", "hors taxe"],
+      synonyms: ["taxe", "prix ttc", "montant ttc", "taux de tva", "toutes taxes comprises", "hors tva", "tva comprise", "tva incluse"],
       relatedQuestions: ["faq-tarifs-prix", "faq-tarifs-paiement", "faq-tarifs-financement"],
       action: "contact"
     },

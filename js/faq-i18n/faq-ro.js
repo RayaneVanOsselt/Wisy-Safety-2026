@@ -46,7 +46,7 @@ WisyFAQ.register("ro", {
  },
  "actions": {
   "formations": "Vedeți formările",
-  "inscription": "Mergeți la înscriere",
+  "inscription": "Alegeți o dată din program",
   "contact": "Contactați echipa",
   "agenda": "Consultați programul",
   "nacelle": "Descoperiți formarea nacele elevatoare",
@@ -179,7 +179,7 @@ WisyFAQ.register("ro", {
   },
   "faq-inscription-comment": {
    "question": "Cum mă înscriu la o formare?",
-   "answer": "Vă puteți înscrie direct online din pagina Înscriere: alegeți formarea, indicați numărul de participanți și completați datele dumneavoastră.\n\nDacă preferați să fiți îndrumat în alegere, contactați-ne și finalizăm înscrierea împreună cu dumneavoastră.",
+   "answer": "Alegeți mai întâi o dată din programul sesiunilor: fiecare sesiune afișează locurile rămase și deschide înscrierea online, unde indicați numărul de participanți și datele dumneavoastră.\n\nDacă nu există încă nicio dată deschisă pentru formarea dorită sau preferați să fiți îndrumat în alegere, contactați-ne și finalizăm înscrierea împreună cu dumneavoastră.",
    "keywords": [
     "înscriere",
     "înscrie",
@@ -377,7 +377,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-tva": {
    "question": "Prețurile afișate includ TVA?",
-   "answer": "Depinde de formare. Tariful formării nacele elevatoare este indicat fără TVA. Pentru celelalte tarife publicate, statutul TVA (cu sau fără TVA) nu este precizat online: contactați-ne pentru a afla suma aplicabilă cu TVA inclus.\n\nCota de TVA nu este încă afișată în parcursul de înscriere online.",
+   "answer": "Da, pentru formarea VCA de bază: tariful afișat pe pagina ei include TVA, examen inclus. Aceasta este suma pe care o plătiți la fața locului, în ziua formării.\n\nTarifele celorlalte formări sunt în curs de pregătire sau disponibile la cerere: contactați-ne pentru a afla suma aplicabilă.",
    "keywords": [
     "tva",
     "fără tva",

@@ -47,6 +47,17 @@ timeline « Tout ce qu'il vous faut… » → **Agenda** (`#agenda`, composant) 
   **Réserver cette session** (`inscription.html?formation=…&session=…`) et la mention « disponibilité indicative ».
 - « Places mises à jour en direct » n'apparaît que si les places viennent de la feuille de réservation.
 
+## Porte d'entrée des inscriptions (07/12/2026)
+
+- `agenda.html?formation=<id>#sessions-a-venir` : les boutons « S'inscrire » du site arrivent ici. L'identifiant n'est
+  retenu que s'il est court (`[a-z0-9-]`, 40 caractères max) **et** connu du registre (`WisySite.formation`) ; il devient le
+  filtre de départ de la liste. Il n'est jamais écrit en HTML (message en `textContent`, lien encodé).
+- Aucune date ouverte pour cette formation : message `ag.sess_none_for` + lien `ag.sess_request` vers
+  `inscription.html?formation=<id>` (demande « date à convenir ») ; la liste complète reste affichée dessous.
+- Le navigateur saute à l'ancre avant que le calendrier et la liste soient remplis : une fois la liste affichée,
+  `js/agenda.js` réaligne la section sous l'en-tête collant (`scroll-margin-top: var(--ag-hh)`), sauf si le visiteur a
+  déjà fait défiler la page.
+
 ## Contenu : d'où viennent les textes et les chiffres
 
 - Textes : ancienne page `wisysafety.be/agenda` (approche terrain, 5 idées de la timeline), reformulés ; aucune reprise

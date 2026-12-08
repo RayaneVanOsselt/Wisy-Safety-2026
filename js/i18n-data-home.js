@@ -11,7 +11,7 @@
   function m(lang, obj) { I[lang] = Object.assign(I[lang] || {}, obj); }
 
   m("fr", {
-    "meta.title": "Wisy Safety | Formations sécurité à Bruxelles (Anderlecht)",
+    "meta.title": "Wisy Safety | Formations sécurité et VCA à Bruxelles (Anderlecht)",
     /* Hero (home.hero_tag sert aussi à la signature de l'entrée de marque) */
     "home.hero_eyebrow": "Centre de formation sécurité · Anderlecht, Bruxelles",
     "home.hero_l1": "Formez-vous.", "home.hero_l2": "Travaillez", "home.hero_l3": "en sécurité.",
@@ -49,7 +49,7 @@
     "home.dur_1d": "1 jour", "home.dur_2d": "2 jours", "home.dur_3d": "3 jours",
     /* VCA */
     "home.vca_eyebrow": "VCA · Sécurité de base",
-    "home.vca_price": "En cours de préparation",
+    "home.vca_price": "250 € TVAC",
     "home.vca_h2": "Votre VCA, de la formation <span class=\"home-hl\">à l'examen.</span>",
     "home.fact_dur_k": "Durée",
     "home.fact_fmt_k": "Format",
@@ -77,7 +77,7 @@
     "home.steps_eyebrow": "Comment ça marche", "home.steps_title": "Votre inscription en quatre étapes.",
     "home.steps_lead": "L'inscription se fait en ligne. Vous préférez être accompagné\u00a0? Notre équipe finalise l'inscription avec vous.",
     "home.step1_t": "Choisissez", "home.step1_d": "Parcourez le catalogue et trouvez la formation adaptée à votre objectif.", "home.step1_go": "Voir les formations",
-    "home.step2_t": "Composez", "home.step2_d": "Ajoutez une ou plusieurs formations et le nombre de participants\u00a0: le prix se calcule automatiquement.", "home.step2_go": "Ouvrir l'inscription",
+    "home.step2_t": "Réservez une date", "home.step2_d": "Choisissez une session dans l'agenda\u00a0: date, places restantes, puis inscription en ligne.", "home.step2_go": "Voir les dates",
     "home.step3_t": "Complétez", "home.step3_d": "Participants et coordonnées\u00a0: ces informations figurent sur votre confirmation de réservation.", "home.step3_go": "Informations demandées",
     "home.step4_t": "Participez", "home.step4_d": "Les sessions confirmées sont publiées dans l'agenda, avec leurs horaires.", "home.step4_go": "Consulter l'agenda",
     "home.steps_cta": "Commencer mon inscription",
@@ -90,7 +90,7 @@
   });
 
   m("en", {
-    "meta.title": "Wisy Safety | Safety training in Brussels (Anderlecht)",
+    "meta.title": "Wisy Safety | Safety and VCA training in Brussels (Anderlecht)",
     "home.hero_eyebrow": "Safety training centre · Anderlecht, Brussels",
     "home.hero_l1": "Get trained.", "home.hero_l2": "Work", "home.hero_l3": "safely.",
     "home.hero_lead": "VCA, first aid, aerial work platforms, PEB certifier: hands-on courses with field experts, for you and for your teams.",
@@ -123,7 +123,7 @@
     "home.tr_more": "Also in the catalogue",
     "home.dur_1d": "1 day", "home.dur_2d": "2 days", "home.dur_3d": "3 days",
     "home.vca_eyebrow": "VCA · Basic safety",
-    "home.vca_price": "In preparation",
+    "home.vca_price": "€250 incl. VAT",
     "home.vca_h2": "Your VCA, from training <span class=\"home-hl\">to exam.</span>",
     "home.fact_dur_k": "Duration",
     "home.fact_fmt_k": "Format",
@@ -149,7 +149,7 @@
     "home.steps_eyebrow": "How it works", "home.steps_title": "Your registration in four steps.",
     "home.steps_lead": "Registration is done online. Prefer some help? Our team will complete your registration with you.",
     "home.step1_t": "Choose", "home.step1_d": "Browse the catalogue and find the course that fits your goal.", "home.step1_go": "See the courses",
-    "home.step2_t": "Build", "home.step2_d": "Add one or more courses and the number of participants: the price is calculated automatically.", "home.step2_go": "Open registration",
+    "home.step2_t": "Book a date", "home.step2_d": "Pick a session in the calendar: date, seats left, then online registration.", "home.step2_go": "See the dates",
     "home.step3_t": "Complete", "home.step3_d": "Participants and contact details: this information appears on your booking confirmation.", "home.step3_go": "Information required",
     "home.step4_t": "Take part", "home.step4_d": "Confirmed sessions are published in the schedule, with their times.", "home.step4_go": "View the schedule",
     "home.steps_cta": "Start my registration",
@@ -161,7 +161,7 @@
   });
 
   m("nl", {
-    "meta.title": "Wisy Safety | Veiligheidsopleidingen in Brussel (Anderlecht)",
+    "meta.title": "Wisy Safety | Veiligheids- en VCA-opleidingen in Brussel (Anderlecht)",
     "home.hero_eyebrow": "Opleidingscentrum voor veiligheid · Anderlecht, Brussel",
     "home.hero_l1": "Leer bij.", "home.hero_l2": "Werk", "home.hero_l3": "veilig.",
     "home.hero_lead": "VCA, eerste hulp, hoogwerkers, PEB-certificeerder: praktijkgerichte opleidingen met experts uit het veld, voor u en voor uw teams.",
@@ -194,7 +194,7 @@
     "home.tr_more": "Ook in de catalogus",
     "home.dur_1d": "1 dag", "home.dur_2d": "2 dagen", "home.dur_3d": "3 dagen",
     "home.vca_eyebrow": "VCA · Basisveiligheid",
-    "home.vca_price": "In voorbereiding",
+    "home.vca_price": "€ 250 incl. btw",
     "home.vca_h2": "Uw VCA, van opleiding <span class=\"home-hl\">tot examen.</span>",
     "home.fact_dur_k": "Duur",
     "home.fact_fmt_k": "Vorm",
@@ -220,7 +220,7 @@
     "home.steps_eyebrow": "Hoe het werkt", "home.steps_title": "Uw inschrijving in vier stappen.",
     "home.steps_lead": "De inschrijving gebeurt online. Liever begeleid worden? Ons team rondt de inschrijving samen met u af.",
     "home.step1_t": "Kies", "home.step1_d": "Blader door de catalogus en vind de opleiding die bij uw doel past.", "home.step1_go": "Bekijk de opleidingen",
-    "home.step2_t": "Stel samen", "home.step2_d": "Voeg één of meer opleidingen en het aantal deelnemers toe: de prijs wordt automatisch berekend.", "home.step2_go": "Inschrijving openen",
+    "home.step2_t": "Kies een datum", "home.step2_d": "Kies een sessie in de agenda: datum, resterende plaatsen en daarna online inschrijven.", "home.step2_go": "Data bekijken",
     "home.step3_t": "Vul aan", "home.step3_d": "Deelnemers en contactgegevens: deze informatie staat op uw reservatiebevestiging.", "home.step3_go": "Gevraagde gegevens",
     "home.step4_t": "Neem deel", "home.step4_d": "Bevestigde sessies worden met hun uren in de agenda gepubliceerd.", "home.step4_go": "Bekijk de agenda",
     "home.steps_cta": "Mijn inschrijving starten",
@@ -232,7 +232,7 @@
   });
 
   m("af", {
-    "meta.title": "Wisy Safety | Veiligheidsopleiding in Brussel (Anderlecht)",
+    "meta.title": "Wisy Safety | Veiligheids- en VCA-opleiding in Brussel (Anderlecht)",
     "home.hero_eyebrow": "Veiligheidsopleidingsentrum · Anderlecht, Brussel",
     "home.hero_l1": "Kry opleiding.", "home.hero_l2": "Werk", "home.hero_l3": "veilig.",
     "home.hero_lead": "VCA, noodhulp, hoogwerkers, PEB-sertifiseerder: praktiese opleiding met kundiges uit die praktyk, vir jou en vir jou spanne.",
@@ -265,7 +265,7 @@
     "home.tr_more": "Ook in die katalogus",
     "home.dur_1d": "1 dag", "home.dur_2d": "2 dae", "home.dur_3d": "3 dae",
     "home.vca_eyebrow": "VCA · Basiese veiligheid",
-    "home.vca_price": "In voorbereiding",
+    "home.vca_price": "€250 insl. BTW",
     "home.vca_h2": "Jou VCA, van opleiding <span class=\"home-hl\">tot eksamen.</span>",
     "home.fact_dur_k": "Duur",
     "home.fact_fmt_k": "Formaat",
@@ -291,7 +291,7 @@
     "home.steps_eyebrow": "Hoe dit werk", "home.steps_title": "Jou registrasie in vier stappe.",
     "home.steps_lead": "Registrasie geskied aanlyn. Verkies jy hulp? Ons span voltooi die registrasie saam met jou.",
     "home.step1_t": "Kies", "home.step1_d": "Blaai deur die katalogus en vind die opleiding wat by jou doel pas.", "home.step1_go": "Sien die opleidings",
-    "home.step2_t": "Stel saam", "home.step2_d": "Voeg een of meer opleidings en die aantal deelnemers by: die prys word outomaties bereken.", "home.step2_go": "Maak registrasie oop",
+    "home.step2_t": "Bespreek 'n datum", "home.step2_d": "Kies 'n sessie in die kalender: datum, oorblywende plekke en dan aanlyn inskrywing.", "home.step2_go": "Sien die datums",
     "home.step3_t": "Voltooi", "home.step3_d": "Deelnemers en kontakbesonderhede: hierdie inligting verskyn op jou besprekingsbevestiging.", "home.step3_go": "Vereiste inligting",
     "home.step4_t": "Neem deel", "home.step4_d": "Bevestigde sessies word met hul tye in die agenda gepubliseer.", "home.step4_go": "Sien die agenda",
     "home.steps_cta": "Begin my registrasie",
@@ -303,7 +303,7 @@
   });
 
   m("ar", {
-    "meta.title": "Wisy Safety | تدريب على السلامة في بروكسل (أندرلخت)",
+    "meta.title": "Wisy Safety | تدريب على السلامة وVCA في بروكسل (أندرلخت)",
     "home.hero_eyebrow": "مركز تدريب على السلامة · أندرلخت، بروكسل",
     "home.hero_l1": "تدرّبوا.", "home.hero_l2": "اعملوا", "home.hero_l3": "بأمان.",
     "home.hero_lead": "VCA، الإسعافات الأولية، منصات العمل المرتفعة، مُصدِر شهادات PEB: دورات عملية مع خبراء ميدانيين، لكم ولفرقكم.",
@@ -336,7 +336,7 @@
     "home.tr_more": "أيضًا في الكتالوج",
     "home.dur_1d": "يوم واحد", "home.dur_2d": "يومان", "home.dur_3d": "3 أيام",
     "home.vca_eyebrow": "VCA · السلامة الأساسية",
-    "home.vca_price": "قيد الإعداد",
+    "home.vca_price": "250 € شاملة الضريبة",
     "home.vca_h2": "VCA الخاص بكم، من التدريب <span class=\"home-hl\">إلى الامتحان.</span>",
     "home.fact_dur_k": "المدة",
     "home.fact_fmt_k": "الصيغة",
@@ -362,7 +362,7 @@
     "home.steps_eyebrow": "كيف يعمل ذلك", "home.steps_title": "تسجيلكم في أربع خطوات.",
     "home.steps_lead": "يتم التسجيل عبر الإنترنت. هل تفضّلون المرافقة؟ يُكمل فريقنا التسجيل معكم.",
     "home.step1_t": "اختاروا", "home.step1_d": "تصفّحوا الكتالوج واعثروا على الدورة المناسبة لهدفكم.", "home.step1_go": "عرض الدورات",
-    "home.step2_t": "كوّنوا", "home.step2_d": "أضيفوا دورة أو أكثر وعدد المشاركين: يُحسب السعر تلقائيًا.", "home.step2_go": "فتح صفحة التسجيل",
+    "home.step2_t": "احجز موعدًا", "home.step2_d": "اختر جلسة من الجدول: التاريخ والمقاعد المتبقية، ثم التسجيل عبر الإنترنت.", "home.step2_go": "عرض المواعيد",
     "home.step3_t": "أكملوا", "home.step3_d": "المشاركون وبيانات الاتصال: تظهر هذه المعلومات في تأكيد الحجز.", "home.step3_go": "المعلومات المطلوبة",
     "home.step4_t": "شاركوا", "home.step4_d": "تُنشر الجلسات المؤكدة في جدول المواعيد مع أوقاتها.", "home.step4_go": "الاطلاع على المواعيد",
     "home.steps_cta": "ابدأ تسجيلي",
@@ -374,7 +374,7 @@
   });
 
   m("bg", {
-    "meta.title": "Wisy Safety | Обучения по безопасност в Брюксел (Андерлехт)",
+    "meta.title": "Wisy Safety | Обучения по безопасност и VCA в Брюксел (Андерлехт)",
     "home.hero_eyebrow": "Център за обучение по безопасност · Андерлехт, Брюксел",
     "home.hero_l1": "Обучете се.", "home.hero_l2": "Работете", "home.hero_l3": "безопасно.",
     "home.hero_lead": "VCA, първа помощ, подемни платформи, сертификатор PEB: практически обучения с експерти от терена — за вас и за вашите екипи.",
@@ -407,7 +407,7 @@
     "home.tr_more": "Също в каталога",
     "home.dur_1d": "1 ден", "home.dur_2d": "2 дни", "home.dur_3d": "3 дни",
     "home.vca_eyebrow": "VCA · Основна безопасност",
-    "home.vca_price": "В процес на подготовка",
+    "home.vca_price": "250 € с ДДС",
     "home.vca_h2": "Вашият VCA — от обучението <span class=\"home-hl\">до изпита.</span>",
     "home.fact_dur_k": "Продължителност",
     "home.fact_fmt_k": "Формат",
@@ -433,7 +433,7 @@
     "home.steps_eyebrow": "Как работи", "home.steps_title": "Вашето записване в четири стъпки.",
     "home.steps_lead": "Записването става онлайн. Предпочитате помощ? Нашият екип ще завърши записването заедно с вас.",
     "home.step1_t": "Изберете", "home.step1_d": "Разгледайте каталога и намерете обучението, което отговаря на целта ви.", "home.step1_go": "Вижте обученията",
-    "home.step2_t": "Съставете", "home.step2_d": "Добавете едно или няколко обучения и броя на участниците: цената се изчислява автоматично.", "home.step2_go": "Към записването",
+    "home.step2_t": "Изберете дата", "home.step2_d": "Изберете сесия в графика: дата, свободни места, после онлайн записване.", "home.step2_go": "Вижте датите",
     "home.step3_t": "Попълнете", "home.step3_d": "Участници и данни за контакт: тази информация се появява в потвърждението на резервацията.", "home.step3_go": "Необходима информация",
     "home.step4_t": "Участвайте", "home.step4_d": "Потвърдените сесии се публикуват в графика с часовете им.", "home.step4_go": "Вижте графика",
     "home.steps_cta": "Започнете записването",
@@ -445,7 +445,7 @@
   });
 
   m("de", {
-    "meta.title": "Wisy Safety | Sicherheitsschulungen in Brüssel (Anderlecht)",
+    "meta.title": "Wisy Safety | Sicherheits- und VCA-Schulungen in Brüssel (Anderlecht)",
     "home.hero_eyebrow": "Schulungszentrum für Sicherheit · Anderlecht, Brüssel",
     "home.hero_l1": "Weiterbilden.", "home.hero_l2": "Sicher", "home.hero_l3": "arbeiten.",
     "home.hero_lead": "VCA, Erste Hilfe, Hubarbeitsbühnen, PEB-Zertifizierer: praxisnahe Schulungen mit Experten aus der Praxis – für Sie und Ihre Teams.",
@@ -478,7 +478,7 @@
     "home.tr_more": "Ebenfalls im Katalog",
     "home.dur_1d": "1 Tag", "home.dur_2d": "2 Tage", "home.dur_3d": "3 Tage",
     "home.vca_eyebrow": "VCA · Grundsicherheit",
-    "home.vca_price": "In Vorbereitung",
+    "home.vca_price": "250 € inkl. MwSt.",
     "home.vca_h2": "Ihr VCA – von der Schulung <span class=\"home-hl\">bis zur Prüfung.</span>",
     "home.fact_dur_k": "Dauer",
     "home.fact_fmt_k": "Format",
@@ -504,7 +504,7 @@
     "home.steps_eyebrow": "So funktioniert's", "home.steps_title": "Ihre Anmeldung in vier Schritten.",
     "home.steps_lead": "Die Anmeldung erfolgt online. Lieber mit Unterstützung? Unser Team schließt die Anmeldung gemeinsam mit Ihnen ab.",
     "home.step1_t": "Auswählen", "home.step1_d": "Durchsuchen Sie den Katalog und finden Sie die passende Schulung für Ihr Ziel.", "home.step1_go": "Schulungen ansehen",
-    "home.step2_t": "Zusammenstellen", "home.step2_d": "Fügen Sie eine oder mehrere Schulungen und die Teilnehmerzahl hinzu: Der Preis wird automatisch berechnet.", "home.step2_go": "Anmeldung öffnen",
+    "home.step2_t": "Termin wählen", "home.step2_d": "Wählen Sie einen Termin im Kalender: Datum, freie Plätze, dann Online-Anmeldung.", "home.step2_go": "Termine ansehen",
     "home.step3_t": "Ergänzen", "home.step3_d": "Teilnehmende und Kontaktdaten: Diese Angaben erscheinen auf Ihrer Buchungsbestätigung.", "home.step3_go": "Erforderliche Angaben",
     "home.step4_t": "Teilnehmen", "home.step4_d": "Bestätigte Termine werden mit ihren Uhrzeiten im Kalender veröffentlicht.", "home.step4_go": "Termine ansehen",
     "home.steps_cta": "Anmeldung starten",
@@ -516,7 +516,7 @@
   });
 
   m("ro", {
-    "meta.title": "Wisy Safety | Formări în securitate la Bruxelles (Anderlecht)",
+    "meta.title": "Wisy Safety | Formări în securitate și VCA la Bruxelles (Anderlecht)",
     "home.hero_eyebrow": "Centru de formare în securitate · Anderlecht, Bruxelles",
     "home.hero_l1": "Formați-vă.", "home.hero_l2": "Lucrați", "home.hero_l3": "în siguranță.",
     "home.hero_lead": "VCA, prim ajutor, platforme de lucru la înălțime, certificator PEB: cursuri concrete, cu experți din teren, pentru dumneavoastră și pentru echipele dumneavoastră.",
@@ -549,7 +549,7 @@
     "home.tr_more": "De asemenea în catalog",
     "home.dur_1d": "1 zi", "home.dur_2d": "2 zile", "home.dur_3d": "3 zile",
     "home.vca_eyebrow": "VCA · Securitate de bază",
-    "home.vca_price": "În curs de pregătire",
+    "home.vca_price": "250 € cu TVA inclus",
     "home.vca_h2": "VCA-ul dumneavoastră, de la curs <span class=\"home-hl\">la examen.</span>",
     "home.fact_dur_k": "Durată",
     "home.fact_fmt_k": "Format",
@@ -575,7 +575,7 @@
     "home.steps_eyebrow": "Cum funcționează", "home.steps_title": "Înscrierea dumneavoastră în patru pași.",
     "home.steps_lead": "Înscrierea se face online. Preferați să fiți însoțit? Echipa noastră finalizează înscrierea împreună cu dumneavoastră.",
     "home.step1_t": "Alegeți", "home.step1_d": "Răsfoiți catalogul și găsiți cursul potrivit obiectivului dumneavoastră.", "home.step1_go": "Vedeți cursurile",
-    "home.step2_t": "Compuneți", "home.step2_d": "Adăugați unul sau mai multe cursuri și numărul de participanți: prețul se calculează automat.", "home.step2_go": "Deschideți înscrierea",
+    "home.step2_t": "Rezervați o dată", "home.step2_d": "Alegeți o sesiune din agendă: data, locurile rămase, apoi înscrierea online.", "home.step2_go": "Vedeți datele",
     "home.step3_t": "Completați", "home.step3_d": "Participanți și date de contact: aceste informații apar în confirmarea rezervării.", "home.step3_go": "Informații solicitate",
     "home.step4_t": "Participați", "home.step4_d": "Sesiunile confirmate sunt publicate în program, cu orarul lor.", "home.step4_go": "Consultați programul",
     "home.steps_cta": "Începeți înscrierea",
@@ -587,7 +587,7 @@
   });
 
   m("it", {
-    "meta.title": "Wisy Safety | Formazione sulla sicurezza a Bruxelles (Anderlecht)",
+    "meta.title": "Wisy Safety | Formazione sicurezza e VCA a Bruxelles (Anderlecht)",
     "home.hero_eyebrow": "Centro di formazione sulla sicurezza · Anderlecht, Bruxelles",
     "home.hero_l1": "Formatevi.", "home.hero_l2": "Lavorate", "home.hero_l3": "in sicurezza.",
     "home.hero_lead": "VCA, primo soccorso, piattaforme aeree, certificatore PEB: corsi concreti, con esperti del settore, per voi e per i vostri team.",
@@ -620,7 +620,7 @@
     "home.tr_more": "Anche in catalogo",
     "home.dur_1d": "1 giorno", "home.dur_2d": "2 giorni", "home.dur_3d": "3 giorni",
     "home.vca_eyebrow": "VCA · Sicurezza di base",
-    "home.vca_price": "In preparazione",
+    "home.vca_price": "250 € IVA inclusa",
     "home.vca_h2": "Il vostro VCA, dal corso <span class=\"home-hl\">all'esame.</span>",
     "home.fact_dur_k": "Durata",
     "home.fact_fmt_k": "Formato",
@@ -646,7 +646,7 @@
     "home.steps_eyebrow": "Come funziona", "home.steps_title": "La vostra iscrizione in quattro passaggi.",
     "home.steps_lead": "L'iscrizione avviene online. Preferite essere accompagnati? Il nostro team completa l'iscrizione con voi.",
     "home.step1_t": "Scegliete", "home.step1_d": "Sfogliate il catalogo e trovate il corso adatto al vostro obiettivo.", "home.step1_go": "Vedi i corsi",
-    "home.step2_t": "Componete", "home.step2_d": "Aggiungete uno o più corsi e il numero di partecipanti: il prezzo si calcola automaticamente.", "home.step2_go": "Apri l'iscrizione",
+    "home.step2_t": "Prenota una data", "home.step2_d": "Scegli una sessione nel calendario: data, posti rimasti, poi iscrizione online.", "home.step2_go": "Vedi le date",
     "home.step3_t": "Completate", "home.step3_d": "Partecipanti e recapiti: queste informazioni compaiono sulla conferma della prenotazione.", "home.step3_go": "Informazioni richieste",
     "home.step4_t": "Partecipate", "home.step4_d": "Le sessioni confermate sono pubblicate nel calendario, con i relativi orari.", "home.step4_go": "Consulta il calendario",
     "home.steps_cta": "Inizia la mia iscrizione",
@@ -658,7 +658,7 @@
   });
 
   m("sl", {
-    "meta.title": "Wisy Safety | Usposabljanje za varnost v Bruslju (Anderlecht)",
+    "meta.title": "Wisy Safety | Usposabljanje za varnost in VCA v Bruslju (Anderlecht)",
     "home.hero_eyebrow": "Center za usposabljanje o varnosti · Anderlecht, Bruselj",
     "home.hero_l1": "Usposobite se.", "home.hero_l2": "Delajte", "home.hero_l3": "varno.",
     "home.hero_lead": "VCA, prva pomoč, dvižne delovne ploščadi, certifikator PEB: praktična usposabljanja s strokovnjaki s terena, za vas in vaše ekipe.",
@@ -691,7 +691,7 @@
     "home.tr_more": "Tudi v katalogu",
     "home.dur_1d": "1 dan", "home.dur_2d": "2 dni", "home.dur_3d": "3 dni",
     "home.vca_eyebrow": "VCA · Osnovna varnost",
-    "home.vca_price": "V pripravi",
+    "home.vca_price": "250 € z DDV",
     "home.vca_h2": "Vaš VCA, od usposabljanja <span class=\"home-hl\">do izpita.</span>",
     "home.fact_dur_k": "Trajanje",
     "home.fact_fmt_k": "Oblika",
@@ -717,7 +717,7 @@
     "home.steps_eyebrow": "Kako poteka", "home.steps_title": "Vaša prijava v štirih korakih.",
     "home.steps_lead": "Prijava poteka na spletu. Bi raje imeli pomoč? Naša ekipa bo prijavo zaključila skupaj z vami.",
     "home.step1_t": "Izberite", "home.step1_d": "Prebrskajte katalog in poiščite usposabljanje, ki ustreza vašemu cilju.", "home.step1_go": "Oglejte si usposabljanja",
-    "home.step2_t": "Sestavite", "home.step2_d": "Dodajte eno ali več usposabljanj in število udeležencev: cena se izračuna samodejno.", "home.step2_go": "Odprite prijavo",
+    "home.step2_t": "Rezervirajte termin", "home.step2_d": "V koledarju izberite izvedbo: datum, prosta mesta, nato spletna prijava.", "home.step2_go": "Oglejte si termine",
     "home.step3_t": "Dopolnite", "home.step3_d": "Udeleženci in kontaktni podatki: ti podatki so navedeni na potrdilu o rezervaciji.", "home.step3_go": "Zahtevani podatki",
     "home.step4_t": "Udeležite se", "home.step4_d": "Potrjeni termini so objavljeni v urniku skupaj z urami.", "home.step4_go": "Oglejte si urnik",
     "home.steps_cta": "Začnite prijavo",

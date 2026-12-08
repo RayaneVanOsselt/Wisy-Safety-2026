@@ -12,7 +12,7 @@
 
   /* ---------------- FRANÇAIS (langue source — miroir du HTML) ---------------- */
   m("fr", {
-    "meta.title": "Agenda des formations | Wisy Safety",
+    "meta.title": "Agenda des formations sécurité et VCA à Bruxelles | Wisy Safety",
     "ag.skip": "Aller au contenu",
     "ag.crumbs_label": "Fil d'Ariane",
     "ag.crumb_home": "Accueil",
@@ -113,12 +113,14 @@
     "ag.sess_empty_p": "Les prochaines sessions apparaîtront ici dès qu'elles seront confirmées. Pour connaître les prochaines disponibilités d'une formation, contactez l'équipe Wisy Safety.",
     "ag.sess_signup": "S'inscrire à cette session",
     "ag.sess_view": "Voir la formation",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Aucune date n'est ouverte à l'inscription pour « {training} » pour le moment.",
+    "ag.sess_request": "Demander une date pour cette formation"
   });
 
   /* ---------------- ENGLISH ---------------- */
   m("en", {
-    "meta.title": "Training schedule | Wisy Safety",
+    "meta.title": "Safety and VCA training schedule in Brussels | Wisy Safety",
     "ag.skip": "Skip to content",
     "ag.crumbs_label": "Breadcrumb",
     "ag.crumb_home": "Home",
@@ -219,12 +221,14 @@
     "ag.sess_empty_p": "Upcoming sessions will appear here as soon as they are confirmed. To find out the next availability for a course, contact the Wisy Safety team.",
     "ag.sess_signup": "Register for this session",
     "ag.sess_view": "View the course",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "No date is open for registration for “{training}” at the moment.",
+    "ag.sess_request": "Request a date for this course"
   });
 
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
-    "meta.title": "Opleidingsagenda | Wisy Safety",
+    "meta.title": "Agenda veiligheids- en VCA-opleidingen in Brussel | Wisy Safety",
     "ag.skip": "Ga naar de inhoud",
     "ag.crumbs_label": "Kruimelpad",
     "ag.crumb_home": "Home",
@@ -325,12 +329,14 @@
     "ag.sess_empty_p": "De komende sessies verschijnen hier zodra ze bevestigd zijn. Neem contact op met het team van Wisy Safety om de eerstvolgende beschikbaarheden van een opleiding te kennen.",
     "ag.sess_signup": "Inschrijven voor deze sessie",
     "ag.sess_view": "De opleiding bekijken",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Voor “{training}” staat op dit moment geen datum open voor inschrijving.",
+    "ag.sess_request": "Een datum aanvragen voor deze opleiding"
   });
 
   /* ---------------- AFRIKAANS ---------------- */
   m("af", {
-    "meta.title": "Opleidingsagenda | Wisy Safety",
+    "meta.title": "Opleidingsagenda: veiligheid en VCA in Brussel | Wisy Safety",
     "ag.skip": "Gaan na die inhoud",
     "ag.crumbs_label": "Broodkrummelpad",
     "ag.crumb_home": "Tuis",
@@ -431,12 +437,14 @@
     "ag.sess_empty_p": "Komende sessies verskyn hier sodra hulle bevestig is. Kontak die Wisy Safety-span om die eersvolgende beskikbaarheid van 'n opleiding te verneem.",
     "ag.sess_signup": "Skryf in vir hierdie sessie",
     "ag.sess_view": "Bekyk die opleiding",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Daar is tans geen datum oop vir inskrywing vir “{training}” nie.",
+    "ag.sess_request": "Vra 'n datum vir hierdie opleiding aan"
   });
 
   /* ---------------- العربية ---------------- */
   m("ar", {
-    "meta.title": "جدول الدورات التدريبية | Wisy Safety",
+    "meta.title": "جدول دورات السلامة وVCA في بروكسل | Wisy Safety",
     "ag.skip": "انتقل إلى المحتوى",
     "ag.crumbs_label": "مسار التنقل",
     "ag.crumb_home": "الرئيسية",
@@ -537,12 +545,14 @@
     "ag.sess_empty_p": "ستظهر الجلسات القادمة هنا بمجرد تأكيدها. لمعرفة أقرب المواعيد المتاحة لدورة ما، تواصل مع فريق Wisy Safety.",
     "ag.sess_signup": "التسجيل في هذه الجلسة",
     "ag.sess_view": "عرض الدورة",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "لا يوجد حاليًا أي موعد مفتوح للتسجيل في «{training}».",
+    "ag.sess_request": "اطلب موعدًا لهذه الدورة"
   });
 
   /* ---------------- БЪЛГАРСКИ ---------------- */
   m("bg", {
-    "meta.title": "График на обученията | Wisy Safety",
+    "meta.title": "График на обученията по безопасност и VCA в Брюксел | Wisy Safety",
     "ag.skip": "Към съдържанието",
     "ag.crumbs_label": "Навигационна пътека",
     "ag.crumb_home": "Начало",
@@ -643,12 +653,14 @@
     "ag.sess_empty_p": "Предстоящите сесии ще се появят тук веднага щом бъдат потвърдени. За да научите най-близките възможности за дадено обучение, свържете се с екипа на Wisy Safety.",
     "ag.sess_signup": "Записване за тази сесия",
     "ag.sess_view": "Вижте обучението",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "В момента няма отворена дата за записване за „{training}“.",
+    "ag.sess_request": "Заявете дата за това обучение"
   });
 
   /* ---------------- DEUTSCH ---------------- */
   m("de", {
-    "meta.title": "Schulungstermine | Wisy Safety",
+    "meta.title": "Termine für Sicherheits- und VCA-Schulungen in Brüssel | Wisy Safety",
     "ag.skip": "Zum Inhalt springen",
     "ag.crumbs_label": "Brotkrumennavigation",
     "ag.crumb_home": "Startseite",
@@ -749,12 +761,14 @@
     "ag.sess_empty_p": "Die nächsten Sitzungen erscheinen hier, sobald sie bestätigt sind. Um die nächsten Verfügbarkeiten einer Schulung zu erfahren, kontaktieren Sie das Wisy Safety-Team.",
     "ag.sess_signup": "Für diesen Termin anmelden",
     "ag.sess_view": "Schulung ansehen",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Für „{training}“ ist derzeit kein Termin zur Anmeldung geöffnet.",
+    "ag.sess_request": "Einen Termin für diese Schulung anfragen"
   });
 
   /* ---------------- ROMÂNĂ ---------------- */
   m("ro", {
-    "meta.title": "Calendarul cursurilor | Wisy Safety",
+    "meta.title": "Calendarul cursurilor de securitate și VCA la Bruxelles | Wisy Safety",
     "ag.skip": "Treceți la conținut",
     "ag.crumbs_label": "Traseu de navigare",
     "ag.crumb_home": "Acasă",
@@ -855,12 +869,14 @@
     "ag.sess_empty_p": "Următoarele sesiuni vor apărea aici imediat ce sunt confirmate. Pentru a afla următoarele disponibilități ale unei formări, contactați echipa Wisy Safety.",
     "ag.sess_signup": "Înscrieți-vă la această sesiune",
     "ag.sess_view": "Vedeți formarea",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Momentan nu există nicio dată deschisă înscrierilor pentru „{training}”.",
+    "ag.sess_request": "Solicitați o dată pentru această formare"
   });
 
   /* ---------------- ITALIANO ---------------- */
   m("it", {
-    "meta.title": "Calendario dei corsi | Wisy Safety",
+    "meta.title": "Calendario dei corsi sicurezza e VCA a Bruxelles | Wisy Safety",
     "ag.skip": "Vai al contenuto",
     "ag.crumbs_label": "Percorso di navigazione",
     "ag.crumb_home": "Home",
@@ -961,12 +977,14 @@
     "ag.sess_empty_p": "Le prossime sessioni compariranno qui non appena saranno confermate. Per conoscere le prossime disponibilità di un corso, contatta il team Wisy Safety.",
     "ag.sess_signup": "Iscriviti a questa sessione",
     "ag.sess_view": "Vedi il corso",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Al momento non c'è nessuna data aperta alle iscrizioni per «{training}».",
+    "ag.sess_request": "Richiedi una data per questo corso"
   });
 
   /* ---------------- SLOVENŠČINA ---------------- */
   m("sl", {
-    "meta.title": "Urnik usposabljanj | Wisy Safety",
+    "meta.title": "Urnik usposabljanj za varnost in VCA v Bruslju | Wisy Safety",
     "ag.skip": "Preskoči na vsebino",
     "ag.crumbs_label": "Drobtinice",
     "ag.crumb_home": "Domov",
@@ -1067,6 +1085,8 @@
     "ag.sess_empty_p": "Prihajajoče izvedbe se bodo tukaj prikazale takoj, ko bodo potrjene. Če želite izvedeti za najbližje proste termine usposabljanja, kontaktirajte ekipo Wisy Safety.",
     "ag.sess_signup": "Prijava na to izvedbo",
     "ag.sess_view": "Poglejte usposabljanje",
-    "ag.sess_place_default": "Wisy Safety, Anderlecht"
+    "ag.sess_place_default": "Wisy Safety, Anderlecht",
+    "ag.sess_none_for": "Za »{training}« trenutno ni odprtega termina za prijavo.",
+    "ag.sess_request": "Zaprosite za termin tega usposabljanja"
   });
 })();

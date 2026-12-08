@@ -13,6 +13,9 @@
    Sessions : `inscription.html?formation=<id>&session=<id>` — la session est VÉRIFIÉE auprès de
    window.WisySessions (js/sessions.js, source unique des dates) : jamais une date lue dans l'adresse.
    Le récapitulatif propose aussi les sessions à venir de chaque formation (liste déroulante, places restantes).
+   Date OBLIGATOIRE (décision du 07/12/2026 : les inscriptions passent par l'agenda) : une formation qui a au moins une
+   session réservable ne peut pas être envoyée sans session choisie ; « Date à convenir » ne reste proposée qu'aux
+   formations sans session publiée (VCA ligne hiérarchique, fibre, BEPS, VCA Entreprise…).
    Réservation : si la feuille de réservation est branchée (WISY_CONFIG.RESERVATIONS_API_URL, js/reservations.js),
    l'étape 4 RÉSERVE les places — la feuille les vérifie sous verrou, sa réponse seule fait foi ; sinon, la demande
    part par e-mail (EmailJS) comme avant. Aucun paiement en ligne.
@@ -101,6 +104,13 @@
     if (!Sessions) return [];
     return Sessions.upcoming(Sessions.peek()).filter(function (s) { return DATA.resolveTrainingId(s.training) === regId && Sessions.isBookable(s); });
   }
+  /* Formations du panier qui ONT des sessions réservables mais aucune session choisie : une date y est obligatoire.
+     Sans session publiée (liste vide), la demande « date à convenir » reste possible. */
+  function missingSessions() {
+    return selectedIds().filter(function (id) { return !sessionOf(id) && sessionsFor(id).length > 0; });
+  }
+  /* Lien vers l'agenda filtré sur la formation (identifiant du SITE, celui des sessions). */
+  function agendaHref(regId) { return "agenda.html?formation=" + encodeURIComponent(siteIdOf(regId)) + "#sessions-a-venir"; }
   /* Places restantes CALCULÉES par la feuille pour la session choisie (null = inconnu : pas de limite côté navigateur). */
   function seatsLimit(regId) {
     var s = sessionOf(regId);
@@ -129,7 +139,9 @@
     var s = sessionNote.kind === "ok" ? findSession(sessionNote.sessionId) : null;
     txt.textContent = sessionNote.kind === "ok" && s
       ? t("reg.session_note_ok", "Session sélectionnée : {date}. Elle figure dans votre récapitulatif.").replace("{date}", sessionText(s))
-      : t("reg.session_note_gone", "La session demandée n'est plus disponible. Vous pouvez poursuivre votre inscription : l'équipe Wisy Safety vous proposera une date.");
+      : missingSessions().length
+        ? t("reg.session_note_gone_pick", "La session demandée n'est plus disponible. Choisissez une autre date dans votre récapitulatif.")
+        : t("reg.session_note_gone", "La session demandée n'est plus disponible. Vous pouvez poursuivre votre inscription : l'équipe Wisy Safety vous proposera une date.");
     box.hidden = false;
   }
   /* Vérifie la session demandée par l'adresse et les sessions déjà mémorisées : une session inconnue, passée,
@@ -365,6 +377,17 @@
   function onSiteTotalLabel() { return t("reg.pay_onsite_total", "Sur place, le jour de la formation"); }
   /* Libellé de prix unitaire : le tarif s'il est publié, sinon « Paiement le jour de la formation » */
   function priceLabel(item) { return isPriced(item) ? money(item.priceCents) : onSiteLabel(); }
+  /* Mention TVA d'un tarif publié, reprise du registre (« TVAC » / « HTVA ») ; non précisée → rien (jamais devinée).
+     Le total n'en porte une que si tous les tarifs sélectionnés ont la même. */
+  function vatFlag(item) { return isPriced(item) && typeof item.vatIncluded === "boolean" ? item.vatIncluded : null; }
+  function totalVatFlag() {
+    var f = selectedIds().map(function (id) { return DATA.getTraining(id); }).filter(isPriced).map(vatFlag);
+    return f.length && f.every(function (x) { return x !== null && x === f[0]; }) ? f[0] : null;
+  }
+  function vatText(flag) { return flag === true ? t("price.vat_incl", "TVAC") : flag === false ? t("price.vat_excl", "HTVA") : ""; }
+  function vatTextFr(flag) { return flag === true ? " TVAC" : flag === false ? " HTVA" : ""; }
+  function vatMention(item) { return vatText(vatFlag(item)); }
+  function totalVatMention() { return vatText(totalVatFlag()); }
   /* Libellé du total général : montant indicatif s'il existe des tarifs publiés, sinon « Sur place, le jour de la formation » */
   function grandTotalLabel(totals) {
     if (totals.subtotalCents > 0) return money(totals.totalCents);
@@ -388,13 +411,19 @@
   /* validateStep(n[, focus]) -> bool. focus=true affiche/pointe les erreurs. */
   function validateStep(n, focus) {
     if (n === 1) {
-      var over = overbooked();
-      if (over.length && focus) {
+      var over = overbooked(), missing = missingSessions();
+      if (missing.length && focus) {
+        announce(t("reg.session_required", "Choisissez une date pour « {training} » : les dates ouvertes sont dans la liste Session de votre récapitulatif et dans l'agenda.")
+          .replace("{training}", loc(DATA.getTraining(missing[0]).name)));
+        var pick = document.querySelector('#reg-summary [data-session-select="' + missing[0] + '"]');
+        if (pick && pick.offsetParent !== null) pick.focus();
+        else { openSheet(); pick = document.querySelector('#reg-sheet-body [data-session-select="' + missing[0] + '"]'); if (pick) pick.focus(); }
+      } else if (over.length && focus) {
         announce(t("sess.qty_over", "Il ne reste que {n} place(s) pour cette session : réduisez le nombre de participants ou choisissez une autre date.").replace("{n}", String(seatsLimit(over[0]))));
         var sel = document.querySelector('#reg-summary [data-session-select="' + over[0] + '"]');
         if (sel) sel.focus();
       }
-      return selectedIds().length > 0 && !over.length;
+      return selectedIds().length > 0 && !over.length && !missing.length;
     }
     if (n === 2) return true; /* participants : facultatifs (voir bascule) */
     if (n === 3) return validateBilling(focus);
@@ -546,7 +575,7 @@
           '<span class="reg-module__ref">' + t("reg.ref", "RÉF") + ' <span class="sep">·</span> ' + escapeHtml(item.code || "") + "</span>" +
           '<span class="reg-module__price">' +
             '<span class="reg-module__amount' + (priced ? "" : " is-quote") + '">' + priceLabel(item) + "</span>" +
-            (priced ? '<span class="reg-module__unit">/ ' + t("reg.unit_participant", "participant") + "</span>" : "") +
+            (priced ? '<span class="reg-module__unit">' + (vatMention(item) ? escapeHtml(vatMention(item)) + " " : "") + "/ " + t("reg.unit_participant", "participant") + "</span>" : "") +
           "</span>" +
         "</div>" +
         '<h3 class="reg-module__name">' + escapeHtml(loc(item.name)) + "</h3>" +
@@ -637,6 +666,8 @@
         '<span class="reg-line__ref">' + escapeHtml(tr.code || "") + "</span>" +
         '<span class="reg-line__name">' + escapeHtml(loc(tr.name)) + "</span>" +
         (picker ? sessionPickerHtml(id, tr, options, compact) : "") +
+        (picker && !sessionOf(id) ? '<span class="reg-line__warn reg-line__warn--pick">' + icon("calendar") + "<span>" + escapeHtml(t("reg.session_pick_hint", "Choisissez une date pour continuer.")) +
+          ' <a href="' + escapeAttr(agendaHref(id)) + '">' + escapeHtml(t("reg.session_see_agenda", "Voir l'agenda")) + "</a></span></span>" : "") +
         (!picker && sessionOf(id) ? '<span class="reg-line__session">' + icon("calendar") + '<span><b>' + t("reg.session_label", "Session") + "</b> · " + escapeHtml(sessionText(sessionOf(id))) + "</span></span>" : "") +
         (lim != null && qty > lim ? '<span class="reg-line__warn" role="alert">' + icon("info") + escapeHtml(t("sess.qty_over", "Il ne reste que {n} place(s) pour cette session : réduisez le nombre de participants ou choisissez une autre date.").replace("{n}", String(lim))) + "</span>" : "") +
         '<span class="reg-line__meta">' +
@@ -659,7 +690,7 @@
     var totals = computeTotals(), pcount = participantsCount();
     var cartouche = '<dl class="reg-cartouche">' +
       '<div class="reg-cartouche__row"><dt>' + t("reg.journey_2", "Participants") + "</dt><dd>" + pcount + "</dd></div>" +
-      (totals.subtotalCents > 0 ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + "</dd></div>" : "") +
+      (totals.subtotalCents > 0 ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + (totalVatMention() ? " " + escapeHtml(totalVatMention()) : "") + "</dd></div>" : "") +
       '<div class="reg-cartouche__row reg-cartouche__row--total"><dt>' + t("reg.settlement", "Règlement") + '</dt><dd class="is-text" data-grandtotal>' + onSiteTotalLabel() + "</dd></div>" +
     "</dl>" +
     '<p class="reg-quote-note">' + icon("info") + t("reg.pay_onsite_note", "Aucun paiement en ligne : vous réglez votre formation sur place, le jour de la formation.") + "</p>";
@@ -676,18 +707,19 @@
     "</div>";
   }
 
-  /* Liste déroulante des sessions d'une formation : « Date à convenir » + chaque session réservable, avec ses places. */
+  /* Liste déroulante des sessions d'une formation : chaque session réservable, avec ses places. Elle n'existe que si la
+     formation a des sessions : la date y est donc OBLIGATOIRE (« Choisissez une date », jamais « Date à convenir »). */
   function sessionPickerHtml(id, tr, options, compact) {
     var cur = state.sessions[id] || "", UI = window.WisySessionsUI;
     var fid = "reg-sess-" + id + (compact ? "-c" : "");
-    var opts = '<option value="">' + escapeHtml(t("sess.pick_none", "Date à convenir")) + "</option>" + options.map(function (s) {
+    var opts = '<option value="" disabled' + (cur ? "" : " selected") + ">" + escapeHtml(t("sess.pick_required", "Choisissez une date")) + "</option>" + options.map(function (s) {
       var f = Sessions.format(s, lang()), seats = UI ? UI.seatsText(Sessions, s, t) : "";
       return '<option value="' + escapeHtml(s.id) + '"' + (s.id === cur ? " selected" : "") + ">" +
         escapeHtml([f.dateShort, f.time, seats].filter(Boolean).join(" · ")) + "</option>";
     }).join("");
     return '<span class="reg-line__pick">' +
       '<label class="reg-line__pick-k" for="' + fid + '">' + icon("calendar") + "<span>" + escapeHtml(t("sess.pick_label", "Session")) + "</span></label>" +
-      '<select class="reg-line__select" id="' + fid + '" data-session-select="' + id + '" aria-label="' +
+      '<select class="reg-line__select" id="' + fid + '" data-session-select="' + id + '" required' + (cur ? "" : ' aria-invalid="true"') + ' aria-label="' +
         escapeHtml(t("sess.pick_aria", "Choisir la session pour {training}").replace("{training}", loc(tr.name))) + '">' + opts + "</select></span>";
   }
 
@@ -914,11 +946,11 @@
     selectedIds().forEach(function (id) {
       var tr = DATA.getTraining(id), q = state.trainings[id], s = sessionOf(id);
       lines.push("- " + (tr.name && tr.name.fr || id) + " (" + (tr.code || id) + ") × " + q + " — " +
-        (isPriced(tr) ? moneyFr(tr.priceCents) + " par participant" : "paiement sur place le jour de la formation") +
+        (isPriced(tr) ? moneyFr(tr.priceCents) + vatTextFr(vatFlag(tr)) + " par participant" : "paiement sur place le jour de la formation") +
         (s ? " — session : " + Sessions.format(s, "fr").dateLong + (s.location ? ", " + s.location : "") : " — session : à convenir"));
     });
     var totals = computeTotals();
-    if (totals.subtotalCents) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents));
+    if (totals.subtotalCents) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents) + vatTextFr(totalVatFlag()));
     lines.push("RÈGLEMENT : sur place, le jour de la formation (aucun paiement en ligne).");
     lines.push("", "PARTICIPANTS");
     selectedIds().forEach(function (id) {
@@ -958,6 +990,7 @@
   function submitRequest(order) {
     if (requestSent) return;
     if (!validateStep(4)) { goToStep(3); return; }
+    if (!validateStep(1, false)) { goToStep(1); validateStep(1, true); return; }
     var btn = document.getElementById("reg-pay-btn");
     var label = btn && btn.querySelector("[data-i18n]");
     var body = requestMessage(order);

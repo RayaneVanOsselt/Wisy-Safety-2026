@@ -28,10 +28,12 @@ test("nacelle : faits confirmés par Wisy Safety (durée, langues, format, publi
   assert.equal(N.types.length, 7);
 });
 
-test("formatPrice : centimes → libellé, TTC/HT", () => {
-  assert.equal(Trainings.formatPrice({ amountCents: 24550, currency: "EUR", vatIncluded: false }), "245,50 € HT");
-  assert.equal(Trainings.formatPrice({ amountCents: 9500, currency: "EUR", vatIncluded: true }), "95 € TTC");
-  assert.equal(Trainings.formatPrice(null), null);
+test("formatPrice : centimes → libellé, mentions belges TVAC / HTVA", () => {
+  assert.equal(Trainings.formatPrice({ amountCents: 24550, currency: "EUR", vatIncluded: false }), "245,50 € HTVA");
+  assert.equal(Trainings.formatPrice({ amountCents: 9500, currency: "EUR", vatIncluded: true }), "95 € TVAC");
+  assert.equal(Trainings.formatPrice({ amountCents: 9500, currency: "EUR" }), "95 €", "statut TVA inconnu : aucune mention devinée");
+  assert.equal(Trainings.formatAmount({ amountCents: 24550, currency: "EUR", vatIncluded: false }), "245,50 €");
+  assert.equal(Trainings.formatPrice(null), null); assert.equal(Trainings.formatAmount(null), null);
   assert.equal(Trainings.formatDuration(2), "2 jours");
 });
 
@@ -76,7 +78,7 @@ test("page : JSON-LD exact (Course + BreadcrumbList) — durée, langues, aucune
 
 test("page : SEO (title, description, canonical, Open Graph) et image OG existante", () => {
   const html = read(N.url);
-  assert.match(html, /<title>Formation Nacelles Élévatrices \| Wisy Safety<\/title>/);
+  assert.match(html, /<title>Formation nacelles élévatrices \(PEMP\) à Bruxelles \| Wisy Safety<\/title>/);   /* titre enrichi (PEMP, Bruxelles) le 03/12/2026 */
   assert.match(html, /<meta name="description" content="Formation nacelles élévatrices \(PEMP\) chez Wisy Safety : théorie et pratique/);   /* raccourcie à 149 caractères (audit 02/10/2026, M11) */
   assert.match(html, /<link rel="canonical" href="https:\/\/wisysafety\.be\/formation-nacelles-elevatrices\.html">/);
   assert.ok(html.includes('<meta property="og:image" content="https://wisysafety.be/' + N.images.og + '">'), "og:image = image de partage du registre");
@@ -113,12 +115,17 @@ test("miroir serveur (Edge Function) : la nacelle du fichier généré .ts = reg
   assert.match(n.content, /AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer/, "consigne d'interdiction");
   assert.doesNotMatch(n.content.replace(/AUCUNE certification[^.]*\./i, ""), /caces|certifi/i, "aucune affirmation non confirmée");
   assert.doesNotMatch(n.keywords.join(" "), /caces|certifi/i, "mots-clés");
-  formations.forEach((f) => assert.ok(!("priceLabel" in f), "aucun prix dans la copie serveur : " + f.id));
+  /* Seul tarif publié : VCA Base (250 € TVAC, 07/12/2026) — copie serveur = registre ; aucune autre formation n'a de prix. */
+  formations.forEach((f) => {
+    if (f.id === "vca-base") assert.equal(f.priceLabel, Trainings.formatPrice(Trainings.vcaBase.price), "prix de la copie serveur = registre : " + f.id);
+    else assert.ok(!("priceLabel" in f), "aucun prix dans la copie serveur : " + f.id);
+  });
   assert.match(n.content, /EN COURS DE PRÉPARATION : aucun montant/, "consigne : tarif en cours de préparation");
-  /* VCA Base : tarif retiré (« en cours de préparation ») ; agrément non affirmé */
+  /* VCA Base : tarif publié du registre (TVA comprise) ; agrément non affirmé */
   const v = formations.find((f) => f.id === "vca-base"), V = Trainings.vcaBase;
   assert.ok(v, "entrée VCA Base trouvée"); assert.equal(v.url, V.url);
-  assert.match(v.content, /EN COURS DE PRÉPARATION : aucun montant/);
+  assert.ok(v.content.includes("Tarif : " + Trainings.formatPrice(V.price) + " (TVA comprise) par personne, réglé sur place"), "consigne : tarif du registre, TVA comprise");
+  assert.doesNotMatch(v.content, /EN COURS DE PRÉPARATION|hors TVA/);
   assert.match(v.content, /L'examen est inclus/);
   assert.match(v.content, new RegExp(V.official.exam.questions + " questions, " + V.official.exam.minutes + " minutes"));
   assert.match(v.content, /NON CONFIRMÉ \(ne jamais l'affirmer\) : agréé/);

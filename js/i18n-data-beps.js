@@ -15,7 +15,7 @@
 
   /* ---------------- FRANÇAIS (langue source — miroir du HTML) ---------------- */
   m("fr", {
-    "meta.title": "Formation BEPS – Premiers Secours | Wisy Safety",
+    "meta.title": "Formation BEPS premiers secours à Bruxelles | Wisy Safety",
     "beps.page_a1": "Aller au contenu",
     "beps.hero_nav1": "Fil d'Ariane",
     "beps.bc_a1": "Accueil",
@@ -174,7 +174,7 @@
 
   /* ---------------- ENGLISH ---------------- */
   m("en", {
-    "meta.title": "BEPS Training – First Aid | Wisy Safety",
+    "meta.title": "BEPS First Aid Training in Brussels | Wisy Safety",
     "beps.page_a1": "Skip to content",
     "beps.hero_nav1": "Breadcrumb",
     "beps.bc_a1": "Home",
@@ -333,7 +333,7 @@
 
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
-    "meta.title": "BEPS-opleiding – Eerste hulp | Wisy Safety",
+    "meta.title": "BEPS-opleiding eerste hulp in Brussel | Wisy Safety",
     "beps.page_a1": "Ga naar de inhoud",
     "beps.hero_nav1": "Kruimelpad",
     "beps.bc_a1": "Home",
@@ -492,7 +492,7 @@
 
   /* ---------------- AFRIKAANS ---------------- */
   m("af", {
-    "meta.title": "BEPS-opleiding – Noodhulp | Wisy Safety",
+    "meta.title": "BEPS-opleiding noodhulp in Brussel | Wisy Safety",
     "beps.page_a1": "Gaan na die inhoud",
     "beps.hero_nav1": "Broodkrummelpad",
     "beps.bc_a1": "Tuis",
@@ -651,7 +651,7 @@
 
   /* ---------------- العربية ---------------- */
   m("ar", {
-    "meta.title": "دورة BEPS – الإسعافات الأولية | Wisy Safety",
+    "meta.title": "دورة BEPS للإسعافات الأولية في بروكسل | Wisy Safety",
     "beps.page_a1": "انتقل إلى المحتوى",
     "beps.hero_nav1": "مسار التنقل",
     "beps.bc_a1": "الرئيسية",
@@ -810,7 +810,7 @@
 
   /* ---------------- БЪЛГАРСКИ ---------------- */
   m("bg", {
-    "meta.title": "Обучение BEPS – Първа помощ | Wisy Safety",
+    "meta.title": "Обучение BEPS по първа помощ в Брюксел | Wisy Safety",
     "beps.page_a1": "Към съдържанието",
     "beps.hero_nav1": "Навигационна пътека",
     "beps.bc_a1": "Начало",
@@ -969,7 +969,7 @@
 
   /* ---------------- DEUTSCH ---------------- */
   m("de", {
-    "meta.title": "BEPS-Schulung – Erste Hilfe | Wisy Safety",
+    "meta.title": "BEPS-Schulung Erste Hilfe in Brüssel | Wisy Safety",
     "beps.page_a1": "Zum Inhalt springen",
     "beps.hero_nav1": "Brotkrumennavigation",
     "beps.bc_a1": "Startseite",
@@ -1128,7 +1128,7 @@
 
   /* ---------------- ROMÂNĂ ---------------- */
   m("ro", {
-    "meta.title": "Formare BEPS – Prim ajutor | Wisy Safety",
+    "meta.title": "Formare BEPS de prim ajutor la Bruxelles | Wisy Safety",
     "beps.page_a1": "Treceți la conținut",
     "beps.hero_nav1": "Traseu de navigare",
     "beps.bc_a1": "Acasă",
@@ -1287,7 +1287,7 @@
 
   /* ---------------- ITALIANO ---------------- */
   m("it", {
-    "meta.title": "Corso BEPS – Primo soccorso | Wisy Safety",
+    "meta.title": "Corso BEPS di primo soccorso a Bruxelles | Wisy Safety",
     "beps.page_a1": "Vai al contenuto",
     "beps.hero_nav1": "Percorso di navigazione",
     "beps.bc_a1": "Home",
@@ -1446,7 +1446,7 @@
 
   /* ---------------- SLOVENŠČINA ---------------- */
   m("sl", {
-    "meta.title": "Usposabljanje BEPS – Prva pomoč | Wisy Safety",
+    "meta.title": "Usposabljanje BEPS za prvo pomoč v Bruslju | Wisy Safety",
     "beps.page_a1": "Preskoči na vsebino",
     "beps.hero_nav1": "Drobtinice",
     "beps.bc_a1": "Domov",

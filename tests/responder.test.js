@@ -234,13 +234,15 @@ const FAKE = [
   { id: "2099-03-24-nl", training: "vca-base", date: "2099-03-24", startTime: null, endTime: null, language: "nl", status: "full", seatsLeft: 0, signupUrl: null }
 ];
 
-test("VCA Base : tarif « en cours de préparation » — aucun montant, et JAMAIS « hors TVA »", () => {
+test("VCA Base : tarif du registre (250 € TVAC par personne) — aucun autre montant, et JAMAIS « hors TVA »", () => {
+  const LABEL = require("../js/trainings-data.js").formatPrice(require("../js/trainings-data.js").vcaBase.price);
   ["Prix du VCA de base ?", "Combien coûte la VCA Base ?", "Quel est le tarif ?"].forEach((q) => {
     const r = Responder.respond(q, q === "Quel est le tarif ?" ? VCA_CTX : undefined);
-    assert.equal(r.meta.intent, "price_unavailable", q);
-    assert.match(r.message, /en cours de préparation/, q);
-    assert.doesNotMatch(r.message, /\d\s?€|hors TVA|HT\)/, q + " → " + r.message);
-    r.cards.forEach((c) => assert.ok(!c.priceLabel, "aucun prix sur les cartes : " + q));
+    assert.equal(r.meta.intent, "formation_price", q);
+    assert.ok(r.message.includes(LABEL + " par personne"), q + " → " + r.message);
+    assert.deepEqual(r.message.match(/\d+\s?€/g), ["250 €"], "un seul montant, celui du registre : " + q);
+    assert.doesNotMatch(r.message, /hors TVA|HTVA|HT\)|en cours de préparation/, q + " → " + r.message);
+    r.cards.forEach((c) => assert.ok(!c.priceLabel || c.priceLabel === LABEL, "prix des cartes = registre : " + q));
   });
 });
 
@@ -315,7 +317,7 @@ test("VCA Base : accueil de la fiche → questions utiles, toutes comprises par 
   const w = Responder.welcome(VCA_CTX.context);
   assert.match(w.message, /VCA Base/);
   assert.deepEqual(w.suggestions, ["Quel est le tarif ?", "L’examen est-il inclus ?", "Prochaines sessions", "Comment m’inscrire ?"]);
-  assert.equal(Responder.respond("Quel est le tarif ?", VCA_CTX).meta.intent, "price_unavailable");
+  assert.equal(Responder.respond("Quel est le tarif ?", VCA_CTX).meta.intent, "formation_price");
   assert.equal(Responder.respond("L’examen est-il inclus ?", VCA_CTX).meta.intent, "formation_exam");
   assert.equal(Responder.respond("Prochaines sessions", VCA_CTX).meta.intent, "schedule_unavailable");
   assert.equal(Responder.respond("Comment m’inscrire ?", VCA_CTX).meta.intent, "formation_signup");

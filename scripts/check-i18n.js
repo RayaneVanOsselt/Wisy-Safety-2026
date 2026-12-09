@@ -177,8 +177,12 @@ function scanHtml(html) {
       const tag = m[5].toLowerCase();
       const attrs = parseAttrs(m[6] || "");
       const self = m[7] === "/" || VOID.has(tag);
-      /* Bandeau de recherche : ses libellés sont posés à l'exécution par js/search.js (clés search.*, testées à part). */
-      const el = { tag, attrs, i18nText: attrs["data-i18n"] != null || attrs["data-i18n-html"] != null, skip: attrs.translate === "no" || attrs["data-region-label"] != null || attrs["data-region-authority"] != null || /(^|\s)wsy-search(\s|$)/.test(attrs.class || "") };
+      /* Bandeau de recherche : ses libellés sont posés à l'exécution par js/search.js (clés search.*, testées à part).
+         Prix (data-price-of / data-price / data-price-tpl) : texte rendu par js/prices.js depuis le registre et les clés price.*
+         (ou la phrase data-price-tpl) — le français statique est comparé au rendu attendu par tests/prices.test.js. */
+      const priced = attrs["data-price-of"] != null || attrs["data-price"] != null || attrs["data-price-tpl"] != null;
+      if (attrs["data-price-tpl"]) out.keys.add(attrs["data-price-tpl"]);
+      const el = { tag, attrs, i18nText: attrs["data-i18n"] != null || attrs["data-i18n-html"] != null || priced, skip: attrs.translate === "no" || attrs["data-region-label"] != null || attrs["data-region-authority"] != null || /(^|\s)wsy-search(\s|$)/.test(attrs.class || "") };
       if (attrs["data-i18n"]) out.keys.add(attrs["data-i18n"]);
       if (attrs["data-i18n-html"]) out.keys.add(attrs["data-i18n-html"]);
       const covAttr = {};

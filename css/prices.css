@@ -1,0 +1,108 @@
+/* =========================================================================
+   WISY SAFETY — Prix (grille du 09/12/2026) : bloc « Prix par personne » des fiches, tableau « Nos tarifs »
+   (formations.html#tarifs), mention « Formations à partir de … » de l'accueil, ligne « Groupe de 6 personnes ou plus ».
+   Montants rendus par js/prices.js depuis js/trainings-data.js. Charte du site (épinette, noir-jais, turquoise en accent),
+   même langage visuel que le bloc prix de la page VCA Base (.vca-price). Propriétés logiques : arabe (RTL) compris.
+   ========================================================================= */
+
+/* ---------- Bloc prix d'une fiche (hero) ---------- */
+.wp-price { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .25rem 1.6rem; width: fit-content; max-width: 100%; margin: 1.1rem 0 1.5rem; padding: 1rem 1.6rem 1.1rem 1.55rem; border-radius: 1.4rem 1.4rem 1.4rem .4rem; background: linear-gradient(118deg, var(--noir-jais, #1B2D28) 0%, #1c4a42 58%, var(--epinette, #1F6F64) 125%); color: var(--creme, #F4FAF9); box-shadow: 0 22px 44px -20px rgba(27, 45, 40, .6), 0 0 0 5px rgba(72, 214, 194, .14); text-align: start; }
+.wp-price::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 6px; background: linear-gradient(var(--turquoise, #48D6C2), var(--brume, #3FA69B)); }
+.wp-price::after { content: "€"; position: absolute; z-index: -1; inset-inline-end: -.6rem; bottom: -2.4rem; font-family: var(--font-titre); font-weight: 700; font-size: 9rem; line-height: 1; color: rgba(72, 214, 194, .09); pointer-events: none; }
+.wp-price__k { grid-column: 1 / -1; margin: 0; font-family: var(--font-titre); font-weight: 600; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--turquoise, #48D6C2); }
+.wp-price__main { display: grid; gap: .15rem; }
+.wp-price__v { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: 1.02rem; letter-spacing: .05em; color: var(--turquoise, #48D6C2); white-space: nowrap; }
+.wp-price__v b { margin-inline-end: .3rem; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -.04em; color: #fff; }
+.wp-price__htva { margin: 0; font-size: .82rem; font-weight: 500; color: rgba(244, 250, 249, .72); letter-spacing: .01em; }
+.wp-price__inc { display: grid; gap: .45rem; margin: 0; padding: .15rem 0; padding-inline: 1.5rem 0; list-style: none; border-inline-start: 1px solid rgba(244, 250, 249, .2); }
+.wp-price__inc li { position: relative; display: flex; align-items: center; gap: .55rem; margin: 0; font-weight: 600; font-size: .92rem; line-height: 1.3; color: rgba(244, 250, 249, .94); }
+.wp-price__inc li::before { content: ""; flex-shrink: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--turquoise, #48D6C2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2D28' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / .72rem no-repeat; }
+.wp-price__foot { grid-column: 1 / -1; margin: .55rem 0 0; padding-top: .6rem; border-top: 1px dashed rgba(244, 250, 249, .22); font-size: .84rem; color: rgba(244, 250, 249, .8); }
+.wp-price__foot a { color: var(--turquoise, #48D6C2); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
+.wp-price__foot a:hover, .wp-price__foot a:focus-visible { color: #fff; }
+@media (max-width: 640px) {
+  .wp-price { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .wp-price__inc { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .55rem; padding: .7rem 0 0; border-inline-start: 0; border-block-start: 1px solid rgba(244, 250, 249, .2); }
+}
+
+/* Ligne « Prix » dans les faits pratiques d'une fiche (dl existante) : montant mis en valeur. */
+.wp-inline { font-family: var(--font-titre); font-weight: 700; color: var(--epinette, #1F6F64); white-space: nowrap; }
+.wp-inline b { font-size: 1.15em; }
+.wp-muted { font-size: .85em; color: var(--granit, #5E6D6A); font-weight: 500; }
+
+/* ---------- « Formations à partir de 99 € TVAC » (accueil) ---------- */
+.wp-from { display: inline-flex; align-items: center; gap: .55rem; margin: 0; padding: .5rem 1rem .5rem .55rem; border-radius: 999px; background: rgba(27, 45, 40, .78); border: 1px solid rgba(72, 214, 194, .55); color: var(--creme, #F4FAF9); font-family: var(--font-titre); font-weight: 600; font-size: .92rem; letter-spacing: .01em; box-shadow: 0 10px 26px -12px rgba(11, 22, 19, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-decoration: none; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+.wp-from::before { content: "€"; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--turquoise, #48D6C2); color: var(--noir-jais, #1B2D28); font-weight: 800; font-size: .95rem; }
+.wp-from b { color: var(--turquoise, #48D6C2); font-size: 1.12em; }
+a.wp-from:hover, a.wp-from:focus-visible { transform: translateY(-2px); border-color: var(--turquoise, #48D6C2); box-shadow: 0 16px 34px -14px rgba(72, 214, 194, .55); }
+
+/* ---------- Tableau « Nos tarifs » (formations.html#tarifs) ---------- */
+.wp-tarifs { position: relative; padding: clamp(3.5rem, 7vw, 6rem) 0; background: linear-gradient(180deg, var(--creme, #F4FAF9) 0%, #e8f4f2 100%); overflow: hidden; }
+.wp-tarifs::before { content: "€"; position: absolute; inset-inline-end: -2rem; top: -3.5rem; font-family: var(--font-titre); font-weight: 800; font-size: clamp(14rem, 30vw, 26rem); line-height: 1; color: rgba(31, 111, 100, .06); pointer-events: none; }
+.wp-tarifs__head { position: relative; max-width: 46rem; margin-bottom: 2rem; }
+.wp-tarifs__eyebrow { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; font-family: var(--font-titre); font-weight: 600; font-size: .74rem; letter-spacing: .16em; text-transform: uppercase; color: var(--epinette, #1F6F64); }
+.wp-tarifs__eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--epinette, #1F6F64); }
+.wp-tarifs__title { margin: 0 0 .6rem; font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.9rem); }
+.wp-tarifs__lead { margin: 0; color: var(--granit, #5E6D6A); font-size: 1.02rem; line-height: 1.6; }
+.wp-table { position: relative; width: 100%; border-collapse: separate; border-spacing: 0 .55rem; }
+.wp-table caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wp-table th[scope="col"] { padding: 0 1.1rem .35rem; font-family: var(--font-titre); font-weight: 600; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--granit, #5E6D6A); text-align: start; }
+.wp-table th[scope="col"].wp-num { text-align: end; }
+.wp-table tbody tr { background: #fff; box-shadow: 0 1px 0 rgba(27, 45, 40, .06), 0 10px 26px -18px rgba(27, 45, 40, .35); transition: transform .2s ease, box-shadow .2s ease; }
+.wp-table tbody tr:hover { transform: translateY(-2px); box-shadow: 0 1px 0 rgba(27, 45, 40, .06), 0 18px 36px -20px rgba(31, 111, 100, .45); }
+.wp-table td, .wp-table th[scope="row"] { padding: 1rem 1.1rem; vertical-align: middle; text-align: start; }
+.wp-table tbody tr > :first-child { border-start-start-radius: 16px; border-end-start-radius: 16px; border-inline-start: 4px solid var(--turquoise, #48D6C2); }
+.wp-table tbody tr > :last-child { border-start-end-radius: 16px; border-end-end-radius: 16px; }
+.wp-table tr.is-transfer > :first-child { border-inline-start-color: var(--epinette, #1F6F64); }
+.wp-table tr.is-quote > :first-child { border-inline-start-color: var(--granit-clair, #9AA8A4); }
+.wp-name { font-family: var(--font-titre); font-weight: 700; font-size: 1.02rem; color: var(--noir-jais, #1B2D28); }
+.wp-name a { color: inherit; text-decoration: none; background-image: linear-gradient(var(--turquoise, #48D6C2), var(--turquoise, #48D6C2)); background-size: 0 2px; background-position: 0 100%; background-repeat: no-repeat; transition: background-size .25s ease; }
+.wp-name a:hover, .wp-name a:focus-visible { background-size: 100% 2px; }
+.wp-dur { color: var(--granit, #5E6D6A); font-size: .92rem; line-height: 1.45; }
+.wp-amount { text-align: end; white-space: nowrap; }
+.wp-amount .wp-big { display: block; font-family: var(--font-titre); font-weight: 600; font-size: .9rem; color: var(--epinette, #1F6F64); }
+.wp-amount .wp-big b { font-size: 1.7rem; letter-spacing: -.03em; color: var(--noir-jais, #1B2D28); margin-inline-end: .2rem; }
+.wp-amount .wp-small { display: block; margin-top: .1rem; font-size: .78rem; color: var(--granit, #5E6D6A); }
+.wp-pay { display: inline-flex; align-items: center; gap: .4rem; padding: .32rem .7rem; border-radius: 999px; background: rgba(72, 214, 194, .16); color: #145a51; font-size: .8rem; font-weight: 600; line-height: 1.25; }
+.wp-pay--transfer { background: rgba(31, 111, 100, .12); color: var(--epinette, #1F6F64); }
+.wp-pay--none { background: rgba(94, 109, 106, .1); color: var(--granit, #5E6D6A); }
+.wp-go { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--noir-jais, #1B2D28); color: var(--turquoise, #48D6C2); text-decoration: none; font-weight: 700; transition: background .2s ease, color .2s ease, transform .2s ease; }
+.wp-go:hover, .wp-go:focus-visible { background: var(--turquoise, #48D6C2); color: var(--noir-jais, #1B2D28); transform: translateX(3px); }
+[dir="rtl"] .wp-go { transform: scaleX(-1); }
+[dir="rtl"] .wp-go:hover, [dir="rtl"] .wp-go:focus-visible { transform: scaleX(-1) translateX(3px); }
+.wp-tarifs__notes { display: grid; gap: .6rem; margin: 1.4rem 0 0; padding: 0; list-style: none; color: var(--granit, #5E6D6A); font-size: .92rem; line-height: 1.55; }
+.wp-tarifs__notes li { position: relative; padding-inline-start: 1.4rem; }
+.wp-tarifs__notes li::before { content: ""; position: absolute; inset-inline-start: 0; top: .55em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--turquoise, #48D6C2); }
+.wp-group { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; margin-top: 1.6rem; padding: 1.15rem 1.4rem; border-radius: 18px; background: var(--noir-jais, #1B2D28); color: var(--creme, #F4FAF9); font-weight: 500; line-height: 1.5; }
+.wp-group a { color: var(--turquoise, #48D6C2); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+.wp-group a:hover, .wp-group a:focus-visible { color: #fff; }
+
+/* Mobile et tablette étroite : chaque ligne devient une carte (aucun défilement horizontal). */
+@media (max-width: 760px) {
+  .wp-table, .wp-table tbody { display: block; }
+  .wp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .wp-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; margin-bottom: .8rem; padding: 1.05rem 1.1rem 1.1rem; border-radius: 18px; border-inline-start: 4px solid var(--turquoise, #48D6C2); }
+  .wp-table tr.is-transfer { border-inline-start-color: var(--epinette, #1F6F64); }
+  .wp-table tr.is-quote { border-inline-start-color: var(--granit-clair, #9AA8A4); }
+  .wp-table tbody tr > * { padding: 0; border: 0 !important; border-radius: 0 !important; }
+  .wp-table th[scope="row"] { grid-column: 1; }
+  .wp-table .wp-amount { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .wp-table .wp-dur { grid-column: 1; }
+  .wp-table .wp-paycell { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .35rem; padding-top: .7rem !important; border-top: 1px solid rgba(94, 109, 106, .14) !important; }
+  .wp-table .wp-gocell { display: none; }
+  .wp-amount .wp-big b { font-size: 1.45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wp-table tbody tr, .wp-go, .wp-from, .wp-name a { transition: none; }
+  .wp-table tbody tr:hover, a.wp-from:hover { transform: none; }
+}
+
+/* Unité « / jour de formation » (fibre optique) : sous le montant, retour à la ligne autorisé */
+.wp-unit{display:block;white-space:normal;font-size:.8em;font-weight:600;letter-spacing:.02em;line-height:1.3}
+/* Texte réservé aux lecteurs d'écran (en-tête de la colonne « Voir la fiche ») */
+.wp-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* Faits pratiques des fiches (durée · tarif · dates) : une ligne par fait ; pied de fiche sombre (fibre) : montant clair. */
+.fxt-practical { display: grid; gap: .45rem; }
+.fib-spec__foot .wp-inline { color: var(--turquoise, #48D6C2); }
+.fib-spec__foot .wp-muted { color: rgba(244, 250, 249, .72); }

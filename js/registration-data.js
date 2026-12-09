@@ -6,12 +6,12 @@
    Aucun prix ne doit être écrit en dur ailleurs dans le code.
 
    ► PAIEMENT (décision de Wisy Safety du 27/11/2026) : AUCUN paiement en ligne. Le participant règle sa formation
-     SUR PLACE, LE JOUR DE LA FORMATION. Dans le parcours d'inscription, une formation sans tarif publié
-     (priceCents:null) affiche donc « Paiement le jour de la formation » — jamais « Sur devis » ni « En cours de
-     préparation ». Les drapeaux onQuote / pricePending restent ci-dessous pour les AUTRES pages (fiches, recherche).
+     SUR PLACE, LE JOUR DE LA FORMATION (VCA Base : par virement, décision du 08/12/2026). Depuis la grille du 09/12/2026,
+     toutes les formations ont un tarif ; une offre sans tarif (priceCents:null, service VCA Entreprise) affiche
+     « Paiement le jour de la formation » — jamais « En cours de préparation ».
    ► Prix stockés en CENTIMES (entiers) pour éviter toute erreur de virgule
-     flottante (ex. : un tarif de 100,00 € s'écrirait 10000). Un tarif publié s'affiche « 100,00 € / participant »,
-     toujours réglé le jour de la formation. Il se saisit dans js/trainings-data.js (registre central).
+     flottante (ex. : un tarif de 100,00 € s'écrirait 10000). Un tarif publié s'affiche « 100,00 € / participant » ;
+     il est réglé le jour de la formation (VCA Base : par virement, voir BANK_TRANSFER). Il se saisit dans js/trainings-data.js (registre central).
    ► Structure prête pour un remplacement par une API / un CMS : il suffira
      de fournir le même objet (mêmes clés) depuis le réseau, puis d'appeler
      window.WisyRegistration.setCatalogue(list).
@@ -44,14 +44,10 @@
     }
   };
 
-  /* VCA Base : 300 € TVAC par participant (précisé le 08/12/2026). Formations « Nacelles élévatrices », BEPS et service
-     VCA Entreprise : leurs tarifs ont été RETIRÉS du site (« En cours de préparation »). Leurs faits viennent du registre central js/trainings-data.js (chargé AVANT ce
-     fichier) — une seule définition partagée avec la page dédiée, la recherche et l'assistant. Sans registre ou sans
+  /* TARIFS (grille validée par Wisy Safety le 09/12/2026) : TOUS lus dans le registre central js/trainings-data.js (chargé
+     AVANT ce fichier), BA4 comprise (WisyTrainings.ba4) — une seule définition partagée avec les fiches, le catalogue, l'agenda,
+     la recherche et l'assistant. Seul le service VCA Entreprise reste « Sur devis » (price: null). Sans registre ou sans
      tarif : jamais de prix inventé. */
-  /* VCA Ligne hiérarchique, Diisocyanates, Fibre optique : AUCUN tarif confirmé (l'ancien site se contredisait —
-     docs/content-audit.md). Le registre central porte price: null → « Sur devis » tant que Wisy Safety n'a pas
-     confirmé un tarif par écrit ; il suffira alors de le saisir dans js/trainings-data.js (une seule définition, reprise
-     ici, sur la fiche, dans la recherche et par l'assistant). */
   function registryPriceCents(key) {
     var t = window.WisyTrainings && window.WisyTrainings[key];
     return (t && t.price && t.price.amountCents) || null;
@@ -61,10 +57,10 @@
     var t = window.WisyTrainings && window.WisyTrainings[key];
     return t && t.price && typeof t.price.vatIncluded === "boolean" ? t.price.vatIncluded : null;
   }
-  /* Tarif retiré en attendant sa publication : « En cours de préparation » à la place du prix. */
-  function registryPending(key) {
+  /* Unité du tarif : « participant » (par personne) ou « day » (fibre optique : par jour de formation, jamais additionné au total). */
+  function registryUnit(key) {
     var t = window.WisyTrainings && window.WisyTrainings[key];
-    return !!(t && t.pricePending === true && !registryPriceCents(key));
+    return (t && t.priceUnit) || "participant";
   }
 
   /* Catégories — clé stable => libellé i18n (résolu dans registration.js) */
@@ -84,11 +80,10 @@
     {
       id: "vca-base",
       code: "VCA-B",
-      priceCents: registryPriceCents("vcaBase"),   /* 300 € TVAC (08/12/2026) — registre central */
+      priceCents: registryPriceCents("vcaBase"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("vcaBase"),
-      onQuote: !registryPriceCents("vcaBase") && !registryPending("vcaBase"),
-      pricePending: registryPending("vcaBase"),
-      unit: "participant",
+      onQuote: !registryPriceCents("vcaBase"),
+      unit: registryUnit("vcaBase"),
       category: "certification",
       icon: "shield",
       image: "assets/images/formations/vca-base.webp",
@@ -112,10 +107,10 @@
     {
       id: "vca-ligne-hierarchique",
       code: "VCA-LH",
-      priceCents: registryPriceCents("vcaLigneHierarchique"),   /* tarif non confirmé → « Sur devis » */
+      priceCents: registryPriceCents("vcaLigneHierarchique"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("vcaLigneHierarchique"),
       onQuote: !registryPriceCents("vcaLigneHierarchique"),
-      unit: "participant",
+      unit: registryUnit("vcaLigneHierarchique"),
       category: "certification",
       icon: "hierarchy",
       image: "assets/images/formations/vca-hierarchique.webp",
@@ -140,11 +135,10 @@
     {
       id: "vca-entreprise",
       code: "VCA-E",
-      priceCents: registryPriceCents("vcaEntreprise"),   /* tarif retiré du site — registre central */
+      priceCents: registryPriceCents("vcaEntreprise"),   /* tarif « Sur devis » (aucun montant) */
       vatIncluded: registryVatIncluded("vcaEntreprise"),
-      onQuote: !registryPriceCents("vcaEntreprise") && !registryPending("vcaEntreprise"),
-      pricePending: registryPending("vcaEntreprise"),
-      unit: "participant",
+      onQuote: !registryPriceCents("vcaEntreprise"),
+      unit: registryUnit("vcaEntreprise"),
       category: "accompagnement",
       icon: "building",
       image: "assets/images/vca-entreprise/poster-640.webp",
@@ -169,11 +163,10 @@
     {
       id: "nacelle-elevatrice",
       code: "NAC",
-      priceCents: registryPriceCents("nacelles"),   /* tarif retiré du site — registre central */
+      priceCents: registryPriceCents("nacelles"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("nacelles"),
-      onQuote: !registryPriceCents("nacelles") && !registryPending("nacelles"),
-      pricePending: registryPending("nacelles"),
-      unit: "participant",
+      onQuote: !registryPriceCents("nacelles"),
+      unit: registryUnit("nacelles"),
       category: "engins",
       icon: "lift",
       image: "assets/images/formations/nacelle-elevatrice.webp",
@@ -198,10 +191,10 @@
     {
       id: "fibre-optique",
       code: "FIB",
-      priceCents: registryPriceCents("fibreOptique"),   /* tarif non confirmé → « Sur devis » */
+      priceCents: registryPriceCents("fibreOptique"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("fibreOptique"),
       onQuote: !registryPriceCents("fibreOptique"),
-      unit: "participant",
+      unit: registryUnit("fibreOptique"),
       category: "telecom",
       icon: "fiber",
       image: "assets/images/formations/fibre-optique.webp",
@@ -225,11 +218,10 @@
     {
       id: "beps",
       code: "BEPS",
-      priceCents: registryPriceCents("beps"),   /* tarif retiré du site — registre central */
+      priceCents: registryPriceCents("beps"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("beps"),
-      onQuote: !registryPriceCents("beps") && !registryPending("beps"),
-      pricePending: registryPending("beps"),
-      unit: "participant",
+      onQuote: !registryPriceCents("beps"),
+      unit: registryUnit("beps"),
       category: "secours",
       icon: "aid",
       image: "assets/images/formations/beps.webp",
@@ -254,10 +246,10 @@
     {
       id: "diisocyanates",
       code: "DIISO",
-      priceCents: registryPriceCents("diisocyanates"),   /* tarif non confirmé → « Sur devis » */
+      priceCents: registryPriceCents("diisocyanates"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("diisocyanates"),
       onQuote: !registryPriceCents("diisocyanates"),
-      unit: "participant",
+      unit: registryUnit("diisocyanates"),
       category: "securite",
       icon: "hazard",
       image: "assets/images/formations/diisocyanates.webp",
@@ -291,10 +283,10 @@
     {
       id: "conseiller-prevention",
       code: "CP3",
-      priceCents: registryPriceCents("conseillerPrevention"),   /* tarif non confirmé → « Sur devis » */
+      priceCents: registryPriceCents("conseillerPrevention"),   /* grille du 09/12/2026, registre central */
       vatIncluded: registryVatIncluded("conseillerPrevention"),
       onQuote: !registryPriceCents("conseillerPrevention"),
-      unit: "participant",
+      unit: registryUnit("conseillerPrevention"),
       category: "securite",
       icon: "shield",
       image: "assets/images/formations/conseiller-prevention.webp",
@@ -329,9 +321,10 @@
     {
       id: "ba4",
       code: "BA4",
-      priceCents: null,
-      onQuote: true,
-      unit: "participant",
+      priceCents: registryPriceCents("ba4"),   /* 299 € TVAC — grille du 09/12/2026, registre central (WisyTrainings.ba4) */
+      vatIncluded: registryVatIncluded("ba4"),
+      onQuote: !registryPriceCents("ba4"),
+      unit: registryUnit("ba4"),
       category: "securite",
       icon: "bolt",
       image: null,

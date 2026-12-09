@@ -59,10 +59,9 @@
 
     /* Faits confirmés */
     durationDays: 1,
-    /* Tarif : retiré du site (en cours de préparation). `price: null` = aucun montant affiché ni affirmé ;
-       `pricePending: true` = les écrans affichent « En cours de préparation » à la place du prix. */
-    price: null,
-    pricePending: true,
+    /* Tarif (grille validée par Wisy Safety le 09/12/2026) : 329 € TVAC par participant et PAR TYPE de nacelle, payé sur place. */
+    price: { amountCents: 32900, currency: "EUR", vatIncluded: true },
+    priceUnit: "participant", priceNote: "per-type", payment: "on-site",
     languages: ["fr", "nl", "en"],
     languageLabels: ["Français", "Néerlandais", "Anglais"],
     format: "theory-practice",
@@ -131,9 +130,9 @@
 
     /* Faits confirmés (fiche BEPS publiée par Wisy Safety) */
     durationHours: 15,
-    /* Tarif : retiré du site (en cours de préparation) — voir `pricePending`. */
-    price: null,
-    pricePending: true,
+    /* Tarif (grille validée par Wisy Safety le 09/12/2026) : 99 € TVAC par participant, payé sur place. */
+    price: { amountCents: 9900, currency: "EUR", vatIncluded: true },
+    priceUnit: "participant", payment: "on-site",
     languages: ["fr", "nl", "en"],
     languageLabels: ["Français", "Néerlandais", "Anglais"],
     format: "practice-focused",
@@ -188,7 +187,7 @@
      VCA Base — page dédiée formation-vca-base.html (refonte du 2026-09-26).
 
      Trois sortes de faits, jamais mélangées :
-       1. CONFIRMÉS par Wisy Safety : brief du propriétaire (tarif par personne — retiré du site —, présentiel, examen inclus,
+       1. CONFIRMÉS par Wisy Safety : brief du propriétaire (tarif par personne, présentiel, examen inclus,
           centre d'Anderlecht, « certification VCA après réussite de l'examen ») + durée « 1 jour » déjà
           publiée par le site (FAQ, catalogue). Adresse / téléphone / horaires : js/faq-data.js (CONTACT).
        2. OFFICIELS (`official`) : organisation VCA belge (Contractor Safety Management / BeSaCC-VCA) et
@@ -220,10 +219,9 @@
 
     /* Faits confirmés */
     durationDays: 1,
-    /* Tarif : 300 € TVA comprise (TVAC) par participant, examen inclus — précisé par Wisy Safety le 08/12/2026
-       (le « 250 € » du 07/12 était le prix HORS TVA ; le site affiche le prix TVA comprise, sans montant HTVA).
-       Repris tel quel par la page, le catalogue, l'accueil, l'agenda, la recherche, l'assistant, l'inscription et les données structurées. */
-    price: { amountCents: 30000, currency: "EUR", vatIncluded: true },
+    /* Tarif : 259 € TVA comprise (TVAC) par participant, examen inclus — grille validée par Wisy Safety le 09/12/2026 (remplace les 300 € du 08/12).
+       Le montant HTVA affiché en petit est CALCULÉ (vatExcludedCents). Repris par toutes les pages, l'inscription, le virement et le SEO. */
+    price: { amountCents: 25900, currency: "EUR", vatIncluded: true },
     priceUnit: "participant",
     /* Règlement par VIREMENT (08/12/2026) : la place n'est réservée qu'au paiement validé — voir BANK_TRANSFER. */
     payment: "transfer",
@@ -359,9 +357,9 @@
     summaryKey: "dd.vca_entreprise_summary",
     taglineKey: "dd.vca_entreprise_desc",
 
-    /* Tarif : retiré du site (en cours de préparation) — voir `pricePending`. */
+    /* Tarif : « Sur devis » (grille validée par Wisy Safety le 09/12/2026) — aucun montant. */
     price: null,
-    pricePending: true,
+    quote: true,
     priceUnit: "participant",
 
     /* Public visé : reprend l'ancienne page (sous-traitants et prestataires, BTP, énergie, maintenance industrielle,
@@ -436,8 +434,8 @@
       "VCA** réservé aux grandes entreprises"]
   };
 
-  /* Formations « fiche technique » (2026-10-01) — docs/content-audit.md, docs/content-sources.md. Prix, durée, format : NON confirmés
-     (ancien site contradictoire) → null, jamais affichés ni affirmés. `official` = faits officiels sourcés ; `unconfirmedClaims` = à ne
+  /* Formations « fiche technique » (2026-10-01) — docs/content-audit.md, docs/content-sources.md. Prix et durée : grille de Wisy Safety
+     du 09/12/2026 (avant : null, l'ancien site se contredisait). Format : non confirmé → jamais affirmé. `official` = faits officiels sourcés ; `unconfirmedClaims` = à ne
      jamais reprendre sans preuve. */
   var VCA_LH = {
     id: "vca-hierarchique",
@@ -454,10 +452,11 @@
     objective: "Préparer l'examen VOL-VCA et donner à l'encadrement les connaissances de sécurité propres à sa mission.",
     titleKey: "dd.vca_hier", fullTitleKey: "dd.vca_hier_full", summaryKey: "dd.vca_hier_summary", taglineKey: "dd.vca_hier_desc",
     factKeys: ["dd.vca_hier_f1", "dd.vca_hier_f2"],
-    durationDays: null, price: null, level: "Avancé",
+    /* grille validée par Wisy Safety le 09/12/2026 : 2 jours, examen inclus, 449 € TVAC par participant, payé sur place. */
+    durationDays: 2, price: { amountCents: 44900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Avancé",
     audience: ["chefs d'équipe", "superviseurs", "responsables qui encadrent du personnel opérationnel", "entreprises certifiées VCA ou en préparation de certification"],
     features: ["Diplôme VOL-VCA (délivré par un centre d'examen reconnu)", "Programme : 14 thèmes officiels", "Diplôme valable 10 ans"],
-    exam: { included: null },
+    exam: { included: true },
     certification: "Le diplôme VOL-VCA est délivré par un centre d'examen reconnu par BeSaCC-VCA, après réussite de l'examen — pas par Wisy Safety",
     official: {
       verifiedAt: "2026-10-01",
@@ -478,8 +477,8 @@
     images: { hero: "assets/images/formations/vca-hierarchique.webp", card: "assets/images/formations/vca-hierarchique.webp",
       thumb: "assets/images/vca-ligne-hierarchique/vca-lh-thumb-192.webp", og: "assets/images/partage/formation-vca-ligne-hierarchique-1200x630.jpg" },
     imageAlt: "Encadrant en casque blanc et gilet haute visibilité qui indique une direction sur un chantier, un ordinateur portable à la main",
-    unconfirmedClaims: ["agréé", "agrément", "centre d'examen reconnu", "examen inclus", "certification reconnue au niveau international", "taux de réussite (95 %)",
-      "tarifs 280 € / 370 € / 195–345 €", "durée (10 h, 14 h, 1 ou 2 jours)", "repas inclus", "référence WSY-VOL/2025-BE", "« des milliers de professionnels »"]
+    unconfirmedClaims: ["agréé", "agrément", "centre d'examen reconnu", "certification reconnue au niveau international", "taux de réussite (95 %)",
+      "tarifs 280 € / 370 € / 195–345 €", "durée 10 h ou 14 h (ancien site)", "repas inclus", "référence WSY-VOL/2025-BE", "« des milliers de professionnels »"]
   };
 
   var DIISO = {
@@ -497,7 +496,8 @@
     objective: "Former à l'utilisation sûre des diisocyanates, comme l'exige le règlement (UE) 2020/1149 avant tout usage industriel ou professionnel.",
     titleKey: "dd.diiso", fullTitleKey: "dd.diiso_full", summaryKey: "dd.diiso_summary", taglineKey: "dd.diiso_desc",
     factKeys: ["dd.diiso_f1", "dd.diiso_f2"],
-    durationDays: null, price: null, level: "Spécialisée",
+    /* grille validée par Wisy Safety le 09/12/2026 : ½ journée, 109 € TVAC par participant, payé sur place. */
+    durationDays: 0.5, price: { amountCents: 10900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Spécialisée",
     audience: ["peintres", "façadiers", "étancheurs", "menuisiers", "opérateurs industriels", "toute personne qui utilise ou supervise l'utilisation de produits contenant des diisocyanates"],
     features: ["Règlement (UE) 2020/1149", "Exigée depuis le 24 août 2023", "Renouvellement au moins tous les 5 ans"],
     official: {
@@ -543,7 +543,8 @@
     objective: "Acquérir la connaissance de base du bien-être au travail exigée de tout conseiller en prévention (art. II.1-20), suffisante dans les entreprises des groupes C et D.",
     titleKey: "dd.cp3", fullTitleKey: "dd.cp3_full", summaryKey: "dd.cp3_summary", taglineKey: "dd.cp3_desc",
     factKeys: ["dd.cp3_f1", "dd.cp3_f2"],
-    durationDays: null, price: null, level: "Base",
+    /* grille validée par Wisy Safety le 09/12/2026 : 7 jours (40 heures minimum, art. II.4-25), 990 € TVAC par participant, payé sur place. */
+    durationDays: 7, price: { amountCents: 99000, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Base",
     audience: ["conseillers en prévention des entreprises des groupes C et D", "employeurs de moins de 20 travailleurs qui exercent eux-mêmes la fonction",
       "conseillers en prévention du groupe B qui ne dirigent pas le service interne", "futurs conseillers en prévention"],
     features: ["Code du bien-être au travail, art. II.1-20", "40 heures minimum", "Groupes C et D"],
@@ -575,8 +576,7 @@
     imageAlt: "Illustration : un encadrant casqué s'adresse à une équipe en gilets de sécurité dans un entrepôt, devant des affiches de sécurité",
     /* Même inscrit sur la liste (notification, sans agrément ni contrôle préalable), Wisy Safety n'est ni « agréé » ni « reconnu par le SPF ». */
     unconfirmed: ["agréé", "agrément", "reconnu par le spf", "certificat officiel", "examen officiel"],
-    unconfirmedClaims: ["durée exacte et calendrier des sessions", "tarif",
-      "langue(s) des sessions", "format intra-entreprise", "mode d'évaluation finale", "formateur(s) et leur expérience pratique (art. II.4-25, 2°)"]
+    unconfirmedClaims: ["langue(s) des sessions", "format intra-entreprise", "mode d'évaluation finale", "formateur(s) et leur expérience pratique (art. II.4-25, 2°)"]
   };
 
   var FIBRE = {
@@ -594,7 +594,8 @@
     objective: "Installer, raccorder, souder, mesurer et concevoir des réseaux fibre optique, selon le niveau choisi.",
     titleKey: "dd.fibre", fullTitleKey: "dd.fibre_full", summaryKey: "dd.fibre_summary", taglineKey: "dd.fibre_desc",
     factKeys: ["dd.fibre_f1", "dd.fibre_f2"],
-    durationDays: null, price: null, level: "Technique",
+    /* grille validée par Wisy Safety le 09/12/2026 : 390 € TVAC PAR JOUR de formation (nombre de jours selon le parcours : aucun total fixe, « à partir de »). */
+    durationDays: null, price: { amountCents: 39000, currency: "EUR", vatIncluded: true }, priceUnit: "day", payment: "on-site", level: "Technique",
     audience: ["artisans", "électriciens", "techniciens", "installateurs", "ingénieurs", "chefs de projet"],
     features: ["3 niveaux : débutant, intermédiaire, avancé", "6 modules", "4 formats : intensif, modulaire, mixte, sur chantier"],
     types: [
@@ -613,6 +614,17 @@
       "durées des modules (170 h au total) et du format intensif (35–40 h)", "maximum 8 participants", "80 % de pratique", "plateforme e-learning et forum",
       "« techniciens certifiés avec plus de 10 ans d'expérience »", "rencontres avec des employeurs", "tarif (650 € au bordereau)"]
   };
+
+  /* BA4 — personne avertie (inscription seulement, sans page : js/site-content.js INSCRIPTION_ONLY) et Certificateur PEB
+     (page peb-wallonie-bruxelles.html ; faits réglementaires : js/peb-data.js, qui lit ses prix ICI). grille validée par Wisy Safety le 09/12/2026.
+     PEB : prix de la formation seule, frais administratifs régionaux EN PLUS, durées « environ » (aucun nombre d'heures). */
+  var BA4 = { id: "ba4", titleKey: "dd.ba4", durationDays: 1, signupUrl: "agenda.html?formation=ba4#sessions-a-venir",
+    price: { amountCents: 29900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site" };
+  function pebPrice(id, region, days, cents) {
+    return { id: id, region: region, approxDays: days, url: "peb-wallonie-bruxelles.html#tarifs", adminFeesExtra: true,
+      price: { amountCents: cents, currency: "EUR", vatIncluded: true }, priceUnit: "participant" };
+  }
+  var PEB = { brussels: pebPrice("peb-brussels", "brussels", 5, 69500), wallonia: pebPrice("peb-wallonia", "wallonia", 7, 99000) };
 
   /* Niveau VCA correspondant à une situation (critères OFFICIELS : sous-traitants, pétrochimie). Sert au guide « Quel niveau ? »
      de la page et à l'assistant — une INDICATION : le niveau exigé dépend surtout des donneurs d'ordre. */
@@ -644,6 +656,7 @@
      --------------------------------------------------------------------- */
   function formatDuration(days) {
     if (days == null) return null;
+    if (days === 0.5) return "½ journée";
     return days + (days > 1 ? " jours" : " jour");
   }
   /* 15 -> "15 heures" ; 1 -> "1 heure" ; null -> null (durée non confirmée : jamais affichée) */
@@ -664,6 +677,27 @@
     var suffix = p.vatIncluded === true ? " TVAC" : p.vatIncluded === false ? " HTVA" : "";
     return formatAmount(p) + suffix;
   }
+  /* Montant HORS TVA, CALCULÉ (grille du 09/12/2026 : affiché en petit à côté du prix TVAC) : TVAC / 1,21 (TVA belge 21 %%),
+     arrondi au centime. Prix déjà HTVA → inchangé ; statut TVA inconnu → null (rien d'affiché). */
+  function vatExcludedCents(p) {
+    if (!p) return null;
+    return p.vatIncluded === true ? Math.round(p.amountCents / 1.21) : p.vatIncluded === false ? p.amountCents : null;
+  }
+  function formatPriceExclVat(p) {
+    var c = vatExcludedCents(p);
+    return c == null ? null : formatAmount({ amountCents: c }) + " HTVA";
+  }
+  /* Prix de n'importe quelle offre affichée : formation à page, service, BA4, PEB (« peb-brussels » / « peb-wallonia »). */
+  function priceOf(id) {
+    var t = TRAININGS[id] || (id === "ba4" ? BA4 : id === "vca-entreprise" ? VCA_ENTREPRISE : id === "peb-brussels" ? PEB.brussels : id === "peb-wallonia" ? PEB.wallonia : null);
+    return t ? { id: id, price: t.price || null, unit: t.priceUnit || null, note: t.priceNote || null, payment: t.payment || null } : null;
+  }
+  /* « Formations à partir de … » : le plus petit prix PAR PARTICIPANT publié (le tarif par jour de la fibre est exclu). */
+  function lowestPrice() {
+    var all = Object.keys(TRAININGS).map(function (k) { return TRAININGS[k]; }).concat([BA4, PEB.brussels, PEB.wallonia]);
+    return all.filter(function (t) { return t.price && t.priceUnit === "participant"; })
+      .sort(function (a, b) { return a.price.amountCents - b.price.amountCents; }).map(function (t) { return t.price; })[0] || null;
+  }
   /* Virement (décision du 08/12/2026) : titulaire EXACT du compte (vérifié par la banque du payeur), IBAN, délai en jours.
      Identique à CONFIG.TRANSFER de google-sheets/reservations.gs (tests/transfer.test.js). */
   var BANK_TRANSFER = { beneficiary: "Wisy Safety ASBL", iban: "BE55 7350 8023 4344", deadlineDays: 3, trainings: ["vca-base"] };
@@ -682,6 +716,12 @@
     formatDurationHours: formatDurationHours,
     formatAmount: formatAmount,
     formatPrice: formatPrice,
+    vatExcludedCents: vatExcludedCents,
+    formatPriceExclVat: formatPriceExclVat,
+    priceOf: priceOf,
+    lowestPrice: lowestPrice,
+    ba4: BA4,
+    peb: PEB,
     bankTransfer: BANK_TRANSFER,
     pagePath: pagePath,
     hasDedicatedPage: hasDedicatedPage,

@@ -19,8 +19,6 @@
     "fx.verified": "Informations vérifiées le <time datetime=\"2026-10-01\">01/10/2026</time> — sources officielles en bas de page.",
     "fx.photo_illustration": "Photo d'illustration.",
     "fx.essentials": "Informations essentielles",
-    "fx.f_practical_t": "Durée, tarif et dates",
-    "fx.f_practical_d": "communiqués sur demande — <a href=\"contact.html\">contactez l'équipe</a>",
     "fx.card_note": "Le diplôme officiel est délivré par le centre d'examen ; Wisy Safety assure la formation.",
     "fx.rel_vca_base": "Formation VCA Base",
     "fx.sources": "Sources",
@@ -58,8 +56,6 @@
     "fx.verified": "Information checked on <time datetime=\"2026-10-01\">01/10/2026</time> — official sources at the bottom of the page.",
     "fx.photo_illustration": "Illustrative photo.",
     "fx.essentials": "Key information",
-    "fx.f_practical_t": "Duration, fee and dates",
-    "fx.f_practical_d": "provided on request — <a href=\"contact.html\">contact the team</a>",
     "fx.card_note": "The official diploma is issued by the exam centre; Wisy Safety provides the training.",
     "fx.rel_vca_base": "VCA Basic course",
     "fx.sources": "Sources",
@@ -97,8 +93,6 @@
     "fx.verified": "Informatie gecontroleerd op <time datetime=\"2026-10-01\">01/10/2026</time> — officiële bronnen onderaan de pagina.",
     "fx.photo_illustration": "Illustratiefoto.",
     "fx.essentials": "Essentiële informatie",
-    "fx.f_practical_t": "Duur, prijs en data",
-    "fx.f_practical_d": "op aanvraag — <a href=\"contact.html\">neem contact op met het team</a>",
     "fx.card_note": "Het officiële diploma wordt uitgereikt door het examencentrum; Wisy Safety verzorgt de opleiding.",
     "fx.rel_vca_base": "Opleiding VCA Basis",
     "fx.sources": "Bronnen",
@@ -136,8 +130,6 @@
     "fx.verified": "Inligting nagegaan op <time datetime=\"2026-10-01\">01/10/2026</time> — amptelike bronne onderaan die bladsy.",
     "fx.photo_illustration": "Illustrasiefoto.",
     "fx.essentials": "Belangrike inligting",
-    "fx.f_practical_t": "Duur, prys en datums",
-    "fx.f_practical_d": "op aanvraag — <a href=\"contact.html\">kontak die span</a>",
     "fx.card_note": "Die amptelike diploma word deur die eksamensentrum uitgereik; Wisy Safety verskaf die opleiding.",
     "fx.rel_vca_base": "Opleiding VCA Basis",
     "fx.sources": "Bronne",
@@ -175,8 +167,6 @@
     "fx.verified": "معلومات تم التحقق منها في <time datetime=\"2026-10-01\">01/10/2026</time> — المصادر الرسمية أسفل الصفحة.",
     "fx.photo_illustration": "صورة توضيحية.",
     "fx.essentials": "المعلومات الأساسية",
-    "fx.f_practical_t": "المدة والسعر والمواعيد",
-    "fx.f_practical_d": "تُبلَّغ عند الطلب — <a href=\"contact.html\">اتصلوا بالفريق</a>",
     "fx.card_note": "يُصدِر مركزُ الامتحان الشهادةَ الرسمية؛ وتتولى Wisy Safety التدريب.",
     "fx.rel_vca_base": "دورة VCA الأساسي",
     "fx.sources": "المصادر",
@@ -214,8 +204,6 @@
     "fx.verified": "Информацията е проверена на <time datetime=\"2026-10-01\">01/10/2026</time> — официалните източници са в долната част на страницата.",
     "fx.photo_illustration": "Илюстративна снимка.",
     "fx.essentials": "Основна информация",
-    "fx.f_practical_t": "Продължителност, цена и дати",
-    "fx.f_practical_d": "при запитване — <a href=\"contact.html\">свържете се с екипа</a>",
     "fx.card_note": "Официалната диплома се издава от изпитния център; Wisy Safety провежда обучението.",
     "fx.rel_vca_base": "Обучение VCA основи",
     "fx.sources": "Източници",
@@ -253,8 +241,6 @@
     "fx.verified": "Informationen geprüft am <time datetime=\"2026-10-01\">01/10/2026</time> — offizielle Quellen unten auf der Seite.",
     "fx.photo_illustration": "Illustrationsfoto.",
     "fx.essentials": "Wichtige Informationen",
-    "fx.f_practical_t": "Dauer, Preis und Termine",
-    "fx.f_practical_d": "auf Anfrage — <a href=\"contact.html\">kontaktieren Sie das Team</a>",
     "fx.card_note": "Das offizielle Diplom stellt das Prüfungszentrum aus; Wisy Safety übernimmt die Schulung.",
     "fx.rel_vca_base": "Schulung VCA Grundlagen",
     "fx.sources": "Quellen",
@@ -292,8 +278,6 @@
     "fx.verified": "Informații verificate la <time datetime=\"2026-10-01\">01/10/2026</time> — sursele oficiale se află în partea de jos a paginii.",
     "fx.photo_illustration": "Fotografie ilustrativă.",
     "fx.essentials": "Informații esențiale",
-    "fx.f_practical_t": "Durată, tarif și date",
-    "fx.f_practical_d": "comunicate la cerere — <a href=\"contact.html\">contactați echipa</a>",
     "fx.card_note": "Diploma oficială este eliberată de centrul de examinare; Wisy Safety asigură formarea.",
     "fx.rel_vca_base": "Cursul VCA de bază",
     "fx.sources": "Surse",
@@ -331,8 +315,6 @@
     "fx.verified": "Informazioni verificate il <time datetime=\"2026-10-01\">01/10/2026</time> — fonti ufficiali in fondo alla pagina.",
     "fx.photo_illustration": "Foto illustrativa.",
     "fx.essentials": "Informazioni essenziali",
-    "fx.f_practical_t": "Durata, prezzo e date",
-    "fx.f_practical_d": "comunicati su richiesta — <a href=\"contact.html\">contatta il team</a>",
     "fx.card_note": "Il diploma ufficiale è rilasciato dal centro d'esame; Wisy Safety cura la formazione.",
     "fx.rel_vca_base": "Corso VCA base",
     "fx.sources": "Fonti",
@@ -370,8 +352,6 @@
     "fx.verified": "Podatki preverjeni <time datetime=\"2026-10-01\">01/10/2026</time> — uradni viri so na dnu strani.",
     "fx.photo_illustration": "Ilustrativna fotografija.",
     "fx.essentials": "Ključni podatki",
-    "fx.f_practical_t": "Trajanje, cena in datumi",
-    "fx.f_practical_d": "na zahtevo — <a href=\"contact.html\">obrnite se na ekipo</a>",
     "fx.card_note": "Uradno diplomo izda izpitni center; Wisy Safety izvaja usposabljanje.",
     "fx.rel_vca_base": "Usposabljanje VCA osnovni",
     "fx.sources": "Viri",
@@ -397,4 +377,16 @@
     "fx.reset": "Začni znova",
     "fx.open_page": "Odprite stran članka"
   });
+
+  /* Faits pratiques des fiches (grille du 09/12/2026) : durée, tarif (montant rendu par js/prices.js depuis js/trainings-data.js), dates. */
+  m("fr", {"fx.f_dur_t": "Durée", "fx.f_fee_t": "Tarif", "fx.f_dates_t": "Dates", "fx.f_dates_d": "communiquées sur demande — <a href=\"contact.html\">contactez l'équipe</a>", "fx.dur_vlh": "2 jours", "fx.dur_dii": "½ journée", "fx.dur_cp3": "7 jours (40 heures minimum)"});
+  m("en", {"fx.f_dur_t": "Duration", "fx.f_fee_t": "Fee", "fx.f_dates_t": "Dates", "fx.f_dates_d": "provided on request — <a href=\"contact.html\">contact the team</a>", "fx.dur_vlh": "2 days", "fx.dur_dii": "½ day", "fx.dur_cp3": "7 days (40 hours minimum)"});
+  m("nl", {"fx.f_dur_t": "Duur", "fx.f_fee_t": "Prijs", "fx.f_dates_t": "Data", "fx.f_dates_d": "op aanvraag — <a href=\"contact.html\">neem contact op met het team</a>", "fx.dur_vlh": "2 dagen", "fx.dur_dii": "½ dag", "fx.dur_cp3": "7 dagen (minimaal 40 uur)"});
+  m("af", {"fx.f_dur_t": "Duur", "fx.f_fee_t": "Prys", "fx.f_dates_t": "Datums", "fx.f_dates_d": "op versoek — <a href=\"contact.html\">kontak die span</a>", "fx.dur_vlh": "2 dae", "fx.dur_dii": "½ dag", "fx.dur_cp3": "7 dae (minstens 40 uur)"});
+  m("ar", {"fx.f_dur_t": "المدة", "fx.f_fee_t": "السعر", "fx.f_dates_t": "المواعيد", "fx.f_dates_d": "تُبلَّغ عند الطلب — <a href=\"contact.html\">اتصلوا بالفريق</a>", "fx.dur_vlh": "يومان", "fx.dur_dii": "½ يوم", "fx.dur_cp3": "7 أيام (40 ساعة على الأقل)"});
+  m("bg", {"fx.f_dur_t": "Продължителност", "fx.f_fee_t": "Цена", "fx.f_dates_t": "Дати", "fx.f_dates_d": "при запитване — <a href=\"contact.html\">свържете се с екипа</a>", "fx.dur_vlh": "2 дни", "fx.dur_dii": "½ ден", "fx.dur_cp3": "7 дни (минимум 40 часа)"});
+  m("de", {"fx.f_dur_t": "Dauer", "fx.f_fee_t": "Preis", "fx.f_dates_t": "Termine", "fx.f_dates_d": "auf Anfrage — <a href=\"contact.html\">kontaktieren Sie das Team</a>", "fx.dur_vlh": "2 Tage", "fx.dur_dii": "½ Tag", "fx.dur_cp3": "7 Tage (mindestens 40 Stunden)"});
+  m("ro", {"fx.f_dur_t": "Durată", "fx.f_fee_t": "Preț", "fx.f_dates_t": "Date", "fx.f_dates_d": "comunicate la cerere — <a href=\"contact.html\">contactați echipa</a>", "fx.dur_vlh": "2 zile", "fx.dur_dii": "½ zi", "fx.dur_cp3": "7 zile (minimum 40 de ore)"});
+  m("it", {"fx.f_dur_t": "Durata", "fx.f_fee_t": "Prezzo", "fx.f_dates_t": "Date", "fx.f_dates_d": "comunicate su richiesta — <a href=\"contact.html\">contatta il team</a>", "fx.dur_vlh": "2 giorni", "fx.dur_dii": "½ giornata", "fx.dur_cp3": "7 giorni (almeno 40 ore)"});
+  m("sl", {"fx.f_dur_t": "Trajanje", "fx.f_fee_t": "Cena", "fx.f_dates_t": "Datumi", "fx.f_dates_d": "na zahtevo — <a href=\"contact.html\">obrnite se na ekipo</a>", "fx.dur_vlh": "2 dni", "fx.dur_dii": "½ dneva", "fx.dur_cp3": "7 dni (najmanj 40 ur)"});
 })();

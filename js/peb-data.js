@@ -25,9 +25,11 @@
        du calendrier d'un centre de formation tiers, pas d'une page SPW
        propre : jamais affichées ici comme des sessions Wisy Safety).
 
-   PRIX WISY : `PRICING` reste `null` tant qu'aucun tarif réel n'est fourni par
-   Wisy Safety (jamais de prix inventé). Aucun montant (ni Wisy, ni concurrent,
-   ni frais officiel) n'est affiché sur le site : tous les prix ont été retirés.
+   PRIX WISY (grille validée par Wisy Safety le 09/12/2026) : formation seule,
+   695 € TVAC à Bruxelles (environ 5 jours) et 990 € TVAC en Wallonie (environ
+   7 jours), frais administratifs régionaux EN PLUS. Les montants sont saisis UNE
+   fois, dans js/trainings-data.js (`WisyTrainings.peb`), et lus ici (`PRICING`).
+   Aucun montant concurrent ni frais officiel n'est affiché sur le site.
 
    ⚠️ Bruxelles Environnement liste actuellement 5 centres reconnus pour la
    formation « habitations individuelles » (Environment & Economics for Total
@@ -43,11 +45,14 @@
    ========================================================================= */
 (function (root, factory) {
   "use strict";
-  var api = factory();
+  /* Prix : registre unique js/trainings-data.js (chargé AVANT ce fichier dans les pages ; require() sous Node). */
+  var T = (typeof module === "object" && module.exports) ? require("./trainings-data.js") : root.WisyTrainings;
+  var api = factory(T);
   if (typeof module === "object" && module.exports) module.exports = api;
   root.PebData = api;
-})(typeof self !== "undefined" ? self : this, function () {
+})(typeof self !== "undefined" ? self : this, function (Trainings) {
   "use strict";
+  var PEB_PRICES = (Trainings && Trainings.peb) || {};
 
   /* Date du contrôle multi-sources face aux sites officiels (voir docs/README-PEB.md). */
   var LAST_VERIFIED = "2026-09-24";
@@ -100,7 +105,7 @@
     },
 
     pricing: {
-      wisy: null, /* PEB_PRICING.wallonia — jamais de prix inventé, voir PEB_PRICING plus bas */
+      wisy: PEB_PRICES.wallonia ? PEB_PRICES.wallonia.price.amountCents : null, /* 990 € TVAC (09/12/2026) — voir PEB_PRICING plus bas */
       dossierFeeCents: null
     },
 
@@ -188,7 +193,7 @@
     },
 
     pricing: {
-      wisy: null, /* PEB_PRICING.brussels — jamais de prix inventé, voir PEB_PRICING plus bas */
+      wisy: PEB_PRICES.brussels ? PEB_PRICES.brussels.price.amountCents : null, /* 695 € TVAC (09/12/2026) — voir PEB_PRICING plus bas */
       dossierFeeCents: null   /* montant du droit de dossier retiré du site */
     },
 
@@ -222,12 +227,14 @@
   };
 
   /* -----------------------------------------------------------------------
-     Tarifs Wisy — SOURCE UNIQUE, modifiable depuis CE seul endroit.
-     null => « Tarif sur demande » (jamais de prix inventé pour compléter le design).
+     Tarifs Wisy — lus dans js/trainings-data.js (`WisyTrainings.peb`, SOURCE UNIQUE des prix du site) :
+     { amountCents, currency, vatIncluded } ; null => « Tarif sur demande » (jamais de prix inventé).
+     Durée : ENVIRON 5 jours (Bruxelles) / 7 jours (Wallonie) — aucun nombre d'heures. Frais administratifs régionaux en plus.
      ----------------------------------------------------------------------- */
   var PEB_PRICING = {
-    wallonia: null,
-    brussels: null
+    wallonia: PEB_PRICES.wallonia ? PEB_PRICES.wallonia.price : null,
+    brussels: PEB_PRICES.brussels ? PEB_PRICES.brussels.price : null,
+    approxDays: { wallonia: PEB_PRICES.wallonia ? PEB_PRICES.wallonia.approxDays : null, brussels: PEB_PRICES.brussels ? PEB_PRICES.brussels.approxDays : null }
   };
 
   /* -----------------------------------------------------------------------
@@ -296,7 +303,7 @@
     {
       id: "prix-formation",
       q: "Combien coûte une formation de certificateur PEB ?",
-      answer: "Le tarif de la formation Wisy Safety est communiqué sur demande pour la prochaine session, dans la Région choisie."
+      answer: "Formation seule, par participant, TVA comprise : 695 € à Bruxelles (environ 5 jours) et 990 € en Wallonie (environ 7 jours). Les frais administratifs régionaux (droit de dossier, examen) s'y ajoutent : ils sont fixés par l'autorité compétente."
     },
     {
       id: "prix-agrement-bruxelles",

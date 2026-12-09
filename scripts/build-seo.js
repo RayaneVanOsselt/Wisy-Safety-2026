@@ -16,6 +16,7 @@
        (les pages techniques — 404, admin, maquettes — reçoivent uniquement `noindex`)
      • une page publique marquée `noindex: true` dans DOCS (formulaire d'inscription) garde son bloc complet,
        reçoit `noindex,follow` et sort du sitemap
+     • dans formations.html, la section « Nos tarifs » (#tarifs), générée depuis js/trainings-data.js (scripts/build-tarifs.js)
 
    Le <title> et la meta description restent écrits À LA MAIN dans chaque page (ils sont traduits par
    l'i18n) : le générateur les lit pour en faire le titre/la description de partage. Rien n'est inventé :
@@ -27,6 +28,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const Tarifs = require("./build-tarifs.js");
 
 const ROOT = path.join(__dirname, "..");
 const Site = require("../js/site-content.js");
@@ -490,7 +492,9 @@ function generate() {
   const out = {};
   DOCS.forEach((doc) => {
     /* Version linguistique : TOUJOURS rendue depuis sa page source (déjà régénérée plus haut dans DOCS). */
-    const html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : read(doc.file);
+    let html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : read(doc.file);
+    /* Section « Nos tarifs » (formations.html#tarifs) : régénérée depuis le registre des prix (scripts/build-tarifs.js). */
+    if (doc.file === "formations.html") html = Tarifs.inject(html, fr);
     out[doc.file] = withBlock(html, headBlock(doc, metaOf(html)));
   });
   TECHNICAL.forEach((f) => { if (exists(f)) out[f] = withBlock(read(f), technicalBlock()); });

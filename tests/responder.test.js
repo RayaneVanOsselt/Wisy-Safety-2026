@@ -22,15 +22,15 @@ test("« Je cherche une formation sur la fibre optique » → carte fibre-optiqu
   assert.equal(r.cards[0].id, "fibre-optique");
 });
 
-test("« Combien coûte cette formation ? » → PRIX NON INVENTÉ + contact (texte de la FAQ)", () => {
-  /* la VCA Ligne hiérarchique n'a AUCUN tarif confirmé (à la différence des formations au tarif « en cours de préparation ») */
+test("« Combien coûte cette formation ? » → prix du REGISTRE, TVA comprise (TVAC), jamais deviné + contact", () => {
+  /* Grille de Wisy Safety (09/12/2026) : VCA Ligne hiérarchique 449 € TVA comprise, examen inclus — lu dans le registre. */
+  const T = require("../js/trainings-data.js"), V = T.vcaLigneHierarchique;
   const r = Responder.respond("Combien coûte la formation VCA hiérarchique ?");
-  assert.equal(r.meta.intent, "price_unavailable");
+  assert.equal(r.meta.intent, "formation_price");
   assert.ok(hasCardType(r, "contact"));
-  /* Fiche dédiée sans tarif confirmé (2026-10-01) : on le dit, montant communiqué sur demande, jamais deviné. */
-  assert.match(r.message.toLowerCase(), /communique sur demande/);
-  assert.match(r.message.toLowerCase(), /montant non confirmé/);
-  assert.ok(!/\d+\s?€/.test(r.message), "aucun prix chiffré inventé");
+  assert.ok(r.message.includes(T.formatPrice(V.price) + " par personne, examen inclus"), r.message);
+  assert.deepEqual(r.message.match(/\d+\s?€/g), [T.formatAmount(V.price)], "un seul montant : celui du registre");
+  assert.doesNotMatch(r.message, /HTVA|hors TVA/i);
 });
 
 test("« Quelle est sa durée ? » (BEPS) → 15 heures (donnée réelle)", () => {
@@ -107,15 +107,18 @@ test("« Avez-vous une formation nacelle ? » → fiche + carte vers la page dé
   assert.equal(r.meta.intent, "formation_detail");
   assert.equal(r.cards[0].id, "nacelle");
   assert.equal(r.cards[0].url, "formation-nacelles-elevatrices.html");
-  assert.doesNotMatch(r.message, /\d\s?€/, "aucun prix : le tarif est retiré du site");
+  const T = require("../js/trainings-data.js");
+  (r.message.match(/\d+\s?€/g) || []).forEach((a) => assert.equal(a, T.formatAmount(T.nacelles.price), "seul montant possible : le registre"));
 });
 
-test("« Combien coûte la formation nacelle ? » → tarif « en cours de préparation » (aucun montant)", () => {
+test("« Combien coûte la formation nacelle ? » → tarif du registre, TVA comprise, par type de nacelle, payé sur place", () => {
+  const T = require("../js/trainings-data.js"), LABEL = T.formatPrice(T.nacelles.price);
   const r = Responder.respond("Combien coûte la formation nacelle ?");
-  assert.equal(r.meta.intent, "price_unavailable");
-  assert.match(r.message, /en cours de préparation/);
-  assert.doesNotMatch(r.message, /\d\s?€/);
-  r.cards.forEach((c) => assert.ok(!c.priceLabel, "aucun prix sur les cartes"));
+  assert.equal(r.meta.intent, "formation_price");
+  assert.ok(r.message.includes(LABEL + " par personne, par type de nacelle"), r.message);
+  assert.match(r.message, /Paiement sur place, le jour de la formation/);
+  assert.deepEqual(r.message.match(/\d+\s?€/g), [T.formatAmount(T.nacelles.price)]);
+  r.cards.forEach((c) => assert.ok(!c.priceLabel || c.priceLabel === LABEL, "prix des cartes = registre"));
 });
 
 test("« Combien de temps dure la formation ? » → durée (et non prix)", () => {
@@ -184,34 +187,38 @@ test("VÉRACITÉ : aucune réponse « nacelle » n'affirme certification / CACES
   assert.doesNotMatch(Responder.welcome({ page: "formation", formationId: "nacelle" }).message, banned);
 });
 
-test("prix : une formation SANS prix confirmé reste « non indiqué » (aucun chiffre) ; une question générique ne cite que le tarif publié de la VCA Base", () => {
-  const T = require("../js/trainings-data.js"), AMOUNT = T.formatAmount(T.vcaBase.price);
-  ["Quel est le tarif de la formation fibre optique ?", "Prix de la VCA hiérarchique ?"].forEach((q) => {
-    const r = Responder.respond(q);
-    assert.equal(r.meta.intent, "price_unavailable", q);
-    assert.ok(!/\d+\s?€/.test(r.message), "aucun chiffre pour : " + q);
-  });
-  /* Question générique : la réponse « Tarifs » de la FAQ — le seul montant est celui de la VCA Base, nommée devant le montant. */
+test("prix : chaque formation → son tarif du registre (TVAC, fibre « par jour ») ; question générique → grille de la FAQ « Tarifs »", () => {
+  const T = require("../js/trainings-data.js");
+  const f = Responder.respond("Quel est le tarif de la formation fibre optique ?");
+  assert.equal(f.meta.intent, "formation_price");
+  assert.ok(f.message.includes(T.formatPrice(T.fibreOptique.price) + " par jour de formation et par personne"), f.message);
+  assert.match(f.message, /nombre de jours dépend du parcours/);
+  const v = Responder.respond("Prix de la VCA hiérarchique ?");
+  assert.equal(v.meta.intent, "formation_price");
+  assert.ok(v.message.includes(T.formatPrice(T.vcaLigneHierarchique.price)));
+  /* Question générique : la réponse « Tarifs » de la FAQ — toute la grille du registre, chaque montant nommé et « TVAC ». */
   ["Combien coûte une formation ?", "Quel est le tarif ?"].forEach((q) => {
     const r = Responder.respond(q);
-    assert.equal(r.meta.intent, "price_unavailable", q);
-    assert.deepEqual(r.message.match(/\d+\s?€/g), [AMOUNT], "seul montant : le tarif publié de la VCA Base : " + q);
-    assert.ok(r.message.includes("VCA Base : " + AMOUNT), "montant rattaché à la VCA Base : " + q);
+    assert.equal(r.meta.faqId, "faq-tarifs-prix", q);
+    assert.ok(r.message.includes("VCA Base : " + T.formatPrice(T.vcaBase.price)), q);
+    assert.ok(r.message.includes(T.formatPrice(T.ba4.price)) && r.message.includes(T.formatPrice(T.peb.wallonia.price)), q);
+    assert.doesNotMatch(r.message, /HTVA|hors TVA/i, q);
   });
 });
 
-test("prix : le tarif du BEPS est retiré du site — « en cours de préparation » (registre central)", () => {
+test("prix : BEPS → tarif du registre (TVA comprise), payé sur place", () => {
+  const T = require("../js/trainings-data.js");
   const r = Responder.respond("Prix du BEPS ?");
-  assert.equal(r.meta.intent, "price_unavailable");
-  assert.match(r.message, /en cours de préparation/);
-  assert.doesNotMatch(r.message, /\d\s?€/);
+  assert.equal(r.meta.intent, "formation_price");
+  assert.ok(r.message.includes(T.formatPrice(T.beps.price) + " par personne"), r.message);
+  assert.deepEqual(r.message.match(/\d+\s?€/g), [T.formatAmount(T.beps.price)]);
 });
 
 test("écran d'accueil de la fiche nacelle : questions utiles proposées d'abord", () => {
   const w = Responder.welcome({ page: "formation", formationId: "nacelle" });
   assert.deepEqual(w.suggestions, ["Quel est le tarif ?", "Durée de cette formation", "Quels types de nacelles ?", "Comment m’inscrire ?"]);
   /* ces suggestions sont elles-mêmes comprises par le moteur */
-  assert.equal(Responder.respond("Quel est le tarif ?", NAC_CTX).meta.intent, "price_unavailable");
+  assert.equal(Responder.respond("Quel est le tarif ?", NAC_CTX).meta.intent, "formation_price", "tarif de la formation de la page");
   assert.equal(Responder.respond("Quels types de nacelles ?", NAC_CTX).meta.intent, "formation_types");
 });
 

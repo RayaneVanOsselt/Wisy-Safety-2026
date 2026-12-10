@@ -152,26 +152,31 @@ test("VÉRACITÉ NACELLE : CACES / certification restent « à confirmer », y c
   FAQ.items().forEach((it) => assert.doesNotMatch(ask(it.question).message, /CACES|R486/i, it.id));
 });
 
-test("les prix : jamais un chiffre hors formation confirmée (assistant ET FAQ)", () => {
-  ["Prix de la VCA hiérarchique ?", "Quel est le tarif de la formation fibre optique ?"].forEach((q) => {
+test("les prix : montants du registre, toujours TVA comprise (TVAC), jamais hors TVA (assistant ET FAQ)", () => {
+  /* Grille de Wisy Safety (09-10/12/2026) : chaque montant vient du registre js/trainings-data.js et est dit « TVAC ». */
+  const T = require("../js/trainings-data.js");
+  const P = (id) => T.formatPrice(T.priceOf(id).price), A = (id) => T.formatAmount(T.priceOf(id).price);
+  const QUESTIONS = [["Prix de la VCA hiérarchique ?", "vca-hierarchique"], ["Quel est le tarif de la formation fibre optique ?", "fibre-optique"],
+    ["Combien coûte la formation nacelle ?", "nacelle"], ["Prix du BEPS ?", "beps"], ["Prix du VCA de base ?", "vca-base"], ["Combien coûte la BA4 ?", "ba4"]];
+  QUESTIONS.forEach(([q, id]) => {
     const r = ask(q);
-    assert.doesNotMatch(r.message, /\d+\s?€/, q);
+    assert.ok(r.message.includes(P(id)), q + " → « " + P(id) + " »");
+    assert.deepEqual(r.message.match(/\d+(?:,\d+)?\s?€/g), [A(id)], q + " : un seul montant, celui du registre");
   });
-  /* Questions générales : seul le tarif publié de la VCA Base (registre), nommé devant le montant */
+  assert.match(ask("Quel est le tarif de la formation fibre optique ?").message, /par jour de formation et par personne/, "fibre : tarif journalier");
+  assert.match(ask("Prix du VCA de base ?").message, /examen inclus/);
+  const peb = ask("Prix de la formation PEB ?").message;
+  assert.ok(peb.includes(P("peb-brussels")) && peb.includes(P("peb-wallonia")), "PEB : Bruxelles et Wallonie");
+  assert.match(peb, /formation seule/);
+  /* Questions générales : la grille de la FAQ « Tarifs » (registre, TVA comprise) */
   ["Combien coûte une formation ?", "Quels sont les tarifs des formations ?"].forEach((q) => {
     const r = ask(q);
-    assert.deepEqual(r.message.match(/\d+\s?€/g), ["300 €"], q);
-    assert.ok(r.message.includes("VCA Base : 300 €"), q);
+    assert.ok(r.message.includes("VCA Base : " + P("vca-base")), q);
+    assert.ok(r.message.includes(P("ba4")) && r.message.includes(P("fibre-optique")), q + " : grille complète");
   });
-  /* Tarifs retirés du site : « en cours de préparation », jamais un montant (registre central) */
-  ["Combien coûte la formation nacelle ?", "Prix du BEPS ?"].forEach((q) => {
-    const r = ask(q);
-    assert.match(r.message, /en cours de préparation/, q);
-    assert.doesNotMatch(r.message, /\d+\s?€/, q);
-  });
-  /* VCA Base : seul tarif publié (07/12/2026) — le montant du registre, TVA comprise */
-  const vca = ask("Prix du VCA de base ?");
-  assert.match(vca.message, /300 € TVAC par personne/); assert.deepEqual(vca.message.match(/\d+\s?€/g), ["300 €"]);
+  /* Jamais un montant hors TVA, ni « HT » / « TTC » */
+  QUESTIONS.map((x) => x[0]).concat(["Prix de la formation PEB ?", "Les prix incluent-ils la TVA ?", "Combien coûte une formation ?"]).forEach((q) =>
+    assert.doesNotMatch(ask(q).message, /HTVA|hors TVA|\bHT\b|\bTTC\b/i, q));
 });
 
 test("prompt-injection : la FAQ ne permet pas de contourner les garde-fous", () => {

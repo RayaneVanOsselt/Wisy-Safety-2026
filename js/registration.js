@@ -352,11 +352,15 @@
       .map(function (x) { return x.id; })
       .filter(function (id) { return !!state.trainings[id]; });
   }
-  function isPriced(item) { return !!item && item.priceCents != null; }
+  /* Tarif affichable : publié ET TVA comprise (décision du 10/12/2026 : aucun montant hors TVA n'est jamais affiché). */
+  function isPriced(item) { return !!item && item.priceCents != null && item.vatIncluded === true; }
+  /* Tarif PAR JOUR de formation (fibre optique) : le nombre de jours dépend du parcours → jamais additionné au total. */
+  function isPerDay(item) { return isPriced(item) && item.unit === "day"; }
   function lineTotalCents(id) {
     var tr = DATA.getTraining(id);
-    return isPriced(tr) ? tr.priceCents * (state.trainings[id] || 0) : 0;
+    return isPriced(tr) && !isPerDay(tr) ? tr.priceCents * (state.trainings[id] || 0) : 0;
   }
+  function hasPerDayItems() { return selectedIds().some(function (id) { return isPerDay(DATA.getTraining(id)); }); }
   function calculateSubtotal() {
     return selectedIds().reduce(function (sum, id) { return sum + lineTotalCents(id); }, 0);
   }
@@ -383,15 +387,15 @@
   function onSiteTotalLabel() { return t("reg.pay_onsite_total", "Sur place, le jour de la formation"); }
   /* Libellé de prix unitaire : le tarif s'il est publié, sinon « Paiement le jour de la formation » */
   function priceLabel(item) { return isPriced(item) ? money(item.priceCents) : onSiteLabel(); }
-  /* Mention TVA d'un tarif publié, reprise du registre (« TVAC » / « HTVA ») ; non précisée → rien (jamais devinée).
-     Le total n'en porte une que si tous les tarifs sélectionnés ont la même. */
+  /* Mention TVA d'un tarif publié : toujours « TVAC » (TVA comprise) — un tarif sans TVA comprise n'est pas affiché (isPriced). */
   function vatFlag(item) { return isPriced(item) && typeof item.vatIncluded === "boolean" ? item.vatIncluded : null; }
   function totalVatFlag() {
     var f = selectedIds().map(function (id) { return DATA.getTraining(id); }).filter(isPriced).map(vatFlag);
     return f.length && f.every(function (x) { return x !== null && x === f[0]; }) ? f[0] : null;
   }
-  function vatText(flag) { return flag === true ? t("price.vat_incl", "TVAC") : flag === false ? t("price.vat_excl", "HTVA") : ""; }
-  function vatTextFr(flag) { return flag === true ? " TVAC" : flag === false ? " HTVA" : ""; }
+  function vatText(flag) { return flag === true ? t("price.vat_incl", "TVAC") : ""; }
+  function vatTextFr(flag) { return flag === true ? " TVAC" : ""; }
+  function unitText(item) { return isPerDay(item) ? t("price.unit_day", "/ jour de formation") : "/ " + t("reg.unit_participant", "participant"); }
   function vatMention(item) { return vatText(vatFlag(item)); }
   function totalVatMention() { return vatText(totalVatFlag()); }
   /* Libellé du total général : montant indicatif s'il existe des tarifs publiés, sinon « Sur place, le jour de la formation » */
@@ -592,7 +596,7 @@
           '<span class="reg-module__ref">' + t("reg.ref", "RÉF") + ' <span class="sep">·</span> ' + escapeHtml(item.code || "") + "</span>" +
           '<span class="reg-module__price">' +
             '<span class="reg-module__amount' + (priced ? "" : " is-quote") + '">' + priceLabel(item) + "</span>" +
-            (priced ? '<span class="reg-module__unit">' + (vatMention(item) ? escapeHtml(vatMention(item)) + " " : "") + "/ " + t("reg.unit_participant", "participant") + "</span>" : "") +
+            (priced ? '<span class="reg-module__unit">' + (vatMention(item) ? escapeHtml(vatMention(item)) + " " : "") + escapeHtml(unitText(item)) + "</span>" : "") +
           "</span>" +
         "</div>" +
         '<h3 class="reg-module__name">' + escapeHtml(loc(item.name)) + "</h3>" +
@@ -688,8 +692,9 @@
         (!picker && sessionOf(id) ? '<span class="reg-line__session">' + icon("calendar") + '<span><b>' + t("reg.session_label", "Session") + "</b> · " + escapeHtml(sessionText(sessionOf(id))) + "</span></span>" : "") +
         (lim != null && qty > lim ? '<span class="reg-line__warn" role="alert">' + icon("info") + escapeHtml(t("sess.qty_over", "Il ne reste que {n} place(s) pour cette session : réduisez le nombre de participants ou choisissez une autre date.").replace("{n}", String(lim))) + "</span>" : "") +
         '<span class="reg-line__meta">' +
-          '<span class="reg-line__calc">' + (priced ? money(tr.priceCents) + " × " + qty : qty + " " + participantsWord(qty)) + "</span>" +
-          '<span class="reg-line__total' + (priced ? "" : " is-text") + '">' + (priced ? money(lineTotalCents(id)) : onSiteLabel()) + "</span>" +
+          '<span class="reg-line__calc">' + (isPerDay(tr) ? money(tr.priceCents) + " " + escapeHtml(vatMention(tr) + " " + unitText(tr)) + " · " + qty + " " + participantsWord(qty)
+            : priced ? money(tr.priceCents) + " × " + qty : qty + " " + participantsWord(qty)) + "</span>" +
+          '<span class="reg-line__total' + (priced && !isPerDay(tr) ? "" : " is-text") + '">' + (priced && !isPerDay(tr) ? money(lineTotalCents(id)) : onSiteLabel()) + "</span>" +
         "</span>" +
         '<span class="reg-line__actions">' +
           '<span class="reg-line__qty">' +
@@ -707,7 +712,7 @@
     var totals = computeTotals(), pcount = participantsCount();
     var cartouche = '<dl class="reg-cartouche">' +
       '<div class="reg-cartouche__row"><dt>' + t("reg.journey_2", "Participants") + "</dt><dd>" + pcount + "</dd></div>" +
-      (totals.subtotalCents > 0 ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + (totalVatMention() ? " " + escapeHtml(totalVatMention()) : "") + "</dd></div>" : "") +
+      (totals.subtotalCents > 0 && !hasPerDayItems() ? '<div class="reg-cartouche__row"><dt>' + t("reg.total", "Total") + "</dt><dd>" + money(totals.totalCents) + (totalVatMention() ? " " + escapeHtml(totalVatMention()) : "") + "</dd></div>" : "") +
       '<div class="reg-cartouche__row reg-cartouche__row--total"><dt>' + t("reg.settlement", "Règlement") + '</dt><dd class="is-text" data-grandtotal>' + settlementLabel() + "</dd></div>" +
     "</dl>" +
     '<p class="reg-quote-note">' + icon("info") + settlementNote() + "</p>";
@@ -966,11 +971,11 @@
     selectedIds().forEach(function (id) {
       var tr = DATA.getTraining(id), q = state.trainings[id], s = sessionOf(id);
       lines.push("- " + (tr.name && tr.name.fr || id) + " (" + (tr.code || id) + ") × " + q + " — " +
-        (isPriced(tr) ? moneyFr(tr.priceCents) + vatTextFr(vatFlag(tr)) + " par participant" + (isTransfer(id) ? ", par virement (instructions à envoyer au client)" : "") : "paiement sur place le jour de la formation") +
+        (isPriced(tr) ? moneyFr(tr.priceCents) + vatTextFr(vatFlag(tr)) + (isPerDay(tr) ? " par jour de formation et par participant (nombre de jours selon le parcours)" : " par participant") + (isTransfer(id) ? ", par virement (instructions à envoyer au client)" : "") : "paiement sur place le jour de la formation") +
         (s ? " — session : " + Sessions.format(s, "fr").dateLong + (s.location ? ", " + s.location : "") : " — session : à convenir"));
     });
     var totals = computeTotals();
-    if (totals.subtotalCents) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents) + vatTextFr(totalVatFlag()));
+    if (totals.subtotalCents && !hasPerDayItems()) lines.push("Total indicatif : " + moneyFr(totals.subtotalCents) + vatTextFr(totalVatFlag()));
     lines.push(transferIds().length
       ? "RÈGLEMENT : VCA Base par VIREMENT (" + bank().beneficiary + ", " + bank().iban + ") — place réservée à la réception du paiement ; envoyez au client le montant et une communication." +
         (hasOnSiteItems() ? " Autres formations : sur place, le jour de la formation." : "")

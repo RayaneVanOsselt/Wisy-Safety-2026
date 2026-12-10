@@ -52,7 +52,8 @@
     var t = window.WisyTrainings && window.WisyTrainings[key];
     return (t && t.price && t.price.amountCents) || null;
   }
-  /* Mention TVA du tarif publié : true = TVA comprise (TVAC), false = hors TVA (HTVA), null = non précisée (aucune mention). */
+  /* TVA du tarif publié : true = TVA comprise (TVAC). Décision du 10/12/2026 : seuls les tarifs TVA comprise sont affichés
+     (js/registration.js : isPriced) — jamais un montant hors TVA. */
   function registryVatIncluded(key) {
     var t = window.WisyTrainings && window.WisyTrainings[key];
     return t && t.price && typeof t.price.vatIncluded === "boolean" ? t.price.vatIncluded : null;

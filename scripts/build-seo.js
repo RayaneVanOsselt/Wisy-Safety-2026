@@ -17,6 +17,8 @@
      • une page publique marquée `noindex: true` dans DOCS (formulaire d'inscription) garde son bloc complet,
        reçoit `noindex,follow` et sort du sitemap
      • dans formations.html, la section « Nos tarifs » (#tarifs), générée depuis js/trainings-data.js (scripts/build-tarifs.js)
+     • dans toutes les pages, le texte des prix (repères data-price-of / data-price-tpl), réécrit depuis le registre dans la
+       langue de la page (scripts/build-prices.js) : tous TVA comprise, jamais un montant hors TVA
 
    Le <title> et la meta description restent écrits À LA MAIN dans chaque page (ils sont traduits par
    l'i18n) : le générateur les lit pour en faire le titre/la description de partage. Rien n'est inventé :
@@ -29,6 +31,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const Tarifs = require("./build-tarifs.js");
+const PriceText = require("./build-prices.js");
 
 const ROOT = path.join(__dirname, "..");
 const Site = require("../js/site-content.js");
@@ -201,6 +204,18 @@ function organization() {
 }
 const providerOf = () => ({ "@type": "EducationalOrganization", name: C.company, url: ORIGIN + "/" });
 
+/* Offre schema.org d'un prix du registre (js/trainings-data.js). Décision de Wisy Safety du 10/12/2026 : tous les prix sont
+   TVA comprise → `valueAddedTaxIncluded: true` ; un prix qui ne serait pas TVA comprise n'est jamais publié (null).
+   Tarif journalier (fibre optique) : UnitPriceSpecification « par jour de formation » (unitCode DAY). */
+function offerOf(price, unit, url) {
+  if (!price || price.vatIncluded !== true) return null;
+  const amount = String(price.amountCents / 100);
+  const spec = unit === "day"
+    ? { "@type": "UnitPriceSpecification", price: amount, priceCurrency: price.currency, valueAddedTaxIncluded: true, unitCode: "DAY", unitText: "jour de formation" }
+    : { "@type": "PriceSpecification", price: amount, priceCurrency: price.currency, valueAddedTaxIncluded: true };
+  return { "@type": "Offer", category: "Paid", url: url, price: amount, priceCurrency: price.currency, priceSpecification: spec };
+}
+
 const NODES = {
   organization,
   website: () => ({ "@type": "WebSite", "@id": WEBSITE_ID, url: ORIGIN + "/", name: Site.SITE_NAME, inLanguage: "fr", publisher: { "@id": ORG_ID } }),
@@ -279,16 +294,13 @@ const NODES = {
     if (!t.price && t.payment === "on-site") {
       node.offers = { "@type": "Offer", category: "Paid", url: Site.absoluteUrl(t.signupUrl || doc.file) };
     }
-    if (t.price) {
-      const priceSpec = { "@type": "PriceSpecification", price: String(t.price.amountCents / 100), priceCurrency: t.price.currency };
-      if (t.price.vatIncluded === true || t.price.vatIncluded === false) priceSpec.valueAddedTaxIncluded = t.price.vatIncluded;
-      node.offers = { "@type": "Offer", category: "Paid", url: Site.absoluteUrl(t.signupUrl || doc.file), price: String(t.price.amountCents / 100), priceCurrency: t.price.currency, priceSpecification: priceSpec };
-    }
+    const offer = offerOf(t.price, t.priceUnit, Site.absoluteUrl(t.signupUrl || doc.file));
+    if (offer) node.offers = offer;
     return node;
   },
-  /* Service « VCA Entreprise » — faits du registre js/trainings-data.js (`vcaEntreprise`), tous affichés sur la page. Le prix est
-     celui du registre quand il est publié (statut TVA non précisé : jamais de `valueAddedTaxIncluded`). Aucun
-     `areaServed`, aucune note, aucun avis : rien qui ne soit établi. */
+  /* Service « VCA Entreprise » — faits du registre js/trainings-data.js (`vcaEntreprise`), tous affichés sur la page. Offre
+     uniquement si un prix TVA comprise est publié (aujourd'hui : sur devis → aucune offre). Aucun `areaServed`, aucune note,
+     aucun avis : rien qui ne soit établi. */
   service: (doc, meta) => {
     const S = Trainings.vcaEntreprise;
     return {
@@ -301,11 +313,7 @@ const NODES = {
       image: ORIGIN + "/" + S.images.og,
       provider: { "@id": ORG_ID },
       audience: { "@type": "BusinessAudience", audienceType: "Entreprises qui interviennent chez des donneurs d'ordre" },
-      /* Offre : uniquement si un tarif est publié (`price` non nul). Tarif retiré / en cours de préparation → aucune offre. */
-      ...(S.price ? { offers: {
-        "@type": "Offer", url: Site.absoluteUrl(doc.file), price: String(S.price.amountCents / 100), priceCurrency: S.price.currency,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: String(S.price.amountCents / 100), priceCurrency: S.price.currency, unitText: "participant" }
-      } } : {})
+      ...(offerOf(S.price, S.priceUnit, Site.absoluteUrl(doc.file)) ? { offers: offerOf(S.price, S.priceUnit, Site.absoluteUrl(doc.file)) } : {})
     };
   },
   /* WiSy Coordination — service générique décrit sur la page, aucun fait propre à Wisy Safety
@@ -357,22 +365,27 @@ const NODES = {
     }))
   }),
   contactPage: (doc, meta) => ({ "@type": "ContactPage", url: Site.absoluteUrl(doc.file), name: meta.title }),
-  /* Les deux parcours régionaux de la page Certificateur PEB — SOURCE UNIQUE js/peb-data.js.
-     Aucun `offers` : le tarif Wisy n'est pas encore fixé (PEB_PRICING = null), jamais inventé. */
+  /* Les deux parcours régionaux de la page Certificateur PEB — SOURCE UNIQUE js/peb-data.js. Offre = prix de la formation
+     seule, par personne, TVA comprise (registre : WisyTrainings.peb, 09/12/2026) ; les frais administratifs régionaux,
+     fixés par l'autorité, n'en font pas partie. */
   pebCourses: (doc, meta) => ({
     "@type": "ItemList",
     name: "Certificateur PEB — Wisy Safety",
-    itemListElement: [Peb.brussels, Peb.wallonia].map((r, i) => ({
-      "@type": "ListItem", position: i + 1,
-      item: {
-        "@type": "Course",
-        name: r.scope,
-        description: meta.description,
-        url: Site.absoluteUrl(doc.file),
-        inLanguage: ["fr"],
-        provider: providerOf()
-      }
-    }))
+    itemListElement: [[Peb.brussels, "peb-brussels"], [Peb.wallonia, "peb-wallonia"]].map(([r, id], i) => {
+      const o = Trainings.priceOf(id), offer = o ? offerOf(o.price, o.unit, Site.absoluteUrl(doc.file) + "#tarifs") : null;
+      return {
+        "@type": "ListItem", position: i + 1,
+        item: {
+          "@type": "Course",
+          name: r.scope,
+          description: meta.description,
+          url: Site.absoluteUrl(doc.file),
+          inLanguage: ["fr"],
+          provider: providerOf(),
+          ...(offer ? { offers: offer } : {})
+        }
+      };
+    })
   })
 };
 
@@ -495,6 +508,8 @@ function generate() {
     let html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : read(doc.file);
     /* Section « Nos tarifs » (formations.html#tarifs) : régénérée depuis le registre des prix (scripts/build-tarifs.js). */
     if (doc.file === "formations.html") html = Tarifs.inject(html, fr);
+    /* Texte des prix de la page (TVA comprise), dans la langue de la page : registre → scripts/build-prices.js. */
+    html = PriceText.inject(html);
     out[doc.file] = withBlock(html, headBlock(doc, metaOf(html)));
   });
   TECHNICAL.forEach((f) => { if (exists(f)) out[f] = withBlock(read(f), technicalBlock()); });

@@ -266,6 +266,9 @@ html[data-peb-region] [data-region-panel] { opacity: 1; }
 .peb-price-card { border: 1px solid var(--granit-20); border-radius: var(--radius-lg); background: var(--creme); padding: clamp(1.75rem, 3vw, 2.25rem); display: flex; flex-direction: column; }
 .peb-price-card__region { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--font-titre); font-weight: 700; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; color: var(--epinette); margin-bottom: 1rem; }
 .peb-price-card__value { font-family: var(--font-titre); font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin: 0 0 .35rem; }
+/* Prix du registre (js/prices.js) : « <b>695 €</b> TVAC » — montant en grand, mention TVA en accent. */
+.peb-price-card__value[data-price-of] { font-size: 1.05rem; letter-spacing: .04em; color: var(--epinette); }
+.peb-price-card__value b { margin-inline-end: .3rem; font-size: clamp(2.3rem, 1.8rem + 2vw, 3rem); line-height: 1.05; letter-spacing: -.03em; color: var(--noir-jais); }
 .peb-price-card__note { font-size: .88rem; color: var(--granit); margin: 0 0 1.35rem; }
 .peb-price-card__list { display: flex; flex-direction: column; gap: .6rem; margin: 0 0 1.5rem; flex: 1; }
 .peb-price-card__list li { display: flex; align-items: flex-start; gap: .6rem; font-size: .92rem; color: var(--noir-jais); }

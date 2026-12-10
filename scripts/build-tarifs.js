@@ -7,7 +7,8 @@
    tests/prices.test.js échoue si la section de formations.html n'est plus celle que produit ce script.
 
    Source unique : js/trainings-data.js (montants, unité, mode de paiement) — rendus en français par js/prices.js, qui
-   les retraduit ensuite dans la langue du visiteur. Les libellés viennent des dictionnaires (`fo.tar_*`, `dd.*`, `price.*`) :
+   les retraduit ensuite dans la langue du visiteur. Tous les prix sont TVA comprise (« TVAC », rappelé sous chaque montant) :
+   aucun montant hors TVA n'est affiché (décision du 10/12/2026). Les libellés viennent des dictionnaires (`fo.tar_*`, `dd.*`, `price.*`) :
    le français est écrit dans la page (lisible sans JavaScript, et par Google), les autres langues sont posées par js/i18n.js.
 
    Ajouter une ligne : une entrée dans ROWS (+ ses clés fo.tar_* dans js/i18n-data-formations.js, 10 langues), puis
@@ -52,7 +53,7 @@ function render(fr) {
       : '<span class="wp-pay wp-pay--none" data-i18n="fo.tar_pay_contact">' + esc(T("fo.tar_pay_contact")) + "</span>";
     const price = priced
       ? '<span class="wp-big" data-price-of="' + r.id + '" data-price="full">' + Prices.full(r.id, "fr") + "</span>" +
-        '<span class="wp-small" data-price-of="' + r.id + '" data-price="htva">' + esc(Prices.htva(r.id, "fr")) + "</span>"
+        '<span class="wp-small" data-i18n="price.vat_included">' + esc(T("price.vat_included")) + "</span>"
       : '<span class="wp-big" data-i18n="price.quote">' + esc(T("price.quote")) + "</span>";
     return '          <tr' + (cls ? ' class="' + cls + '"' : "") + ' data-tarif="' + r.id + '">' +
       '<th scope="row" class="wp-name"><a href="' + r.href + '" data-i18n="' + r.name + '">' + esc(T(r.name)) + "</a></th>" +

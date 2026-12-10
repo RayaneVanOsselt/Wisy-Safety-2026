@@ -32,11 +32,13 @@
   var isNode = (typeof module === "object" && module.exports);
   var Knowledge = isNode ? require("./knowledge.js") : (root.WisyAssistant && root.WisyAssistant.Knowledge);
   var Retrieval = isNode ? require("./retrieval.js") : (root.WisyAssistant && root.WisyAssistant.Retrieval);
-  var api = factory(Knowledge, Retrieval);
+  /* Registre des prix (BA4 et Certificateur PEB n'ont pas de fiche dans la base de l'assistant) — js/trainings-data.js. */
+  var Trainings = isNode ? require("../trainings-data.js") : root.WisyTrainings;
+  var api = factory(Knowledge, Retrieval, Trainings);
   if (isNode) module.exports = api;
   root.WisyAssistant = root.WisyAssistant || {};
   root.WisyAssistant.Responder = api;
-})(typeof self !== "undefined" ? self : this, function (Knowledge, Retrieval) {
+})(typeof self !== "undefined" ? self : this, function (Knowledge, Retrieval, Trainings) {
   "use strict";
 
   var C = Knowledge.CONTACT;
@@ -260,14 +262,45 @@
   }
   function lower(s) { return String(s).charAt(0).toLowerCase() + String(s).slice(1); }
 
-  /* Phrase de prix : l'unité (« par personne ») et le statut TVA ne sont dits QUE s'ils sont confirmés dans le
-     registre — sinon on le reconnaît honnêtement (jamais « hors TVA » par défaut). */
+  /* Phrase de prix : montant du registre, TOUJOURS TVA comprise (« TVAC » — décision du 10/12/2026 : aucun montant hors TVA,
+     priceLabel n'existe que pour un tarif TVA comprise). Tarif journalier (fibre optique) : « par jour de formation ». */
   function priceSentence(f) {
-    var vat = f.price && f.price.vatIncluded;
-    var s = "La formation « " + f.title + " » est proposée à " + f.priceLabel + (f.priceUnit === "participant" ? " par personne" : "") +
-      (f.exam && f.exam.included ? ", examen inclus" : "") + ".";
-    if (vat !== true && vat !== false) s += " Le statut TVA (HT ou TTC) n’est pas précisé sur le site : contactez l’équipe Wisy Safety pour le confirmer.";
+    var o = Trainings && Trainings.priceOf ? Trainings.priceOf(f.id) : null;
+    var s = "La formation « " + f.title + " » est proposée à " + f.priceLabel +
+      (f.priceUnit === "day" ? " par jour de formation et par personne" : f.priceUnit === "participant" ? " par personne" : "") +
+      (o && o.note === "per-type" ? ", par type de nacelle" : "") + (f.exam && f.exam.included ? ", examen inclus" : "") + "." +
+      (f.priceUnit === "day" ? " Le nombre de jours dépend du parcours choisi." : "") +
+      (o && o.payment === "transfer" ? " Paiement par virement après l’inscription en ligne." : o && o.payment === "on-site" ? " Paiement sur place, le jour de la formation." : "");
     return s + " Pour toute question sur les modalités (dates, groupe, entreprise), contactez l’équipe Wisy Safety.";
+  }
+  /* Offres à prix SANS fiche dans la base de l'assistant : BA4 (inscription seulement) et Certificateur PEB. Montants du
+     registre central, TVA comprise ; null si le registre ne les donne pas (jamais de montant deviné). */
+  function otherPriceAnswer(q) {
+    var label = function (id) { var o = Trainings && Trainings.priceOf ? Trainings.priceOf(id) : null; return o && o.price ? Trainings.formatPrice(o.price) : null; };
+    if (has(q, ["ba4", "personne avertie", "risque electrique"])) {
+      var ba4 = label("ba4"), d = Trainings.ba4 && Trainings.ba4.durationDays;
+      if (!ba4) return null;
+      return {
+        message: "La formation BA4 — personne avertie" + (d ? " (" + Trainings.formatDuration(d) + ")" : "") + " est proposée à " + ba4 + " par personne, à payer sur place le jour de la formation. Les dates ouvertes à l’inscription sont dans l’agenda.",
+        cards: cardsOf(agendaCard(), contactCard()),
+        suggestions: ["Prochaines sessions", "Comment m’inscrire ?", "Voir d’autres formations"],
+        sources: [{ title: "Agenda des formations", url: "agenda.html" }],
+        meta: { intent: "formation_price" }
+      };
+    }
+    if (has(q, ["peb", "certificateur", "certificateurs", "certification energetique", "epb"])) {
+      var bx = label("peb-brussels"), wa = label("peb-wallonia"), P = Trainings.peb;
+      if (!bx || !wa) return null;
+      return {
+        message: "Formation de certificateur PEB — prix de la formation seule, par personne, TVA comprise : " + bx + " à Bruxelles (environ " + P.brussels.approxDays + " jours) et " +
+          wa + " en Wallonie (environ " + P.wallonia.approxDays + " jours). Les frais administratifs régionaux (droit de dossier, examen) s’y ajoutent : ils sont fixés par l’autorité compétente.",
+        cards: cardsOf(Knowledge.byId("peb") ? navigationCard(Knowledge.byId("peb")) : null, contactCard()),
+        suggestions: ["Comment m’inscrire ?", "Contacter Wisy Safety", "Voir d’autres formations"],
+        sources: [{ title: "Certificateur PEB — tarifs", url: "peb-wallonie-bruxelles.html#tarifs" }],
+        meta: { intent: "formation_price" }
+      };
+    }
+    return null;
   }
 
   /* Formations dont le public visé recoupe le message (toutes, pas seulement la première). */
@@ -546,6 +579,12 @@
         sources: [{ title: mentioned.title, url: mentioned.url }],
         meta: { intent: "formation_price" }
       };
+    }
+
+    /* 3a') Prix de la BA4 ou de la formation Certificateur PEB (registre central, TVA comprise) */
+    if (isPrice(q) && !mentioned) {
+      var other = otherPriceAnswer(q);
+      if (other) return other;
     }
 
     /* 3) Prix / tarif — NON présent pour cette formation → honnêteté + contact */

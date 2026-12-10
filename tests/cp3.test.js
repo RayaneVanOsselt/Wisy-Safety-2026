@@ -28,12 +28,14 @@ const visible = (html) => decode(html.replace(/<script[\s\S]*?<\/script>|<style[
 const MAIN = PAGE.slice(PAGE.indexOf("<main"), PAGE.indexOf("</main>"));
 const MAIN_TEXT = visible(MAIN);
 
-test("registre : la formation est une fiche à page dédiée, sans prix ni durée inventés", () => {
+test("registre : la formation est une fiche à page dédiée, prix et durée de la grille de Wisy Safety (09/12/2026)", () => {
   assert.equal(Trainings.get("conseiller-prevention"), CP3);
   assert.ok(Trainings.hasDedicatedPage(CP3), "l'URL doit respecter formation-*.html");
   assert.equal(CP3.url, PAGE_FILE);
-  assert.equal(CP3.price, null, "aucun tarif confirmé");
-  assert.equal(CP3.durationDays, null, "aucune durée en jours confirmée (le Code impose 40 h minimum, pas une durée de session)");
+  /* Grille décidée par Wisy Safety (09/12/2026) : 990 € TVA comprise, 7 jours — le Code impose en plus 40 h minimum. */
+  assert.deepEqual(CP3.price, { amountCents: 99000, currency: "EUR", vatIncluded: true }, "990 € TVA comprise (TVAC)");
+  assert.equal(CP3.priceUnit, "participant");
+  assert.equal(CP3.durationDays, 7, "7 jours (grille de Wisy Safety)");
   assert.equal(CP3.official.minHours, 40, "art. II.4-25, 3° : 40 heures minimum");
   assert.equal(CP3.official.levelIIAccessYears, 5, "art. II.4-4, § 4 : cinq ans d'expérience");
   ["agréé", "agrément", "reconnu par le spf", "certificat officiel"].forEach((w) => assert.ok(CP3.unconfirmed.indexOf(w) !== -1, w + " reste interdit"));
@@ -79,10 +81,15 @@ test("honnêteté : jamais « agréé », « reconnu par le SPF », « certifica
   assert.doesNotMatch(reg, FORBIDDEN, "registre");
 });
 
-test("honnêteté : aucun tarif, aucune durée de session, aucune date de session inventés", () => {
-  assert.doesNotMatch(MAIN_TEXT, /\d\s?(€|euros?|EUR)\b|€\s?\d/i, "aucun montant");
-  assert.doesNotMatch(MAIN_TEXT, /\b\d+\s?(jours?|journées?)\s+de formation/i, "aucune durée de session");
-  assert.match(MAIN_TEXT, /Durée, tarif et dates\s+communiqués sur demande/, "durée, tarif et dates : sur demande");
+test("honnêteté : tarif et durée = registre (TVA comprise), aucune date de session inventée", () => {
+  /* Seul montant de la page : le prix du registre, toujours accompagné de « TVAC » / « TVA comprise », jamais hors TVA. */
+  const amount = Trainings.formatAmount(CP3.price);
+  const amounts = [...MAIN_TEXT.matchAll(/\d[\d\s.,]*\s?€/g)].map((m) => m[0].trim());
+  assert.ok(amounts.length >= 1 && amounts.every((a) => a === amount), "montants affichés = registre : " + amounts.join(" | "));
+  assert.doesNotMatch(MAIN_TEXT, /HTVA|hors TVA/i, "jamais de montant hors TVA");
+  assert.match(MAIN_TEXT, new RegExp(amount + " TVAC"));
+  assert.match(MAIN_TEXT, new RegExp(Trainings.formatDuration(CP3.durationDays) + " \\(40 heures minimum\\)"), "durée du registre + minimum légal");
+  assert.match(MAIN_TEXT, /calendrier précis de chaque session[^.]*communiqué sur demande/, "dates : sur demande");
   /* « 40 heures » n'apparaît que comme minimum légal (art. II.4-25), jamais comme durée de la session de Wisy Safety. */
   [...MAIN_TEXT.matchAll(/[^.]{0,80}\b40 (?:h|heures)[^.]{0,60}/g)].forEach((m) => assert.match(m[0], /minim|\bmin\b|au moins/i, "40 h = minimum légal : " + m[0]));
 });

@@ -65,15 +65,16 @@
     var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var formationOf = function (id) { return Site && Site.formation ? Site.formation(id) : null; };
     var titleOf = function (id) { var f = formationOf(id); return f ? t(f.fullTitleKey || f.titleKey, f.fullTitle || f.title) : id; };
-    /* Prix publié de la formation (registre js/trainings-data.js), mention TVA traduite : « 300 € TVAC / personne ».
-       Formation sans tarif publié → rien (jamais de montant deviné). */
+    /* Prix publié de la formation (registre js/trainings-data.js, BA4 comprise), TOUJOURS TVA comprise : « 300 € TVAC / personne »,
+       fibre optique « 390 € TVAC / jour de formation ». Formation sans tarif publié (ou dont la TVA ne serait pas comprise) → rien :
+       jamais de montant deviné, jamais de montant hors TVA (décision du 10/12/2026). */
     var priceHtml = function (f) {
-      var T = window.WisyTrainings, p = f && f.price;
-      var amount = p && T && T.formatAmount ? T.formatAmount(p) : null;
-      if (!amount) return "";
-      var vat = p.vatIncluded === true ? t("price.vat_incl", "TVAC") : p.vatIncluded === false ? t("price.vat_excl", "HTVA") : "";
-      var unit = f.priceUnit === "participant" ? t("search.per_person", "/ personne") : "";
-      return '<p class="ag-sess-card__price"><b>' + esc(amount) + "</b>" + (vat ? " " + esc(vat) : "") + (unit ? ' <span>' + esc(unit) + "</span>" : "") + "</p>";
+      var T = window.WisyTrainings, o = f && T && T.priceOf ? T.priceOf(f.id) : null, p = o && o.price;
+      if (!p || p.vatIncluded !== true || !T.formatAmount) return "";
+      var unit = o.unit === "day" ? t("price.unit_day", "/ jour de formation") : t("search.per_person", "/ personne");
+      /* Montant au format de la langue (« €300 » en anglais) via js/prices.js s'il est chargé ; sinon format du registre. */
+      var P = window.WisyPrices, I = window.WisyI18N, amount = P ? P.amount(p.amountCents, I && I.current ? I.current() : "fr") : T.formatAmount(p);
+      return '<p class="ag-sess-card__price"><b>' + esc(amount) + "</b> " + esc(t("price.vat_incl", "TVAC")) + ' <span>' + esc(unit) + "</span></p>";
     };
 
     /* Formation demandée par l'adresse (?formation=…) : simple identifiant, jamais affiché tel quel ; ignoré s'il ne

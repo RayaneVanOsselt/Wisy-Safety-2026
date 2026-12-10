@@ -1,6 +1,7 @@
 /* =========================================================================
    WISY SAFETY — Prix (grille du 09/12/2026) : bloc « Prix par personne » des fiches, tableau « Nos tarifs »
    (formations.html#tarifs), mention « Formations à partir de … » de l'accueil, ligne « Groupe de 6 personnes ou plus ».
+   Tous les prix sont TVA comprise : « TVAC » + « TVA comprise » sous le montant, jamais de montant hors TVA (10/12/2026).
    Montants rendus par js/prices.js depuis js/trainings-data.js. Charte du site (épinette, noir-jais, turquoise en accent),
    même langage visuel que le bloc prix de la page VCA Base (.vca-price). Propriétés logiques : arabe (RTL) compris.
    ========================================================================= */
@@ -13,7 +14,7 @@
 .wp-price__main { display: grid; gap: .15rem; }
 .wp-price__v { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: 1.02rem; letter-spacing: .05em; color: var(--turquoise, #48D6C2); white-space: nowrap; }
 .wp-price__v b { margin-inline-end: .3rem; font-size: clamp(2.5rem, 1.9rem + 2.4vw, 3.5rem); line-height: 1; letter-spacing: -.04em; color: #fff; }
-.wp-price__htva { margin: 0; font-size: .82rem; font-weight: 500; color: rgba(244, 250, 249, .72); letter-spacing: .01em; }
+.wp-price__vat { margin: 0; font-size: .82rem; font-weight: 600; color: rgba(244, 250, 249, .72); letter-spacing: .01em; }
 .wp-price__inc { display: grid; gap: .45rem; margin: 0; padding: .15rem 0; padding-inline: 1.5rem 0; list-style: none; border-inline-start: 1px solid rgba(244, 250, 249, .2); }
 .wp-price__inc li { position: relative; display: flex; align-items: center; gap: .55rem; margin: 0; font-weight: 600; font-size: .92rem; line-height: 1.3; color: rgba(244, 250, 249, .94); }
 .wp-price__inc li::before { content: ""; flex-shrink: 0; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--turquoise, #48D6C2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B2D28' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / .72rem no-repeat; }

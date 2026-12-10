@@ -353,7 +353,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-prix": {
    "question": "Wat is die tariewe van die opleidings?",
-   "answer": "VCA Basis-opleiding: €300 per persoon, BTW ingesluit, eksamen ingesluit, betaalbaar per bankoorplasing ná u aanlyn inskrywing.\n\nDie tariewe wissel volgens die opleiding en die konteks (individuele deelnemer of maatskappy). Die tarief verskyn op die bladsy van die opleiding en in die aanlyn inskrywing sodra dit bevestig is; sommige opleidings word op aanvraag aangebied.\n\nKontak ons vir 'n tarief wat by u behoefte pas.",
+   "answer": "Alle pryse sluit BTW in en is per persoon:\n\n- VCA Basis: €300 insl. BTW, eksamen ingesluit\n- VCA vir Toesighouers (VOL-VCA): €449 insl. BTW, eksamen ingesluit\n- Hoogwerkers: €329 insl. BTW, per tipe hoogwerker\n- BA4 — gewaarskude persoon: €299 insl. BTW\n- BEPS — noodhulp: €99 insl. BTW\n- Di-isosianate: €109 insl. BTW\n- Voorkomingsadviseur vlak III: €990 insl. BTW\n- Optiese vesel: €390 insl. BTW / opleidingsdag (aantal dae hang af van die gekose roete)\n- PEB-sertifiseerder: €695 insl. BTW in Brussel, €990 insl. BTW in Wallonië (slegs die opleiding; plus streeksadministratiewe fooie)\n- VCA vir Maatskappye, WiSy Coordination, groepe van 6 of meer persone of opleiding by u perseel: op kwotasie",
    "keywords": [
     "tarief",
     "tariewe",
@@ -377,7 +377,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-tva": {
    "question": "Sluit die getoonde pryse BTW in?",
-   "answer": "Ja vir die VCA Basis-opleiding: €300 per persoon, BTW ingesluit, eksamen ingesluit. Dit is die bedrag van u bankoorplasing ná u aanlyn inskrywing.\n\nDie tariewe van die ander opleidings word voorberei of is op aanvraag beskikbaar: kontak ons om die toepaslike bedrag te verneem.",
+   "answer": "Ja. Alle pryse op die webwerf sluit BTW in: dit is die bedrag wat u betaal, sonder BTW wat bygevoeg word.\n\nVoorbeeld: VCA Basis, €300 insl. BTW per persoon, eksamen ingesluit — dit is die bedrag van u bankoorplasing ná u aanlyn inskrywing.\n\nVir die PEB-sertifiseerder-opleiding kom die streeksadministratiewe fooie (aansoekfooi, eksamen), deur die bevoegde owerheid vasgestel, bo-op die prys van die opleiding. Vir aanbiedinge op kwotasie (VCA vir Maatskappye, WiSy Coordination) kry u 'n voorstel op maat: kontak ons.",
    "keywords": [
     "btw",
     "eks. btw",

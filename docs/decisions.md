@@ -187,3 +187,42 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 41. **À confirmer par Wisy Safety** : nom EXACT du titulaire tel qu'enregistré à la banque (vérification du bénéficiaire
     dans les apps bancaires) ; textes juridiques (CGU `cgu.tool_insc_l`, confidentialité `pp.insc_where`, `pp.s11_p1`)
     qui décrivent encore l'inscription sans paiement — non modifiés (textes juridiques : à valider par Wisy Safety).
+
+## Grille de prix, toujours TVA comprise (09-10/12/2026)
+
+42. **Grille de prix décidée par Wisy Safety (09/12/2026), TVA comprise, par personne** : VCA Base 300 € (1 jour, examen
+    inclus, payée par virement) ; VCA Ligne hiérarchique (VOL-VCA) 449 € (2 jours, examen inclus) ; Nacelles élévatrices
+    329 € (1 jour, par type de nacelle) ; BA4 — personne avertie 299 € (1 jour) ; BEPS 99 € (15 heures) ; Diisocyanates
+    109 € (½ journée) ; Conseiller en prévention niveau III 990 € (7 jours, 40 heures minimum légal) ; Fibre optique 390 €
+    **par jour de formation** (nombre de jours selon le parcours) ; Certificateur PEB 695 € à Bruxelles (environ 5 jours)
+    et 990 € en Wallonie (environ 7 jours), **formation seule** — les frais administratifs régionaux s'y ajoutent ;
+    VCA Entreprise et WiSy Coordination : **sur devis**. Hors VCA Base, paiement sur place le jour de la formation.
+    Montants saisis une seule fois dans `js/trainings-data.js`. Remplace, pour le prix et la durée, les décisions 13 et 24
+    (« sur demande ») et le « en cours de préparation » du 10/11/2026.
+43. **VCA Base : 300 € TVAC** (confirmé par Wisy Safety le 10/12/2026 ; pas 259 €). `CONFIG.TRANSFER` du script Google
+    reste à 30000 (non modifié).
+44. **Aucun montant hors TVA affiché, nulle part** (décision du 10/12/2026). Chaque prix dit « TVAC » / « TVA comprise »
+    dans la langue du visiteur (10 langues) : plus de ligne « soit … HTVA », plus de clés `price.vat_excl` / `price.htva_line`,
+    plus de `formatPriceExclVat` / `vatExcludedCents`. `Trainings.formatPrice` ne formate qu'un prix TVA comprise ; un prix
+    qui ne le serait pas s'affiche « Sur devis ». Remplace la décision 29 (mentions « TVAC / HTVA »). L'assistant (local et
+    serveur) a la même consigne : jamais « HT », « HTVA » ni « hors TVA », aucun calcul de montant.
+45. **VOL-VCA : examen inclus** dans le prix (grille du 09/12/2026). Remplace la décision 10 sur ce point ; restent
+    interdits « Wisy Safety délivre le diplôme » et toute mention de centre d'examen reconnu.
+46. **Inclus dans le prix : l'attestation / le certificat de participation, rien d'autre.** Aucune mention de supports de
+    cours ni de repas inclus (retirés : « Supports pédagogiques » des cartes PEB, « matériel pédagogique inclus » du BEPS).
+47. **Affichage depuis le registre.** `js/prices.js` rend chaque prix (repères `data-price-of`, `data-price`,
+    `data-price-tpl` avec `{price}`, `{amount}`, `{price:ID}`) dans la langue du visiteur (« 300 € TVAC », « €300 incl. VAT »,
+    « € 300 incl. btw »…) ; `scripts/build-prices.js`, appelé par `scripts/build-seo.js`, écrit le même texte dans le HTML
+    (lisible sans JavaScript et par Google). Les anciennes clés de prix écrites en dur (`vca.cta_price`, `vca.gl_price_v`,
+    `home.vca_price`) sont retirées. Centre d'aide « Tarifs » et « TVA » : toute la grille, 10 langues. Données
+    structurées : offre TVA comprise pour chaque formation à prix et pour les deux parcours PEB ; fibre en
+    `UnitPriceSpecification` par jour. **Pour changer un prix** : `amountCents` dans `js/trainings-data.js`, les réponses
+    FAQ « Tarifs » et « TVA » (`js/faq-data.js` + 9 traductions), puis `node scripts/build-seo.js && node scripts/sync-edge.js
+    && node scripts/sync-faq-edge.js` ; `tests/prices.test.js` signale tout oubli. Remplace les procédures des décisions 28 et 33.
+48. **Feuille Google non touchée.** Sa colonne « Tarif » (information pour l'équipe) garde « Paiement le jour de la
+    formation » pour les formations payées sur place ; `tests/reservations.test.js` l'accepte. **Ne jamais relancer
+    « Installer / réparer » sur la feuille réelle** (consigne du propriétaire du 10/12/2026 : elle recréerait des colonnes et
+    onglets supprimés) — cette consigne prime sur la mention de la décision 40.
+49. **Conditions de vente** : restent à l'état de proposition, rien n'est publié.
+50. **Budget** `js/trainings-data.js` relevé de 46 à 49 Ko (grille de prix, BA4, PEB, virement), justification dans
+    `tests/perf-budget.test.js`. Tests : 634, dont 1 échec **préexistant sans lien** (certificats, « Préparer la feuille »).

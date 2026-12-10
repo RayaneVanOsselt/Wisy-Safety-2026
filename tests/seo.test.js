@@ -187,12 +187,18 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
     const ld = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement.map((i) => i.name);
     ld.forEach((name) => assert.ok(visible.includes(name), d.file + " : « " + name + " » absent du fil d'Ariane affiché (" + visible.join(" / ") + ")"));
   });
-  /* formation Nacelles : durée, langues du registre — tarif retiré : aucune offre ni prix dans les données structurées */
+  /* formation Nacelles : durée, langues du registre — offre = prix AFFICHÉ (registre, TVA comprise) */
   const N = Trainings.nacelles, nac = read(N.url), course = ldBlocks(nac)[0]["@graph"].find((n) => n["@type"] === "Course");
   assert.equal(course.name, N.fullTitle); assert.equal(course.timeRequired, "P1D");
   assert.deepEqual(course.inLanguage, ["fr", "nl", "en"]);
-  assert.ok(!("offers" in course), "tarif retiré : aucune offre dans le JSON-LD");
-  assert.doesNotMatch(strip(nac), /\d\s*€/, "aucun montant affiché sur la page");
+  assert.equal(course.offers.price, String(N.price.amountCents / 100), "offre = registre");
+  assert.equal(course.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
+  assert.ok(decode(strip(nac)).includes(Trainings.formatPrice(N.price)), "le prix de l'offre est affiché sur la page (« … TVAC »)");
+  /* fibre optique : tarif journalier → UnitPriceSpecification « par jour de formation » */
+  const fib = ldBlocks(read(Trainings.fibreOptique.url))[0]["@graph"].find((n) => n["@type"] === "Course");
+  assert.equal(fib.offers.priceSpecification["@type"], "UnitPriceSpecification");
+  assert.equal(fib.offers.priceSpecification.unitCode, "DAY");
+  assert.equal(fib.offers.priceSpecification.valueAddedTaxIncluded, true);
   assert.equal(course.description, SEO.metaOf(nac).description, "description = meta description");
   /* catalogue : chaque Course reprend le titre ET la description affichés sur la carte */
   const fo = read("formations.html"), text = decode(strip(fo));

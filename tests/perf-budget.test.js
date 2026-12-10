@@ -135,7 +135,10 @@ test("JS et CSS partagés : budgets non minifiés (chemin critique de chaque pag
      base légale, sources SPF, mots-clés FR/NL/EN, affirmations interdites tant que l'inscription sur la liste du SPF n'est pas confirmée). */
   /* Versions linguistiques indexables (2026-12-03 : page VCA Base en néerlandais) : i18n.js 8 → 9 Ko (langue de la page servie +
      bascule vers l'adresse hreflang d'une langue) ; site-content 32 → 33 Ko (registre ALTERNATES). */
-  const budget = { "js/site-content.js": 33, "js/search.js": 62, "js/i18n.js": 9, "js/trainings-data.js": 46, "js/assistant/launcher.js": 30, "css/search.css": 29, "css/site-header.css": 12, "css/assistant.css": 18, "css/fonts.css": 6 };
+  /* Grille de prix de Wisy Safety (09-10/12/2026) : trainings-data 46 → 49 Ko — prix TVA comprise des 7 formations, BA4 et
+     Certificateur PEB (Bruxelles / Wallonie, durées), virement de la VCA Base (titulaire, IBAN, délai), priceOf / lowestPrice
+     lus par toutes les pages, l'inscription, l'agenda, la recherche et l'assistant (source unique des montants). */
+  const budget = { "js/site-content.js": 33, "js/search.js": 62, "js/i18n.js": 9, "js/trainings-data.js": 49, "js/assistant/launcher.js": 30, "css/search.css": 29, "css/site-header.css": 12, "css/assistant.css": 18, "css/fonts.css": 6 };
   Object.keys(budget).forEach((f) => assert.ok(size(f) <= budget[f] * KB, f + " : " + Math.round(size(f) / KB) + " Ko > " + budget[f] + " Ko"));
   /* le FAQ (37 Ko) n'est JAMAIS sur le chemin critique : il ne se charge qu'à la première utilisation de la recherche */
   PAGES.filter((f) => f !== "faq.html").forEach((f) => assert.doesNotMatch(read(f), /<script[^>]+js\/faq-data\.js/, f + " : faq-data.js chargé d'emblée"));

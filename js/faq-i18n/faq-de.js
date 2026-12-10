@@ -354,7 +354,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-prix": {
    "question": "Wie hoch sind die Preise der Schulungen?",
-   "answer": "Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen, zahlbar per Überweisung nach Ihrer Online-Anmeldung.\n\nDie Preise variieren je nach Schulung und Kontext (Einzelteilnehmer oder Unternehmen). Der Preis steht auf der Seite der Schulung und in der Online-Anmeldung, sobald er bestätigt ist; einige Schulungen werden auf Anfrage angeboten.\n\nFür einen Preis, der zu Ihrem Bedarf passt, kontaktieren Sie uns.",
+   "answer": "Alle Preise verstehen sich inkl. MwSt., pro Person:\n\n- VCA Grundlagen: 300 € inkl. MwSt., Prüfung inklusive\n- VCA für Führungskräfte (VOL-VCA): 449 € inkl. MwSt., Prüfung inklusive\n- Hubarbeitsbühnen: 329 € inkl. MwSt., pro Typ von Hubarbeitsbühne\n- BA4 — unterwiesene Person: 299 € inkl. MwSt.\n- BEPS — Erste Hilfe: 99 € inkl. MwSt.\n- Diisocyanate: 109 € inkl. MwSt.\n- Gefahrenverhütungsberater Stufe III: 990 € inkl. MwSt.\n- Glasfaser: 390 € inkl. MwSt. / Schulungstag (Anzahl der Tage je nach gewähltem Weg)\n- PEB-Zertifizierer: 695 € inkl. MwSt. in Brüssel, 990 € inkl. MwSt. in Wallonien (nur die Schulung; zuzüglich regionaler Verwaltungsgebühren)\n- VCA für Unternehmen, WiSy Coordination, Gruppen ab 6 Personen oder Schulung in Ihren Räumen: nach Angebot",
    "keywords": [
     "preis",
     "preise",
@@ -378,7 +378,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-tva": {
    "question": "Enthalten die angezeigten Preise die MwSt.?",
-   "answer": "Ja, bei der Schulung VCA Grundlagen: 300 € pro Person, inkl. MwSt., Prüfung inbegriffen. Das ist der Betrag Ihrer Überweisung nach der Online-Anmeldung.\n\nDie Preise der übrigen Schulungen sind in Vorbereitung oder auf Anfrage erhältlich: Kontaktieren Sie uns, um den geltenden Betrag zu erfahren.",
+   "answer": "Ja. Alle auf der Website angezeigten Preise verstehen sich inkl. MwSt.: Das ist der Betrag, den Sie zahlen, ohne Mehrwertsteuer-Aufschlag.\n\nBeispiel: VCA Grundlagen, 300 € inkl. MwSt. pro Person, Prüfung inklusive — das ist der Betrag Ihrer Überweisung nach der Online-Anmeldung.\n\nBei der Schulung PEB-Zertifizierer kommen die regionalen Verwaltungsgebühren (Antragsgebühr, Prüfung), die von der zuständigen Behörde festgelegt werden, zum Preis der Schulung hinzu. Für Angebote nach Anfrage (VCA für Unternehmen, WiSy Coordination) erhalten Sie einen maßgeschneiderten Vorschlag: Kontaktieren Sie uns.",
    "keywords": [
     "mwst",
     "ohne mwst",

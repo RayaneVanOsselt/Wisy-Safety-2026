@@ -61,17 +61,23 @@ test("accès rapides (état vide) : VCA Base, prix, dates, examen, adresse — d
   assert.match(SRC, /itemHTML\(\{ icon: IC\[q\.icon\], title: esc\(t\(q\.labelKey\)\), href: q\.href[,}]/, "chaque accès rapide est une option (role=option)");
 });
 
-test("tarif : celui du registre dans les résultats (« 300 € TVAC / personne », mention TVA traduite) — « En cours de préparation » s'il est retiré, jamais une mention TVA inventée", () => {
+test("tarif : celui du registre dans les résultats (« 300 € TVAC / personne », mention TVA traduite) — TVA comprise uniquement, jamais hors TVA", () => {
+  /* Décision du 10/12/2026 : tous les prix sont TVA comprise ; aucune mention « HTVA » (la clé price.vat_excl n'existe plus). */
+  const T = require("../js/trainings-data.js");
   const f = Site.formation("vca-base");
-  assert.equal(f.priceLabel, "300 € TVAC"); assert.ok(!f.pricePending); assert.equal(f.priceUnit, "participant"); assert.equal(f.price.vatIncluded, true);
-  assert.match(SRC, /f\.pricePending \? \[esc\(t\("price\.pending"\)\)\]/);
+  assert.equal(f.priceLabel, T.formatPrice(T.vcaBase.price)); assert.ok(!f.pricePending); assert.equal(f.priceUnit, "participant"); assert.equal(f.price.vatIncluded, true);
   assert.match(SRC, /price: f\.price, priceLabel: f\.priceLabel, priceUnit: f\.priceUnit, pricePending: f\.pricePending === true/);
-  assert.match(SRC, /p\.vatIncluded === true \? amount \+ " " \+ t\("price\.vat_incl"\) : p\.vatIncluded === false \? amount \+ " " \+ t\("price\.vat_excl"\) : amount/, "mention TVA seulement si le registre la donne");
-  LANGS.forEach((l) => assert.ok(I18N[l]["price.pending"], l + " price.pending"));
-  LANGS.forEach((l) => ["price.vat_incl", "price.vat_excl"].forEach((k) => assert.ok(I18N[l][k], l + " " + k)));
-  assert.equal(I18N.fr["price.vat_incl"], "TVAC"); assert.equal(I18N.fr["price.vat_excl"], "HTVA");
-  LANGS.forEach((l) => assert.ok(I18N[l]["search.per_person"], l + " search.per_person"));
-  assert.ok(!Site.formation("nacelle").priceUnit, "aucune unité inventée pour les autres formations");
+  assert.match(SRC, /perPerson\(f\) \? \[esc\(perPerson\(f\)\)\] : \[\]/, "liste : même rendu que l'aperçu");
+  assert.match(SRC, /p && p\.vatIncluded === true \? \(P \? P\.amount\(p\.amountCents, L\)/, "montant affiché seulement s'il est TVA comprise, au format de la langue");
+  assert.doesNotMatch(SRC, /vat_excl|HTVA/, "jamais de mention hors TVA");
+  LANGS.forEach((l) => { assert.ok(I18N[l]["price.vat_incl"], l + " price.vat_incl"); assert.equal(I18N[l]["price.vat_excl"], undefined, l + " : plus de « hors TVA »"); });
+  assert.equal(I18N.fr["price.vat_incl"], "TVAC");
+  LANGS.forEach((l) => { assert.ok(I18N[l]["search.per_person"], l + " search.per_person"); assert.ok(I18N[l]["price.unit_day"], l + " price.unit_day"); });
+  Site.formations().filter((x) => x.price).forEach((x) => {
+    assert.equal(x.price.vatIncluded, true, x.id + " : TVA comprise");
+    assert.ok(["participant", "day"].includes(x.priceUnit), x.id + " : unité du registre");
+  });
+  assert.equal(Site.formation("fibre-optique").priceUnit, "day", "fibre : tarif par jour de formation");
 });
 
 test("mots-clés de recherche : prix / examen / adresse dans plusieurs langues (dont bulgare et arabe) ; aucun mot de prix côté assistant", () => {

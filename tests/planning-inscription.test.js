@@ -205,7 +205,7 @@ test("inscription : « Paiement le jour de la formation » (jamais « Sur devis 
   });
 });
 
-test("catalogue d'inscription : BA4 ajoutée (sans photo ni prix inventés), 9 entrées", () => {
+test("catalogue d'inscription : BA4 ajoutée (sans photo inventée, prix du registre TVA comprise), 9 entrées", () => {
   globalThis.window = { WisyTrainings: require("../js/trainings-data.js") };
   delete require.cache[require.resolve("../js/registration-data.js")];
   require("../js/registration-data.js");
@@ -213,7 +213,10 @@ test("catalogue d'inscription : BA4 ajoutée (sans photo ni prix inventés), 9 e
   delete globalThis.window;
   const ba4 = Reg.getTraining("ba4");
   assert.ok(ba4);
-  assert.equal(ba4.priceCents, null); assert.equal(ba4.image, null); assert.equal(ba4.code, "BA4");
+  /* Grille de Wisy Safety (09/12/2026) : le prix vient du registre (BA4 → 299 € TVA comprise), jamais écrit ici. */
+  const T = require("../js/trainings-data.js");
+  assert.equal(ba4.priceCents, T.ba4.price.amountCents); assert.equal(ba4.vatIncluded, true);
+  assert.equal(ba4.image, null); assert.equal(ba4.code, "BA4");
   ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"].forEach((l) => { assert.ok(ba4.name[l], l); assert.ok(ba4.description[l], l); });
   assert.equal(Reg.getCatalogue().length, 9);
 });

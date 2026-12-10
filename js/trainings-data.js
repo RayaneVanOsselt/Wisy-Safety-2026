@@ -219,9 +219,9 @@
 
     /* Faits confirmés */
     durationDays: 1,
-    /* Tarif : 259 € TVA comprise (TVAC) par participant, examen inclus — grille validée par Wisy Safety le 09/12/2026 (remplace les 300 € du 08/12).
-       Le montant HTVA affiché en petit est CALCULÉ (vatExcludedCents). Repris par toutes les pages, l'inscription, le virement et le SEO. */
-    price: { amountCents: 25900, currency: "EUR", vatIncluded: true },
+    /* Tarif : 300 € TVA comprise (TVAC) par participant, examen inclus — décision de Wisy Safety du 10/12/2026 (= CONFIG.TRANSFER du
+       script Google). Aucun montant hors TVA n'est affiché. Repris par toutes les pages, l'inscription, le virement et le SEO. */
+    price: { amountCents: 30000, currency: "EUR", vatIncluded: true },
     priceUnit: "participant",
     /* Règlement par VIREMENT (08/12/2026) : la place n'est réservée qu'au paiement validé — voir BANK_TRANSFER. */
     payment: "transfer",
@@ -452,7 +452,7 @@
     objective: "Préparer l'examen VOL-VCA et donner à l'encadrement les connaissances de sécurité propres à sa mission.",
     titleKey: "dd.vca_hier", fullTitleKey: "dd.vca_hier_full", summaryKey: "dd.vca_hier_summary", taglineKey: "dd.vca_hier_desc",
     factKeys: ["dd.vca_hier_f1", "dd.vca_hier_f2"],
-    /* grille validée par Wisy Safety le 09/12/2026 : 2 jours, examen inclus, 449 € TVAC par participant, payé sur place. */
+    /* grille validée par Wisy Safety (09/12/2026, confirmée le 10/12) : 2 jours, examen VOL-VCA inclus, 449 € TVAC par participant, payé sur place. */
     durationDays: 2, price: { amountCents: 44900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Avancé",
     audience: ["chefs d'équipe", "superviseurs", "responsables qui encadrent du personnel opérationnel", "entreprises certifiées VCA ou en préparation de certification"],
     features: ["Diplôme VOL-VCA (délivré par un centre d'examen reconnu)", "Programme : 14 thèmes officiels", "Diplôme valable 10 ans"],
@@ -665,27 +665,16 @@
     return hours + (hours > 1 ? " heures" : " heure");
   }
   /* { amountCents, vatIncluded } -> libellé du montant ; null (tarif retiré / non confirmé) -> null : aucun prix n'est affiché.
-     formatAmount : le montant seul (« 300 € »), pour les écrans qui traduisent la mention TVA (recherche).
-     Mentions belges (07/12/2026) : « TVAC » (TVA comprise) / « HTVA » (hors TVA) ; statut inconnu → aucune mention. */
+     formatAmount : le montant seul (« 300 € »), pour les écrans qui traduisent la mention TVA (recherche, agenda).
+     Décision du 10/12/2026 : TOUS les prix du site sont TVA comprise (« TVAC ») et AUCUN montant hors TVA n'est affiché ;
+     un prix dont la TVA ne serait pas comprise (vatIncluded !== true) n'est donc jamais affiché (formatPrice → null). */
   function formatAmount(p) {
     if (!p) return null;
     var euros = p.amountCents / 100;
     return ((euros % 1 === 0) ? String(euros) : euros.toFixed(2).replace(".", ",")) + " €";
   }
   function formatPrice(p) {
-    if (!p) return null;
-    var suffix = p.vatIncluded === true ? " TVAC" : p.vatIncluded === false ? " HTVA" : "";
-    return formatAmount(p) + suffix;
-  }
-  /* Montant HORS TVA, CALCULÉ (grille du 09/12/2026 : affiché en petit à côté du prix TVAC) : TVAC / 1,21 (TVA belge 21 %%),
-     arrondi au centime. Prix déjà HTVA → inchangé ; statut TVA inconnu → null (rien d'affiché). */
-  function vatExcludedCents(p) {
-    if (!p) return null;
-    return p.vatIncluded === true ? Math.round(p.amountCents / 1.21) : p.vatIncluded === false ? p.amountCents : null;
-  }
-  function formatPriceExclVat(p) {
-    var c = vatExcludedCents(p);
-    return c == null ? null : formatAmount({ amountCents: c }) + " HTVA";
+    return p && p.vatIncluded === true ? formatAmount(p) + " TVAC" : null;
   }
   /* Prix de n'importe quelle offre affichée : formation à page, service, BA4, PEB (« peb-brussels » / « peb-wallonia »). */
   function priceOf(id) {
@@ -716,8 +705,6 @@
     formatDurationHours: formatDurationHours,
     formatAmount: formatAmount,
     formatPrice: formatPrice,
-    vatExcludedCents: vatExcludedCents,
-    formatPriceExclVat: formatPriceExclVat,
     priceOf: priceOf,
     lowestPrice: lowestPrice,
     ba4: BA4,

@@ -515,15 +515,18 @@
      liste : « par personne » seulement, « indicatif » signalé), boutons « Voir le détail » / « S'inscrire ».
      ----------------------------------------------------------------------- */
   var pvList = [], pvDefault = null, pvShown = -2;
-  /* Montant du registre + mention TVA dans la langue affichée (« 300 € TVAC », « 300 € incl. VAT »…) ; statut TVA inconnu → montant seul. */
+  /* Montant du registre + mention TVA dans la langue affichée (« 300 € TVAC », « 300 € incl. VAT »…). Décision du 10/12/2026 :
+     tous les prix sont TVA comprise ; un prix sans TVA comprise n'est jamais affiché (ni montant hors TVA). */
   function priceText(x) {
-    var p = x.price, amount = p && window.WisyTrainings ? window.WisyTrainings.formatAmount(p) : null;
-    if (!amount) return x.priceLabel;
-    return p.vatIncluded === true ? amount + " " + t("price.vat_incl") : p.vatIncluded === false ? amount + " " + t("price.vat_excl") : amount;
+    var p = x.price, P = window.WisyPrices, I = window.WisyI18N, L = I && I.current ? I.current() : "fr";
+    var amount = p && p.vatIncluded === true ? (P ? P.amount(p.amountCents, L) : window.WisyTrainings ? window.WisyTrainings.formatAmount(p) : null) : null;
+    return amount ? amount + " " + t("price.vat_incl") : "";
   }
+  /* « / personne » ou, pour un tarif journalier (fibre optique), « / jour de formation ». */
   function perPerson(x) {
     if (x.pricePending) return t("price.pending");   /* tarif retiré du site : « En cours de préparation » à la place du prix */
-    return x.priceLabel && x.priceUnit === "participant" ? priceText(x) + " " + t("search.per_person") + (x.priceIndicative ? " · " + t("search.indicative") : "") : "";
+    var pt = x.priceLabel ? priceText(x) : "", unit = x.priceUnit === "participant" ? t("search.per_person") : x.priceUnit === "day" ? t("price.unit_day") : "";
+    return pt && unit ? pt + " " + unit + (x.priceIndicative ? " · " + t("search.indicative") : "") : "";
   }
   function pvFormation(f) {
     return { label: t(CATEGORIES[f.cat].labelKey), title: t(f.titleKey), desc: t(f.descKey), img: f.image, icon: IC[f.id] || IC.page_formations,
@@ -569,7 +572,7 @@
         // faits clés (durée · format · langues) — uniquement pour les fiches qui en ont ; le tarif (registre) s'y ajoute
         // seulement s'il est confirmé « par personne » ; mention TVA reprise du registre (vatIncluded), jamais inventée
         facts: f.factKeys ? f.factKeys.map(function (k) { return esc(t(k)); })
-          .concat(f.pricePending ? [esc(t("price.pending"))] : f.priceLabel && f.priceUnit === "participant" ? [esc(priceText(f) + " " + t("search.per_person"))] : []).join(" · ") : ""
+          .concat(perPerson(f) ? [esc(perPerson(f))] : []).join(" · ") : ""
       });
     }).join("");
   }
@@ -586,7 +589,7 @@
         thumb: x.thumb,
         pv: pvService(x),
         facts: x.levels.map(esc)
-          .concat(x.pricePending ? [esc(t("price.pending"))] : x.priceLabel && x.priceUnit === "participant" ? [esc(priceText(x) + " " + t("search.per_person") + (x.priceIndicative ? " · " + t("search.indicative") : ""))] : []).join(" · ")
+          .concat(perPerson(x) ? [esc(perPerson(x))] : []).join(" · ")
       });
     }).join("");
   }

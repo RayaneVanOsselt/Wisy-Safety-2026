@@ -15,11 +15,12 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 const exists = (p) => fs.existsSync(path.join(ROOT, p));
 const BANNED = /CACES|R486|certifi|agr[ée]{1,2}|reconnu|obligatoire/i;
 
-test("nacelle : faits confirmés par Wisy Safety (durée, langues, format, public) ; tarif retiré (« En cours de préparation »)", () => {
+test("nacelle : faits confirmés par Wisy Safety (durée, langues, format, public) ; tarif de la grille (329 € TVA comprise, par type)", () => {
   assert.equal(N.durationDays, 1);
-  assert.equal(N.price, null, "aucun montant dans le registre");
-  assert.equal(N.pricePending, true, "tarif en cours de préparation");
-  assert.equal(Trainings.formatPrice(N.price), null);
+  assert.deepEqual(N.price, { amountCents: 32900, currency: "EUR", vatIncluded: true }, "grille de Wisy Safety (09/12/2026)");
+  assert.ok(!N.pricePending, "plus « en cours de préparation »");
+  assert.equal(N.priceUnit, "participant"); assert.equal(N.priceNote, "per-type", "prix par type de nacelle");
+  assert.equal(Trainings.formatPrice(N.price), "329 € TVAC");
   assert.equal(Trainings.formatDuration(N.durationDays), "1 jour");
   assert.deepEqual(N.languages, ["fr", "nl", "en"]);
   assert.deepEqual(N.languageLabels, ["Français", "Néerlandais", "Anglais"]);
@@ -28,10 +29,12 @@ test("nacelle : faits confirmés par Wisy Safety (durée, langues, format, publi
   assert.equal(N.types.length, 7);
 });
 
-test("formatPrice : centimes → libellé, mentions belges TVAC / HTVA", () => {
-  assert.equal(Trainings.formatPrice({ amountCents: 24550, currency: "EUR", vatIncluded: false }), "245,50 € HTVA");
+test("formatPrice : centimes → « … TVAC » ; un prix qui n'est pas TVA comprise n'est jamais formaté (aucun montant hors TVA)", () => {
+  /* Décision de Wisy Safety du 10/12/2026 : tous les prix affichés sont TVA comprise, jamais « HTVA ». */
   assert.equal(Trainings.formatPrice({ amountCents: 9500, currency: "EUR", vatIncluded: true }), "95 € TVAC");
-  assert.equal(Trainings.formatPrice({ amountCents: 9500, currency: "EUR" }), "95 €", "statut TVA inconnu : aucune mention devinée");
+  assert.equal(Trainings.formatPrice({ amountCents: 24550, currency: "EUR", vatIncluded: false }), null, "hors TVA : jamais affiché");
+  assert.equal(Trainings.formatPrice({ amountCents: 9500, currency: "EUR" }), null, "statut TVA inconnu : jamais affiché");
+  assert.ok(!("formatPriceExclVat" in Trainings) && !("vatExcludedCents" in Trainings), "plus aucun calcul hors TVA");
   assert.equal(Trainings.formatAmount({ amountCents: 24550, currency: "EUR", vatIncluded: false }), "245,50 €");
   assert.equal(Trainings.formatPrice(null), null); assert.equal(Trainings.formatAmount(null), null);
   assert.equal(Trainings.formatDuration(2), "2 jours");
@@ -54,20 +57,25 @@ test("VÉRACITÉ : aucune certification / CACES / agrément dans les faits du re
   ["CACES", "certification", "agrément", "obligatoire"].forEach((w) => assert.ok(N.unconfirmed.indexOf(w) !== -1, w));
 });
 
-test("page : les faits affichés (tarif « en cours de préparation », durée, langues, format) = registre", () => {
+test("page : les faits affichés (tarif TVA comprise, durée, langues, format) = registre", () => {
   const html = read(N.url);
-  assert.ok(html.includes('data-i18n="nac.price_value">En cours de préparation<'), "tarif en cours de préparation");
-  assert.doesNotMatch(html, /\d\s*(€|&euro;|&nbsp;€)/, "aucun montant en euros sur la page");
+  assert.ok(html.includes('data-price-of="nacelle" data-price="full"><b>' + Trainings.formatAmount(N.price) + "</b> TVAC<"), "tarif du registre (rendu de js/prices.js)");
+  assert.ok(html.includes('data-i18n="price.vat_included">TVA comprise<'), "« TVA comprise » sous le montant");
+  const amounts = [...html.replace(/<script[\s\S]*?<\/script>/g, " ").matchAll(/\d[\d.,]*\s*(?:€|&euro;)/g)].map((m) => m[0]);
+  assert.ok(amounts.length && amounts.every((a) => a === Trainings.formatAmount(N.price)), "seul montant de la page : le registre — " + amounts.join(" | "));
+  assert.doesNotMatch(html, /HTVA|hors TVA|En cours de préparation/i);
   assert.ok(html.includes('data-i18n="dd.nacelle_dur">' + Trainings.formatDuration(N.durationDays) + "<"), "durée");
   N.languageLabels.forEach((l) => assert.ok(html.includes(">" + l + "<"), "langue " + l));
   assert.ok(html.includes('data-i18n="dd.nacelle_fmt">' + N.formatLabel + "<"), "format");
 });
 
-test("page : JSON-LD exact (Course + BreadcrumbList) — durée, langues, aucune offre ni prix, aucune note ni certification", () => {
+test("page : JSON-LD exact (Course + BreadcrumbList) — durée, langues, offre = registre (TVA comprise), aucune note ni certification", () => {
   const html = read(N.url);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const course = ld["@graph"].filter((x) => x["@type"] === "Course")[0];
-  assert.ok(!("offers" in course), "aucune offre (tarif retiré)");
+  assert.equal(course.offers.price, String(N.price.amountCents / 100), "offre = registre");
+  assert.equal(course.offers.priceCurrency, "EUR");
+  assert.equal(course.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
   assert.equal(course.timeRequired, "P" + N.durationDays + "D");
   assert.deepEqual(course.inLanguage, N.languages);
   assert.ok(!("aggregateRating" in course) && !("review" in course) && !("educationalCredentialAwarded" in course));
@@ -109,32 +117,37 @@ test("miroir serveur (Edge Function) : la nacelle du fichier généré .ts = reg
   const n = formations.find((f) => f.id === "nacelle");
   assert.ok(n, "entrée nacelle trouvée");
   assert.equal(n.title, N.title); assert.equal(n.url, N.url); assert.equal(n.signupUrl, N.signupUrl);
-  assert.equal(n.duration, Trainings.formatDuration(N.durationDays)); assert.ok(!("priceLabel" in n), "aucun tarif dans la copie serveur");
+  assert.equal(n.duration, Trainings.formatDuration(N.durationDays)); assert.equal(n.priceLabel, Trainings.formatPrice(N.price), "tarif de la copie serveur = registre");
   assert.equal(n.format, N.formatLabel); assert.equal(n.category, N.category);
   assert.deepEqual(n.languages, N.languageLabels); assert.deepEqual(n.audience, N.audience); assert.deepEqual(n.subtypes, N.types.map((t) => t.name));
   assert.match(n.content, /AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer/, "consigne d'interdiction");
   assert.doesNotMatch(n.content.replace(/AUCUNE certification[^.]*\./i, ""), /caces|certifi/i, "aucune affirmation non confirmée");
   assert.doesNotMatch(n.keywords.join(" "), /caces|certifi/i, "mots-clés");
-  /* Seul tarif publié : VCA Base (300 € TVAC, 08/12/2026) — copie serveur = registre ; aucune autre formation n'a de prix. */
+  /* Grille de Wisy Safety (09-10/12/2026) : copie serveur = registre, TVA comprise, jamais hors TVA. */
   formations.forEach((f) => {
-    if (f.id === "vca-base") assert.equal(f.priceLabel, Trainings.formatPrice(Trainings.vcaBase.price), "prix de la copie serveur = registre : " + f.id);
+    const reg = Trainings.get(f.id);
+    if (reg && reg.price) assert.equal(f.priceLabel, Trainings.formatPrice(reg.price), "prix de la copie serveur = registre : " + f.id);
     else assert.ok(!("priceLabel" in f), "aucun prix dans la copie serveur : " + f.id);
+    assert.doesNotMatch(f.content, /EN COURS DE PRÉPARATION|\(hors TVA\)|HTVA/, f.id);
   });
-  assert.match(n.content, /EN COURS DE PRÉPARATION : aucun montant/, "consigne : tarif en cours de préparation");
+  assert.ok(n.content.includes("Tarif : " + Trainings.formatPrice(N.price) + " par personne, TVA comprise (TVAC)"), "consigne : tarif du registre, TVA comprise");
+  assert.match(n.content, /Paiement sur place, le jour de la formation/);
+  assert.ok(formations.find((f) => f.id === "fibre-optique").content.includes(" par jour de formation et par personne"), "fibre : tarif journalier");
   /* VCA Base : tarif publié du registre (TVA comprise) ; agrément non affirmé */
   const v = formations.find((f) => f.id === "vca-base"), V = Trainings.vcaBase;
   assert.ok(v, "entrée VCA Base trouvée"); assert.equal(v.url, V.url);
-  assert.ok(v.content.includes("Tarif : " + Trainings.formatPrice(V.price) + " (TVA comprise) par personne, réglé sur place"), "consigne : tarif du registre, TVA comprise");
-  assert.doesNotMatch(v.content, /EN COURS DE PRÉPARATION|hors TVA/);
+  assert.ok(v.content.includes("Tarif : " + Trainings.formatPrice(V.price) + " par personne, TVA comprise (TVAC)"), "consigne : tarif du registre, TVA comprise");
+  assert.match(v.content, /Paiement par virement après l'inscription en ligne/, "VCA Base : virement (jamais « sur place »)");
+  assert.doesNotMatch(v.content.replace("ne jamais citer de montant hors TVA", ""), /EN COURS DE PRÉPARATION|hors TVA|HTVA/, "seule mention : l'interdiction donnée au modèle");
   assert.match(v.content, /L'examen est inclus/);
   assert.match(v.content, new RegExp(V.official.exam.questions + " questions, " + V.official.exam.minutes + " minutes"));
   assert.match(v.content, /NON CONFIRMÉ \(ne jamais l'affirmer\) : agréé/);
 });
 
-test("inscription : le tarif de la nacelle vient du registre (aucune valeur figée) — « En cours de préparation »", () => {
+test("inscription : le tarif de la nacelle vient du registre (aucune valeur figée), TVA comprise", () => {
   const reg = read("js/registration-data.js");
   assert.match(reg, /priceCents:\s*registryPriceCents\("nacelles"\)/);
-  assert.match(reg, /pricePending:\s*registryPending\("nacelles"\)/);
+  assert.match(reg, /vatIncluded:\s*registryVatIncluded\("nacelles"\)/);
   assert.doesNotMatch(reg, /24500|35000/);
 });
 
@@ -231,12 +244,12 @@ test("i18n : titre complet et résumé de la formation traduits dans les 10 lang
   });
 });
 
-test("inscription : VCA Ligne hiérarchique, diisocyanates et fibre optique « Sur devis » tant qu'aucun tarif n'est confirmé", () => {
+test("inscription : VCA Ligne hiérarchique, diisocyanates et fibre optique — prix lus dans le registre (« Sur devis » seulement sans prix)", () => {
   const reg = read("js/registration-data.js");
   [["vcaLigneHierarchique", "vca-hierarchique"], ["diisocyanates", "diisocyanates"], ["fibreOptique", "fibre-optique"]].forEach(([key, id]) => {
     assert.match(reg, new RegExp('priceCents: registryPriceCents\\("' + key + '"\\)'), key + " : prix lu dans le registre");
     assert.match(reg, new RegExp('onQuote: !registryPriceCents\\("' + key + '"\\)'), key + " : « Sur devis » sans prix");
-    assert.equal(Trainings.get(id).price, null, id + " : aucun tarif confirmé dans le registre");
+    assert.equal(Trainings.get(id).price.vatIncluded, true, id + " : tarif de la grille, TVA comprise");
   });
   /* plus aucune valeur de l'ancien bordereau, contredite par les pages de l'ancien site */
   assert.doesNotMatch(reg, /priceCents:\s*(29500|9500|65000)\b/);

@@ -116,7 +116,7 @@ test("mode Spotlight : filtres, aperçu et pastilles « Essayez » dans la bande
     ["wsy-search__tries", "wsy-search__scopes", "wsy-search__main", "wsy-search__preview"].forEach((c) => assert.ok(band.includes('<div class="' + c + '">'), f + " : " + c));
   });
   assert.match(src, /document\.body\.appendChild\(scrim\)/, "voile hors de la bande (son backdrop-filter piégerait un position:fixed)");
-  assert.match(src, /x\.priceLabel && x\.priceUnit === "participant" \?/, "aperçu : tarif « par personne » confirmé seulement");
+  assert.match(src, /var pt = x\.priceLabel \? priceText\(x\) : "", unit = x\.priceUnit === "participant" \? t\("search\.per_person"\) : x\.priceUnit === "day" \? t\("price\.unit_day"\) : ""/, "aperçu : tarif « / personne » ou « / jour de formation » (fibre), mêmes règles que la liste");
   assert.match(src, /x\.priceIndicative \? " · " \+ t\("search\.indicative"\)/, "aperçu : « tarif indicatif » signalé");
   assert.match(src, /var path = e\.composedPath \? e\.composedPath\(\) : \[e\.target\];/, "clic sur un filtre re-rendu : le panneau reste ouvert");
   LANGS.forEach((l) => ["search.scope_all", "search.pv_open", "search.pv_call", "search.pv_mail", "search.try"].forEach((k) =>

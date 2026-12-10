@@ -58,8 +58,12 @@ test("installer : 8 onglets (dont « Demandes » des formulaires), TOUTES les fo
   rows.forEach((r, i) => {
     assert.equal(r["Formation"], site[i].title, "nom = titre du site : " + r["Identifiant"]);
     assert.equal(r["Page du site"], "https://wisysafety.be/" + (site[i].url || site[i].signupUrl), "domaine officiel (plus l'adresse github.io)");
-    if (site[i].priceLabel) assert.ok(r["Tarif"].startsWith(site[i].priceLabel), "tarif du site : " + r["Tarif"]);
-    else assert.equal(r["Tarif"], "Paiement le jour de la formation", "aucun tarif inventé, paiement sur place : " + r["Identifiant"]);
+    /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base, payée par virement) ou « Paiement le jour de
+       la formation » (formations payées sur place : la feuille ne recopie pas leur montant ; le site, l'inscription et l'assistant
+       l'affichent depuis le registre). Jamais un autre montant, jamais hors TVA. La feuille réelle n'est pas modifiée par ce test. */
+    if (r["Tarif"] === "Paiement le jour de la formation") assert.notEqual(ctx.window.WisyTrainings.priceOf(site[i].id).payment, "transfer", "payée par virement → montant affiché : " + r["Identifiant"]);
+    else assert.ok(site[i].priceLabel && r["Tarif"].startsWith(site[i].priceLabel), "tarif du site : " + r["Tarif"]);
+    assert.doesNotMatch(String(r["Tarif"]), /HTVA|hors TVA/i);
   });
   const s = G.sheet("Sessions").records();
   assert.equal(s.length, 1);

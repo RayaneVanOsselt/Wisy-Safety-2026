@@ -66,22 +66,21 @@ test("formations mises en avant = registre du site (route, titre traduit, durée
     if (url === "peb-wallonie-bruxelles.html") { assert.ok(Site.pages().some((p) => p.url === url)); return; }
     const f = byUrl[url];
     assert.ok(block.includes('data-i18n="' + f.titleKey + '"'), url + " : titre = clé du registre " + f.titleKey);
-    /* Durée NON confirmée (fiches 2026-10-01) : aucune durée affichée, mais un fait vérifié du registre (factKeys). */
-    if (f.duration == null) {
-      assert.doesNotMatch(block, /data-i18n="(dd\.[a-z_]+_dur|home\.dur_\dd)"/, url + " : aucune durée non confirmée affichée");
+    /* Carte sans durée (durée non confirmée, ou carte qui montre un autre fait) : un fait vérifié du registre (factKeys).
+       Une durée affichée est TOUJOURS celle du registre ; une durée non confirmée n'est jamais affichée. */
+    const dur = (block.match(/data-i18n="(dd\.[a-z_]+_dur|home\.dur_\dd)"/) || [])[1];
+    if (f.duration == null) assert.ok(!dur, url + " : aucune durée non confirmée affichée");
+    if (!dur) {
       assert.ok((f.factKeys || []).some((k) => block.includes('data-i18n="' + k + '"')), url + " : un fait vérifié du registre est affiché");
       return;
     }
-    const dur = (block.match(/data-i18n="(dd\.[a-z_]+_dur|home\.dur_\dd)"/) || [])[1];
-    assert.ok(dur, url + " : durée affichée");
     assert.equal(I18N.fr[dur], f.duration, url + " : durée = registre (" + f.duration + ")");
   });
-  /* VCA Base : tarif publié du registre (300 € TVAC, 08/12/2026) et faits confirmés du registre */
-  assert.ok(Trainings.vcaBase.price && !Trainings.vcaBase.pricePending);
-  assert.equal(I18N.fr["home.vca_price"], Trainings.formatPrice(Trainings.vcaBase.price));
+  /* VCA Base : tarif publié du registre (TVA comprise), rendu par js/prices.js (repère data-price-of), et faits du registre */
+  assert.ok(Trainings.vcaBase.price && !Trainings.vcaBase.pricePending && Trainings.vcaBase.price.vatIncluded === true);
   ["dd.vca_base_dur", "dd.vca_base_fmt", "dd.vca_base_exam"].forEach((k) => assert.ok(MAIN.includes('data-i18n="' + k + '"'), k));
   /* Prix bien visible (08/12/2026) : carte flottante du hero, tuile « formations », carte billet (fait + étiquette) */
-  const P = 'data-i18n="home.vca_price">' + Trainings.formatPrice(Trainings.vcaBase.price) + "<";
+  const P = 'data-price-of="vca-base">' + require("../js/prices.js").label("vca-base", "fr") + "<";
   ['<span class="home-float__price" ' + P, '<span class="home-chip home-chip--price"><svg aria-hidden="true"><use href="#i-tag"/></svg><span ' + P,
    '<div class="home-pass__price"><dt data-i18n="home.fact_price_k">Prix</dt><dd ' + P, '<span class="home-pass__stamp" aria-hidden="true"><span ' + P].forEach((s) => assert.ok(MAIN.includes(s), "prix affiché : " + s));
 });

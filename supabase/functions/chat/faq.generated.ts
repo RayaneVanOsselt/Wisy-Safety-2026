@@ -393,7 +393,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-prix",
     "category": "tarifs",
     "question": "Quels sont les tarifs des formations ?",
-    "answer": "Formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus, à payer par virement après votre inscription en ligne.\n\nLes tarifs varient selon la formation et le contexte (participant individuel ou entreprise). Le tarif figure sur la page de la formation et dans l'inscription en ligne lorsqu'il est confirmé ; certaines formations sont proposées sur devis.\n\nPour un tarif adapté à votre besoin, contactez-nous.",
+    "answer": "Tous les prix sont TVA comprise (TVAC), par personne :\n\n- VCA Base : 300 € TVAC, examen inclus\n- VCA Ligne hiérarchique (VOL-VCA) : 449 € TVAC, examen inclus\n- Nacelles élévatrices : 329 € TVAC, par type de nacelle\n- BA4 — personne avertie : 299 € TVAC\n- BEPS — premiers secours : 99 € TVAC\n- Diisocyanates : 109 € TVAC\n- Conseiller en prévention niveau III : 990 € TVAC\n- Fibre optique : 390 € TVAC / jour de formation (nombre de jours selon le parcours)\n- Certificateur PEB : 695 € TVAC à Bruxelles, 990 € TVAC en Wallonie (formation seule ; frais administratifs régionaux en plus)\n- VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
     "keywords": [
       "tarif",
       "tarifs",
@@ -424,7 +424,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-tva",
     "category": "tarifs",
     "question": "Les prix affichés incluent-ils la TVA ?",
-    "answer": "Oui pour la formation VCA Base : 300 € par personne, TVA comprise (TVAC), examen inclus. C'est le montant de votre virement, à faire après votre inscription en ligne.\n\nLes tarifs des autres formations sont en cours de préparation ou sur demande : contactez-nous pour connaître le montant applicable.",
+    "answer": "Oui. Tous les prix affichés sur le site sont TVA comprise (TVAC) : c'est le montant que vous payez, sans TVA à ajouter.\n\nExemple : VCA Base, 300 € TVAC par personne, examen inclus — c'est le montant de votre virement après l'inscription en ligne.\n\nPour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis (VCA Entreprise, WiSy Coordination) font l'objet d'une proposition adaptée : contactez-nous.",
     "keywords": [
       "tva",
       "tvac",

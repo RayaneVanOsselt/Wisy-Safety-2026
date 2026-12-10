@@ -353,7 +353,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-prix": {
    "question": "Care sunt tarifele formărilor?",
-   "answer": "Formarea VCA de bază: 300 € de persoană, cu TVA inclus, examen inclus, de plătit prin transfer bancar după înscrierea online.\n\nTarifele variază în funcție de formare și de context (participant individual sau companie). Tariful apare pe pagina formării și în înscrierea online atunci când este confirmat; unele formări sunt propuse pe bază de ofertă.\n\nPentru un tarif adaptat nevoii dumneavoastră, contactați-ne.",
+   "answer": "Toate prețurile sunt cu TVA inclus, pe persoană:\n\n- VCA de bază: 300 € cu TVA inclus, examen inclus\n- VCA pentru personalul de conducere (VOL-VCA): 449 € cu TVA inclus, examen inclus\n- Nacele elevatoare: 329 € cu TVA inclus, pe tip de nacelă\n- BA4 — persoană instruită: 299 € cu TVA inclus\n- BEPS — prim ajutor: 99 € cu TVA inclus\n- Diizocianați: 109 € cu TVA inclus\n- Consilier în prevenire nivel III: 990 € cu TVA inclus\n- Fibră optică: 390 € cu TVA inclus / zi de formare (numărul de zile depinde de parcursul ales)\n- Certificator PEB: 695 € cu TVA inclus la Bruxelles, 990 € cu TVA inclus în Valonia (doar formarea; taxele administrative regionale se adaugă)\n- VCA pentru companii, WiSy Coordination, grupuri de 6 persoane sau mai mult ori curs la sediul dumneavoastră: pe bază de ofertă",
    "keywords": [
     "tarif",
     "tarife",
@@ -377,7 +377,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-tva": {
    "question": "Prețurile afișate includ TVA?",
-   "answer": "Da, pentru formarea VCA de bază: 300 € de persoană, cu TVA inclus, examen inclus. Aceasta este suma transferului bancar, după înscrierea online.\n\nTarifele celorlalte formări sunt în curs de pregătire sau disponibile la cerere: contactați-ne pentru a afla suma aplicabilă.",
+   "answer": "Da. Toate prețurile afișate pe site sunt cu TVA inclus: este suma pe care o plătiți, fără TVA de adăugat.\n\nExemplu: VCA de bază, 300 € cu TVA inclus de persoană, examen inclus — aceasta este suma viramentului dumneavoastră după înscrierea online.\n\nPentru formarea de certificator PEB, taxele administrative regionale (taxă de dosar, examen), stabilite de autoritatea competentă, se adaugă la prețul formării. Serviciile pe bază de ofertă (VCA pentru companii, WiSy Coordination) primesc o propunere adaptată: contactați-ne.",
    "keywords": [
     "tva",
     "fără tva",

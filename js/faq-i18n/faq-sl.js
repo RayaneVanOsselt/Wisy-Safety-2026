@@ -354,7 +354,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-prix": {
    "question": "Kakšne so cene usposabljanj?",
-   "answer": "Usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen, plačljivo z bančnim nakazilom po spletni prijavi.\n\nCene se razlikujejo glede na usposabljanje in okoliščine (posamezni udeleženec ali podjetje). Cena je navedena na strani usposabljanja in v spletni prijavi, ko je potrjena; nekatera usposabljanja so na voljo na podlagi ponudbe.\n\nZa ceno, prilagojeno vaši potrebi, nas kontaktirajte.",
+   "answer": "Vse cene so z DDV, na osebo:\n\n- VCA osnovni: 300 € z DDV, izpit vključen\n- VCA za vodstvo (VOL-VCA): 449 € z DDV, izpit vključen\n- Dvižne ploščadi: 329 € z DDV, za vsako vrsto dvižne ploščadi\n- BA4 — poučena oseba: 299 € z DDV\n- BEPS — prva pomoč: 99 € z DDV\n- Diizocianati: 109 € z DDV\n- Svetovalec za preventivo, raven III: 990 € z DDV\n- Optična vlakna: 390 € z DDV / dan usposabljanja (število dni je odvisno od izbrane poti)\n- Certifikator PEB: 695 € z DDV v Bruslju, 990 € z DDV v Valoniji (samo usposabljanje; regionalne upravne pristojbine niso vključene)\n- VCA za podjetja, WiSy Coordination, skupine 6 ali več oseb ali usposabljanje v vaših prostorih: po ponudbi",
    "keywords": [
     "cena",
     "cene",
@@ -378,7 +378,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-tva": {
    "question": "Ali navedene cene vključujejo DDV?",
-   "answer": "Da, za usposabljanje VCA osnovni: 300 € na osebo, z vključenim DDV, izpit je vključen. To je znesek vašega bančnega nakazila po spletni prijavi.\n\nCene drugih usposabljanj so v pripravi ali na voljo na zahtevo: kontaktirajte nas, da izveste veljavni znesek.",
+   "answer": "Da. Vse cene na spletnem mestu so z DDV: to je znesek, ki ga plačate, brez dodatnega DDV.\n\nPrimer: VCA osnovni, 300 € z DDV na osebo, izpit vključen — to je znesek vašega bančnega nakazila po spletni prijavi.\n\nPri usposabljanju za certifikatorja PEB se ceni usposabljanja prištejejo regionalni upravni stroški (taksa za obravnavo vloge, izpit), ki jih določi pristojni organ. Za ponudbe po povpraševanju (VCA za podjetja, WiSy Coordination) prejmete prilagojeno ponudbo: obrnite se na nas.",
    "keywords": [
     "ddv",
     "brez ddv",

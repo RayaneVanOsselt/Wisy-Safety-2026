@@ -303,7 +303,11 @@
     {
       id: "prix-formation",
       q: "Combien coûte une formation de certificateur PEB ?",
-      answer: "Formation seule, par participant, TVA comprise : 695 € à Bruxelles (environ 5 jours) et 990 € en Wallonie (environ 7 jours). Les frais administratifs régionaux (droit de dossier, examen) s'y ajoutent : ils sont fixés par l'autorité compétente."
+      /* Montants et durées LUS dans le registre (jamais retapés ici) — TVA comprise, aucun montant hors TVA. */
+      answer: PEB_PRICES.brussels && PEB_PRICES.wallonia && Trainings.formatAmount
+        ? "Formation seule, par participant, TVA comprise : " + Trainings.formatAmount(PEB_PRICES.brussels.price) + " à Bruxelles (environ " + PEB_PRICES.brussels.approxDays +
+          " jours) et " + Trainings.formatAmount(PEB_PRICES.wallonia.price) + " en Wallonie (environ " + PEB_PRICES.wallonia.approxDays + " jours). Les frais administratifs régionaux (droit de dossier, examen) s'y ajoutent : ils sont fixés par l'autorité compétente."
+        : "Le tarif de la formation Wisy Safety est communiqué sur demande pour la prochaine session, dans la Région choisie."
     },
     {
       id: "prix-agrement-bruxelles",

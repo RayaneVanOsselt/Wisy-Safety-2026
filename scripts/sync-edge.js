@@ -20,6 +20,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const Site = require("../js/site-content.js");
+const Trainings = require("../js/trainings-data.js");
 const FAQ = require("../js/faq-data.js");
 const faqSync = require("./sync-faq-edge.js");
 
@@ -32,11 +33,14 @@ function contentOf(f) {
   let c = f.description;
   if (f.objective) c += " Objectif : " + f.objective;
   if (f.pricePending) c += " Le tarif est EN COURS DE PRÉPARATION : aucun montant n'est affiché sur le site, ne jamais en citer ni en deviner un.";
-  else if (f.priceLabel && f.priceUnit === "participant") {
-    const vat = f.price && f.price.vatIncluded === true ? " (TVA comprise)" : f.price && f.price.vatIncluded === false ? " (hors TVA)" : "";
-    c += " Tarif : " + f.priceLabel + vat + " par personne, réglé sur place le jour de la formation (aucun paiement en ligne).";
-  } else if (f.priceUnit === "participant") c += " Le tarif est indiqué par personne.";
-  if (f.price && f.price.vatIncluded !== true && f.price.vatIncluded !== false) c += " Le statut TVA (HT ou TTC) du tarif n'est PAS précisé : ne jamais écrire « HT », « TTC » ni « hors TVA ».";
+  else if (f.priceLabel && f.price && f.price.vatIncluded === true) {
+    /* Décision du 10/12/2026 : tous les prix sont TVA comprise (TVAC), aucun montant hors TVA. Mode de paiement = registre. */
+    const o = Trainings.priceOf(f.id), pay = o && o.payment;
+    c += " Tarif : " + f.priceLabel + (f.priceUnit === "day" ? " par jour de formation et par personne (le nombre de jours dépend du parcours choisi)" : " par personne") +
+      ", TVA comprise (TVAC) — ne jamais citer de montant hors TVA." +
+      (pay === "transfer" ? " Paiement par virement après l'inscription en ligne : la place est réservée à la réception du paiement (aucun paiement par carte sur le site)."
+        : pay === "on-site" ? " Paiement sur place, le jour de la formation (aucun paiement en ligne)." : "");
+  } else c += " Aucun tarif n'est publié pour cette offre : ne jamais citer ni deviner un montant (renvoyer vers l'équipe pour un devis).";
   if (f.exam && f.exam.included) c += " L'examen est inclus dans le tarif.";
   if (f.official && f.official.exam) {
     const x = f.official.exam;

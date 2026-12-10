@@ -355,7 +355,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-prix": {
    "question": "How much do the courses cost?",
-   "answer": "VCA Basic course: €300 per person, VAT included, exam included, to be paid by bank transfer after you register online.\n\nPrices vary depending on the course and the context (individual participant or company). The price is shown on the course page and in the online registration when it is confirmed; some courses are offered on request.\n\nFor a price suited to your needs, contact us.",
+   "answer": "All prices include VAT and are per person:\n\n- VCA Basic: €300 incl. VAT, exam included\n- VCA for Supervisors (VOL-VCA): €449 incl. VAT, exam included\n- Aerial work platforms: €329 incl. VAT, per type of platform\n- BA4 — instructed person: €299 incl. VAT\n- BEPS — first aid: €99 incl. VAT\n- Diisocyanates: €109 incl. VAT\n- Prevention adviser level III: €990 incl. VAT\n- Optical fibre: €390 incl. VAT / training day (number of days depends on the chosen path)\n- PEB certifier: €695 incl. VAT in Brussels, €990 incl. VAT in Wallonia (training only; regional administrative fees extra)\n- VCA for Companies, WiSy Coordination, groups of 6 people or more or training at your premises: on quotation",
    "keywords": [
     "fee",
     "fees",
@@ -379,7 +379,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-tva": {
    "question": "Do the displayed prices include VAT?",
-   "answer": "Yes for the VCA Basic course: €300 per person, VAT included, exam included. This is the amount of your bank transfer, made after you register online.\n\nPrices for the other courses are in preparation or available on request: contact us to find out the applicable amount.",
+   "answer": "Yes. All prices shown on the website include VAT: that is the amount you pay, with no VAT to add.\n\nExample: VCA Basic, €300 incl. VAT per person, exam included — that is the amount of your bank transfer after you register online.\n\nFor the PEB certifier course, regional administrative fees (application fee, exam), set by the competent authority, come on top of the price of the training. Offers on quotation (VCA for Companies, WiSy Coordination) receive a tailored proposal: contact us.",
    "keywords": [
     "vat",
     "excl. vat",

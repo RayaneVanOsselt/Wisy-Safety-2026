@@ -102,11 +102,11 @@ test("le tarif (300 € TVAC), la durée, le format et le lieu affichés sont ce
   const allPrices = [...(t.match(PRICE) || [])].map((p) => p.replace(/\s/g, ""));
   assert.ok(allPrices.length >= 3 && allPrices.every((p) => p === "300€"), "seul montant de la page = registre : " + allPrices.join(", "));
   [ART1, ART2].forEach((f) => [...(TEXT[f].match(PRICE) || [])].forEach((p) => assert.equal(p.replace(/\s/g, ""), "300€", f + " : montant = registre")));
-  /* dictionnaire français = HTML (garde de dérive, déjà testé page par page dans i18n-static) + libellé du registre */
+  /* Prix rendus depuis le registre par js/prices.js (repères data-price-of / data-price-tpl) : plus aucun montant écrit dans
+     les dictionnaires de la page (les anciennes clés de prix sont retirées). */
   assert.equal(LABEL, "300 € TVAC");
-  assert.equal(I18N.fr["fo.f1c"], "<b>" + Trainings.formatAmount(V.price) + "</b> TVAC");
-  assert.equal(I18N.fr["vca.cta_price"], "<b>" + Trainings.formatAmount(V.price) + "</b> TVAC");
-  assert.equal(I18N.fr["vca.gl_price_v"], LABEL);
+  LANGS.forEach((l) => ["fo.f1c", "vca.cta_price", "vca.gl_price_v", "home.vca_price"].forEach((k) => assert.equal(I18N[l][k], undefined, l + " " + k + " : clé retirée")));
+  A.match(html[PAGE], /data-price-of="vca-base" data-price-tpl="vca\.faq_3_a">300 € par personne, TVA comprise \(TVAC\), examen inclus/, "FAQ de la page : montant rendu depuis le registre");
   const reg = read("js/registration-data.js");
   A.match(reg, /priceCents:\s*registryPriceCents\("vcaBase"\)/, "le parcours d'inscription lit le tarif dans le registre");
   A.doesNotMatch(reg.replace(/\/\*[\s\S]*?\*\//g, ""), /22500/, "aucun prix figé dans registration-data.js (hors commentaire)");
@@ -119,7 +119,7 @@ test("catalogue (formations.html) : la carte VCA Base mène à la page dédiée,
   A.doesNotMatch(card, /inscription\.html\?formation=vca-base/, "plus de renvoi direct vers l'inscription depuis la carte");
   assert.ok(card.includes(V.summary), "description = résumé du registre");
   A.match(card, /Examen inclus/); A.match(card, /Présentiel à Anderlecht/);
-  A.match(card, /class="fo-card__price"><span class="fo-card__price-k" data-i18n="fo\.price_k">Prix par personne<\/span><span class="fo-card__price-v" data-i18n-html="fo\.f1c"><b>300 €<\/b> TVAC<\/span>/, "prix bien visible sur la carte");
+  A.match(card, /class="fo-card__price"><span class="fo-card__price-k" data-i18n="fo\.price_k">Prix par personne<\/span><span class="fo-card__price-v" data-price-of="vca-base" data-price="full"><b>300 €<\/b> TVAC<\/span><span class="fo-card__price-h" data-i18n="price\.vat_included">TVA comprise<\/span>/, "prix bien visible sur la carte, « TVA comprise » en toutes lettres");
   assert.deepEqual(card.match(/\d+\s?€/g), ["300 €"], "un seul montant dans la carte : celui du registre");
   A.doesNotMatch(card, /Certification reconnue|reconnue au niveau national/, "ancienne promesse retirée");
 });
@@ -128,17 +128,21 @@ test("catalogue (formations.html) : la carte VCA Base mène à la page dédiée,
 test("prix bien visible : hero, résumé, carte d'inscription, barre mobile, agenda — montant du registre, TVA comprise, sans renvoi vers le Centre d'aide", () => {
   const h = html[PAGE];
   const hero = h.slice(h.indexOf('<section class="vca-hero"'), h.indexOf("</section>", h.indexOf('<section class="vca-hero"')));
-  A.match(hero, /<div class="vca-price[^"]*"[^>]*>\s*<p class="vca-price__k" data-i18n="vca\.hp_k">Prix par personne<\/p>\s*<p class="vca-price__v" data-i18n-html="vca\.cta_price"><b>300 €<\/b> TVAC<\/p>/, "bloc prix dans le hero");
+  A.match(hero, /<div class="vca-price[^"]*"[^>]*>\s*<p class="vca-price__k" data-i18n="vca\.hp_k">Prix par personne<\/p>\s*<p class="vca-price__v" data-price-of="vca-base" data-price="full"><b>300 €<\/b> TVAC<\/p>/, "bloc prix dans le hero");
   assert.ok(hero.indexOf('class="vca-price') < hero.indexOf('class="vca-checks'), "le prix vient juste après l'accroche, avant la liste des atouts");
   A.match(hero, /data-i18n="vca\.hp_vat">TVA comprise</, "« TVA comprise » écrit en toutes lettres");
-  A.match(h, /<div class="vca-row vca-row--price"><dt>[\s\S]*?data-i18n="vca\.gl_price_v">300 € TVAC</, "ligne « Prix » surlignée dans le résumé");
+  A.match(h, /<div class="vca-row vca-row--price"><dt>[\s\S]*?<dd data-price-of="vca-base">300 € TVAC</, "ligne « Prix » surlignée dans le résumé");
   const bar = h.slice(h.indexOf("data-vca-bar"), h.indexOf("</div>", h.indexOf("data-vca-bar")));
-  A.match(bar, /data-i18n-html="vca\.cta_price"><b>300 €<\/b> TVAC/, "barre mobile : le prix");
+  A.match(bar, /data-price-of="vca-base" data-price="full"><b>300 €<\/b> TVAC/, "barre mobile : le prix");
   [PAGE, ART1].forEach((f) => A.doesNotMatch(html[f], /faq\.html#faq-tarifs-tva/, f + " : plus de renvoi vers le Centre d'aide pour la TVA (prix affiché TVA comprise)"));
-  /* 10 langues : clés présentes, montant identique au registre */
+  /* 10 langues : clés présentes ; les phrases avec prix portent un repère ({price} / {amount}) rendu depuis le registre,
+     jamais un montant écrit en dur. */
   const N = String(V.price.amountCents / 100);
   LANGS.forEach((l) => ["vca.hp_k", "vca.hp_vat", "fo.price_k"].forEach((k) => assert.ok(I18N[l][k], l + " " + k)));
-  LANGS.forEach((l) => ["vca.cta_price", "vca.gl_price_v", "vca.faq_3_a", "fo.f1c", "a1.tarif_p1", "a1.cta_p", "a2.cta_p"].forEach((k) => assert.ok(I18N[l][k].includes(N), l + " " + k + " : montant " + N)));
+  LANGS.forEach((l) => ["vca.faq_3_a", "a1.tarif_p1", "a1.cta_p", "a2.cta_p"].forEach((k) => {
+    assert.match(I18N[l][k], /\{(price|amount)\}/, l + " " + k + " : repère de prix");
+    assert.ok(!I18N[l][k].includes(N), l + " " + k + " : aucun montant en dur");
+  }));
   LANGS.forEach((l) => ["vca.gl_note", "vca.cta_note", "a1.tarif_p2"].forEach((k) => A.doesNotMatch(I18N[l][k], /faq\.html/, l + " " + k + " : plus de renvoi vers le Centre d'aide")));
   /* agenda : chaque date d'une formation à tarif publié affiche ce tarif, lu dans le registre (jamais écrit en dur) */
   const ag = read("js/agenda.js");

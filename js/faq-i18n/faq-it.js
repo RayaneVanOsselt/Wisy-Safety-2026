@@ -353,7 +353,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-prix": {
    "question": "Quali sono le tariffe dei corsi?",
-   "answer": "Corso VCA base: 300 € a persona, IVA inclusa, esame incluso, da pagare con bonifico dopo l'iscrizione online.\n\nLe tariffe variano in base al corso e al contesto (partecipante singolo o azienda). La tariffa compare nella pagina del corso e nell'iscrizione online quando è confermata; alcuni corsi sono proposti su preventivo.\n\nPer una tariffa adatta alle tue esigenze, contattaci.",
+   "answer": "Tutti i prezzi sono IVA inclusa, a persona:\n\n- VCA base: 300 € IVA inclusa, esame incluso\n- VCA per responsabili (VOL-VCA): 449 € IVA inclusa, esame incluso\n- Piattaforme elevatrici: 329 € IVA inclusa, per tipo di piattaforma\n- BA4 — persona avvertita: 299 € IVA inclusa\n- BEPS — primo soccorso: 99 € IVA inclusa\n- Diisocianati: 109 € IVA inclusa\n- Consulente in prevenzione livello III: 990 € IVA inclusa\n- Fibra ottica: 390 € IVA inclusa / giorno di formazione (numero di giorni secondo il percorso scelto)\n- Certificatore PEB: 695 € IVA inclusa a Bruxelles, 990 € IVA inclusa in Vallonia (solo la formazione; spese amministrative regionali escluse)\n- VCA aziende, WiSy Coordination, gruppi di 6 persone o più o corso nella tua sede: su preventivo",
    "keywords": [
     "tariffa",
     "tariffe",
@@ -377,7 +377,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-tva": {
    "question": "I prezzi indicati includono l'IVA?",
-   "answer": "Sì per il corso VCA base: 300 € a persona, IVA inclusa, esame incluso. È l'importo del tuo bonifico, dopo l'iscrizione online.\n\nLe tariffe degli altri corsi sono in preparazione o disponibili su richiesta: contattaci per conoscere l'importo applicabile.",
+   "answer": "Sì. Tutti i prezzi indicati sul sito sono IVA inclusa: è l'importo che paghi, senza IVA da aggiungere.\n\nEsempio: VCA base, 300 € IVA inclusa a persona, esame incluso — è l'importo del tuo bonifico dopo l'iscrizione online.\n\nPer la formazione di certificatore PEB, le spese amministrative regionali (diritti di istruttoria, esame), fissate dall'autorità competente, si aggiungono al prezzo della formazione. Le offerte su preventivo (VCA aziende, WiSy Coordination) ricevono una proposta su misura: contattaci.",
    "keywords": [
     "iva",
     "iva esclusa",

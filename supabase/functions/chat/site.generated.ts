@@ -56,7 +56,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
       "sous-traitants",
       "toute personne travaillant dans un environnement présentant des risques"
     ],
-    "content": "Maîtrisez les règles fondamentales de sécurité au travail et préparez votre examen VCA Base, en présentiel à Anderlecht (Bruxelles), examen inclus. Objectif : Acquérir les règles fondamentales de sécurité au travail et se préparer à l'examen VCA Base, dans un cadre professionnel. Tarif : 300 € TVAC (TVA comprise) par personne, réglé sur place le jour de la formation (aucun paiement en ligne). L'examen est inclus dans le tarif. Examen officiel (source BeSaCC-VCA, vérifié le 2026-09-26) : 40 questions, 60 minutes, seuil de réussite 64,5 %. Un diplôme de sécurité de base est considéré comme valable s'il date de moins de 10 ans à compter de la date de l'examen. Certification VCA après réussite de l'examen. La formation se déroule au centre Wisy Safety d'Anderlecht. NON CONFIRMÉ (ne jamais l'affirmer) : agréé ; agrément ; accrédité ; reconnu internationalement ; centre d'examen reconnu ; langues FR/NL/EN ; 8 heures ; horaires de la journée ; 12 participants maximum ; taux de réussite ; financement / aides applicables à cette formation.",
+    "content": "Maîtrisez les règles fondamentales de sécurité au travail et préparez votre examen VCA Base, en présentiel à Anderlecht (Bruxelles), examen inclus. Objectif : Acquérir les règles fondamentales de sécurité au travail et se préparer à l'examen VCA Base, dans un cadre professionnel. Tarif : 300 € TVAC par personne, TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement par virement après l'inscription en ligne : la place est réservée à la réception du paiement (aucun paiement par carte sur le site). L'examen est inclus dans le tarif. Examen officiel (source BeSaCC-VCA, vérifié le 2026-09-26) : 40 questions, 60 minutes, seuil de réussite 64,5 %. Un diplôme de sécurité de base est considéré comme valable s'il date de moins de 10 ans à compter de la date de l'examen. Certification VCA après réussite de l'examen. La formation se déroule au centre Wisy Safety d'Anderlecht. NON CONFIRMÉ (ne jamais l'affirmer) : agréé ; agrément ; accrédité ; reconnu internationalement ; centre d'examen reconnu ; langues FR/NL/EN ; 8 heures ; horaires de la journée ; 12 participants maximum ; taux de réussite ; financement / aides applicables à cette formation.",
     "keywords": [
       "vca",
       "vca base",
@@ -88,15 +88,16 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "category": "management",
     "url": "formation-vca-ligne-hierarchique.html",
     "signupUrl": "inscription.html?formation=vca-hierarchique",
-    "duration": null,
+    "duration": "2 jours",
     "level": "Avancé",
+    "priceLabel": "449 € TVAC",
     "audience": [
       "chefs d'équipe",
       "superviseurs",
       "responsables qui encadrent du personnel opérationnel",
       "entreprises certifiées VCA ou en préparation de certification"
     ],
-    "content": "Pour les chefs d'équipe, superviseurs et responsables qui encadrent du personnel opérationnel : préparation à l'examen officiel « Sécurité pour les cadres opérationnels » (VOL-VCA). Objectif : Préparer l'examen VOL-VCA et donner à l'encadrement les connaissances de sécurité propres à sa mission. Examen officiel (source BeSaCC-VCA, vérifié le 2026-10-01) : 70 questions, 75 minutes, seuil de réussite 64,5 %. Un diplôme de sécurité de base est considéré comme valable s'il date de moins de 10 ans à compter de la date de l'examen. Le diplôme VOL-VCA est délivré par un centre d'examen reconnu par BeSaCC-VCA, après réussite de l'examen — pas par Wisy Safety. NON CONFIRMÉ (ne jamais l'affirmer) : agréé ; agrément ; centre d'examen reconnu ; examen inclus ; certification reconnue au niveau international ; taux de réussite (95 %) ; tarifs 280 € / 370 € / 195–345 € ; durée (10 h, 14 h, 1 ou 2 jours) ; repas inclus ; référence WSY-VOL/2025-BE ; « des milliers de professionnels ».",
+    "content": "Pour les chefs d'équipe, superviseurs et responsables qui encadrent du personnel opérationnel : préparation à l'examen officiel « Sécurité pour les cadres opérationnels » (VOL-VCA). Objectif : Préparer l'examen VOL-VCA et donner à l'encadrement les connaissances de sécurité propres à sa mission. Tarif : 449 € TVAC par personne, TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement sur place, le jour de la formation (aucun paiement en ligne). L'examen est inclus dans le tarif. Examen officiel (source BeSaCC-VCA, vérifié le 2026-10-01) : 70 questions, 75 minutes, seuil de réussite 64,5 %. Un diplôme de sécurité de base est considéré comme valable s'il date de moins de 10 ans à compter de la date de l'examen. Le diplôme VOL-VCA est délivré par un centre d'examen reconnu par BeSaCC-VCA, après réussite de l'examen — pas par Wisy Safety. NON CONFIRMÉ (ne jamais l'affirmer) : agréé ; agrément ; centre d'examen reconnu ; certification reconnue au niveau international ; taux de réussite (95 %) ; tarifs 280 € / 370 € / 195–345 € ; durée 10 h ou 14 h (ancien site) ; repas inclus ; référence WSY-VOL/2025-BE ; « des milliers de professionnels ».",
     "keywords": [
       "vca ligne hierarchique",
       "vca hierarchique",
@@ -123,8 +124,9 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "category": "securite",
     "url": "formation-diisocyanates.html",
     "signupUrl": "agenda.html?formation=diisocyanates#sessions-a-venir",
-    "duration": null,
+    "duration": "½ journée",
     "level": "Spécialisée",
+    "priceLabel": "109 € TVAC",
     "audience": [
       "peintres",
       "façadiers",
@@ -133,7 +135,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
       "opérateurs industriels",
       "toute personne qui utilise ou supervise l'utilisation de produits contenant des diisocyanates"
     ],
-    "content": "Depuis le 24 août 2023, un produit contenant 0,1 % ou plus de diisocyanates ne peut être utilisé à titre industriel ou professionnel que par une personne qui a suivi avec succès une formation à leur utilisation sûre (règlement (UE) 2020/1149). Objectif : Former à l'utilisation sûre des diisocyanates, comme l'exige le règlement (UE) 2020/1149 avant tout usage industriel ou professionnel. AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer. NON CONFIRMÉ (ne jamais l'affirmer) : tarif 200 € (ancienne page) ou 95 € (bordereau) ; durée 2–4 h ; format présentiel ou intra-entreprise ; niveau de formation couvert ; « +2 500 professionnels » ; « 98 % de satisfaction » ; « 4,9/5 » ; amende de 250 € par jour et par salarié ; « protection santé garantie ».",
+    "content": "Depuis le 24 août 2023, un produit contenant 0,1 % ou plus de diisocyanates ne peut être utilisé à titre industriel ou professionnel que par une personne qui a suivi avec succès une formation à leur utilisation sûre (règlement (UE) 2020/1149). Objectif : Former à l'utilisation sûre des diisocyanates, comme l'exige le règlement (UE) 2020/1149 avant tout usage industriel ou professionnel. Tarif : 109 € TVAC par personne, TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement sur place, le jour de la formation (aucun paiement en ligne). AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer. NON CONFIRMÉ (ne jamais l'affirmer) : tarif 200 € (ancienne page) ou 95 € (bordereau) ; durée 2–4 h ; format présentiel ou intra-entreprise ; niveau de formation couvert ; « +2 500 professionnels » ; « 98 % de satisfaction » ; « 4,9/5 » ; amende de 250 € par jour et par salarié ; « protection santé garantie ».",
     "keywords": [
       "diisocyanates",
       "diisocyanate",
@@ -172,15 +174,16 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "category": "securite",
     "url": "formation-conseiller-prevention-niveau-3.html",
     "signupUrl": "agenda.html?formation=conseiller-prevention#sessions-a-venir",
-    "duration": null,
+    "duration": "7 jours",
     "level": "Base",
+    "priceLabel": "990 € TVAC",
     "audience": [
       "conseillers en prévention des entreprises des groupes C et D",
       "employeurs de moins de 20 travailleurs qui exercent eux-mêmes la fonction",
       "conseillers en prévention du groupe B qui ne dirigent pas le service interne",
       "futurs conseillers en prévention"
     ],
-    "content": "Le cours de base qui donne au conseiller en prévention les connaissances exigées par l'article II.1-20 du Code du bien-être au travail : analyse des risques, coordination de la prévention, premiers secours, rapports. 40 heures minimum. Objectif : Acquérir la connaissance de base du bien-être au travail exigée de tout conseiller en prévention (art. II.1-20), suffisante dans les entreprises des groupes C et D. AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer. NON CONFIRMÉ (ne jamais l'affirmer) : durée exacte et calendrier des sessions ; tarif ; langue(s) des sessions ; format intra-entreprise ; mode d'évaluation finale ; formateur(s) et leur expérience pratique (art. II.4-25, 2°).",
+    "content": "Le cours de base qui donne au conseiller en prévention les connaissances exigées par l'article II.1-20 du Code du bien-être au travail : analyse des risques, coordination de la prévention, premiers secours, rapports. 40 heures minimum. Objectif : Acquérir la connaissance de base du bien-être au travail exigée de tout conseiller en prévention (art. II.1-20), suffisante dans les entreprises des groupes C et D. Tarif : 990 € TVAC par personne, TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement sur place, le jour de la formation (aucun paiement en ligne). AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer. NON CONFIRMÉ (ne jamais l'affirmer) : langue(s) des sessions ; format intra-entreprise ; mode d'évaluation finale ; formateur(s) et leur expérience pratique (art. II.4-25, 2°).",
     "keywords": [
       "conseiller en prevention",
       "conseiller prevention",
@@ -214,6 +217,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "signupUrl": "agenda.html?formation=nacelle#sessions-a-venir",
     "duration": "1 jour",
     "level": "Spécialisée",
+    "priceLabel": "329 € TVAC",
     "format": "Théorie + pratique",
     "languages": [
       "Français",
@@ -235,7 +239,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
       "Nacelle verticale",
       "Nacelle automotrice"
     ],
-    "content": "Développez les compétences nécessaires pour utiliser les nacelles élévatrices de manière sûre, efficace et responsable dans un environnement professionnel. Objectif : Permettre aux participants d'utiliser les nacelles élévatrices de manière sûre et d'identifier les risques associés. Le tarif est EN COURS DE PRÉPARATION : aucun montant n'est affiché sur le site, ne jamais en citer ni en deviner un. AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer.",
+    "content": "Développez les compétences nécessaires pour utiliser les nacelles élévatrices de manière sûre, efficace et responsable dans un environnement professionnel. Objectif : Permettre aux participants d'utiliser les nacelles élévatrices de manière sûre et d'identifier les risques associés. Tarif : 329 € TVAC par personne, TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement sur place, le jour de la formation (aucun paiement en ligne). AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer.",
     "keywords": [
       "nacelle",
       "nacelles",
@@ -267,6 +271,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "signupUrl": "inscription.html?formation=fibre-optique",
     "duration": null,
     "level": "Technique",
+    "priceLabel": "390 € TVAC",
     "audience": [
       "artisans",
       "électriciens",
@@ -283,7 +288,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
       "Installation sur chantier",
       "Conception et planification"
     ],
-    "content": "Du raccordement à la mesure OTDR : un parcours en trois niveaux et six modules pour les artisans, techniciens et ingénieurs qui interviennent sur les réseaux fibre (FTTH, FTTx). Objectif : Installer, raccorder, souder, mesurer et concevoir des réseaux fibre optique, selon le niveau choisi. AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer. NON CONFIRMÉ (ne jamais l'affirmer) : « 500+ professionnels formés » ; « 15+ ans d'expertise » ; « formés depuis 2010 » ; « 100 % certifications reconnues » ; durées des modules (170 h au total) et du format intensif (35–40 h) ; maximum 8 participants ; 80 % de pratique ; plateforme e-learning et forum ; « techniciens certifiés avec plus de 10 ans d'expérience » ; rencontres avec des employeurs ; tarif (650 € au bordereau).",
+    "content": "Du raccordement à la mesure OTDR : un parcours en trois niveaux et six modules pour les artisans, techniciens et ingénieurs qui interviennent sur les réseaux fibre (FTTH, FTTx). Objectif : Installer, raccorder, souder, mesurer et concevoir des réseaux fibre optique, selon le niveau choisi. Tarif : 390 € TVAC par jour de formation et par personne (le nombre de jours dépend du parcours choisi), TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement sur place, le jour de la formation (aucun paiement en ligne). AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer. NON CONFIRMÉ (ne jamais l'affirmer) : « 500+ professionnels formés » ; « 15+ ans d'expertise » ; « formés depuis 2010 » ; « 100 % certifications reconnues » ; durées des modules (170 h au total) et du format intensif (35–40 h) ; maximum 8 participants ; 80 % de pratique ; plateforme e-learning et forum ; « techniciens certifiés avec plus de 10 ans d'expérience » ; rencontres avec des employeurs ; tarif (650 € au bordereau).",
     "keywords": [
       "fibre optique",
       "fibre",
@@ -318,6 +323,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "signupUrl": "inscription.html?formation=beps",
     "duration": "15 heures",
     "level": "Moyen",
+    "priceLabel": "99 € TVAC",
     "format": "Essentiellement pratique",
     "languages": [
       "Français",
@@ -335,7 +341,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
       "Malaises & brûlures",
       "Alerter le 112"
     ],
-    "content": "Apprendre, en 15 heures, à protéger, alerter le 112 et secourir une victime en attendant les professionnels : réanimation, défibrillation, position latérale de sécurité, hémorragies, étouffement, malaises et brûlures. Objectif : Rendre chaque participant capable d'intervenir efficacement dès les premières minutes d'une urgence, dans le bon ordre et sans se mettre en danger. Le tarif est EN COURS DE PRÉPARATION : aucun montant n'est affiché sur le site, ne jamais en citer ni en deviner un. AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer.",
+    "content": "Apprendre, en 15 heures, à protéger, alerter le 112 et secourir une victime en attendant les professionnels : réanimation, défibrillation, position latérale de sécurité, hémorragies, étouffement, malaises et brûlures. Objectif : Rendre chaque participant capable d'intervenir efficacement dès les premières minutes d'une urgence, dans le bon ordre et sans se mettre en danger. Tarif : 99 € TVAC par personne, TVA comprise (TVAC) — ne jamais citer de montant hors TVA. Paiement sur place, le jour de la formation (aucun paiement en ligne). AUCUNE certification, CACES, agrément ou reconnaissance officielle n'est confirmé : ne jamais l'affirmer.",
     "keywords": [
       "beps",
       "premiers secours",

@@ -43,14 +43,19 @@ test("byId + formationsByCategory", () => {
   assert.deepEqual(secu, ["conseiller-prevention", "diisocyanates", "vca-base"]);
 });
 
-test("HONNÊTETÉ : seul le tarif publié (VCA Base) est affiché ; les tarifs retirés sont « en cours de préparation » (registre central)", () => {
-  /* VCA Base : 300 € TVAC (08/12/2026), repris du registre ; aucune autre formation n'a de montant. */
-  const PENDING = ["nacelle", "beps"], PRICED = { "vca-base": require("../js/trainings-data.js").vcaBase.price };
+test("HONNÊTETÉ : chaque tarif est celui du registre central, TVA comprise (TVAC) — aucun montant hors TVA", () => {
+  /* Grille de Wisy Safety (09-10/12/2026) : les montants ne vivent que dans js/trainings-data.js. */
+  const T = require("../js/trainings-data.js");
   Knowledge.formations().forEach((f) => {
     assert.ok(!("prix" in f), "pas de champ « prix » sur " + f.id);
-    if (PRICED[f.id]) { assert.deepEqual(f.price, PRICED[f.id], "prix = registre : " + f.id); assert.equal(f.priceLabel, "300 € TVAC"); }
-    else assert.ok(!("price" in f) && !f.priceLabel, "aucun prix sur " + f.id);
-    assert.equal(f.pricePending === true, PENDING.includes(f.id), "tarif en cours de préparation : " + f.id);
+    const reg = T.get(f.id);
+    if (reg && reg.price) {
+      assert.deepEqual(f.price, reg.price, "prix = registre : " + f.id);
+      assert.equal(f.price.vatIncluded, true, "TVA comprise : " + f.id);
+      assert.equal(f.priceLabel, T.formatPrice(reg.price), "libellé « … TVAC » : " + f.id);
+    } else assert.ok(!("price" in f) && !f.priceLabel, "aucun prix sur " + f.id);
+    assert.ok(!f.pricePending, "plus aucun tarif « en cours de préparation » : " + f.id);
+    assert.doesNotMatch(String(f.priceLabel || ""), /HTVA|hors TVA/i);
   });
 });
 

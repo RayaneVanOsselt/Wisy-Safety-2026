@@ -224,7 +224,7 @@ WisyFAQ.register("sl", {
   },
   "faq-inscription-informations": {
    "question": "Katere podatke moram navesti za prijavo?",
-   "answer": "Spletna prijava zahteva:\n- želena usposabljanja in število udeležencev;\n- kontaktne podatke osebe, odgovorne za prijavo (priimek, ime, e-pošta, telefon).\n\nNaslov za račun ni potreben. VCA osnovni: plačilo z bančnim nakazilom po prijavi; druga usposabljanja: plačilo na kraju samem, na dan usposabljanja. Te podatke najdete na potrditvi rezervacije.",
+   "answer": "Spletna prijava zahteva:\n- želena usposabljanja in število udeležencev;\n- kontaktne podatke osebe, odgovorne za prijavo (priimek, ime, e-pošta, telefon).\n\nNaslov za račun ni potreben. VCA osnovni: plačilo na kraju samem, na dan izpita; druga usposabljanja: plačilo na kraju samem, na dan usposabljanja. Te podatke najdete na potrditvi rezervacije.",
    "keywords": [
     "podatki",
     "informacije",
@@ -378,7 +378,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-tva": {
    "question": "Ali navedene cene vključujejo DDV?",
-   "answer": "Da. Vse cene na spletnem mestu so z DDV: to je znesek, ki ga plačate, brez dodatnega DDV.\n\nPrimer: VCA osnovni, 300 € z DDV na osebo, izpit vključen — to je znesek vašega bančnega nakazila po spletni prijavi.\n\nPri usposabljanju za certifikatorja PEB se ceni usposabljanja prištejejo regionalni upravni stroški (taksa za obravnavo vloge, izpit), ki jih določi pristojni organ. Za ponudbe po povpraševanju (VCA za podjetja, WiSy Coordination) prejmete prilagojeno ponudbo: obrnite se na nas.",
+   "answer": "Da. Vse cene na spletnem mestu so z DDV: to je znesek, ki ga plačate, brez dodatnega DDV.\n\nPrimer: VCA osnovni, 300 € z DDV na osebo, izpit vključen — to je znesek, ki ga plačate na kraju samem, na dan izpita.\n\nPri usposabljanju za certifikatorja PEB se ceni usposabljanja prištejejo regionalni upravni stroški (taksa za obravnavo vloge, izpit), ki jih določi pristojni organ. Za ponudbe po povpraševanju (VCA za podjetja, WiSy Coordination) prejmete prilagojeno ponudbo: obrnite se na nas.",
    "keywords": [
     "ddv",
     "brez ddv",
@@ -395,7 +395,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-paiement": {
    "question": "Kako poteka plačilo?",
-   "answer": "Spletnega plačila ni: na spletni strani ne zahtevamo bančne kartice.\n\n- VCA osnovni: plačilo z bančnim nakazilom. Po spletni prijavi prejmete (na zaslonu in po e-pošti) IBAN, znesek in strukturirano sporočilo ter QR-kodo za skeniranje z aplikacijo banke. Nakazilo opravite v 3 dneh. Mesto je rezervirano ob prejemu plačila, po vrstnem redu prejetih plačil, nato prejmete potrditveno e-sporočilo.\n- Druga usposabljanja: plačilo na kraju samem, na dan usposabljanja.\n\nZa vprašanja o računih nas kontaktirajte.",
+   "answer": "Spletnega plačila in bančnega nakazila ni: ob prijavi ne plačate ničesar.\n\n- VCA osnovni: plačilo na kraju samem, na dan izpita.\n- Druga usposabljanja: plačilo na kraju samem, na dan usposabljanja.\n\nZa vprašanja o računih nas kontaktirajte.",
    "keywords": [
     "plačilo",
     "plačati",

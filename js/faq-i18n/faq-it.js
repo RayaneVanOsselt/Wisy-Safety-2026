@@ -224,7 +224,7 @@ WisyFAQ.register("it", {
   },
   "faq-inscription-informations": {
    "question": "Quali informazioni devo fornire per iscrivermi?",
-   "answer": "L'iscrizione online richiede:\n- i corsi desiderati e il numero di partecipanti;\n- i recapiti della persona responsabile dell'iscrizione (cognome, nome, e-mail, telefono).\n\nNon è richiesto alcun indirizzo di fatturazione. VCA base: pagamento con bonifico dopo l'iscrizione; altri corsi: pagamento sul posto, il giorno del corso. Queste informazioni compaiono sulla tua conferma di prenotazione.",
+   "answer": "L'iscrizione online richiede:\n- i corsi desiderati e il numero di partecipanti;\n- i recapiti della persona responsabile dell'iscrizione (cognome, nome, e-mail, telefono).\n\nNon è richiesto alcun indirizzo di fatturazione. VCA base: pagamento sul posto, il giorno dell'esame; altri corsi: pagamento sul posto, il giorno del corso. Queste informazioni compaiono sulla tua conferma di prenotazione.",
    "keywords": [
     "informazioni",
     "dati",
@@ -377,7 +377,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-tva": {
    "question": "I prezzi indicati includono l'IVA?",
-   "answer": "Sì. Tutti i prezzi indicati sul sito sono IVA inclusa: è l'importo che paghi, senza IVA da aggiungere.\n\nEsempio: VCA base, 300 € IVA inclusa a persona, esame incluso — è l'importo del tuo bonifico dopo l'iscrizione online.\n\nPer la formazione di certificatore PEB, le spese amministrative regionali (diritti di istruttoria, esame), fissate dall'autorità competente, si aggiungono al prezzo della formazione. Le offerte su preventivo (VCA aziende, WiSy Coordination) ricevono una proposta su misura: contattaci.",
+   "answer": "Sì. Tutti i prezzi indicati sul sito sono IVA inclusa: è l'importo che paghi, senza IVA da aggiungere.\n\nEsempio: VCA base, 300 € IVA inclusa a persona, esame incluso — è l'importo che paghi in sede, il giorno dell'esame.\n\nPer la formazione di certificatore PEB, le spese amministrative regionali (diritti di istruttoria, esame), fissate dall'autorità competente, si aggiungono al prezzo della formazione. Le offerte su preventivo (VCA aziende, WiSy Coordination) ricevono una proposta su misura: contattaci.",
    "keywords": [
     "iva",
     "iva esclusa",
@@ -395,7 +395,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-paiement": {
    "question": "Come funziona il pagamento?",
-   "answer": "Nessun pagamento online: sul sito non viene richiesta alcuna carta.\n\n- VCA base: pagamento con bonifico. Dopo l'iscrizione online ricevi (sullo schermo e via e-mail) IBAN, importo e una comunicazione strutturata, oltre a un codice QR da scansionare con l'app della tua banca. Il bonifico va effettuato entro 3 giorni. Il posto viene riservato alla ricezione del pagamento, in ordine di arrivo dei pagamenti, e ricevi allora un'e-mail di conferma.\n- Altri corsi: pagamento sul posto, il giorno del corso.\n\nPer qualsiasi domanda sulla fatturazione, contattaci.",
+   "answer": "Nessun pagamento online e nessun bonifico: non paghi nulla al momento dell'iscrizione.\n\n- VCA base: pagamento sul posto, il giorno dell'esame.\n- Altri corsi: pagamento sul posto, il giorno del corso.\n\nPer qualsiasi domanda sulla fatturazione, contattaci.",
    "keywords": [
     "pagamento",
     "pagare",

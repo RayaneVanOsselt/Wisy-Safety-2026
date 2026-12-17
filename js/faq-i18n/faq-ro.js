@@ -223,7 +223,7 @@ WisyFAQ.register("ro", {
   },
   "faq-inscription-informations": {
    "question": "Ce informații trebuie să furnizez pentru a mă înscrie?",
-   "answer": "Înscrierea online vă solicită:\n- formările dorite și numărul de participanți;\n- datele de contact ale persoanei responsabile de înscriere (nume, prenume, e-mail, telefon).\n\nNu se solicită nicio adresă de facturare. VCA de bază: plată prin transfer bancar după înscriere; celelalte formări: plata la fața locului, în ziua formării. Aceste informații apar pe confirmarea rezervării dumneavoastră.",
+   "answer": "Înscrierea online vă solicită:\n- formările dorite și numărul de participanți;\n- datele de contact ale persoanei responsabile de înscriere (nume, prenume, e-mail, telefon).\n\nNu se solicită nicio adresă de facturare. VCA de bază: plata la fața locului, în ziua examenului; celelalte formări: plata la fața locului, în ziua formării. Aceste informații apar pe confirmarea rezervării dumneavoastră.",
    "keywords": [
     "informații",
     "date",
@@ -377,7 +377,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-tva": {
    "question": "Prețurile afișate includ TVA?",
-   "answer": "Da. Toate prețurile afișate pe site sunt cu TVA inclus: este suma pe care o plătiți, fără TVA de adăugat.\n\nExemplu: VCA de bază, 300 € cu TVA inclus de persoană, examen inclus — aceasta este suma viramentului dumneavoastră după înscrierea online.\n\nPentru formarea de certificator PEB, taxele administrative regionale (taxă de dosar, examen), stabilite de autoritatea competentă, se adaugă la prețul formării. Serviciile pe bază de ofertă (VCA pentru companii, WiSy Coordination) primesc o propunere adaptată: contactați-ne.",
+   "answer": "Da. Toate prețurile afișate pe site sunt cu TVA inclus: este suma pe care o plătiți, fără TVA de adăugat.\n\nExemplu: VCA de bază, 300 € cu TVA inclus de persoană, examen inclus — aceasta este suma pe care o plătiți la fața locului, în ziua examenului.\n\nPentru formarea de certificator PEB, taxele administrative regionale (taxă de dosar, examen), stabilite de autoritatea competentă, se adaugă la prețul formării. Serviciile pe bază de ofertă (VCA pentru companii, WiSy Coordination) primesc o propunere adaptată: contactați-ne.",
    "keywords": [
     "tva",
     "fără tva",
@@ -394,7 +394,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-paiement": {
    "question": "Cum se face plata?",
-   "answer": "Nu există plată online: pe site nu se cere niciun card bancar.\n\n- VCA de bază: plată prin transfer bancar. După înscrierea online primiți (pe ecran și prin e-mail) IBAN-ul, suma și o comunicare structurată, plus un cod QR de scanat cu aplicația băncii. Transferul trebuie făcut în 3 zile. Locul se rezervă la primirea plății, în ordinea plăților primite, iar apoi primiți un e-mail de confirmare.\n- Celelalte formări: plata la fața locului, în ziua formării.\n\nPentru orice întrebare despre facturare, contactați-ne.",
+   "answer": "Nu există plată online și nici transfer bancar: nu plătiți nimic la înscriere.\n\n- VCA de bază: plata la fața locului, în ziua examenului.\n- Celelalte formări: plata la fața locului, în ziua formării.\n\nPentru orice întrebare despre facturare, contactați-ne.",
    "keywords": [
     "plată",
     "a plăti",

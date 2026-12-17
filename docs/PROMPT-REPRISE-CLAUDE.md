@@ -2,6 +2,11 @@
 
 > Copiez TOUT le texte ci-dessous (à partir de « Bonjour ») dans votre autre compte Claude, après avoir ouvert le
 > dossier du projet « Wisy Safety 2026 ».
+>
+> ⚠️ **Mise à jour du 17/12/2026 : le virement de la VCA Base est SUPPRIMÉ.** La VCA Base (300 € TVAC, examen inclus)
+> se paie sur place, le jour de l'examen ; plus aucun numéro de compte nulle part ; script Google **1.5.0**. Voir
+> `docs/decisions.md` (51 à 55) et `docs/README-RESERVATIONS.md` (section 3 bis). Les parties **3 c**, **4** et le
+> premier point de **5** ci-dessous sont **dépassées** : ne les appliquez pas.
 
 ---
 
@@ -72,7 +77,7 @@ soir. Lance `git pull` sur `main`, puis les tests.
 ### c) VCA Base payée par VIREMENT (commit « Maj Payements », PR n° 95, fusionnée le 08/12 à 21:51)
 
 **Décisions du propriétaire**
-- Virement sur le compte de **Wisy Safety ASBL**, IBAN **BE55 7350 8023 4344**.
+- Virement sur le compte de **Wisy Safety ASBL** (numéro retiré du dépôt le 17/12/2026).
 - **VCA Base seulement.** Les autres formations restent payées **sur place, le jour de la formation**.
 - **Aucune place n'est bloquée** tant que le paiement n'est pas validé. Les places vont aux premiers qui **paient**.
 - **Délai : 3 jours** après l'inscription, au plus tard à la fin des inscriptions de la session. Ensuite l'inscription
@@ -87,7 +92,7 @@ soir. Lance `git pull` sur `main`, puis les tests.
   `TRANSFER: { TRAININGS: { "vca-base": 30000 }, BENEFICIARY, IBAN, DAYS: 3, NOTIFY_WHEN_FULL: true }`.
 - Nouveau statut **« En attente de paiement »**, qui ne compte pas dans les places.
 - Nouvelles colonnes dans *Réservations* : *Montant à payer*, *Communication structurée*, *Paiement reçu le*.
-- Communication structurée belge **unique** (`+++123/4567/89012+++`, clé modulo 97).
+- Communication structurée belge **unique** (clé modulo 97).
 - La réponse au site contient un champ `payment` : `{ method: "transfer", amountCents, communication, deadline,
   beneficiary, iban }`.
 - E-mails :
@@ -120,7 +125,7 @@ soir. Lance `git pull` sur `main`, puis les tests.
 - Documentation : `docs/README-RESERVATIONS.md` section **« 3 bis »**, `docs/decisions.md` points **34 à 41**,
   `docs/GUIDE-SESSIONS-INSCRIPTIONS.md`.
 
-## 4. ⚠️ URGENT : le script Google en ligne n'est PAS encore à jour
+## 4. (DÉPASSÉ le 17/12/2026 : coller la version 1.5.0, SANS « Installer / réparer ») Script Google en ligne
 
 Au 08/12/2026 vers 22 h, le **site en ligne** annonce déjà le virement, mais le **script en ligne est encore en
 version 1.3.0**. On le voit dans la réponse de `…/exec?action=health` : `"version":"1.3.0"`, sans `transfer`.
@@ -145,8 +150,7 @@ e-mail « paiement sur place » et **sans IBAN**. C'est contraire à ce qu'annon
 
 ## 5. Points encore ouverts
 
-- **Nom exact du titulaire** du compte à la banque : il doit être exactement « Wisy Safety ASBL ». Sinon, les apps
-  bancaires affichent un avertissement « vérification du bénéficiaire ».
+- ~~Nom exact du titulaire du compte~~ : sans objet depuis le 17/12/2026 (plus de virement).
 - **300 € TVAC ou 302,50 € ?** (voir 3a).
 - **Textes juridiques dépassés**, à valider par le propriétaire, pas à réécrire seul :
   - CGU `cgu.tool_insc_l` dit encore « aucune inscription n'est enregistrée via le site » ;

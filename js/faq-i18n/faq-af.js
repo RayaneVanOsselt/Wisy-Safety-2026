@@ -224,7 +224,7 @@ WisyFAQ.register("af", {
   },
   "faq-inscription-informations": {
    "question": "Watter inligting moet ek verskaf om in te skryf?",
-   "answer": "Die aanlyn inskrywing vra vir:\n- die opleidings wat u verlang en die aantal deelnemers;\n- die kontakbesonderhede van die persoon verantwoordelik vir die inskrywing (van, voornaam, e-pos, telefoon).\n\nGeen faktureringsadres word gevra nie. VCA Basis: betaling per bankoorplasing ná die inskrywing; ander opleidings: betaling ter plaatse, op die dag van die opleiding. Hierdie inligting verskyn op u besprekingsbevestiging.",
+   "answer": "Die aanlyn inskrywing vra vir:\n- die opleidings wat u verlang en die aantal deelnemers;\n- die kontakbesonderhede van die persoon verantwoordelik vir die inskrywing (van, voornaam, e-pos, telefoon).\n\nGeen faktureringsadres word gevra nie. VCA Basis: betaling ter plaatse, op die dag van die eksamen; ander opleidings: betaling ter plaatse, op die dag van die opleiding. Hierdie inligting verskyn op u besprekingsbevestiging.",
    "keywords": [
     "inligting",
     "data",
@@ -377,7 +377,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-tva": {
    "question": "Sluit die getoonde pryse BTW in?",
-   "answer": "Ja. Alle pryse op die webwerf sluit BTW in: dit is die bedrag wat u betaal, sonder BTW wat bygevoeg word.\n\nVoorbeeld: VCA Basis, €300 insl. BTW per persoon, eksamen ingesluit — dit is die bedrag van u bankoorplasing ná u aanlyn inskrywing.\n\nVir die PEB-sertifiseerder-opleiding kom die streeksadministratiewe fooie (aansoekfooi, eksamen), deur die bevoegde owerheid vasgestel, bo-op die prys van die opleiding. Vir aanbiedinge op kwotasie (VCA vir Maatskappye, WiSy Coordination) kry u 'n voorstel op maat: kontak ons.",
+   "answer": "Ja. Alle pryse op die webwerf sluit BTW in: dit is die bedrag wat u betaal, sonder BTW wat bygevoeg word.\n\nVoorbeeld: VCA Basis, €300 insl. BTW per persoon, eksamen ingesluit — dit is die bedrag wat u ter plaatse betaal, op die dag van die eksamen.\n\nVir die PEB-sertifiseerder-opleiding kom die streeksadministratiewe fooie (aansoekfooi, eksamen), deur die bevoegde owerheid vasgestel, bo-op die prys van die opleiding. Vir aanbiedinge op kwotasie (VCA vir Maatskappye, WiSy Coordination) kry u 'n voorstel op maat: kontak ons.",
    "keywords": [
     "btw",
     "eks. btw",
@@ -395,7 +395,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-paiement": {
    "question": "Hoe werk die betaling?",
-   "answer": "Daar is geen aanlyn betaling nie: geen bankkaart word op die webwerf gevra nie.\n\n- VCA Basis: betaling per bankoorplasing. Ná u aanlyn inskrywing ontvang u (op die skerm en per e-pos) die IBAN, die bedrag en 'n gestruktureerde mededeling, plus 'n QR-kode om met u bank se toep te skandeer. Die oorplasing moet binne 3 dae gedoen word. U plek word bespreek wanneer die betaling ontvang word, in die volgorde waarin betalings inkom, en u ontvang dan 'n bevestigings-e-pos.\n- Ander opleidings: betaling ter plaatse, op die dag van die opleiding.\n\nKontak ons vir enige vraag oor fakturering.",
+   "answer": "Daar is geen aanlyn betaling en geen bankoorplasing nie: u betaal niks wanneer u inskryf nie.\n\n- VCA Basis: betaling ter plaatse, op die dag van die eksamen.\n- Ander opleidings: betaling ter plaatse, op die dag van die opleiding.\n\nKontak ons vir enige vraag oor fakturering.",
    "keywords": [
     "betaling",
     "betaal",

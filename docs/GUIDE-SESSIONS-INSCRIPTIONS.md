@@ -4,9 +4,9 @@ Ce guide explique ce qui a été mis en place, comment l'activer (≈ 10 minutes
 feuille Google, et comment toutes les demandes arrivent dans **info@wisysafety.be**.
 Le prompt qui décrit ce travail est dans [prompt-sessions-inscription.md](prompt-sessions-inscription.md).
 
-> 💶 **Mise à jour du 08/12/2026 (script 1.4.0)** : la **VCA Base** se paie désormais **par virement** (place réservée à
-> la réception du paiement, menu *💶 Paiement reçu*) ; les autres formations restent payées sur place. Tout est expliqué
-> dans [README-RESERVATIONS.md](README-RESERVATIONS.md), section « 3 bis ».
+> 💶 **Mise à jour du 17/12/2026 (script 1.5.0)** : **plus de virement**. La **VCA Base** (300 € TVAC, examen inclus) se
+> paie **sur place, le jour de l'examen** ; les autres formations restent payées sur place, le jour de la formation.
+> Tout est expliqué dans [README-RESERVATIONS.md](README-RESERVATIONS.md), section « 3 bis ».
 
 ## 1. Ce qui change sur le site
 

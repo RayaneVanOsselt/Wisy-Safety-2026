@@ -38,7 +38,7 @@ function contentOf(f) {
     const o = Trainings.priceOf(f.id), pay = o && o.payment;
     c += " Tarif : " + f.priceLabel + (f.priceUnit === "day" ? " par jour de formation et par personne (le nombre de jours dépend du parcours choisi)" : " par personne") +
       ", TVA comprise (TVAC) — ne jamais citer de montant hors TVA." +
-      (pay === "transfer" ? " Paiement par virement après l'inscription en ligne : la place est réservée à la réception du paiement (aucun paiement par carte sur le site)."
+      (pay === "exam-day" ? " Paiement sur place, le jour de l'examen (aucun paiement en ligne, aucun virement)."
         : pay === "on-site" ? " Paiement sur place, le jour de la formation (aucun paiement en ligne)." : "");
   } else c += " Aucun tarif n'est publié pour cette offre : ne jamais citer ni deviner un montant (renvoyer vers l'équipe pour un devis).";
   if (f.exam && f.exam.included) c += " L'examen est inclus dans le tarif.";

@@ -137,7 +137,8 @@ test("miroir serveur (Edge Function) : la nacelle du fichier généré .ts = reg
   const v = formations.find((f) => f.id === "vca-base"), V = Trainings.vcaBase;
   assert.ok(v, "entrée VCA Base trouvée"); assert.equal(v.url, V.url);
   assert.ok(v.content.includes("Tarif : " + Trainings.formatPrice(V.price) + " par personne, TVA comprise (TVAC)"), "consigne : tarif du registre, TVA comprise");
-  assert.match(v.content, /Paiement par virement après l'inscription en ligne/, "VCA Base : virement (jamais « sur place »)");
+  assert.match(v.content, /Paiement sur place, le jour de l'examen/, "VCA Base : payée sur place, le jour de l'examen (17/12/2026)");
+  assert.doesNotMatch(v.content, /IBAN|BE\d{2} ?\d{4}|communication structurée/, "aucun numéro de compte transmis à l'assistant");
   assert.doesNotMatch(v.content.replace("ne jamais citer de montant hors TVA", ""), /EN COURS DE PRÉPARATION|hors TVA|HTVA/, "seule mention : l'interdiction donnée au modèle");
   assert.match(v.content, /L'examen est inclus/);
   assert.match(v.content, new RegExp(V.official.exam.questions + " questions, " + V.official.exam.minutes + " minutes"));

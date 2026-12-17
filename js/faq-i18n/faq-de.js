@@ -224,7 +224,7 @@ WisyFAQ.register("de", {
   },
   "faq-inscription-informations": {
    "question": "Welche Angaben muss ich für die Anmeldung machen?",
-   "answer": "Die Online-Anmeldung verlangt:\n- die gewünschten Schulungen und die Teilnehmerzahl;\n- die Kontaktdaten der für die Anmeldung verantwortlichen Person (Name, Vorname, E-Mail, Telefon).\n\nEine Rechnungsadresse wird nicht verlangt. VCA Grundlagen: Zahlung per Überweisung nach der Anmeldung; andere Schulungen: Zahlung vor Ort, am Tag der Schulung. Diese Angaben erscheinen auf Ihrer Buchungsbestätigung.",
+   "answer": "Die Online-Anmeldung verlangt:\n- die gewünschten Schulungen und die Teilnehmerzahl;\n- die Kontaktdaten der für die Anmeldung verantwortlichen Person (Name, Vorname, E-Mail, Telefon).\n\nEine Rechnungsadresse wird nicht verlangt. VCA Grundlagen: Zahlung vor Ort, am Prüfungstag; andere Schulungen: Zahlung vor Ort, am Tag der Schulung. Diese Angaben erscheinen auf Ihrer Buchungsbestätigung.",
    "keywords": [
     "angaben",
     "informationen",
@@ -378,7 +378,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-tva": {
    "question": "Enthalten die angezeigten Preise die MwSt.?",
-   "answer": "Ja. Alle auf der Website angezeigten Preise verstehen sich inkl. MwSt.: Das ist der Betrag, den Sie zahlen, ohne Mehrwertsteuer-Aufschlag.\n\nBeispiel: VCA Grundlagen, 300 € inkl. MwSt. pro Person, Prüfung inklusive — das ist der Betrag Ihrer Überweisung nach der Online-Anmeldung.\n\nBei der Schulung PEB-Zertifizierer kommen die regionalen Verwaltungsgebühren (Antragsgebühr, Prüfung), die von der zuständigen Behörde festgelegt werden, zum Preis der Schulung hinzu. Für Angebote nach Anfrage (VCA für Unternehmen, WiSy Coordination) erhalten Sie einen maßgeschneiderten Vorschlag: Kontaktieren Sie uns.",
+   "answer": "Ja. Alle auf der Website angezeigten Preise verstehen sich inkl. MwSt.: Das ist der Betrag, den Sie zahlen, ohne Mehrwertsteuer-Aufschlag.\n\nBeispiel: VCA Grundlagen, 300 € inkl. MwSt. pro Person, Prüfung inklusive — das ist der Betrag, den Sie vor Ort am Prüfungstag zahlen.\n\nBei der Schulung PEB-Zertifizierer kommen die regionalen Verwaltungsgebühren (Antragsgebühr, Prüfung), die von der zuständigen Behörde festgelegt werden, zum Preis der Schulung hinzu. Für Angebote nach Anfrage (VCA für Unternehmen, WiSy Coordination) erhalten Sie einen maßgeschneiderten Vorschlag: Kontaktieren Sie uns.",
    "keywords": [
     "mwst",
     "ohne mwst",
@@ -395,7 +395,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-paiement": {
    "question": "Wie läuft die Zahlung ab?",
-   "answer": "Es gibt keine Online-Zahlung: Auf der Website wird keine Bankkarte verlangt.\n\n- VCA Grundlagen: Zahlung per Überweisung. Nach Ihrer Online-Anmeldung erhalten Sie (auf dem Bildschirm und per E-Mail) IBAN, Betrag und eine strukturierte Mitteilung sowie einen QR-Code für Ihre Banking-App. Die Überweisung ist innerhalb von 3 Tagen zu tätigen. Ihr Platz wird bei Zahlungseingang reserviert, in der Reihenfolge der Zahlungseingänge, und Sie erhalten dann eine Bestätigung per E-Mail.\n- Andere Schulungen: Zahlung vor Ort, am Tag der Schulung.\n\nBei Fragen zur Rechnungsstellung kontaktieren Sie uns.",
+   "answer": "Es gibt keine Online-Zahlung und keine Überweisung: Bei der Anmeldung zahlen Sie nichts.\n\n- VCA Grundlagen: Zahlung vor Ort, am Prüfungstag.\n- Andere Schulungen: Zahlung vor Ort, am Tag der Schulung.\n\nBei Fragen zur Rechnungsstellung kontaktieren Sie uns.",
    "keywords": [
     "zahlung",
     "zahlen",

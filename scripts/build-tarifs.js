@@ -45,10 +45,10 @@ function render(fr) {
   const rows = ROWS.map((r) => {
     const info = Trainings.priceOf(r.id), priced = !!(info && info.price);
     const pay = priced ? info.payment : null;
-    const cls = !priced ? "is-quote" : pay === "transfer" ? "is-transfer" : "";
+    const cls = !priced ? "is-quote" : "";
     const payCell = !priced
       ? '<span class="wp-pay wp-pay--none" data-i18n="fo.tar_pay_quote">' + esc(T("fo.tar_pay_quote")) + "</span>"
-      : pay === "transfer" ? '<span class="wp-pay wp-pay--transfer" data-i18n="fo.tar_pay_transfer">' + esc(T("fo.tar_pay_transfer")) + "</span>"
+      : pay === "exam-day" ? '<span class="wp-pay" data-i18n="fo.tar_pay_exam">' + esc(T("fo.tar_pay_exam")) + "</span>"
       : pay === "on-site" ? '<span class="wp-pay" data-i18n="fo.tar_pay_onsite">' + esc(T("fo.tar_pay_onsite")) + "</span>"
       : '<span class="wp-pay wp-pay--none" data-i18n="fo.tar_pay_contact">' + esc(T("fo.tar_pay_contact")) + "</span>";
     const price = priced

@@ -225,7 +225,7 @@ WisyFAQ.register("en", {
   },
   "faq-inscription-informations": {
    "question": "What information do I need to provide to register?",
-   "answer": "Online registration asks for:\n- the courses you want and the number of participants;\n- the contact details of the person in charge of the registration (last name, first name, email, phone).\n\nNo billing address is required. VCA Basic: payment by bank transfer after registering; other courses: payment on site, on the day of the course. This information appears on your booking confirmation.",
+   "answer": "Online registration asks for:\n- the courses you want and the number of participants;\n- the contact details of the person in charge of the registration (last name, first name, email, phone).\n\nNo billing address is required. VCA Basic: payment on site, on the day of the exam; other courses: payment on site, on the day of the course. This information appears on your booking confirmation.",
    "keywords": [
     "information",
     "data",
@@ -379,7 +379,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-tva": {
    "question": "Do the displayed prices include VAT?",
-   "answer": "Yes. All prices shown on the website include VAT: that is the amount you pay, with no VAT to add.\n\nExample: VCA Basic, €300 incl. VAT per person, exam included — that is the amount of your bank transfer after you register online.\n\nFor the PEB certifier course, regional administrative fees (application fee, exam), set by the competent authority, come on top of the price of the training. Offers on quotation (VCA for Companies, WiSy Coordination) receive a tailored proposal: contact us.",
+   "answer": "Yes. All prices shown on the website include VAT: that is the amount you pay, with no VAT to add.\n\nExample: VCA Basic, €300 incl. VAT per person, exam included — that is the amount you pay on site, on the day of the exam.\n\nFor the PEB certifier course, regional administrative fees (application fee, exam), set by the competent authority, come on top of the price of the training. Offers on quotation (VCA for Companies, WiSy Coordination) receive a tailored proposal: contact us.",
    "keywords": [
     "vat",
     "excl. vat",
@@ -397,7 +397,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-paiement": {
    "question": "How does payment work?",
-   "answer": "There is no online payment: no bank card is requested on the website.\n\n- VCA Basic: payment by bank transfer. After registering online, you receive (on screen and by email) the IBAN, the amount and a structured communication, plus a QR code to scan with your banking app. The transfer must be made within 3 days. Your seat is booked when payment is received, in the order payments arrive, and you then receive a confirmation email.\n- Other courses: payment on site, on the day of the course.\n\nFor any question about invoicing, contact us.",
+   "answer": "There is no online payment and no bank transfer: you pay nothing when you register.\n\n- VCA Basic: payment on site, on the day of the exam.\n- Other courses: payment on site, on the day of the course.\n\nFor any question about invoicing, contact us.",
    "keywords": [
     "payment",
     "pay",

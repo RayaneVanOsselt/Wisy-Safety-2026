@@ -44,9 +44,11 @@ test("registre : grille de Wisy Safety (09-10/12/2026), tous les prix TVA compri
   assert.equal(T.ba4.durationDays, 1); assert.equal(T.beps.durationHours, 15); assert.equal(T.diisocyanates.durationDays, 0.5);
   assert.equal(T.conseillerPrevention.durationDays, 7); assert.equal(T.peb.brussels.approxDays, 5); assert.equal(T.peb.wallonia.approxDays, 7);
   assert.equal(T.vcaLigneHierarchique.exam.included, true, "VOL-VCA : examen inclus");
-  /* virement de la VCA Base : titulaire exact, montant = CONFIG.TRANSFER du script Google (non modifié) */
-  assert.equal(T.bankTransfer.beneficiary, "Wisy Safety ASBL");
-  assert.match(read("google-sheets/reservations.gs"), /TRAININGS: \{ "vca-base": 30000 \}/, "script Google (CONFIG.TRANSFER) : 30000 = 300 € TVAC");
+  /* VCA Base (décision de Wisy Safety du 17/12/2026) : 300 € TVAC, payée sur place le jour de l'examen. Plus de virement :
+     aucun numéro de compte dans le registre ni dans le script Google. */
+  assert.equal(T.priceOf("vca-base").payment, "exam-day");
+  assert.ok(!("bankTransfer" in T), "plus de virement dans le registre");
+  assert.doesNotMatch(read("google-sheets/reservations.gs"), /TRANSFER|IBAN|BENEFICIARY/, "script Google : plus de virement ni de compte");
   assert.ok(!("formatPriceExclVat" in T) && !("vatExcludedCents" in T), "aucun calcul hors TVA");
 });
 

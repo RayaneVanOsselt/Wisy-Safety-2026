@@ -214,7 +214,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-inscription-informations",
     "category": "inscription",
     "question": "Quelles informations dois-je fournir pour m'inscrire ?",
-    "answer": "L'inscription en ligne vous demande :\n- les formations souhaitées et le nombre de participants ;\n- les coordonnées de la personne responsable de l'inscription (nom, prénom, e-mail, téléphone).\n\nAucune adresse de facturation n'est demandée. VCA Base : paiement par virement après l'inscription ; autres formations : règlement sur place, le jour de la formation. Ces informations figurent sur votre confirmation de réservation.",
+    "answer": "L'inscription en ligne vous demande :\n- les formations souhaitées et le nombre de participants ;\n- les coordonnées de la personne responsable de l'inscription (nom, prénom, e-mail, téléphone).\n\nAucune adresse de facturation n'est demandée. VCA Base : paiement sur place, le jour de l'examen ; autres formations : règlement sur place, le jour de la formation. Ces informations figurent sur votre confirmation de réservation.",
     "keywords": [
       "informations",
       "données",
@@ -424,7 +424,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-tva",
     "category": "tarifs",
     "question": "Les prix affichés incluent-ils la TVA ?",
-    "answer": "Oui. Tous les prix affichés sur le site sont TVA comprise (TVAC) : c'est le montant que vous payez, sans TVA à ajouter.\n\nExemple : VCA Base, 300 € TVAC par personne, examen inclus — c'est le montant de votre virement après l'inscription en ligne.\n\nPour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis (VCA Entreprise, WiSy Coordination) font l'objet d'une proposition adaptée : contactez-nous.",
+    "answer": "Oui. Tous les prix affichés sur le site sont TVA comprise (TVAC) : c'est le montant que vous payez, sans TVA à ajouter.\n\nExemple : VCA Base, 300 € TVAC par personne, examen inclus — c'est le montant que vous payez sur place, le jour de l'examen.\n\nPour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis (VCA Entreprise, WiSy Coordination) font l'objet d'une proposition adaptée : contactez-nous.",
     "keywords": [
       "tva",
       "tvac",
@@ -454,7 +454,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-paiement",
     "category": "tarifs",
     "question": "Comment se passe le paiement ?",
-    "answer": "Aucun paiement en ligne : aucune carte bancaire n'est demandée sur le site.\n\n- VCA Base : paiement par virement. Après votre inscription en ligne, vous recevez (à l'écran et par e-mail) l'IBAN, le montant et une communication structurée, ainsi qu'un QR code à scanner avec l'app de votre banque. Le virement est à faire dans les 3 jours. Votre place est réservée à la réception du paiement, dans l'ordre des paiements reçus, et vous recevez alors un e-mail de confirmation.\n- Autres formations : règlement sur place, le jour de la formation.\n\nPour toute question sur la facturation, contactez-nous.",
+    "answer": "Aucun paiement en ligne et aucun virement : vous ne payez rien au moment de l'inscription.\n\n- VCA Base : paiement sur place, le jour de l'examen.\n- Autres formations : règlement sur place, le jour de la formation.\n\nPour toute question sur la facturation, contactez-nous.",
     "keywords": [
       "paiement",
       "payer",
@@ -469,7 +469,6 @@ export const FAQ_ITEMS: FaqItem[] = [
       "modalités de paiement",
       "iban",
       "numéro de compte",
-      "communication structurée",
       "carte bancaire",
       "acompte",
       "paiement en ligne",

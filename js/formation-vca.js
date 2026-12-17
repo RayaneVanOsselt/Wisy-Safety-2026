@@ -204,7 +204,7 @@
       "@type": "EducationEvent",
       "@id": PAGE_URL + "#session-" + s.id,
       name: tr("vca.ld_ev_name", "Formation VCA Base (B-VCA) — formation et examen"),
-      description: tr("vca.ld_ev_desc", "Formation VCA Base d'1 jour en présentiel à Anderlecht (Bruxelles), examen inclus. Paiement sur place, le jour de la formation."),
+      description: tr("vca.ld_ev_desc", "Formation VCA Base d'1 jour en présentiel à Anderlecht (Bruxelles), examen inclus. Paiement sur place, le jour de l'examen."),
       url: PAGE_URL + "#disponibilites",
       image: ORIGIN + "/assets/images/partage/formation-vca-base-1200x630.jpg",
       inLanguage: s.language || undefined,

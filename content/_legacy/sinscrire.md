@@ -228,13 +228,7 @@ PayPalVisaMastercardBancontact
 
 Paiement par virement — toute banque
 
-IBANBE10 0020 3366 3604
-
-[bouton] Copier
-
-BénéficiaireWiSy Safety ASBL
-
-BICGEBABEBB
+[Coordonnées bancaires retirées de l'archive le 17/12/2026 : plus aucun numéro de compte dans le dépôt.]
 
 Montant0,00 €
 

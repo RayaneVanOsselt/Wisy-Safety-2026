@@ -224,7 +224,7 @@ WisyFAQ.register("nl", {
   },
   "faq-inscription-informations": {
    "question": "Welke gegevens moet ik opgeven om me in te schrijven?",
-   "answer": "De online inschrijving vraagt:\n- de gewenste opleidingen en het aantal deelnemers;\n- de contactgegevens van de verantwoordelijke voor de inschrijving (naam, voornaam, e-mail, telefoon).\n\nEr wordt geen facturatieadres gevraagd. VCA Basis: betaling per overschrijving na de inschrijving; andere opleidingen: betaling ter plaatse, op de dag van de opleiding. Deze gegevens staan op uw reservatiebevestiging.",
+   "answer": "De online inschrijving vraagt:\n- de gewenste opleidingen en het aantal deelnemers;\n- de contactgegevens van de verantwoordelijke voor de inschrijving (naam, voornaam, e-mail, telefoon).\n\nEr wordt geen facturatieadres gevraagd. VCA Basis: betaling ter plaatse, op de dag van het examen; andere opleidingen: betaling ter plaatse, op de dag van de opleiding. Deze gegevens staan op uw reservatiebevestiging.",
    "keywords": [
     "gegevens",
     "informatie",
@@ -378,7 +378,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-tva": {
    "question": "Zijn de getoonde prijzen inclusief btw?",
-   "answer": "Ja. Alle prijzen op de website zijn inclusief btw: dat is het bedrag dat u betaalt, zonder btw erbovenop.\n\nVoorbeeld: VCA Basis, € 300 incl. btw per persoon, examen inbegrepen — dat is het bedrag van uw overschrijving na uw online inschrijving.\n\nVoor de opleiding PEB-certificeerder komen de gewestelijke administratieve kosten (dossierkosten, examen), vastgesteld door de bevoegde autoriteit, bovenop de prijs van de opleiding. Voor aanbod op offerte (VCA Bedrijven, WiSy Coordination) krijgt u een voorstel op maat: neem contact met ons op.",
+   "answer": "Ja. Alle prijzen op de website zijn inclusief btw: dat is het bedrag dat u betaalt, zonder btw erbovenop.\n\nVoorbeeld: VCA Basis, € 300 incl. btw per persoon, examen inbegrepen — dat is het bedrag dat u ter plaatse betaalt, op de dag van het examen.\n\nVoor de opleiding PEB-certificeerder komen de gewestelijke administratieve kosten (dossierkosten, examen), vastgesteld door de bevoegde autoriteit, bovenop de prijs van de opleiding. Voor aanbod op offerte (VCA Bedrijven, WiSy Coordination) krijgt u een voorstel op maat: neem contact met ons op.",
    "keywords": [
     "btw",
     "excl. btw",
@@ -396,7 +396,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-paiement": {
    "question": "Hoe verloopt de betaling?",
-   "answer": "Er is geen online betaling: op de website wordt geen bankkaart gevraagd.\n\n- VCA Basis: betaling per overschrijving. Na uw online inschrijving krijgt u (op het scherm en per e-mail) het IBAN, het bedrag en een gestructureerde mededeling, plus een QR-code om te scannen met de app van uw bank. De overschrijving gebeurt binnen 3 dagen. Uw plaats wordt gereserveerd bij ontvangst van de betaling, in volgorde van de ontvangen betalingen, en u krijgt dan een bevestigingsmail.\n- Andere opleidingen: betaling ter plaatse, op de dag van de opleiding.\n\nVoor vragen over de facturatie kunt u contact met ons opnemen.",
+   "answer": "Er is geen online betaling en geen overschrijving: u betaalt niets bij de inschrijving.\n\n- VCA Basis: betaling ter plaatse, op de dag van het examen.\n- Andere opleidingen: betaling ter plaatse, op de dag van de opleiding.\n\nVoor vragen over de facturatie kunt u contact met ons opnemen.",
    "keywords": [
     "betaling",
     "betalen",

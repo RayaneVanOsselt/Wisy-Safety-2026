@@ -160,9 +160,9 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
     node scripts/sync-faq-edge.js`.
 
 
-## VCA Base payée par virement (08/12/2026)
+## VCA Base payée par virement (08/12/2026) — REMPLACÉ le 17/12/2026 (décisions 51 à 55)
 
-34. **Moyen de paiement de la VCA Base : virement** sur le compte de **Wisy Safety ASBL**, BE55 7350 8023 4344 (titulaire
+34. **Moyen de paiement de la VCA Base : virement** sur le compte de **Wisy Safety ASBL** (numéro retiré du dépôt le 17/12/2026 ; titulaire
     choisi par Wisy Safety le 08/12/2026). **VCA Base seulement** : les autres formations restent payées sur place, le
     jour de la formation. Pas de paiement en ligne (la décision du 27/11/2026 tient toujours).
 35. **Aucune place bloquée avant le paiement.** L'inscription arrive « En attente de paiement » et ne compte pas dans
@@ -173,7 +173,7 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 37. **Session complète avant le paiement → e-mail automatique** aux inscrits non payés : « Session complète : ne faites
     pas le virement » (lien vers les autres dates). Si quelqu'un paie quand même, le menu refuse de dépasser la
     capacité et propose : autre date, remboursement ou capacité augmentée.
-38. **Communication structurée belge** (`+++123/4567/89012+++`, clé modulo 97) **unique par inscription** : c'est elle qui
+38. **Communication structurée belge** (clé modulo 97) **unique par inscription** : c'est elle qui
     relie le virement à la ligne de la feuille. **QR code EPC** (norme européenne « SEPA Credit Transfer », lu par les
     apps bancaires belges) avec bénéficiaire, IBAN, montant et communication. Encodeur écrit dans `js/transfer.js`
     (aucune bibliothèque externe), relu par un vrai lecteur de QR code (CoreImage, macOS) le 08/12/2026.
@@ -226,3 +226,25 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 49. **Conditions de vente** : restent à l'état de proposition, rien n'est publié.
 50. **Budget** `js/trainings-data.js` relevé de 46 à 49 Ko (grille de prix, BA4, PEB, virement), justification dans
     `tests/perf-budget.test.js`. Tests : 634, dont 1 échec **préexistant sans lien** (certificats, « Préparer la feuille »).
+
+## VCA Base payée sur place, le jour de l'examen — virement supprimé (17/12/2026)
+
+51. **Plus aucun paiement par virement, plus aucun numéro de compte** (demande de Wisy Safety du 17/12/2026 : « supprime
+    les modules de paiement ainsi que le numéro de compte »). Remplace les décisions 34 à 41 et, pour la VCA Base, la
+    mention « payée par virement » des décisions 42, 43 et 50. Aucun paiement en ligne (la décision du 27/11/2026 tient).
+52. **VCA Base : 300 € TVAC par participant, examen inclus, payée sur place le jour de l'examen.** Registre :
+    `payment: "exam-day"` dans `js/trainings-data.js` (le prix reste saisi une seule fois). Les autres formations restent
+    payées sur place, le jour de la formation (`payment: "on-site"`). Textes de la page VCA, de l'article « coût », du
+    tableau des tarifs, de l'inscription, de la FAQ et de l'assistant mis à jour dans les 10 langues.
+53. **Supprimés** : `js/transfer.js` (carte, QR code EPC, communication structurée), `BANK_TRANSFER`, la carte
+    `#reg-transfer` de l'inscription, les styles `.wtr*`, les clés `tr.*`, `sess.*_tr` et autres clés du virement,
+    `tests/transfer.test.js`, et le numéro de compte d'une ancienne page archivée (`content/_legacy/sinscrire.md`).
+    `tests/paiement-vca.test.js` vérifie qu'aucun numéro de compte ni communication structurée ne revient dans le dépôt.
+    L'ancien numéro reste dans l'historique git du dépôt public (pas de réécriture de l'historique).
+54. **Script Google 1.5.0** : plus de bloc `TRANSFER`, plus de menu *💶 Paiement reçu*, plus d'e-mail de virement ; une
+    inscription VCA Base est confirmée comme les autres. Les anciennes lignes *En attente de paiement* (1.4.0) ne prennent
+    aucune place et se confirment avec *✔ Confirmer la réservation sélectionnée*, s'il reste de la place (vérifié sous
+    verrou). Le site affiche « en attente » si l'ancien script répond encore `awaiting_payment`.
+55. **Mise en ligne : script 1.5.0 d'abord** (coller › Enregistrer › Déployer › Gérer les déploiements › ✏ › Nouvelle
+    version, **sans** *Installer / réparer*, décision 48), **site ensuite**. Sinon la version 1.4.0 continue d'envoyer
+    les instructions de virement par e-mail.

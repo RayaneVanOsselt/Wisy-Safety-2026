@@ -58,10 +58,10 @@ test("installer : 8 onglets (dont « Demandes » des formulaires), TOUTES les fo
   rows.forEach((r, i) => {
     assert.equal(r["Formation"], site[i].title, "nom = titre du site : " + r["Identifiant"]);
     assert.equal(r["Page du site"], "https://wisysafety.be/" + (site[i].url || site[i].signupUrl), "domaine officiel (plus l'adresse github.io)");
-    /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base, payée par virement) ou « Paiement le jour de
-       la formation » (formations payées sur place : la feuille ne recopie pas leur montant ; le site, l'inscription et l'assistant
-       l'affichent depuis le registre). Jamais un autre montant, jamais hors TVA. La feuille réelle n'est pas modifiée par ce test. */
-    if (r["Tarif"] === "Paiement le jour de la formation") assert.notEqual(ctx.window.WisyTrainings.priceOf(site[i].id).payment, "transfer", "payée par virement → montant affiché : " + r["Identifiant"]);
+    /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base, payée le jour de l'examen) ou « Paiement le
+       jour de la formation » (la feuille ne recopie pas leur montant ; le site, l'inscription et l'assistant l'affichent depuis le
+       registre). Jamais un autre montant, jamais hors TVA. La feuille réelle n'est pas modifiée par ce test. */
+    if (r["Tarif"] === "Paiement le jour de la formation") assert.notEqual(ctx.window.WisyTrainings.priceOf(site[i].id).payment, "exam-day", "payée le jour de l'examen → montant affiché : " + r["Identifiant"]);
     else assert.ok(site[i].priceLabel && r["Tarif"].startsWith(site[i].priceLabel), "tarif du site : " + r["Tarif"]);
     assert.doesNotMatch(String(r["Tarif"]), /HTVA|hors TVA/i);
   });
@@ -457,7 +457,7 @@ test("client : POST text/plain (sans pré-vérification CORS) ; réponses normal
   assert.equal(seen.init.credentials, "omit"); assert.equal(seen.init.redirect, "follow");
   const body = JSON.parse(seen.init.body);
   assert.equal(body.action, "book"); assert.equal(body.requestId, ORDER.requestId); assert.equal(body.items[0].quantity, 2);
-  assert.deepEqual(r, { kind: "ok", reference: "WSR-2026-ABCDE", items: [{ training: "nacelle", sessionId: SESSION, seats: 2, status: "confirmed" }], duplicate: false, payment: null });
+  assert.deepEqual(r, { kind: "ok", reference: "WSR-2026-ABCDE", items: [{ training: "nacelle", sessionId: SESSION, seats: 2, status: "confirmed" }], duplicate: false });
   r = await R.book({ config: { RESERVATIONS_API_URL: API }, order: ORDER, fetch: fakeFetch(200, { status: "unavailable", problems: [{ sessionId: SESSION, reason: "insufficient", remaining: 1 }, { sessionId: "<x>", reason: "?" }] }) });
   assert.deepEqual(r, { kind: "seats", problems: [{ sessionId: SESSION, reason: "insufficient", remaining: 1 }] });
   assert.deepEqual(await R.book({ config: { RESERVATIONS_API_URL: API }, order: ORDER, fetch: fakeFetch(200, { status: "invalid", fields: { email: "invalid", evil: "x" } }) }), { kind: "invalid", fields: { email: "invalid" } });
@@ -596,8 +596,8 @@ test("heure gardée avec son apostrophe par Google (« '10:00 ») : la session r
 test("diagnostic à distance (?action=health) : onglets, tâche automatique, nombre de sessions et raisons — sans aucune donnée personnelle", () => {
   const fresh = loadGas("google-sheets/reservations.gs", { now: NOW });
   let h = fresh.get({ action: "health" });
-  assert.equal(h.version, "1.4.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
-  assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles", "transfer"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles, et le virement VCA)");
+  assert.equal(h.version, "1.5.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
+  assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles) — plus de virement (17/12/2026)");
   assert.equal(h.sessions.rows, 0); assert.equal(h.automaticTask, false);
   const G = sheetGas();
   G.post(order(2));

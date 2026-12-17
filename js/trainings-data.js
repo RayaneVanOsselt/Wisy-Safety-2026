@@ -219,12 +219,13 @@
 
     /* Faits confirmés */
     durationDays: 1,
-    /* Tarif : 300 € TVA comprise (TVAC) par participant, examen inclus — décision de Wisy Safety du 10/12/2026 (= CONFIG.TRANSFER du
-       script Google). Aucun montant hors TVA n'est affiché. Repris par toutes les pages, l'inscription, le virement et le SEO. */
+    /* Tarif : 300 € TVA comprise (TVAC) par participant, examen inclus — décision de Wisy Safety du 10/12/2026, confirmée le
+       17/12/2026. Aucun montant hors TVA n'est affiché. Repris par toutes les pages, l'inscription et le SEO. */
     price: { amountCents: 30000, currency: "EUR", vatIncluded: true },
     priceUnit: "participant",
-    /* Règlement par VIREMENT (08/12/2026) : la place n'est réservée qu'au paiement validé — voir BANK_TRANSFER. */
-    payment: "transfer",
+    /* Règlement SUR PLACE, LE JOUR DE L'EXAMEN (décision de Wisy Safety du 17/12/2026 : le virement est supprimé, aucun
+       numéro de compte n'est publié). La place est réservée à l'inscription, comme pour les autres formations. */
+    payment: "exam-day",
     /* Autres noms AFFICHÉS sur le site (menu « VCA de base », page « B-VCA ») — données structurées `alternateName`. */
     alternateNames: ["VCA de base", "B-VCA"],
     format: "in-person",
@@ -687,9 +688,6 @@
     return all.filter(function (t) { return t.price && t.priceUnit === "participant"; })
       .sort(function (a, b) { return a.price.amountCents - b.price.amountCents; }).map(function (t) { return t.price; })[0] || null;
   }
-  /* Virement (décision du 08/12/2026) : titulaire EXACT du compte (vérifié par la banque du payeur), IBAN, délai en jours.
-     Identique à CONFIG.TRANSFER de google-sheets/reservations.gs (tests/transfer.test.js). */
-  var BANK_TRANSFER = { beneficiary: "Wisy Safety ASBL", iban: "BE55 7350 8023 4344", deadlineDays: 3, trainings: ["vca-base"] };
   function get(id) { return TRAININGS[id] || null; }
   function all() { return Object.keys(TRAININGS).map(function (k) { return TRAININGS[k]; }); }
 
@@ -709,7 +707,6 @@
     lowestPrice: lowestPrice,
     ba4: BA4,
     peb: PEB,
-    bankTransfer: BANK_TRANSFER,
     pagePath: pagePath,
     hasDedicatedPage: hasDedicatedPage,
     nacelles: NACELLES,

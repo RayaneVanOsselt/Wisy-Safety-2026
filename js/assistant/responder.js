@@ -270,7 +270,7 @@
       (f.priceUnit === "day" ? " par jour de formation et par personne" : f.priceUnit === "participant" ? " par personne" : "") +
       (o && o.note === "per-type" ? ", par type de nacelle" : "") + (f.exam && f.exam.included ? ", examen inclus" : "") + "." +
       (f.priceUnit === "day" ? " Le nombre de jours dépend du parcours choisi." : "") +
-      (o && o.payment === "transfer" ? " Paiement par virement après l’inscription en ligne." : o && o.payment === "on-site" ? " Paiement sur place, le jour de la formation." : "");
+      (o && o.payment === "exam-day" ? " Paiement sur place, le jour de l’examen." : o && o.payment === "on-site" ? " Paiement sur place, le jour de la formation." : "");
     return s + " Pour toute question sur les modalités (dates, groupe, entreprise), contactez l’équipe Wisy Safety.";
   }
   /* Offres à prix SANS fiche dans la base de l'assistant : BA4 (inscription seulement) et Certificateur PEB. Montants du

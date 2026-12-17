@@ -6,12 +6,12 @@
    Aucun prix ne doit être écrit en dur ailleurs dans le code.
 
    ► PAIEMENT (décision de Wisy Safety du 27/11/2026) : AUCUN paiement en ligne. Le participant règle sa formation
-     SUR PLACE, LE JOUR DE LA FORMATION (VCA Base : par virement, décision du 08/12/2026). Depuis la grille du 09/12/2026,
+     SUR PLACE, LE JOUR DE LA FORMATION (VCA Base : le jour de l'examen, décision du 17/12/2026 ; plus de virement). Depuis la grille du 09/12/2026,
      toutes les formations ont un tarif ; une offre sans tarif (priceCents:null, service VCA Entreprise) affiche
      « Paiement le jour de la formation » — jamais « En cours de préparation ».
    ► Prix stockés en CENTIMES (entiers) pour éviter toute erreur de virgule
      flottante (ex. : un tarif de 100,00 € s'écrirait 10000). Un tarif publié s'affiche « 100,00 € / participant » ;
-     il est réglé le jour de la formation (VCA Base : par virement, voir BANK_TRANSFER). Il se saisit dans js/trainings-data.js (registre central).
+     il est réglé sur place, le jour de la formation (VCA Base : le jour de l'examen). Il se saisit dans js/trainings-data.js (registre central).
    ► Structure prête pour un remplacement par une API / un CMS : il suffira
      de fournir le même objet (mêmes clés) depuis le réseau, puis d'appeler
      window.WisyRegistration.setCatalogue(list).

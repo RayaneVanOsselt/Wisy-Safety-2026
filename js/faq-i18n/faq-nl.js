@@ -354,7 +354,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-prix": {
    "question": "Wat zijn de tarieven van de opleidingen?",
-   "answer": "Alle prijzen zijn inclusief btw, per persoon:\n\n- VCA Basis: € 300 incl. btw, examen inbegrepen\n- VCA voor Leidinggevenden (VOL-VCA): € 449 incl. btw, examen inbegrepen\n- Hoogwerkers: € 329 incl. btw, per type hoogwerker\n- BA4 — gewaarschuwde persoon: € 299 incl. btw\n- BEPS — eerste hulp: € 99 incl. btw\n- Di-isocyanaten: € 109 incl. btw\n- Preventieadviseur niveau III: € 990 incl. btw\n- Glasvezel: € 390 incl. btw / opleidingsdag (aantal dagen volgens het gekozen traject)\n- PEB-certificeerder: € 695 incl. btw in Brussel, € 990 incl. btw in Wallonië (alleen de opleiding; plus gewestelijke administratieve kosten)\n- VCA Bedrijven, WiSy Coordination, groepen van 6 personen of meer of opleiding in uw lokalen: op offerte",
+   "answer": "Alle prijzen zijn inclusief btw, per persoon:\n\n- VCA Basis: € 300 incl. btw, examen inbegrepen\n- Hoogwerkers: € 329 incl. btw, per type hoogwerker\n- VCA voor Leidinggevenden (VOL-VCA), BA4 — gewaarschuwde persoon, BEPS — eerste hulp, Di-isocyanaten, Preventieadviseur niveau III, Glasvezel, PEB-certificeerder, VCA Bedrijven, WiSy Coordination, groepen van 6 personen of meer of opleiding in uw lokalen: op offerte",
    "keywords": [
     "tarief",
     "tarieven",
@@ -378,7 +378,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-tva": {
    "question": "Zijn de getoonde prijzen inclusief btw?",
-   "answer": "Ja. Alle prijzen op de website zijn inclusief btw: dat is het bedrag dat u betaalt, zonder btw erbovenop.\n\nVoorbeeld: VCA Basis, € 300 incl. btw per persoon, examen inbegrepen — dat is het bedrag dat u ter plaatse betaalt, op de dag van het examen.\n\nVoor de opleiding PEB-certificeerder komen de gewestelijke administratieve kosten (dossierkosten, examen), vastgesteld door de bevoegde autoriteit, bovenop de prijs van de opleiding. Voor aanbod op offerte (VCA Bedrijven, WiSy Coordination) krijgt u een voorstel op maat: neem contact met ons op.",
+   "answer": "Ja. Alle prijzen op de website zijn inclusief btw: dat is het bedrag dat u betaalt, zonder btw erbovenop.\n\nVoorbeeld: VCA Basis, € 300 incl. btw per persoon, examen inbegrepen — dat is het bedrag dat u ter plaatse betaalt, op de dag van het examen.\n\nVoor de opleiding PEB-certificeerder komen de gewestelijke administratieve kosten (dossierkosten, examen), vastgesteld door de bevoegde autoriteit, bovenop de prijs van de opleiding. Voor aanbod op offerte krijgt u een voorstel op maat: neem contact met ons op.",
    "keywords": [
     "btw",
     "excl. btw",

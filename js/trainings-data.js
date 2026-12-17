@@ -130,8 +130,8 @@
 
     /* Faits confirmés (fiche BEPS publiée par Wisy Safety) */
     durationHours: 15,
-    /* Tarif (grille validée par Wisy Safety le 09/12/2026) : 99 € TVAC par participant, payé sur place. */
-    price: { amountCents: 9900, currency: "EUR", vatIncluded: true },
+    /* Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché ; le prix de 99 € de la grille du 09/12/2026 est retiré). Payé sur place. */
+    price: null,
     priceUnit: "participant", payment: "on-site",
     languages: ["fr", "nl", "en"],
     languageLabels: ["Français", "Néerlandais", "Anglais"],
@@ -453,8 +453,8 @@
     objective: "Préparer l'examen VOL-VCA et donner à l'encadrement les connaissances de sécurité propres à sa mission.",
     titleKey: "dd.vca_hier", fullTitleKey: "dd.vca_hier_full", summaryKey: "dd.vca_hier_summary", taglineKey: "dd.vca_hier_desc",
     factKeys: ["dd.vca_hier_f1", "dd.vca_hier_f2"],
-    /* grille validée par Wisy Safety (09/12/2026, confirmée le 10/12) : 2 jours, examen VOL-VCA inclus, 449 € TVAC par participant, payé sur place. */
-    durationDays: 2, price: { amountCents: 44900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Avancé",
+    /* 2 jours, examen VOL-VCA inclus, payé sur place (grille du 09/12/2026). Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché). */
+    durationDays: 2, price: null, priceUnit: "participant", payment: "on-site", level: "Avancé",
     audience: ["chefs d'équipe", "superviseurs", "responsables qui encadrent du personnel opérationnel", "entreprises certifiées VCA ou en préparation de certification"],
     features: ["Diplôme VOL-VCA (délivré par un centre d'examen reconnu)", "Programme : 14 thèmes officiels", "Diplôme valable 10 ans"],
     exam: { included: true },
@@ -479,7 +479,7 @@
       thumb: "assets/images/vca-ligne-hierarchique/vca-lh-thumb-192.webp", og: "assets/images/partage/formation-vca-ligne-hierarchique-1200x630.jpg" },
     imageAlt: "Encadrant en casque blanc et gilet haute visibilité qui indique une direction sur un chantier, un ordinateur portable à la main",
     unconfirmedClaims: ["agréé", "agrément", "centre d'examen reconnu", "certification reconnue au niveau international", "taux de réussite (95 %)",
-      "tarifs 280 € / 370 € / 195–345 €", "durée 10 h ou 14 h (ancien site)", "repas inclus", "référence WSY-VOL/2025-BE", "« des milliers de professionnels »"]
+      "tout montant (sur devis depuis le 17/12/2026 ; les tarifs de l'ancien site ne sont plus une source)", "durée 10 h ou 14 h (ancien site)", "repas inclus", "référence WSY-VOL/2025-BE", "« des milliers de professionnels »"]
   };
 
   var DIISO = {
@@ -497,8 +497,8 @@
     objective: "Former à l'utilisation sûre des diisocyanates, comme l'exige le règlement (UE) 2020/1149 avant tout usage industriel ou professionnel.",
     titleKey: "dd.diiso", fullTitleKey: "dd.diiso_full", summaryKey: "dd.diiso_summary", taglineKey: "dd.diiso_desc",
     factKeys: ["dd.diiso_f1", "dd.diiso_f2"],
-    /* grille validée par Wisy Safety le 09/12/2026 : ½ journée, 109 € TVAC par participant, payé sur place. */
-    durationDays: 0.5, price: { amountCents: 10900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Spécialisée",
+    /* ½ journée, payé sur place (grille du 09/12/2026). Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché). */
+    durationDays: 0.5, price: null, priceUnit: "participant", payment: "on-site", level: "Spécialisée",
     audience: ["peintres", "façadiers", "étancheurs", "menuisiers", "opérateurs industriels", "toute personne qui utilise ou supervise l'utilisation de produits contenant des diisocyanates"],
     features: ["Règlement (UE) 2020/1149", "Exigée depuis le 24 août 2023", "Renouvellement au moins tous les 5 ans"],
     official: {
@@ -521,7 +521,7 @@
       thumb: "assets/images/diisocyanates/diisocyanates-thumb-192.webp", og: "assets/images/partage/formation-diisocyanates-1200x630.jpg" },
     imageAlt: "Illustration : un technicien en blouse et lunettes de protection manipule des flacons portant un pictogramme de danger",
     unconfirmed: ["certification valable partout en europe", "certificat européen", "agréé", "agrément", "reconnaissance légale européenne"],
-    unconfirmedClaims: ["tarif 200 € (ancienne page) ou 95 € (bordereau)", "durée 2–4 h", "format présentiel ou intra-entreprise", "niveau de formation couvert",
+    unconfirmedClaims: ["tout montant (sur devis depuis le 17/12/2026 ; l'ancienne page et le bordereau ne sont plus une source)", "durée 2–4 h", "format présentiel ou intra-entreprise", "niveau de formation couvert",
       "« +2 500 professionnels »", "« 98 % de satisfaction »", "« 4,9/5 »", "amende de 250 € par jour et par salarié", "« protection santé garantie »"]
   };
 
@@ -544,8 +544,8 @@
     objective: "Acquérir la connaissance de base du bien-être au travail exigée de tout conseiller en prévention (art. II.1-20), suffisante dans les entreprises des groupes C et D.",
     titleKey: "dd.cp3", fullTitleKey: "dd.cp3_full", summaryKey: "dd.cp3_summary", taglineKey: "dd.cp3_desc",
     factKeys: ["dd.cp3_f1", "dd.cp3_f2"],
-    /* grille validée par Wisy Safety le 09/12/2026 : 7 jours (40 heures minimum, art. II.4-25), 990 € TVAC par participant, payé sur place. */
-    durationDays: 7, price: { amountCents: 99000, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site", level: "Base",
+    /* 7 jours (40 heures minimum, art. II.4-25), payé sur place (grille du 09/12/2026). Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché). */
+    durationDays: 7, price: null, priceUnit: "participant", payment: "on-site", level: "Base",
     audience: ["conseillers en prévention des entreprises des groupes C et D", "employeurs de moins de 20 travailleurs qui exercent eux-mêmes la fonction",
       "conseillers en prévention du groupe B qui ne dirigent pas le service interne", "futurs conseillers en prévention"],
     features: ["Code du bien-être au travail, art. II.1-20", "40 heures minimum", "Groupes C et D"],
@@ -595,8 +595,9 @@
     objective: "Installer, raccorder, souder, mesurer et concevoir des réseaux fibre optique, selon le niveau choisi.",
     titleKey: "dd.fibre", fullTitleKey: "dd.fibre_full", summaryKey: "dd.fibre_summary", taglineKey: "dd.fibre_desc",
     factKeys: ["dd.fibre_f1", "dd.fibre_f2"],
-    /* grille validée par Wisy Safety le 09/12/2026 : 390 € TVAC PAR JOUR de formation (nombre de jours selon le parcours : aucun total fixe, « à partir de »). */
-    durationDays: null, price: { amountCents: 39000, currency: "EUR", vatIncluded: true }, priceUnit: "day", payment: "on-site", level: "Technique",
+    /* Nombre de jours selon le parcours, payé sur place. Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché ; le tarif journalier de la grille
+       du 09/12/2026 est retiré). Unité conservée (« day ») au cas où un prix journalier serait de nouveau publié. */
+    durationDays: null, price: null, priceUnit: "day", payment: "on-site", level: "Technique",
     audience: ["artisans", "électriciens", "techniciens", "installateurs", "ingénieurs", "chefs de projet"],
     features: ["3 niveaux : débutant, intermédiaire, avancé", "6 modules", "4 formats : intensif, modulaire, mixte, sur chantier"],
     types: [
@@ -613,19 +614,20 @@
     unconfirmed: ["certification", "certifiant", "certifiée", "agréé", "agrément", "attestation reconnue"],
     unconfirmedClaims: ["« 500+ professionnels formés »", "« 15+ ans d'expertise »", "« formés depuis 2010 »", "« 100 % certifications reconnues »",
       "durées des modules (170 h au total) et du format intensif (35–40 h)", "maximum 8 participants", "80 % de pratique", "plateforme e-learning et forum",
-      "« techniciens certifiés avec plus de 10 ans d'expérience »", "rencontres avec des employeurs", "tarif (650 € au bordereau)"]
+      "« techniciens certifiés avec plus de 10 ans d'expérience »", "rencontres avec des employeurs", "tout montant (fibre sur devis depuis le 17/12/2026 ; l'ancien bordereau n'est plus une source)"]
   };
 
   /* BA4 — personne avertie (inscription seulement, sans page : js/site-content.js INSCRIPTION_ONLY) et Certificateur PEB
      (page peb-wallonie-bruxelles.html ; faits réglementaires : js/peb-data.js, qui lit ses prix ICI). grille validée par Wisy Safety le 09/12/2026.
      PEB : prix de la formation seule, frais administratifs régionaux EN PLUS, durées « environ » (aucun nombre d'heures). */
+  /* décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché : BA4 et Certificateur PEB passent « Sur devis » (price: null ; montants de la grille du 09/12/2026 retirés). */
   var BA4 = { id: "ba4", titleKey: "dd.ba4", durationDays: 1, signupUrl: "agenda.html?formation=ba4#sessions-a-venir",
-    price: { amountCents: 29900, currency: "EUR", vatIncluded: true }, priceUnit: "participant", payment: "on-site" };
+    price: null, priceUnit: "participant", payment: "on-site" };
   function pebPrice(id, region, days, cents) {
     return { id: id, region: region, approxDays: days, url: "peb-wallonie-bruxelles.html#tarifs", adminFeesExtra: true,
-      price: { amountCents: cents, currency: "EUR", vatIncluded: true }, priceUnit: "participant" };
+      price: cents ? { amountCents: cents, currency: "EUR", vatIncluded: true } : null, priceUnit: "participant" };
   }
-  var PEB = { brussels: pebPrice("peb-brussels", "brussels", 5, 69500), wallonia: pebPrice("peb-wallonia", "wallonia", 7, 99000) };
+  var PEB = { brussels: pebPrice("peb-brussels", "brussels", 5, null), wallonia: pebPrice("peb-wallonia", "wallonia", 7, null) };
 
   /* Niveau VCA correspondant à une situation (critères OFFICIELS : sous-traitants, pétrochimie). Sert au guide « Quel niveau ? »
      de la page et à l'assistant — une INDICATION : le niveau exigé dépend surtout des donneurs d'ordre. */

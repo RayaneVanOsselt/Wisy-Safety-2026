@@ -66,7 +66,8 @@
     var formationOf = function (id) { return Site && Site.formation ? Site.formation(id) : null; };
     var titleOf = function (id) { var f = formationOf(id); return f ? t(f.fullTitleKey || f.titleKey, f.fullTitle || f.title) : id; };
     /* Prix publié de la formation (registre js/trainings-data.js, BA4 comprise), TOUJOURS TVA comprise : « 300 € TVAC / personne »,
-       fibre optique « 390 € TVAC / jour de formation ». Formation sans tarif publié (ou dont la TVA ne serait pas comprise) → rien :
+       « … TVAC / jour de formation » pour un tarif journalier. Depuis le 17/12/2026, seules la VCA Base et les Nacelles ont un
+       prix publié. Formation sans tarif publié (sur devis, ou dont la TVA ne serait pas comprise) → rien :
        jamais de montant deviné, jamais de montant hors TVA (décision du 10/12/2026). */
     var priceHtml = function (f) {
       var T = window.WisyTrainings, o = f && T && T.priceOf ? T.priceOf(f.id) : null, p = o && o.price;

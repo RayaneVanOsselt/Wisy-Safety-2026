@@ -248,3 +248,21 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 55. **Mise en ligne : script 1.5.0 d'abord** (coller › Enregistrer › Déployer › Gérer les déploiements › ✏ › Nouvelle
     version, **sans** *Installer / réparer*, décision 48), **site ensuite**. Sinon la version 1.4.0 continue d'envoyer
     les instructions de virement par e-mail.
+
+## Seules la VCA Base et les Nacelles gardent un prix affiché (17/12/2026)
+
+56. **Prix affichés : VCA Base (300 € TVAC, examen inclus, payée le jour de l'examen) et Nacelles élévatrices (329 € TVAC
+    par type de nacelle, payée le jour de la formation), rien d'autre** (demande de Wisy Safety du 17/12/2026 : « tu me
+    supprimes tous les prix de toutes les formations, tu gardes que le prix de la formation VCA et la formation
+    nacelles »). Lecture retenue : « la formation VCA » = la VCA Base ; la VCA Ligne hiérarchique (VOL-VCA) passe donc
+    aussi « Sur devis » (un mot suffit pour lui rendre son prix). Remplace la grille des décisions 42 à 50 pour les autres
+    formations.
+57. **Toutes les autres offres sont « Sur devis »** : VOL-VCA, BA4, BEPS, Diisocyanates, Conseiller en prévention
+    niveau III, Fibre optique, Certificateur PEB (Bruxelles et Wallonie), en plus de VCA Entreprise et WiSy Coordination.
+    Registre : `price: null` dans `js/trainings-data.js` (le mode de paiement `on-site` est gardé et reste affiché).
+    Pages, tableau des tarifs, FAQ « Tarifs » (10 langues), réponses des fiches, assistant (« … est sur devis ») et copie
+    serveur (`supabase/functions/chat/*.generated.ts`) mis à jour. Aucune offre chiffrée dans les données structurées
+    de ces formations. Les anciens montants ne sont plus cités nulle part, pas même comme « non confirmés ».
+58. **Rien à changer dans la feuille Google ni dans le script** (`google-sheets/reservations.gs` ne porte aucun prix).
+    Tests : `tests/prices.test.js` (grille réduite + tableau des tarifs), PEB, CP3, FAQ, assistant, SEO et registre
+    adaptés à la nouvelle règle.

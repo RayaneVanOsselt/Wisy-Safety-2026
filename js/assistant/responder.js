@@ -596,7 +596,7 @@
         message: mentioned && mentioned.pricePending
           ? "Le tarif de la formation « " + mentioned.title + " » est en cours de préparation : il n’est pas encore affiché sur le site. L’équipe Wisy Safety peut vous renseigner sur demande ; je ne peux pas vous donner de montant."
           : mentioned && /^formation-[a-z0-9-]+\.html$/.test(String(mentioned.url).split("#")[0])
-          ? "Le tarif de la formation « " + mentioned.title + " » n’est pas affiché sur sa page : l’équipe Wisy Safety vous le communique sur demande, selon la formule et le nombre de participants. Je ne peux pas vous donner de montant non confirmé."
+          ? "La formation « " + mentioned.title + " » est sur devis : l’équipe Wisy Safety vous communique le prix sur demande, selon la formule et le nombre de participants. Je ne peux pas vous donner de montant non confirmé."
           : (mentioned ? "À propos de la formation « " + mentioned.title + " » :\n" : "") +
           faqText("faq-tarifs-prix", "Les tarifs dépendent de la formation. Contactez-nous pour recevoir un tarif adapté à votre besoin."),
         cards: [contactCard()],

@@ -25,10 +25,11 @@
        du calendrier d'un centre de formation tiers, pas d'une page SPW
        propre : jamais affichées ici comme des sessions Wisy Safety).
 
-   PRIX WISY (grille validée par Wisy Safety le 09/12/2026) : formation seule,
-   695 € TVAC à Bruxelles (environ 5 jours) et 990 € TVAC en Wallonie (environ
-   7 jours), frais administratifs régionaux EN PLUS. Les montants sont saisis UNE
-   fois, dans js/trainings-data.js (`WisyTrainings.peb`), et lus ici (`PRICING`).
+   PRIX WISY : SUR DEVIS depuis la décision de Wisy Safety du 17/12/2026 (seules la
+   VCA Base et les Nacelles gardent un prix affiché). Formation seule, environ 5 jours
+   à Bruxelles et 7 jours en Wallonie, frais administratifs régionaux EN PLUS. Un
+   montant, s'il revient, est saisi UNE fois dans js/trainings-data.js
+   (`WisyTrainings.peb`) et lu ici (`PRICING`) ; sans montant, « Sur devis ».
    Aucun montant concurrent ni frais officiel n'est affiché sur le site.
 
    ⚠️ Bruxelles Environnement liste actuellement 5 centres reconnus pour la
@@ -105,7 +106,7 @@
     },
 
     pricing: {
-      wisy: PEB_PRICES.wallonia ? PEB_PRICES.wallonia.price.amountCents : null, /* 990 € TVAC (09/12/2026) — voir PEB_PRICING plus bas */
+      wisy: PEB_PRICES.wallonia && PEB_PRICES.wallonia.price ? PEB_PRICES.wallonia.price.amountCents : null, /* null = sur devis (17/12/2026) — voir PEB_PRICING plus bas */
       dossierFeeCents: null
     },
 
@@ -193,7 +194,7 @@
     },
 
     pricing: {
-      wisy: PEB_PRICES.brussels ? PEB_PRICES.brussels.price.amountCents : null, /* 695 € TVAC (09/12/2026) — voir PEB_PRICING plus bas */
+      wisy: PEB_PRICES.brussels && PEB_PRICES.brussels.price ? PEB_PRICES.brussels.price.amountCents : null, /* null = sur devis (17/12/2026) — voir PEB_PRICING plus bas */
       dossierFeeCents: null   /* montant du droit de dossier retiré du site */
     },
 
@@ -228,7 +229,7 @@
 
   /* -----------------------------------------------------------------------
      Tarifs Wisy — lus dans js/trainings-data.js (`WisyTrainings.peb`, SOURCE UNIQUE des prix du site) :
-     { amountCents, currency, vatIncluded } ; null => « Tarif sur demande » (jamais de prix inventé).
+     { amountCents, currency, vatIncluded } ; null => « Sur devis » (jamais de prix inventé ; cas du PEB depuis le 17/12/2026).
      Durée : ENVIRON 5 jours (Bruxelles) / 7 jours (Wallonie) — aucun nombre d'heures. Frais administratifs régionaux en plus.
      ----------------------------------------------------------------------- */
   var PEB_PRICING = {
@@ -304,10 +305,10 @@
       id: "prix-formation",
       q: "Combien coûte une formation de certificateur PEB ?",
       /* Montants et durées LUS dans le registre (jamais retapés ici) — TVA comprise, aucun montant hors TVA. */
-      answer: PEB_PRICES.brussels && PEB_PRICES.wallonia && Trainings.formatAmount
+      answer: PEB_PRICES.brussels && PEB_PRICES.wallonia && PEB_PRICES.brussels.price && PEB_PRICES.wallonia.price && Trainings.formatAmount
         ? "Formation seule, par participant, TVA comprise : " + Trainings.formatAmount(PEB_PRICES.brussels.price) + " à Bruxelles (environ " + PEB_PRICES.brussels.approxDays +
           " jours) et " + Trainings.formatAmount(PEB_PRICES.wallonia.price) + " en Wallonie (environ " + PEB_PRICES.wallonia.approxDays + " jours). Les frais administratifs régionaux (droit de dossier, examen) s'y ajoutent : ils sont fixés par l'autorité compétente."
-        : "Le tarif de la formation Wisy Safety est communiqué sur demande pour la prochaine session, dans la Région choisie."
+        : "Le prix de la formation est sur devis : contactez-nous pour la prochaine session, dans la Région choisie. Les frais administratifs régionaux (droit de dossier, examen) s'y ajoutent : ils sont fixés par l'autorité compétente."
     },
     {
       id: "prix-agrement-bruxelles",

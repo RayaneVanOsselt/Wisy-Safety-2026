@@ -44,10 +44,10 @@
     }
   };
 
-  /* TARIFS (grille validée par Wisy Safety le 09/12/2026) : TOUS lus dans le registre central js/trainings-data.js (chargé
-     AVANT ce fichier), BA4 comprise (WisyTrainings.ba4) — une seule définition partagée avec les fiches, le catalogue, l'agenda,
-     la recherche et l'assistant. Seul le service VCA Entreprise reste « Sur devis » (price: null). Sans registre ou sans
-     tarif : jamais de prix inventé. */
+  /* TARIFS : TOUS lus dans le registre central js/trainings-data.js (chargé AVANT ce fichier), BA4 comprise
+     (WisyTrainings.ba4) — une seule définition partagée avec les fiches, le catalogue, l'agenda, la recherche et l'assistant.
+     Décision de Wisy Safety du 17/12/2026 : seules la VCA Base et les Nacelles gardent un prix ; toutes les autres formations
+     sont « Sur devis » (price: null). Sans registre ou sans tarif : jamais de prix inventé. */
   function registryPriceCents(key) {
     var t = window.WisyTrainings && window.WisyTrainings[key];
     return (t && t.price && t.price.amountCents) || null;
@@ -322,7 +322,7 @@
     {
       id: "ba4",
       code: "BA4",
-      priceCents: registryPriceCents("ba4"),   /* 299 € TVAC — grille du 09/12/2026, registre central (WisyTrainings.ba4) */
+      priceCents: registryPriceCents("ba4"),   /* sur devis depuis le 17/12/2026 — registre central (WisyTrainings.ba4) */
       vatIncluded: registryVatIncluded("ba4"),
       onQuote: !registryPriceCents("ba4"),
       unit: registryUnit("ba4"),

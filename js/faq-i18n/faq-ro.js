@@ -353,7 +353,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-prix": {
    "question": "Care sunt tarifele formărilor?",
-   "answer": "Toate prețurile sunt cu TVA inclus, pe persoană:\n\n- VCA de bază: 300 € cu TVA inclus, examen inclus\n- VCA pentru personalul de conducere (VOL-VCA): 449 € cu TVA inclus, examen inclus\n- Nacele elevatoare: 329 € cu TVA inclus, pe tip de nacelă\n- BA4 — persoană instruită: 299 € cu TVA inclus\n- BEPS — prim ajutor: 99 € cu TVA inclus\n- Diizocianați: 109 € cu TVA inclus\n- Consilier în prevenire nivel III: 990 € cu TVA inclus\n- Fibră optică: 390 € cu TVA inclus / zi de formare (numărul de zile depinde de parcursul ales)\n- Certificator PEB: 695 € cu TVA inclus la Bruxelles, 990 € cu TVA inclus în Valonia (doar formarea; taxele administrative regionale se adaugă)\n- VCA pentru companii, WiSy Coordination, grupuri de 6 persoane sau mai mult ori curs la sediul dumneavoastră: pe bază de ofertă",
+   "answer": "Toate prețurile sunt cu TVA inclus, pe persoană:\n\n- VCA de bază: 300 € cu TVA inclus, examen inclus\n- Nacele elevatoare: 329 € cu TVA inclus, pe tip de nacelă\n- VCA pentru personalul de conducere (VOL-VCA), BA4 — persoană instruită, BEPS — prim ajutor, Diizocianați, Consilier în prevenire nivel III, Fibră optică, Certificator PEB, VCA pentru companii, WiSy Coordination, grupuri de 6 persoane sau mai mult ori curs la sediul dumneavoastră: pe bază de ofertă",
    "keywords": [
     "tarif",
     "tarife",
@@ -377,7 +377,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-tva": {
    "question": "Prețurile afișate includ TVA?",
-   "answer": "Da. Toate prețurile afișate pe site sunt cu TVA inclus: este suma pe care o plătiți, fără TVA de adăugat.\n\nExemplu: VCA de bază, 300 € cu TVA inclus de persoană, examen inclus — aceasta este suma pe care o plătiți la fața locului, în ziua examenului.\n\nPentru formarea de certificator PEB, taxele administrative regionale (taxă de dosar, examen), stabilite de autoritatea competentă, se adaugă la prețul formării. Serviciile pe bază de ofertă (VCA pentru companii, WiSy Coordination) primesc o propunere adaptată: contactați-ne.",
+   "answer": "Da. Toate prețurile afișate pe site sunt cu TVA inclus: este suma pe care o plătiți, fără TVA de adăugat.\n\nExemplu: VCA de bază, 300 € cu TVA inclus de persoană, examen inclus — aceasta este suma pe care o plătiți la fața locului, în ziua examenului.\n\nPentru formarea de certificator PEB, taxele administrative regionale (taxă de dosar, examen), stabilite de autoritatea competentă, se adaugă la prețul formării. Serviciile pe bază de ofertă primesc o propunere adaptată: contactați-ne.",
    "keywords": [
     "tva",
     "fără tva",

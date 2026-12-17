@@ -194,11 +194,14 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   assert.equal(course.offers.price, String(N.price.amountCents / 100), "offre = registre");
   assert.equal(course.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
   assert.ok(decode(strip(nac)).includes(Trainings.formatPrice(N.price)), "le prix de l'offre est affiché sur la page (« … TVAC »)");
-  /* fibre optique : tarif journalier → UnitPriceSpecification « par jour de formation » */
-  const fib = ldBlocks(read(Trainings.fibreOptique.url))[0]["@graph"].find((n) => n["@type"] === "Course");
-  assert.equal(fib.offers.priceSpecification["@type"], "UnitPriceSpecification");
-  assert.equal(fib.offers.priceSpecification.unitCode, "DAY");
-  assert.equal(fib.offers.priceSpecification.valueAddedTaxIncluded, true);
+  /* formations « sur devis » (décision de Wisy Safety du 17/12/2026) : aucune offre chiffrée dans les données structurées */
+  [Trainings.fibreOptique, Trainings.vcaLigneHierarchique, Trainings.beps, Trainings.diisocyanates, Trainings.conseillerPrevention].forEach((t) => {
+    assert.equal(t.price, null, t.id + " : sur devis");
+    const c = ldBlocks(read(t.url))[0]["@graph"].find((n) => n["@type"] === "Course");
+    assert.ok(c, t.url + " : fiche Course");
+    /* offre éventuelle : catégorie « Paid » (formation payante réglée sur place), JAMAIS un montant */
+    if (c.offers) { assert.equal(c.offers.category, "Paid", t.url); assert.equal(c.offers.price, undefined, t.url + " : aucun prix"); assert.equal(c.offers.priceSpecification, undefined, t.url); }
+  });
   assert.equal(course.description, SEO.metaOf(nac).description, "description = meta description");
   /* catalogue : chaque Course reprend le titre ET la description affichés sur la carte */
   const fo = read("formations.html"), text = decode(strip(fo));

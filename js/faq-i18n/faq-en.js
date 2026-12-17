@@ -355,7 +355,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-prix": {
    "question": "How much do the courses cost?",
-   "answer": "All prices include VAT and are per person:\n\n- VCA Basic: €300 incl. VAT, exam included\n- VCA for Supervisors (VOL-VCA): €449 incl. VAT, exam included\n- Aerial work platforms: €329 incl. VAT, per type of platform\n- BA4 — instructed person: €299 incl. VAT\n- BEPS — first aid: €99 incl. VAT\n- Diisocyanates: €109 incl. VAT\n- Prevention adviser level III: €990 incl. VAT\n- Optical fibre: €390 incl. VAT / training day (number of days depends on the chosen path)\n- PEB certifier: €695 incl. VAT in Brussels, €990 incl. VAT in Wallonia (training only; regional administrative fees extra)\n- VCA for Companies, WiSy Coordination, groups of 6 people or more or training at your premises: on quotation",
+   "answer": "All prices include VAT and are per person:\n\n- VCA Basic: €300 incl. VAT, exam included\n- Aerial work platforms: €329 incl. VAT, per type of platform\n- VCA for Supervisors (VOL-VCA), BA4 — instructed person, BEPS — first aid, Diisocyanates, Prevention adviser level III, Optical fibre, PEB certifier, VCA for Companies, WiSy Coordination, groups of 6 people or more or training at your premises: on quotation",
    "keywords": [
     "fee",
     "fees",
@@ -379,7 +379,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-tva": {
    "question": "Do the displayed prices include VAT?",
-   "answer": "Yes. All prices shown on the website include VAT: that is the amount you pay, with no VAT to add.\n\nExample: VCA Basic, €300 incl. VAT per person, exam included — that is the amount you pay on site, on the day of the exam.\n\nFor the PEB certifier course, regional administrative fees (application fee, exam), set by the competent authority, come on top of the price of the training. Offers on quotation (VCA for Companies, WiSy Coordination) receive a tailored proposal: contact us.",
+   "answer": "Yes. All prices shown on the website include VAT: that is the amount you pay, with no VAT to add.\n\nExample: VCA Basic, €300 incl. VAT per person, exam included — that is the amount you pay on site, on the day of the exam.\n\nFor the PEB certifier course, regional administrative fees (application fee, exam), set by the competent authority, come on top of the price of the training. Offers on quotation receive a tailored proposal: contact us.",
    "keywords": [
     "vat",
     "excl. vat",

@@ -20,11 +20,13 @@ const Prices = require("../js/prices.js");
 const START = "<!-- tarifs:start — section générée par scripts/build-tarifs.js depuis js/trainings-data.js ; ne pas éditer à la main -->";
 const END = "<!-- tarifs:end -->";
 
-/* Ordre d'affichage. `name` / `dur` = clés du dictionnaire ; `id` = identifiant du registre (prix, paiement). */
+/* Ordre d'affichage. `name` / `dur` = clés du dictionnaire ; `id` = identifiant du registre (prix, paiement).
+   Décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles ont un prix affiché (en tête du tableau) ;
+   toutes les autres lignes affichent « Sur devis » (prix null dans le registre). */
 const ROWS = [
   { id: "vca-base", name: "dd.vca_base", href: "formation-vca-base.html", dur: "fo.tar_d_vca" },
-  { id: "vca-hierarchique", name: "dd.vca_hier", href: "formation-vca-ligne-hierarchique.html", dur: "fo.tar_d_vlh" },
   { id: "nacelle", name: "dd.nacelle", href: "formation-nacelles-elevatrices.html", dur: "fo.tar_d_nac" },
+  { id: "vca-hierarchique", name: "dd.vca_hier", href: "formation-vca-ligne-hierarchique.html", dur: "fo.tar_d_vlh" },
   { id: "ba4", name: "dd.ba4", href: "agenda.html?formation=ba4#sessions-a-venir", dur: "fo.tar_d_ba4" },
   { id: "beps", name: "dd.beps", href: "formation-beps-premiers-secours.html", dur: "fo.tar_d_beps" },
   { id: "diisocyanates", name: "dd.diiso", href: "formation-diisocyanates.html", dur: "fo.tar_d_dii" },
@@ -32,7 +34,7 @@ const ROWS = [
   { id: "fibre-optique", name: "dd.fibre", href: "formation-fibre-optique.html", dur: "fo.tar_d_fib" },
   { id: "peb-brussels", name: "fo.tar_peb_bxl", href: "peb-wallonie-bruxelles.html#tarifs", dur: "fo.tar_d_peb_bxl" },
   { id: "peb-wallonia", name: "fo.tar_peb_wal", href: "peb-wallonie-bruxelles.html#tarifs", dur: "fo.tar_d_peb_wal" },
-  /* Sur devis (aucun prix : décision du 09/12/2026) */
+  /* Sur devis depuis toujours (décision du 09/12/2026) */
   { id: "vca-entreprise", name: "nav.vca_entreprise", href: "vca-entreprise.html", dur: "fo.tar_d_vcae" },
   { id: "coordination", name: "fo.tar_coord", href: "coordination.html", dur: "fo.tar_d_coord" }
 ];
@@ -44,9 +46,11 @@ function render(fr) {
   const T = (k) => { const v = fr(k); if (v == null) throw new Error("clé « " + k + " » absente du dictionnaire français"); return v; };
   const rows = ROWS.map((r) => {
     const info = Trainings.priceOf(r.id), priced = !!(info && info.price);
-    const pay = priced ? info.payment : null;
+    /* Mode de paiement du registre, même sans prix affiché : une formation « sur devis » réglée sur place le dit
+       (décision du 17/12/2026) ; sans mode connu (VCA Entreprise, PEB, Coordination) → « Devis sur demande ». */
+    const pay = info ? info.payment : null;
     const cls = !priced ? "is-quote" : "";
-    const payCell = !priced
+    const payCell = !priced && pay !== "on-site"
       ? '<span class="wp-pay wp-pay--none" data-i18n="fo.tar_pay_quote">' + esc(T("fo.tar_pay_quote")) + "</span>"
       : pay === "exam-day" ? '<span class="wp-pay" data-i18n="fo.tar_pay_exam">' + esc(T("fo.tar_pay_exam")) + "</span>"
       : pay === "on-site" ? '<span class="wp-pay" data-i18n="fo.tar_pay_onsite">' + esc(T("fo.tar_pay_onsite")) + "</span>"
@@ -62,7 +66,9 @@ function render(fr) {
       '<td class="wp-paycell">' + payCell + "</td>" +
       '<td class="wp-gocell"><a class="wp-go" href="' + r.href + '" tabindex="-1" aria-hidden="true">→</a></td></tr>';
   });
-  const fib = '<li data-price-of="fibre-optique" data-price-tpl="fo.tar_note_fib">' + Prices.fill(T("fo.tar_note_fib"), "fibre-optique", "fr") + "</li>";
+  /* Note « fibre : prix par jour » seulement si un tarif journalier est publié (aucun depuis le 17/12/2026). */
+  const fibInfo = Trainings.priceOf("fibre-optique");
+  const fib = fibInfo && fibInfo.price ? '<li data-price-of="fibre-optique" data-price-tpl="fo.tar_note_fib">' + Prices.fill(T("fo.tar_note_fib"), "fibre-optique", "fr") + "</li>" : "";
   return [
     START,
     '  <section class="wp-tarifs" id="tarifs" aria-labelledby="tarifs-title">',
@@ -83,7 +89,7 @@ function render(fr) {
     "      </table>",
     '      <ul class="wp-tarifs__notes">',
     '        <li data-i18n="fo.tar_note_vca">' + esc(T("fo.tar_note_vca")) + "</li>",
-    "        " + fib,
+    ...(fib ? ["        " + fib] : []),
     '        <li data-i18n="fo.tar_note_peb">' + esc(T("fo.tar_note_peb")) + "</li>",
     "      </ul>",
     '      <p class="wp-group" data-i18n-html="price.group">' + T("price.group") + "</p>",

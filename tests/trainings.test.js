@@ -132,7 +132,14 @@ test("miroir serveur (Edge Function) : la nacelle du fichier généré .ts = reg
   });
   assert.ok(n.content.includes("Tarif : " + Trainings.formatPrice(N.price) + " par personne, TVA comprise (TVAC)"), "consigne : tarif du registre, TVA comprise");
   assert.match(n.content, /Paiement sur place, le jour de la formation/);
-  assert.ok(formations.find((f) => f.id === "fibre-optique").content.includes(" par jour de formation et par personne"), "fibre : tarif journalier");
+  /* Décision de Wisy Safety du 17/12/2026 : seules la VCA Base et la Nacelle gardent un prix ; les autres sont « sur devis ». */
+  assert.deepEqual(formations.filter((f) => "priceLabel" in f).map((f) => f.id).sort(), ["nacelle", "vca-base"], "copie serveur : deux prix seulement");
+  ["fibre-optique", "vca-hierarchique", "beps", "diisocyanates", "conseiller-prevention"].forEach((id) => {
+    const c = formations.find((f) => f.id === id).content;
+    assert.match(c, /Formation sur devis : aucun tarif n'est publié/, id + " : consigne « sur devis »");
+    assert.doesNotMatch(c.split("NON CONFIRMÉ")[0], /\d\s?€/, id + " : aucun montant");
+    assert.doesNotMatch(c, /tarifs? \d|\d\s?€ au bordereau|\(bordereau\)/, id + " : aucun ancien tarif, même « non confirmé »");
+  });
   /* VCA Base : tarif publié du registre (TVA comprise) ; agrément non affirmé */
   const v = formations.find((f) => f.id === "vca-base"), V = Trainings.vcaBase;
   assert.ok(v, "entrée VCA Base trouvée"); assert.equal(v.url, V.url);
@@ -245,12 +252,12 @@ test("i18n : titre complet et résumé de la formation traduits dans les 10 lang
   });
 });
 
-test("inscription : VCA Ligne hiérarchique, diisocyanates et fibre optique — prix lus dans le registre (« Sur devis » seulement sans prix)", () => {
+test("inscription : VCA Ligne hiérarchique, diisocyanates et fibre optique — prix lus dans le registre (« Sur devis » sans prix, cas depuis le 17/12/2026)", () => {
   const reg = read("js/registration-data.js");
   [["vcaLigneHierarchique", "vca-hierarchique"], ["diisocyanates", "diisocyanates"], ["fibreOptique", "fibre-optique"]].forEach(([key, id]) => {
     assert.match(reg, new RegExp('priceCents: registryPriceCents\\("' + key + '"\\)'), key + " : prix lu dans le registre");
     assert.match(reg, new RegExp('onQuote: !registryPriceCents\\("' + key + '"\\)'), key + " : « Sur devis » sans prix");
-    assert.equal(Trainings.get(id).price.vatIncluded, true, id + " : tarif de la grille, TVA comprise");
+    assert.equal(Trainings.get(id).price, null, id + " : sur devis (décision du 17/12/2026)");
   });
   /* plus aucune valeur de l'ancien bordereau, contredite par les pages de l'ancien site */
   assert.doesNotMatch(reg, /priceCents:\s*(29500|9500|65000)\b/);

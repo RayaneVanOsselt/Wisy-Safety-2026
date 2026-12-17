@@ -139,13 +139,15 @@ test("garde-fou : prix = registre, TVA comprise ; aucun taux de TVA, aucune prom
   /* Seule exception : le seuil de réussite OFFICIEL de l'examen B-VCA (BeSaCC-VCA), lu dans le registre
      (VCA Base → official.exam.passPercent). Tout autre pourcentage reste interdit. */
   const OFFICIAL_PASS = String(require("../js/trainings-data.js").vcaBase.official.exam.passPercent).replace(".", ",") + " %";
-  /* Seconde exception (grille de Wisy Safety, 09-10/12/2026) : les réponses « Tarifs » et « TVA » citent les prix publiés du
+  /* Seconde exception (grille de Wisy Safety, 09-10/12/2026, réduite le 17/12/2026) : les réponses « Tarifs » et « TVA » citent les prix publiés du
      registre (js/trainings-data.js), tels que js/prices.js les rend : TOUJOURS « TVAC », jamais hors TVA. Si le registre change,
      ce test échoue tant que la FAQ (et ses 9 traductions, tests/prices.test.js) n'est pas mise à jour. */
   const T = require("../js/trainings-data.js"), Prices = require("../js/prices.js");
   const PRICED = T.all().map((t) => t.id).concat(["ba4", "peb-brussels", "peb-wallonia"]).filter((id) => T.priceOf(id).price);
   const LABELS = PRICED.map((id) => Prices.label(id, "fr"));
-  assert.ok(PRICED.length >= 10, "toute la grille");
+  /* Décision de Wisy Safety du 17/12/2026 : seules la VCA Base et les Nacelles gardent un prix ; le reste est « sur devis ». */
+  assert.deepEqual(PRICED.sort(), ["nacelle", "vca-base"], "grille du 17/12/2026 : VCA Base et Nacelles seulement");
+  assert.match(FAQ.get("faq-tarifs-prix").answer, /BA4[^\n]*Fibre optique[^\n]*Certificateur PEB[^\n]*: sur devis/, "les autres formations : sur devis");
   LABELS.forEach((l) => assert.ok(FAQ.get("faq-tarifs-prix").answer.includes(l), "faq-tarifs-prix : « " + l + " »"));
   assert.ok(FAQ.get("faq-tarifs-tva").answer.includes("VCA Base, " + Prices.label("vca-base", "fr")), "faq-tarifs-tva : exemple VCA Base");
   assert.match(FAQ.get("faq-tarifs-tva").answer, /^Oui\. Tous les prix affichés sur le site sont TVA comprise \(TVAC\)/);

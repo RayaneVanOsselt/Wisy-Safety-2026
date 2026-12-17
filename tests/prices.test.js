@@ -1,5 +1,5 @@
 "use strict";
-/* Prix du site — grille de Wisy Safety (09/12/2026) et règle du 10/12/2026 :
+/* Prix du site — grille de Wisy Safety (09/12/2026, réduite le 17/12/2026 à la VCA Base et aux Nacelles) et règle du 10/12/2026 :
    TOUS les prix sont TVA comprise (« TVAC » / « TVA comprise »), AUCUN montant hors TVA n'est affiché, nulle part.
    Source unique des montants : js/trainings-data.js ; affichage : js/prices.js ; texte des pages : scripts/build-prices.js.
    `node --test tests/` (aucune dépendance). */
@@ -27,15 +27,20 @@ const I18N = (() => {
 const dictOf = (L) => (k) => I18N[L][k];
 const PRICED = T.all().map((t) => t.id).concat(["ba4", "peb-brussels", "peb-wallonia"]).filter((id) => T.priceOf(id).price);
 
-test("registre : grille de Wisy Safety (09-10/12/2026), tous les prix TVA comprise", () => {
-  const GRID = { "vca-base": 30000, "vca-hierarchique": 44900, "nacelle": 32900, "ba4": 29900, "beps": 9900, "diisocyanates": 10900,
-    "conseiller-prevention": 99000, "fibre-optique": 39000, "peb-brussels": 69500, "peb-wallonia": 99000 };
+test("registre : grille de Wisy Safety (17/12/2026) — seules la VCA Base et les Nacelles ont un prix, TVA comprise", () => {
+  /* Décision de Wisy Safety du 17/12/2026 : « tu gardes que le prix de la formation VCA et la formation nacelles ». */
+  const GRID = { "vca-base": 30000, "nacelle": 32900 };
   assert.deepEqual(PRICED.slice().sort(), Object.keys(GRID).sort(), "offres à prix publié");
   Object.keys(GRID).forEach((id) => {
     const o = T.priceOf(id);
     assert.deepEqual(o.price, { amountCents: GRID[id], currency: "EUR", vatIncluded: true }, id);
-    assert.equal(o.unit, id === "fibre-optique" ? "day" : "participant", id + " : unité");
+    assert.equal(o.unit, "participant", id + " : unité");
   });
+  ["vca-hierarchique", "ba4", "beps", "diisocyanates", "conseiller-prevention", "fibre-optique", "peb-brussels", "peb-wallonia"].forEach((id) => {
+    assert.equal(T.priceOf(id).price, null, id + " : sur devis");
+    assert.equal(Prices.label(id, "fr"), "Sur devis", id + " : « Sur devis » affiché");
+  });
+  assert.equal(T.priceOf("fibre-optique").unit, "day", "fibre : unité journalière conservée si un prix revient");
   assert.equal(T.priceOf("vca-entreprise").price, null, "VCA Entreprise : sur devis");
   assert.equal(Prices.label("vca-entreprise", "fr"), "Sur devis");
   assert.equal(Prices.label("coordination", "fr"), "Sur devis", "WiSy Coordination : sur devis");
@@ -56,11 +61,13 @@ test("js/prices.js : rendu dans la langue (montant + mention TVA traduite) ; san
   assert.equal(Prices.label("vca-base", "fr"), "300 € TVAC");
   assert.equal(Prices.label("vca-base", "en", dictOf("en")), "€300 incl. VAT");
   assert.equal(Prices.label("vca-base", "nl", dictOf("nl")), "€ 300 incl. btw");
-  assert.equal(Prices.label("fibre-optique", "fr"), "390 € TVAC / jour de formation");
+  assert.equal(Prices.label("nacelle", "fr"), "329 € TVAC");
+  assert.equal(Prices.label("fibre-optique", "fr"), "Sur devis", "fibre : sur devis depuis le 17/12/2026");
   assert.equal(Prices.full("vca-base", "fr"), "<b>300 €</b> TVAC");
-  assert.equal(Prices.fill("{price:peb-brussels} et {amount:peb-wallonia}", null, "fr"), "695 € TVAC et 990 €");
+  assert.equal(Prices.fill("{price:nacelle} et {amount:vca-base}", null, "fr"), "329 € TVAC et 300 €");
+  assert.equal(Prices.fill("{price:peb-brussels} et {amount:peb-wallonia}", null, "fr"), "Sur devis et Sur devis", "sans prix : jamais un montant");
   assert.equal(Prices.renderOne({ "data-price-of": "inconnu" }, "fr"), "Sur devis", "identifiant inconnu : jamais un montant deviné");
-  assert.equal(Prices.renderOne({ "data-price": "from" }, "fr"), "Formations à partir de <b>99 €</b> TVAC");
+  assert.equal(Prices.renderOne({ "data-price": "from" }, "fr"), "Formations à partir de <b>300 €</b> TVAC");
   LANGS.forEach((L) => {
     ["price.vat_incl", "price.vat_included", "price.unit_day", "price.quote"].forEach((k) => assert.ok(I18N[L][k], L + " · " + k));
     assert.equal(I18N[L]["price.vat_excl"], undefined, L + " : plus de libellé « hors TVA »");
@@ -99,7 +106,7 @@ test("chaque prix affiché est accompagné de « TVAC » / « TVA comprise » (p
       checked++;
     }
   });
-  assert.ok(checked >= 30, "prix contrôlés : " + checked);
+  assert.ok(checked >= 15, "prix contrôlés : " + checked + " (VCA Base et Nacelles seulement depuis le 17/12/2026)");
 });
 
 test("Centre d'aide « Tarifs » et « TVA » : montants du registre dans les 10 langues, chacun avec la mention TVA de la langue", () => {
@@ -112,4 +119,25 @@ test("Centre d'aide « Tarifs » et « TVA » : montants du registre dans les 10
     assert.ok(tva.includes(Prices.label("vca-base", L, dictOf(L))), L + " · TVA : exemple VCA Base");
     assert.ok(prix.includes("WiSy Coordination"), L + " : Coordination sur devis");
   });
+});
+
+test("tableau « Nos tarifs » (formations.html) : montant pour la VCA Base et les Nacelles seulement, « Sur devis » ailleurs (17/12/2026)", () => {
+  const html = read("formations.html");
+  const rows = [...html.matchAll(/<tr\b([^>]*)data-tarif="([a-z0-9-]+)"[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => ({ cls: m[1], id: m[2], text: visible(m[3]) }));
+  assert.ok(rows.length >= 10, "toutes les formations listées");
+  rows.forEach((r) => {
+    if (r.id === "vca-base" || r.id === "nacelle") {
+      assert.ok(r.text.includes(Prices.label(r.id, "fr").replace(" / ", " ")) || r.text.includes(T.formatAmount(T.priceOf(r.id).price)), r.id + " : montant du registre");
+      assert.doesNotMatch(r.cls, /is-quote/, r.id);
+    } else {
+      assert.match(r.text, /Sur devis/, r.id + " : sur devis");
+      assert.doesNotMatch(r.text, /\d\s?€/, r.id + " : aucun montant");
+      assert.match(r.cls, /is-quote/, r.id);
+    }
+  });
+  /* paiement : celui du registre, même sans prix affiché */
+  const pay = (id) => rows.find((r) => r.id === id).text;
+  assert.match(pay("vca-base"), /Sur place, le jour de l'examen/);
+  ["nacelle", "beps", "vca-hierarchique"].forEach((id) => assert.match(pay(id), /Sur place, le jour de la formation/, id));
+  assert.match(pay("vca-entreprise"), /Devis sur demande/);
 });

@@ -141,3 +141,14 @@ test("tableau « Nos tarifs » (formations.html) : montant pour la VCA Base et l
   ["nacelle", "beps", "vca-hierarchique"].forEach((id) => assert.match(pay(id), /Sur place, le jour de la formation/, id));
   assert.match(pay("vca-entreprise"), /Devis sur demande/);
 });
+
+test("« Sur devis » n'est jamais suivi de « TVA comprise » (cartes du catalogue, tableaux, fiches)", () => {
+  /* Une offre sans prix n'a pas de mention TVA : « Prix par personne · Sur devis · TVA comprise » serait trompeur. */
+  PAGES.forEach((f) => {
+    const html = read(f);
+    for (const m of html.matchAll(/data-price-of="([a-z0-9-]+)"[^>]*>([^<]*)<\/[a-z]+>([\s\S]{0,160})/g)) {
+      if (T.priceOf(m[1]) && T.priceOf(m[1]).price) continue;
+      assert.doesNotMatch(m[3].split(/<\/p>|<\/div>|<\/td>|<\/dd>|<\/li>/)[0], /price\.vat_incl|TVA comprise|TVAC/, f + " · " + m[1] + " : sur devis sans mention TVA");
+    }
+  });
+});

@@ -393,7 +393,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-prix",
     "category": "tarifs",
     "question": "Quels sont les tarifs des formations ?",
-    "answer": "Tous les prix sont TVA comprise (TVAC), par personne :\n\n- VCA Base : 300 € TVAC, examen inclus\n- VCA Ligne hiérarchique (VOL-VCA) : 449 € TVAC, examen inclus\n- Nacelles élévatrices : 329 € TVAC, par type de nacelle\n- BA4 — personne avertie : 299 € TVAC\n- BEPS — premiers secours : 99 € TVAC\n- Diisocyanates : 109 € TVAC\n- Conseiller en prévention niveau III : 990 € TVAC\n- Fibre optique : 390 € TVAC / jour de formation (nombre de jours selon le parcours)\n- Certificateur PEB : 695 € TVAC à Bruxelles, 990 € TVAC en Wallonie (formation seule ; frais administratifs régionaux en plus)\n- VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
+    "answer": "Tous les prix sont TVA comprise (TVAC), par personne :\n\n- VCA Base : 300 € TVAC, examen inclus\n- Nacelles élévatrices : 329 € TVAC, par type de nacelle\n- VCA Ligne hiérarchique (VOL-VCA), BA4 — personne avertie, BEPS — premiers secours, Diisocyanates, Conseiller en prévention niveau III, Fibre optique, Certificateur PEB, VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
     "keywords": [
       "tarif",
       "tarifs",
@@ -424,7 +424,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     "id": "faq-tarifs-tva",
     "category": "tarifs",
     "question": "Les prix affichés incluent-ils la TVA ?",
-    "answer": "Oui. Tous les prix affichés sur le site sont TVA comprise (TVAC) : c'est le montant que vous payez, sans TVA à ajouter.\n\nExemple : VCA Base, 300 € TVAC par personne, examen inclus — c'est le montant que vous payez sur place, le jour de l'examen.\n\nPour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis (VCA Entreprise, WiSy Coordination) font l'objet d'une proposition adaptée : contactez-nous.",
+    "answer": "Oui. Tous les prix affichés sur le site sont TVA comprise (TVAC) : c'est le montant que vous payez, sans TVA à ajouter.\n\nExemple : VCA Base, 300 € TVAC par personne, examen inclus — c'est le montant que vous payez sur place, le jour de l'examen.\n\nPour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis font l'objet d'une proposition adaptée : contactez-nous.",
     "keywords": [
       "tva",
       "tvac",

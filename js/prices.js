@@ -7,7 +7,7 @@
      <span data-price-of="nacelle">329 € TVAC</span>             → « 329 € TVAC » (texte)
      <span data-price-of="nacelle" data-price="full">…</span>     → « <b>329 €</b> TVAC » (+ <small class="wp-unit">/ jour de formation</small> pour la fibre)
      <span data-price-of="nacelle" data-price="amount">…</span>   → « 329 € » (montant seul : la mention « TVA comprise » est écrite juste à côté)
-     <span data-price="from">…</span>                             → « Formations à partir de <b>99 €</b> TVAC »
+     <span data-price="from">…</span>                             → « Formations à partir de <b>300 €</b> TVAC »
      <p data-price-of="vca-base" data-price-tpl="vca.faq_3_a">…</p> → phrase du dictionnaire avec ses repères :
         {price} « 300 € TVAC » et {amount} « 300 € » (offre de data-price-of),
         {price:ID} et {amount:ID} (n'importe quelle offre du registre : « {price:peb-brussels} »).
@@ -77,7 +77,7 @@
     return "<b>" + esc(amount(o.price.amountCents, L)) + "</b> " + esc(t("price.vat_incl", L, d)) + (o.unit === "day" ? ' <small class="wp-unit">' + esc(t("price.unit_day", L, d)) + "</small>" : "");
   }
   function amountOf(id, L, d) { var o = info(id); L = L || lang(); return o ? amount(o.price.amountCents, L) : t("price.quote", L, d); }
-  /* « Formations à partir de 99 € TVAC » : plus petit prix par participant du registre (calculé, jamais écrit en dur). */
+  /* « Formations à partir de 300 € TVAC » : plus petit prix par participant du registre (calculé, jamais écrit en dur). */
   function from(L, d) {
     var p = T && T.lowestPrice ? T.lowestPrice() : null; L = L || lang();
     if (!p || p.vatIncluded !== true) return "";

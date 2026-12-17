@@ -366,7 +366,7 @@ const NODES = {
   }),
   contactPage: (doc, meta) => ({ "@type": "ContactPage", url: Site.absoluteUrl(doc.file), name: meta.title }),
   /* Les deux parcours régionaux de la page Certificateur PEB — SOURCE UNIQUE js/peb-data.js. Offre = prix de la formation
-     seule, par personne, TVA comprise (registre : WisyTrainings.peb, 09/12/2026) ; les frais administratifs régionaux,
+     seule, par personne, TVA comprise (registre : WisyTrainings.peb) ; sur devis depuis le 17/12/2026 → aucune offre. Les frais administratifs régionaux,
      fixés par l'autorité, n'en font pas partie. */
   pebCourses: (doc, meta) => ({
     "@type": "ItemList",

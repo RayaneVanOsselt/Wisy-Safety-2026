@@ -40,7 +40,7 @@ function contentOf(f) {
       ", TVA comprise (TVAC) — ne jamais citer de montant hors TVA." +
       (pay === "exam-day" ? " Paiement sur place, le jour de l'examen (aucun paiement en ligne, aucun virement)."
         : pay === "on-site" ? " Paiement sur place, le jour de la formation (aucun paiement en ligne)." : "");
-  } else c += " Aucun tarif n'est publié pour cette offre : ne jamais citer ni deviner un montant (renvoyer vers l'équipe pour un devis).";
+  } else c += " Formation sur devis : aucun tarif n'est publié pour cette offre, ne jamais citer ni deviner un montant (renvoyer vers l'équipe pour un devis).";
   if (f.exam && f.exam.included) c += " L'examen est inclus dans le tarif.";
   if (f.official && f.official.exam) {
     const x = f.official.exam;

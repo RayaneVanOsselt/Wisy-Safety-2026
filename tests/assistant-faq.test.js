@@ -153,29 +153,41 @@ test("VÉRACITÉ NACELLE : CACES / certification restent « à confirmer », y c
 });
 
 test("les prix : montants du registre, toujours TVA comprise (TVAC), jamais hors TVA (assistant ET FAQ)", () => {
-  /* Grille de Wisy Safety (09-10/12/2026) : chaque montant vient du registre js/trainings-data.js et est dit « TVAC ». */
+  /* Décision de Wisy Safety du 17/12/2026 : seules la VCA Base et les Nacelles gardent un prix affiché ; les autres
+     formations sont « sur devis ». Chaque montant vient du registre js/trainings-data.js et est dit « TVAC ». */
   const T = require("../js/trainings-data.js");
   const P = (id) => T.formatPrice(T.priceOf(id).price), A = (id) => T.formatAmount(T.priceOf(id).price);
-  const QUESTIONS = [["Prix de la VCA hiérarchique ?", "vca-hierarchique"], ["Quel est le tarif de la formation fibre optique ?", "fibre-optique"],
-    ["Combien coûte la formation nacelle ?", "nacelle"], ["Prix du BEPS ?", "beps"], ["Prix du VCA de base ?", "vca-base"], ["Combien coûte la BA4 ?", "ba4"]];
-  QUESTIONS.forEach(([q, id]) => {
+  const PRICED = [["Combien coûte la formation nacelle ?", "nacelle"], ["Prix du VCA de base ?", "vca-base"]];
+  PRICED.forEach(([q, id]) => {
     const r = ask(q);
     assert.ok(r.message.includes(P(id)), q + " → « " + P(id) + " »");
     assert.deepEqual(r.message.match(/\d+(?:,\d+)?\s?€/g), [A(id)], q + " : un seul montant, celui du registre");
   });
-  assert.match(ask("Quel est le tarif de la formation fibre optique ?").message, /par jour de formation et par personne/, "fibre : tarif journalier");
   assert.match(ask("Prix du VCA de base ?").message, /examen inclus/);
-  const peb = ask("Prix de la formation PEB ?").message;
-  assert.ok(peb.includes(P("peb-brussels")) && peb.includes(P("peb-wallonia")), "PEB : Bruxelles et Wallonie");
-  assert.match(peb, /formation seule/);
+  /* Formations sur devis : aucun montant, jamais deviné */
+  const QUOTE = [["Prix de la VCA hiérarchique ?", "vca-hierarchique"], ["Quel est le tarif de la formation fibre optique ?", "fibre-optique"],
+    ["Prix du BEPS ?", "beps"], ["Prix des diisocyanates ?", "diisocyanates"], ["Prix du conseiller en prévention niveau 3 ?", "conseiller-prevention"]];
+  QUOTE.forEach(([q, id]) => {
+    assert.equal(T.priceOf(id).price, null, id + " : sur devis (décision du 17/12/2026)");
+    const r = ask(q);
+    assert.match(r.message, /sur devis/i, q);
+    assert.doesNotMatch(r.message, /\d+(?:,\d+)?\s?€/, q + " : aucun montant");
+    assert.ok(hasCard(r, "contact"), q + " : contact proposé");
+  });
+  ["Combien coûte la BA4 ?", "Prix de la formation PEB ?"].forEach((q) => {
+    const m = ask(q).message;
+    assert.match(m, /sur devis/i, q);
+    assert.deepEqual(m.match(/\d+(?:,\d+)?\s?€/g), [A("vca-base"), A("nacelle")], q + " : seuls les montants de la grille (VCA Base, Nacelles)");
+  });
   /* Questions générales : la grille de la FAQ « Tarifs » (registre, TVA comprise) */
   ["Combien coûte une formation ?", "Quels sont les tarifs des formations ?"].forEach((q) => {
     const r = ask(q);
     assert.ok(r.message.includes("VCA Base : " + P("vca-base")), q);
-    assert.ok(r.message.includes(P("ba4")) && r.message.includes(P("fibre-optique")), q + " : grille complète");
+    assert.ok(r.message.includes("Nacelles élévatrices : " + P("nacelle")), q);
+    assert.match(r.message, /BA4[^\n]*Fibre optique[^\n]*: sur devis/, q + " : les autres formations sur devis");
   });
   /* Jamais un montant hors TVA, ni « HT » / « TTC » */
-  QUESTIONS.map((x) => x[0]).concat(["Prix de la formation PEB ?", "Les prix incluent-ils la TVA ?", "Combien coûte une formation ?"]).forEach((q) =>
+  PRICED.concat(QUOTE).map((x) => x[0]).concat(["Prix de la formation PEB ?", "Les prix incluent-ils la TVA ?", "Combien coûte une formation ?"]).forEach((q) =>
     assert.doesNotMatch(ask(q).message, /HTVA|hors TVA|\bHT\b|\bTTC\b/i, q));
 });
 

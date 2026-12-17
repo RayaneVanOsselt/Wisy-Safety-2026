@@ -300,22 +300,16 @@
       id: "faq-tarifs-prix",
       category: "tarifs",
       featured: true,
-      /* Grille de Wisy Safety (09-10/12/2026) : montants = registre js/trainings-data.js, rendus TVA comprise (js/prices.js),
-         recopiés ici et dans les 9 traductions. tests/faq.test.js échoue si un montant diffère du registre ou si un prix
-         apparaît sans « TVAC » ; aucun montant hors TVA n'est jamais affiché (décision du 10/12/2026). */
+      /* Décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles ont un prix affiché ; toutes les autres
+         formations sont « sur devis ». Montants = registre js/trainings-data.js, rendus TVA comprise (js/prices.js), recopiés
+         ici et dans les 9 traductions. tests/faq.test.js échoue si un montant diffère du registre ou si un prix apparaît
+         sans « TVAC » ; aucun montant hors TVA n'est jamais affiché (décision du 10/12/2026). */
       question: "Quels sont les tarifs des formations ?",
       answer: "Tous les prix sont TVA comprise (TVAC), par personne :\n" +
         "\n" +
         "- VCA Base : 300 € TVAC, examen inclus\n" +
-        "- VCA Ligne hiérarchique (VOL-VCA) : 449 € TVAC, examen inclus\n" +
         "- Nacelles élévatrices : 329 € TVAC, par type de nacelle\n" +
-        "- BA4 — personne avertie : 299 € TVAC\n" +
-        "- BEPS — premiers secours : 99 € TVAC\n" +
-        "- Diisocyanates : 109 € TVAC\n" +
-        "- Conseiller en prévention niveau III : 990 € TVAC\n" +
-        "- Fibre optique : 390 € TVAC / jour de formation (nombre de jours selon le parcours)\n" +
-        "- Certificateur PEB : 695 € TVAC à Bruxelles, 990 € TVAC en Wallonie (formation seule ; frais administratifs régionaux en plus)\n" +
-        "- VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
+        "- VCA Ligne hiérarchique (VOL-VCA), BA4 — personne avertie, BEPS — premiers secours, Diisocyanates, Conseiller en prévention niveau III, Fibre optique, Certificateur PEB, VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
       keywords: ["tarif", "tarifs", "prix", "coût", "combien", "devis"],
       synonyms: ["combien ça coûte", "budget", "montant", "euros", "cher", "prix de la formation", "grille tarifaire", "coût par participant", "gratuit"],
       relatedQuestions: ["faq-tarifs-tva", "faq-tarifs-paiement", "faq-entreprises-devis"],
@@ -329,7 +323,7 @@
         "\n" +
         "Exemple : VCA Base, 300 € TVAC par personne, examen inclus — c'est le montant que vous payez sur place, le jour de l'examen.\n" +
         "\n" +
-        "Pour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis (VCA Entreprise, WiSy Coordination) font l'objet d'une proposition adaptée : contactez-nous.",
+        "Pour la formation Certificateur PEB, les frais administratifs régionaux (droit de dossier, examen), fixés par l'autorité compétente, s'ajoutent au prix de la formation. Les offres sur devis font l'objet d'une proposition adaptée : contactez-nous.",
       keywords: ["tva", "tvac", "htva", "ht", "ttc", "hors taxe"],
       synonyms: ["taxe", "prix ttc", "montant ttc", "taux de tva", "toutes taxes comprises", "hors tva", "tva comprise", "tva incluse"],
       relatedQuestions: ["faq-tarifs-prix", "faq-tarifs-paiement", "faq-tarifs-financement"],

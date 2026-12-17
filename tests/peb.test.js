@@ -53,23 +53,20 @@ test("VÉRACITÉ — non-résidentiel Bruxelles présenté comme indisponible, j
   assert.match(visible, /aucun centre de formation ne donne cette formation/i);
 });
 
-test("VÉRACITÉ — prix Wisy = registre (formation seule, par personne, TVA comprise) ; aucun autre montant sur la page", () => {
-  /* Grille de Wisy Safety (09/12/2026) : Bruxelles 695 € (~5 jours), Wallonie 990 € (~7 jours), TVA comprise. */
+test("VÉRACITÉ — prix Wisy = registre (formation seule, sur devis depuis le 17/12/2026) ; aucun montant sur la page", () => {
+  /* Décision de Wisy Safety du 17/12/2026 : seules la VCA Base et les Nacelles gardent un prix affiché. Le PEB est « Sur devis »
+     (Bruxelles ~5 jours, Wallonie ~7 jours) ; un montant, s'il revient, sera lu dans le registre. */
   const T = require("../js/trainings-data.js");
-  assert.deepEqual(Peb.PRICING.brussels, T.peb.brussels.price);
-  assert.deepEqual(Peb.PRICING.wallonia, T.peb.wallonia.price);
-  [T.peb.brussels.price, T.peb.wallonia.price].forEach((p) => assert.equal(p.vatIncluded, true, "TVA comprise"));
+  assert.equal(T.peb.brussels.price, null, "Bruxelles : sur devis");
+  assert.equal(T.peb.wallonia.price, null, "Wallonie : sur devis");
+  assert.equal(Peb.PRICING.brussels, null); assert.equal(Peb.PRICING.wallonia, null);
   assert.equal(T.peb.brussels.approxDays, 5); assert.equal(T.peb.wallonia.approxDays, 7);
-  assert.doesNotMatch(visible, /Tarif sur demande/, "les vrais prix remplacent « Tarif sur demande »");
   assert.doesNotMatch(visible, /HTVA|hors TVA/i, "jamais de montant hors TVA");
   assert.doesNotMatch(visible, /Supports pédagogiques/, "seule l'attestation est incluse : pas de supports de cours annoncés");
-  /* Seuls montants affichés : ceux du registre (cartes de prix + FAQ), jamais un frais officiel ni un prix concurrent. */
-  const allowed = [T.formatAmount(T.peb.brussels.price), T.formatAmount(T.peb.wallonia.price)];
-  const euroAmounts = [...visible.matchAll(/\d[\d\s.,]*\s?€/g)].map((m) => m[0].trim());
-  assert.ok(euroAmounts.length >= 4, "prix visibles (cartes + FAQ)");
-  euroAmounts.forEach((a) => assert.ok(allowed.includes(a), "montant hors registre : " + a));
-  assert.match(visible.replace(/\s+/g, " "), new RegExp(allowed[0] + " TVAC Formation seule, par personne, TVA comprise · environ 5 jours"));
-  assert.match(visible.replace(/\s+/g, " "), new RegExp(allowed[1] + " TVAC Formation seule, par personne, TVA comprise · environ 7 jours"));
+  /* Aucun montant affiché : ni prix Wisy, ni frais officiel, ni prix concurrent. */
+  assert.deepEqual([...visible.matchAll(/\d[\d\s.,]*\s?€/g)].map((m) => m[0].trim()), [], "aucun montant sur la page");
+  assert.match(visible.replace(/\s+/g, " "), /Sur devis Formation seule · environ 5 jours/);
+  assert.match(visible.replace(/\s+/g, " "), /Sur devis Formation seule · environ 7 jours/);
   assert.doesNotMatch(visible, /Homegrade|Certinergie|IFAPME/, "plus de repères de prix concurrents");
 });
 
@@ -132,7 +129,7 @@ test("page : un seul H1, canonical, meta description dans les bornes, image soci
   assert.ok(desc.length >= 70 && desc.length <= 175, "longueur meta description : " + desc.length);
 });
 
-test("page : JSON-LD valide, une Organisation, un fil d'Ariane conforme au texte affiché, deux parcours Course avec le prix du registre (TVA comprise)", () => {
+test("page : JSON-LD valide, une Organisation, un fil d'Ariane conforme au texte affiché, deux parcours Course (offre seulement si le registre a un prix TVA comprise)", () => {
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   assert.equal(ld["@context"], "https://schema.org");
   const org = ld["@graph"].find((n) => [].concat(n["@type"]).includes("LocalBusiness"));
@@ -144,11 +141,15 @@ test("page : JSON-LD valide, une Organisation, un fil d'Ariane conforme au texte
   assert.equal(list.itemListElement.length, 2, "un Course par Région");
   list.itemListElement.forEach((li) => {
     assert.equal(li.item["@type"], "Course");
-    /* Offre = prix du registre (formation seule, TVA comprise) : identique au texte affiché. */
+    /* Offre = prix du registre (formation seule, TVA comprise) : identique au texte affiché ; sur devis → aucune offre. */
     const reg = li.item.name === Peb.brussels.scope ? Peb.PRICING.brussels : Peb.PRICING.wallonia;
-    assert.equal(li.item.offers.price, String(reg.amountCents / 100));
-    assert.equal(li.item.offers.priceCurrency, "EUR");
-    assert.equal(li.item.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
+    if (reg && reg.amountCents) {
+      assert.equal(li.item.offers.price, String(reg.amountCents / 100));
+      assert.equal(li.item.offers.priceCurrency, "EUR");
+      assert.equal(li.item.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
+    } else {
+      assert.equal(li.item.offers, undefined, "sur devis : aucun prix dans les données structurées");
+    }
     assert.ok([Peb.wallonia.scope, Peb.brussels.scope].includes(li.item.name), "le nom du parcours vient du registre");
   });
 });

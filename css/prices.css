@@ -21,6 +21,11 @@
 .wp-price__foot { grid-column: 1 / -1; margin: .55rem 0 0; padding-top: .6rem; border-top: 1px dashed rgba(244, 250, 249, .22); font-size: .84rem; color: rgba(244, 250, 249, .8); }
 .wp-price__foot a { color: var(--turquoise, #48D6C2); font-weight: 600; text-decoration: underline; text-underline-offset: .18em; }
 .wp-price__foot a:hover, .wp-price__foot a:focus-visible { color: #fff; }
+/* Formation « Sur devis » (décision du 17/12/2026 : seules la VCA Base et les Nacelles ont un prix affiché) : même bloc,
+   la mention « Sur devis » prend la place du montant, sans le « € » décoratif. */
+.wp-price--quote::after { content: none; }
+.wp-price--quote .wp-price__v { font-size: clamp(1.7rem, 1.35rem + 1.4vw, 2.3rem); line-height: 1.05; letter-spacing: -.01em; color: #fff; white-space: normal; }
+
 @media (max-width: 640px) {
   .wp-price { grid-template-columns: minmax(0, 1fr); width: 100%; }
   .wp-price__inc { display: flex; flex-wrap: wrap; gap: .45rem 1.1rem; margin-top: .55rem; padding: .7rem 0 0; border-inline-start: 0; border-block-start: 1px solid rgba(244, 250, 249, .2); }
@@ -31,7 +36,7 @@
 .wp-inline b { font-size: 1.15em; }
 .wp-muted { font-size: .85em; color: var(--granit, #5E6D6A); font-weight: 500; }
 
-/* ---------- « Formations à partir de 99 € TVAC » (accueil) ---------- */
+/* ---------- « Formations à partir de … € TVAC » (accueil) ---------- */
 .wp-from { display: inline-flex; align-items: center; gap: .55rem; margin: 0; padding: .5rem 1rem .5rem .55rem; border-radius: 999px; background: rgba(27, 45, 40, .78); border: 1px solid rgba(72, 214, 194, .55); color: var(--creme, #F4FAF9); font-family: var(--font-titre); font-weight: 600; font-size: .92rem; letter-spacing: .01em; box-shadow: 0 10px 26px -12px rgba(11, 22, 19, .55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); text-decoration: none; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .wp-from::before { content: "€"; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--turquoise, #48D6C2); color: var(--noir-jais, #1B2D28); font-weight: 800; font-size: .95rem; }
 .wp-from b { color: var(--turquoise, #48D6C2); font-size: 1.12em; }

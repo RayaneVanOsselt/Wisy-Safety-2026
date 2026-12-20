@@ -55,7 +55,8 @@ test("pages du site : plus aucun lien direct vers le formulaire pour une formati
     else assert.deepEqual(bare, [], f + " : lien « S'inscrire » vers le formulaire");
   });
   const idx = read("index.html");
-  assert.match(idx, /<a class="btn btn--cta" href="agenda\.html#sessions-a-venir" data-i18n="header\.register">S'inscrire<\/a>/, "en-tête → sessions de l'agenda");
+  assert.match(idx, /<a class="btn btn--cta" href="agenda\.html#sessions-a-venir" data-i18n="header\.book">Réserver une place<\/a>/, "menu mobile → sessions de l'agenda");
+  assert.match(idx, /<a class="btn btn--cta header-book" href="agenda\.html#sessions-a-venir">/, "en-tête → sessions de l'agenda");
 });
 
 test("Centre d'aide et assistant : « comment s'inscrire ? » mène à l'agenda (10 langues)", () => {

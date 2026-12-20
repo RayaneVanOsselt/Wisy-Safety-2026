@@ -130,7 +130,7 @@
 .vcae-chip .vcae-ic { width: 1em; height: 1em; color: var(--turquoise); }
 
 .vcae-play { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .85rem; width: 100%; color: #fff; cursor: pointer; }
-.vcae-play__disc { position: relative; display: grid; place-items: center; width: clamp(68px, 9vw, 100px); aspect-ratio: 1; border-radius: 50%; background: var(--turquoise); color: var(--noir-jais);
+.vcae-play__disc { position: relative; display: grid; place-items: center; width: clamp(68px, 9vw, 100px); height: clamp(68px, 9vw, 100px); flex-shrink: 0; border-radius: 50%; background: var(--turquoise); color: var(--noir-jais);
   box-shadow: 0 0 0 9px rgba(72, 214, 194, .2), 0 22px 44px rgba(0, 0, 0, .45); transition: transform .4s var(--ease-premium), box-shadow .4s var(--ease-premium); }
 .vcae-play__disc .vcae-ic { width: 42%; height: 42%; margin-inline-start: 6%; }
 .vcae-play__disc::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--turquoise); opacity: 0; animation: vcae-ring 2.6s ease-out 1.2s 3; }
@@ -374,6 +374,8 @@
   .vcae-ctl__time { min-width: 2.3em; font-size: .72rem; }
   .vcae-facts__grid { border-radius: 18px; }
   .vcae-fact { padding: 1rem 1.1rem; }
+  /* « Anderlecht » doit tenir dans une demi-colonne dès 320 px (audit responsive 20/12/2026) */
+  .vcae-fact__v { font-size: clamp(1.15rem, 5.6vw, 1.7rem); overflow-wrap: break-word; }
   .vcae-seg { display: flex; }
   .vcae-seg__opt { flex: 1; }
   .vcae-order__row { flex-wrap: wrap; }

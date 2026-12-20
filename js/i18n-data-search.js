@@ -25,9 +25,6 @@
     "search.empty_title": "Aucun résultat",
     "search.empty_text": "Aucun contenu ne correspond à votre recherche. Essayez un autre terme.",
     "search.empty_suggest": "Parcourez plutôt une catégorie :",
-    "search.hint_navigate": "naviguer",
-    "search.hint_select": "sélectionner",
-    "search.hint_close": "fermer",
     "search.results_word": "résultats",
     "search.formations_word": "formations",
     "search.cat_securite": "Sécurité",
@@ -97,9 +94,6 @@
     "search.empty_title": "No results",
     "search.empty_text": "Nothing matches your search. Try another term.",
     "search.empty_suggest": "Browse a category instead:",
-    "search.hint_navigate": "navigate",
-    "search.hint_select": "select",
-    "search.hint_close": "close",
     "search.results_word": "results",
     "search.formations_word": "trainings",
     "search.cat_securite": "Safety",
@@ -169,9 +163,6 @@
     "search.empty_title": "Geen resultaten",
     "search.empty_text": "Niets komt overeen met uw zoekopdracht. Probeer een andere term.",
     "search.empty_suggest": "Blader liever door een categorie:",
-    "search.hint_navigate": "navigeren",
-    "search.hint_select": "selecteren",
-    "search.hint_close": "sluiten",
     "search.results_word": "resultaten",
     "search.formations_word": "opleidingen",
     "search.cat_securite": "Veiligheid",
@@ -241,9 +232,6 @@
     "search.empty_title": "Geen resultate nie",
     "search.empty_text": "Niks stem met u soektog ooreen nie. Probeer 'n ander term.",
     "search.empty_suggest": "Blaai eerder deur 'n kategorie:",
-    "search.hint_navigate": "navigeer",
-    "search.hint_select": "kies",
-    "search.hint_close": "sluit",
     "search.results_word": "resultate",
     "search.formations_word": "opleidings",
     "search.cat_securite": "Veiligheid",
@@ -313,9 +301,6 @@
     "search.empty_title": "لا توجد نتائج",
     "search.empty_text": "لا يوجد محتوى يطابق بحثك. جرّب كلمة أخرى.",
     "search.empty_suggest": "تصفّح فئة بدلاً من ذلك:",
-    "search.hint_navigate": "تنقّل",
-    "search.hint_select": "اختيار",
-    "search.hint_close": "إغلاق",
     "search.results_word": "نتائج",
     "search.formations_word": "دورات",
     "search.cat_securite": "السلامة",
@@ -385,9 +370,6 @@
     "search.empty_title": "Няма резултати",
     "search.empty_text": "Нищо не съответства на вашето търсене. Опитайте друг термин.",
     "search.empty_suggest": "Разгледайте вместо това категория:",
-    "search.hint_navigate": "навигация",
-    "search.hint_select": "избор",
-    "search.hint_close": "затваряне",
     "search.results_word": "резултати",
     "search.formations_word": "обучения",
     "search.cat_securite": "Безопасност",
@@ -457,9 +439,6 @@
     "search.empty_title": "Keine Ergebnisse",
     "search.empty_text": "Nichts entspricht Ihrer Suche. Versuchen Sie einen anderen Begriff.",
     "search.empty_suggest": "Durchsuchen Sie stattdessen eine Kategorie:",
-    "search.hint_navigate": "navigieren",
-    "search.hint_select": "auswählen",
-    "search.hint_close": "schließen",
     "search.results_word": "Ergebnisse",
     "search.formations_word": "Schulungen",
     "search.cat_securite": "Sicherheit",
@@ -529,9 +508,6 @@
     "search.empty_title": "Niciun rezultat",
     "search.empty_text": "Nimic nu corespunde căutării dumneavoastră. Încercați alt termen.",
     "search.empty_suggest": "Explorează în schimb o categorie:",
-    "search.hint_navigate": "navighează",
-    "search.hint_select": "selectați",
-    "search.hint_close": "închideți",
     "search.results_word": "rezultate",
     "search.formations_word": "formări",
     "search.cat_securite": "Securitate",
@@ -601,9 +577,6 @@
     "search.empty_title": "Nessun risultato",
     "search.empty_text": "Nessun contenuto corrisponde alla ricerca. Prova un altro termine.",
     "search.empty_suggest": "Esplora invece una categoria:",
-    "search.hint_navigate": "naviga",
-    "search.hint_select": "seleziona",
-    "search.hint_close": "chiudi",
     "search.results_word": "risultati",
     "search.formations_word": "corsi",
     "search.cat_securite": "Sicurezza",
@@ -673,9 +646,6 @@
     "search.empty_title": "Ni zadetkov",
     "search.empty_text": "Nič ne ustreza vašemu iskanju. Poskusite z drugim izrazom.",
     "search.empty_suggest": "Raje prebrskajte kategorijo:",
-    "search.hint_navigate": "pomikanje",
-    "search.hint_select": "izbira",
-    "search.hint_close": "zapri",
     "search.results_word": "zadetki",
     "search.formations_word": "usposabljanja",
     "search.cat_securite": "Varnost",
@@ -741,33 +711,18 @@
   m("it", { "search.formation_word": "corso" });
   m("sl", { "search.formation_word": "usposabljanje" });
 
-  /* ---- Barre « suggestive » (suggestions animées + bouton d'envoi), d'après « Placeholders And Vanish Input »
-     (Aceternity UI, 21st.dev) — voir js/search.js. search.fx_list : de VRAIES recherches du site séparées par « | »,
-     7 par langue, chacune vérifiée : elle renvoie au moins un résultat dans sa langue (noms officiels des pages et
-     formations). search.fx_try : gabarit affiché dans le champ vide ({q} = la suggestion). ---- */
-  m("fr", { "search.fx_try": "Rechercher « {q} »", "search.fx_list": "VCA de base|prix VCA|nacelle élévatrice|premiers secours|prochaines sessions|certificateur PEB|coordination sécurité-santé", "search.go": "Aller au premier résultat" });
-  m("en", { "search.fx_try": "Search “{q}”", "search.fx_list": "VCA Basic|VCA price|aerial work platform|first aid|upcoming sessions|PEB certifier|health & safety coordination", "search.go": "Go to the top result" });
-  m("nl", { "search.fx_try": "Zoek “{q}”", "search.fx_list": "VCA Basis|prijs VCA|hoogwerkers|eerste hulp|komende sessies|PEB-certificeerder|coördinatie veiligheid", "search.go": "Naar het eerste resultaat" });
-  m("af", { "search.fx_try": "Soek “{q}”", "search.fx_list": "VCA Basis|prys VCA|hoogwerkers|noodhulp|komende sessies|PEB-sertifiseerder|koördinering van veiligheid", "search.go": "Gaan na die eerste resultaat" });
-  m("ar", { "search.fx_try": "ابحث عن «{q}»", "search.fx_list": "VCA الأساسي|سعر VCA|منصات العمل المرتفعة|الإسعافات الأولية|الدورات القادمة|مُصدِر شهادات PEB|تنسيق السلامة والصحة", "search.go": "الانتقال إلى النتيجة الأولى" });
-  m("bg", { "search.fx_try": "Търсете „{q}“", "search.fx_list": "VCA основи|цена VCA|автовишки|първа помощ|предстоящи сесии|PEB сертификатор|координация по безопасност", "search.go": "Към първия резултат" });
-  m("de", { "search.fx_try": "„{q}“ suchen", "search.fx_list": "VCA Grundlagen|Preis VCA|Hubarbeitsbühnen|Erste Hilfe|kommende Termine|PEB-Zertifizierer|Koordination Baustelle", "search.go": "Zum ersten Ergebnis" });
-  m("ro", { "search.fx_try": "Căutați „{q}”", "search.fx_list": "VCA de bază|preț VCA|nacele elevatoare|prim ajutor|sesiuni viitoare|certificator PEB|coordonare securitate", "search.go": "Mergeți la primul rezultat" });
-  m("it", { "search.fx_try": "Cerca «{q}»", "search.fx_list": "VCA base|prezzo VCA|piattaforme elevatrici|primo soccorso|prossime sessioni|certificatore PEB|coordinamento sicurezza", "search.go": "Vai al primo risultato" });
-  m("sl", { "search.fx_try": "Iščite „{q}“", "search.fx_list": "VCA osnovni|cena VCA|dvižne ploščadi|prva pomoč|prihajajoče izvedbe|certifikator PEB|koordinacija varnosti", "search.go": "Na prvi zadetek" });
-
-  /* ---- Mode « Spotlight » (d'après Apple Spotlight, 21st.dev) : filtre « Tout », boutons de l'aperçu, libellé des
-     pastilles « Essayez » à côté de la barre (les pastilles reprennent les 4 premières suggestions de search.fx_list). ---- */
-  m("fr", { "search.scope_all": "Tout", "search.pv_open": "Voir le détail", "search.pv_call": "Appeler", "search.pv_mail": "Écrire un e-mail", "search.try": "Essayez" });
-  m("en", { "search.scope_all": "All", "search.pv_open": "View details", "search.pv_call": "Call", "search.pv_mail": "Send an email", "search.try": "Try" });
-  m("nl", { "search.scope_all": "Alles", "search.pv_open": "Details bekijken", "search.pv_call": "Bellen", "search.pv_mail": "E-mail sturen", "search.try": "Probeer" });
-  m("af", { "search.scope_all": "Alles", "search.pv_open": "Bekyk besonderhede", "search.pv_call": "Bel", "search.pv_mail": "Stuur 'n e-pos", "search.try": "Probeer" });
-  m("ar", { "search.scope_all": "الكل", "search.pv_open": "عرض التفاصيل", "search.pv_call": "اتصال", "search.pv_mail": "إرسال بريد إلكتروني", "search.try": "جرّبوا" });
-  m("bg", { "search.scope_all": "Всички", "search.pv_open": "Вижте подробностите", "search.pv_call": "Обадете се", "search.pv_mail": "Изпратете имейл", "search.try": "Опитайте" });
-  m("de", { "search.scope_all": "Alle", "search.pv_open": "Details ansehen", "search.pv_call": "Anrufen", "search.pv_mail": "E-Mail schreiben", "search.try": "Probieren Sie" });
-  m("ro", { "search.scope_all": "Toate", "search.pv_open": "Vedeți detaliile", "search.pv_call": "Sunați", "search.pv_mail": "Trimiteți un e-mail", "search.try": "Încercați" });
-  m("it", { "search.scope_all": "Tutto", "search.pv_open": "Vedi i dettagli", "search.pv_call": "Chiama", "search.pv_mail": "Scrivi un'e-mail", "search.try": "Prova" });
-  m("sl", { "search.scope_all": "Vse", "search.pv_open": "Oglejte si podrobnosti", "search.pv_call": "Pokličite", "search.pv_mail": "Pošljite e-pošto", "search.try": "Poskusite" });
+  /* ---- Recherche simplifiée (20/12/2026) : une loupe dans l'en-tête ouvre le champ. search.open = nom (et info-bulle)
+     du bouton loupe ; search.close = son nom quand la recherche est ouverte (le même bouton la referme). ---- */
+  m("fr", { "search.open": "Rechercher", "search.close": "Fermer la recherche" });
+  m("en", { "search.open": "Search", "search.close": "Close search" });
+  m("nl", { "search.open": "Zoeken", "search.close": "Zoeken sluiten" });
+  m("af", { "search.open": "Soek", "search.close": "Maak soektog toe" });
+  m("ar", { "search.open": "بحث", "search.close": "إغلاق البحث" });
+  m("bg", { "search.open": "Търсене", "search.close": "Затваряне на търсенето" });
+  m("de", { "search.open": "Suchen", "search.close": "Suche schließen" });
+  m("ro", { "search.open": "Căutare", "search.close": "Închideți căutarea" });
+  m("it", { "search.open": "Cerca", "search.close": "Chiudi la ricerca" });
+  m("sl", { "search.open": "Iskanje", "search.close": "Zapri iskanje" });
 
   /* Articles des fiches formation (2026-10-01) : groupe « Articles » de la recherche et de l'assistant. */
   m("fr", {"search.art_vlh1_t": "Communication hiérarchique : faire passer les messages sécurité", "search.art_vlh1_d": "Conseils pour transmettre une consigne de sécurité comprise et appliquée sur le terrain.", "search.art_vlh2_t": "Les erreurs fréquentes de la hiérarchie en matière de sécurité", "search.art_vlh2_d": "Six pièges courants de l'encadrement et la manière de les éviter.", "search.art_vlh3_t": "Ligne hiérarchique et culture sécurité : le rôle de l'encadrement", "search.art_vlh3_d": "Comment les encadrants font vivre la sécurité au quotidien.", "search.art_dii1_t": "Les diisocyanates : définition, familles et dangers", "search.art_dii1_d": "MDI, TDI, HDI, IPDI, NDI : définition et classification, d'après les textes officiels.", "search.art_dii2_t": "Le règlement (UE) 2020/1149, point par point", "search.art_dii2_d": "Calendrier, personnes visées, obligations de l'employeur et niveaux de formation.", "search.art_dii3_t": "Autres substances dangereuses : les repères officiels", "search.art_dii3_d": "Amiante, silice cristalline, chrome VI, formaldéhyde : ce que disent les textes européens.", "search.art_fib1_t": "Les parcours professionnels dans la fibre optique", "search.art_fib1_d": "Du technicien à l'ingénieur réseau : postes, compétences et certifications.", "search.art_fib2_t": "Devenir expert en fibre optique", "search.art_fib2_d": "Types de fibres, normes, pertes typiques et instruments de mesure."});

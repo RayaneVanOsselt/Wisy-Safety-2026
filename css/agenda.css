@@ -394,6 +394,14 @@
   .ag-trust__item:nth-child(n + 3) { border-top: 1px solid var(--ag-line-soft); }
   .ag-trust__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+/* Écran large mais bas (portable Windows à 125-150 % : 1280×600, 1536×730…) : hero resserré,
+   le bouton « Réserver une place » reste dans le premier écran. */
+@media (min-width: 900px) and (max-height: 820px) {
+  .ag-crumbs { margin-bottom: 1.1rem; }
+  .ag-hero__title { font-size: min(clamp(2.1rem, 4.6vw, 3.6rem), 8.2svh); margin-bottom: .9rem; }
+  .ag-hero__lead { margin-bottom: 1.3rem; }
+  .ag-visual { max-width: min(560px, 64svh); }
+}
 @media (max-width: 899px) {
   .ag-hero__grid, .ag-field__grid, .ag-help__grid { grid-template-columns: 1fr; }
   .ag-visual { max-width: 460px; margin-top: .5rem; }

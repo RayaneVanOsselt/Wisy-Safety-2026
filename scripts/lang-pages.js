@@ -115,12 +115,12 @@ function render(page, srcHtml) {
   must(/(data-lang-current-code>)[^<]*(<)/, (all, a, b) => a + L.toUpperCase() + b, "code de langue affiché");
   html = html.replace(/href="\?lang=fr" data-lang-option="fr"/g, 'href="' + page.source + '" data-lang-option="fr"')
     .replace(new RegExp('href="\\?lang=' + L + '" data-lang-option="' + L + '"', "g"), 'href="' + page.file + '" data-lang-option="' + L + '"');
-  /* Bandeau de recherche : libellés posés à l'exécution par js/search.js (refreshStatic) — servis ici dans la langue. */
+  /* Recherche (dépliée sous l'en-tête par la loupe) : libellés posés à l'exécution par js/search.js (refreshStatic) —
+     servis ici dans la langue. */
   const S = (k) => escAttr(get(k));
   html = html.replace(/placeholder="Rechercher une formation, un thème…"/g, 'placeholder="' + S("search.placeholder") + '"')
     .replace(/aria-label="Rechercher sur le site"/g, 'aria-label="' + S("search.aria_label") + '"')
-    .replace(/aria-label="Effacer la recherche"/g, 'aria-label="' + S("search.clear") + '"')
-    .replace(/aria-label="Aller au premier résultat"/g, 'aria-label="' + S("search.go") + '"');
+    .replace(/aria-label="Effacer la recherche"/g, 'aria-label="' + S("search.clear") + '"');
   return html;
 }
 

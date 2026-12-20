@@ -21,7 +21,8 @@
    le CSS inliné des pages quel que soit l'ordre de chargement.
    ========================================================================= */
 
-/* ---------- 1. Entrée « Centre d'aide » (bouton icône, tous écrans) ---------- */
+/* ---------- 1. Entrée « Centre d'aide » + loupe de recherche (boutons icône, tous écrans) ---------- */
+.site-header .main-inner .header-search,
 .site-header .main-inner .header-help {
   position: relative;
   order: 1;                       /* juste avant Contact / S'inscrire (desktop) */
@@ -43,11 +44,20 @@
     box-shadow .32s var(--ease);
 }
 .site-header .header-help svg { width: 23px; height: 23px; display: block; flex: none; }
+.site-header .header-search svg { width: 21px; height: 21px; display: block; flex: none; }
+/* Loupe ↔ croix : le même bouton ouvre puis referme la recherche (js/search.js pose aria-expanded) */
+.site-header .header-search .header-search__close { display: none; }
+.site-header .header-search[aria-expanded="true"] .header-search__open { display: none; }
+.site-header .header-search[aria-expanded="true"] .header-search__close { display: block; }
+/* plus spécifique que :hover — sur écran tactile, le survol « colle » après le toucher et effaçait la croix */
+.site-header .main-inner .header-search[aria-expanded="true"] { background: var(--epinette); border-color: var(--epinette); color: var(--creme); }
+.site-header .header-search:hover,
 .site-header .header-help:hover {
   background: rgba(31, 111, 100, .14);
   border-color: var(--epinette);
 }
 /* Focus visible : épinette (≥ 3:1 sur le fond crème), jamais la seule couleur brume */
+.site-header .header-search:focus-visible,
 .site-header .header-help:focus-visible {
   outline: 3px solid var(--epinette);
   outline-offset: 3px;
@@ -62,6 +72,7 @@
 
 /* Info-bulle (desktop) : le libellé est visible au survol ET au focus clavier */
 @media (min-width: 1081px) {
+  .site-header .header-search::after,
   .site-header .header-help::after {
     content: attr(data-tip);
     position: absolute;
@@ -81,12 +92,24 @@
     transition: opacity .2s var(--ease), transform .2s var(--ease-out);
     z-index: 5;
   }
+  .site-header .header-search:hover::after,
+  .site-header .header-search:focus-visible::after,
   .site-header .header-help:hover::after,
   .site-header .header-help:focus-visible::after {
     opacity: 1;
     transform: translate(-50%, 0);
   }
 }
+
+.site-header .header-search[aria-expanded="true"]::after { display: none; }
+
+/* ---------- 1 ter. Bouton « Réserver une place » : visible à TOUTES les tailles d'écran ----------
+   Avant le 20/12/2026, le bouton d'inscription vivait dans `.header-actions`, masqué sous 1360 px : sur téléphone,
+   tablette et la plupart des portables Windows (1280–1366 px à 125–150 %), rien dans l'en-tête ne montrait comment
+   réserver. Libellé long (« Réserver une place ») sur ordinateur, court (« Réserver ») en mode menu. */
+.site-header .header-book { gap: .5rem; }
+.site-header .header-book__ic { width: 18px; height: 18px; flex: none; }
+.site-header .header-book__short { display: none; }
 
 /* ---------- 2. Lien libellé dans la barre utilitaire (desktop, haut de page) ---------- */
 .site-header .util-contacts .util-help {
@@ -137,16 +160,61 @@
     min-height: 44px;
   }
 }
+/* Langues aux libellés longs, entre 1360 et 1459 px (mesuré dans les 10 langues le 20/12/2026 : l'allemand demande
+   1450 px, le néerlandais 1390, l'afrikaans et le bulgare 1370) : bouton « Réserver » court et sans pictogramme,
+   navigation un peu resserrée — la ligne unique tient dès 1360 px dans toutes les langues. */
+@media (min-width: 1360px) and (max-width: 1459px) {
+  html:is([lang="de"], [lang="nl"], [lang="af"], [lang="bg"]) .site-header .header-book__long,
+  html:is([lang="de"], [lang="nl"], [lang="af"], [lang="bg"]) .site-header .header-book__ic { display: none; }
+  html:is([lang="de"], [lang="nl"], [lang="af"], [lang="bg"]) .site-header .header-book__short { display: inline; }
+  html[lang="de"] .site-header .nav-link { font-size: .8rem; padding-inline: .28rem; }
+  html[lang="de"] .site-header .nav-link::after { left: .28rem; right: .28rem; }
+  html[lang="de"] .site-header .main-inner { gap: .5rem; }
+}
 @media (max-width: 1359px) {
-  .site-header .main-nav,
-  .site-header .header-actions { display: none; }
+  .site-header .main-nav { display: none; }
+  /* Seul « Contact » passe dans le menu : « Réserver » reste dans l'en-tête */
+  .site-header .header-actions .btn--outline { display: none; }
   .site-header .nav-toggle { display: inline-flex; }
   .site-header .main-inner { justify-content: space-between; gap: .5rem; }
-  /* ordre visuel = ordre du DOM (et du clavier) : langue · aide · menu */
+  /* ordre visuel = ordre du DOM (et du clavier) : langue · recherche · aide · réserver · menu */
   .site-header .main-inner .lang-switch { order: 2; margin-inline-start: auto; margin-inline-end: .25rem; }
+  .site-header .main-inner .header-search,
   .site-header .main-inner .header-help { order: 3; }
-  .site-header .main-inner .nav-toggle  { order: 4; }
+  .site-header .main-inner .header-actions { display: flex; order: 4; }
+  .site-header .main-inner .nav-toggle  { order: 5; }
   .site-header .lang-btn { min-height: 44px; }
+  .site-header .header-actions .header-book { min-height: 44px; padding: .6rem 1.05rem; font-size: .92rem; }
+}
+/* Téléphone : libellé court « Réserver », sélecteur de langue sans chevron ; l'icône d'aide RESTE visible
+   (garantie d'accès au Centre d'aide sur mobile) ; les icônes gardent leurs 44 px, seul le bouton s'adapte */
+@media (max-width: 600px) {
+  .site-header .main-inner { gap: .35rem; }
+  .site-header .main-inner > .logo,
+  .site-header .main-inner > .header-search,
+  .site-header .main-inner > .header-help,
+  .site-header .main-inner > .nav-toggle { flex-shrink: 0; }
+  .site-header .main-inner .lang-switch { margin-inline-end: 0; }
+  .site-header .lang-btn { padding-inline: .6rem; gap: .35rem; }
+  .site-header .lang-btn .lang-caret { display: none; }
+  .site-header .header-book__long { display: none; }
+  .site-header .header-book__short { display: inline; }
+  .site-header .header-actions .header-book { padding: .55rem .8rem; font-size: .88rem; gap: .4rem; }
+  .site-header .nav-toggle { width: 44px; }
+}
+/* Téléphones courants (≤ 480 px) : « Réserver » sans pictogramme, langue = code seul (FR, NL…), marges resserrées.
+   Mesuré dans les 10 langues de 320 à 600 px : aucune icône sous 44 px, aucun débordement. */
+@media (max-width: 480px) {
+  .site-header .header-book__ic { display: none; }
+  .site-header .lang-btn__globe { display: none; }
+  .site-header .lang-btn { min-width: 44px; justify-content: center; padding-inline: .55rem; }
+  .site-header .main-inner { gap: .25rem; padding-inline: 1rem; }
+  .site-header .header-actions .header-book { padding: .5rem .7rem; font-size: .85rem; }
+}
+/* Très petits écrans (< 360 px) : la langue se choisit dans le menu (liste complète en bas du panneau) */
+@media (max-width: 359px) {
+  .site-header .main-inner .lang-switch { display: none; }
+  .site-header .main-inner .header-search { margin-inline-start: auto; }
 }
 
 /* ---------- 3 bis. Page courante dans la navigation (discret, accessible) ----------
@@ -166,6 +234,16 @@
   .site-header .logo__img { height: 46px; }
   html .site-header.is-scrolled .main-inner { padding-block: .55rem; }
   html .site-header.is-scrolled .logo__img { height: 42px; }
+}
+
+/* ---------- 4 bis. Écrans peu hauts (portables Windows à 125–150 % : 600–730 px de haut utiles) ----------
+   L'en-tête collant mangeait plus d'un tiers de l'écran : barre principale resserrée, logo réduit. */
+@media (min-width: 641px) and (max-height: 820px) {
+  .site-header .main-inner { padding-block: .7rem; }
+  .site-header .logo__img { height: 48px; }
+  html .site-header.is-scrolled .main-inner { padding-block: .5rem; }
+  html .site-header.is-scrolled .logo__img { height: 42px; }
+  .site-header .util-inner { padding-block: .45rem; }
 }
 
 /* ---------- 5. Sticky : transition légère, fond plus opaque, ombre très discrète ---------- */
@@ -217,6 +295,8 @@ html .site-header.is-scrolled .main-bar {
 
 /* ---------- 7. Réduction du mouvement ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .site-header .header-search,
+  .site-header .header-search::after,
   .site-header .header-help,
   .site-header .header-help::after,
   .site-header .main-bar,

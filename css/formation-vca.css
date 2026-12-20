@@ -51,6 +51,8 @@
 .vca-split { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
 .vca-split > .vca-head { margin-bottom: 0; }
 .vca-head--side { position: sticky; top: calc(var(--header-offset, 9rem) + 1rem); }
+/* écran bas (portable Windows) : le bloc est plus haut que la fenêtre, il défile normalement */
+@media (max-height: 760px) { .vca-head--side { position: static; } }
 .vca-head__cta { margin-top: 1.75rem; }
 
 /* ==================== 2. HERO ==================== */

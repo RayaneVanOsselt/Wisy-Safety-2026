@@ -192,6 +192,8 @@ html[data-peb-region] [data-region-panel] { opacity: 1; }
 /* ==================== 06. PROGRAMME (accordéon) — & 14. FAQ, même composant ==================== */
 .peb-split { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(2.5rem, 5vw, 4rem); align-items: start; }
 .peb-split__head { position: sticky; top: calc(var(--header-offset, 7rem) + .5rem); }
+/* écran bas (portable Windows) : le bloc est plus haut que la fenêtre, il défile normalement */
+@media (max-height: 880px) { .peb-split__head { position: static; } }
 
 .peb-acc__item { border-bottom: 1px solid var(--granit-20); }
 .peb-acc__item:first-child { border-top: 1px solid var(--granit-20); }

@@ -683,7 +683,7 @@
     });
   }
 
-  /* raccourcis « / » et ⌘K / Ctrl+K : cette page a sa propre recherche (la barre globale est masquée) */
+  /* raccourcis « / » et ⌘K / Ctrl+K : cette page a sa propre recherche (la recherche globale reste derrière la loupe de l'en-tête) */
   document.addEventListener("keydown", function (e) {
     var tag = (e.target && e.target.tagName || "").toLowerCase();
     var typing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);

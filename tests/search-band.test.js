@@ -1,7 +1,9 @@
 "use strict";
-/* Barre de recherche du header : sa bande est écrite dans l'en-tête de CHAQUE page (rendu au premier
-   affichage : pas de saut de mise en page, pas de barre qui apparaît après 2 à 3 s sur réseau lent) ;
-   js/search.js l'anime. Ce test garde le HTML statique et le gabarit JS de repli synchronisés.
+/* Recherche du site, version simplifiée (20/12/2026, demande du propriétaire : « elle prend trop de place, je veux
+   quelque chose de beaucoup plus simple »). Plus de bande permanente sous l'en-tête : une LOUPE dans l'en-tête, à côté
+   du Centre d'aide ; un clic déplie sous l'en-tête un champ unique + les résultats, la même loupe (devenue ✕) referme.
+   La zone dépliée est écrite dans l'en-tête de CHAQUE page (rendu immédiat, aucun saut de mise en page) ; js/search.js
+   l'anime. Ce test garde le HTML statique et le gabarit JS de repli synchronisés.
    `node --test tests/*.test.js` — aucune dépendance. */
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
@@ -12,11 +14,13 @@ const vm = require("node:vm");
 const ROOT = path.join(__dirname, "..");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "inscription", "contact", "avis", "faq", "agenda", "peb-wallonie-bruxelles", "formation-beps-premiers-secours", "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats"].map((n) => n + ".html");
+const LANGS = ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"];
+const SRC = read("js/search.js");
+const CSS = read("css/search.css");
 
 /* Gabarit JS de repli : on exécute bandHTML() tel qu'écrit dans search.js. */
 function jsBand() {
-  const src = read("js/search.js");
-  const body = src.slice(src.indexOf("function bandHTML() {"), src.indexOf("function build() {"));
+  const body = SRC.slice(SRC.indexOf("function bandHTML() {"), SRC.indexOf("function triggerHTML() {"));
   const ctx = { svg: (inner) => "<svg>" + inner + "</svg>", IC: { search: "S", clear: "C" } };
   vm.createContext(ctx);
   vm.runInContext(body + "\nthis.out = bandHTML();", ctx);
@@ -29,97 +33,80 @@ const skeleton = (html) => html
   .replace(/\s*\/>/g, ">")
   .replace(/\s+/g, " ").trim();
 
+const OPEN = '<div class="wsy-search" id="wsy-search">';
 function staticBand(html) {
-  const i = html.indexOf('<div class="wsy-search">');
-  assert.ok(i > 0, "bande statique absente");
+  const i = html.indexOf(OPEN);
+  assert.ok(i > 0, "zone de recherche statique absente");
   const j = html.indexOf("</header>", i);
-  const band = html.slice(i, j).trim();                       // <div class="wsy-search">…</div>
-  return band.slice('<div class="wsy-search">'.length, -"</div>".length);   // contenu seul, comme bandHTML()
+  const band = html.slice(i, j).trim();                       // <div class="wsy-search" id="wsy-search">…</div>
+  return band.slice(OPEN.length, -"</div>".length);          // contenu seul, comme bandHTML()
 }
-const fr = (() => {
+const I18N = (() => {
   const ctx = { window: {} }; ctx.window.I18N = {}; vm.createContext(ctx);
   ["common", "search"].forEach((n) => vm.runInContext(read("js/i18n-data-" + n + ".js"), ctx));
-  return ctx.window.I18N.fr;
+  return ctx.window.I18N;
 })();
+const fr = I18N.fr;
 
-test("chaque page a UNE bande de recherche statique, dernier enfant de l'en-tête", () => {
+test("chaque page : UNE zone de recherche statique (dernier enfant de l'en-tête) et UNE loupe juste avant le Centre d'aide", () => {
   PAGES.forEach((f) => {
     const html = read(f);
-    assert.equal((html.match(/class="wsy-search"/g) || []).length, 1, f + " : une seule bande");
+    assert.equal((html.match(/class="wsy-search"/g) || []).length, 1, f + " : une seule zone de recherche");
     const head = html.slice(html.indexOf('<header class="site-header"'), html.indexOf("</header>", html.indexOf('<header class="site-header"')));
-    assert.ok(head.trimEnd().endsWith("</div></div></div>") && head.includes('<div class="wsy-search">'), f + " : bande = dernier enfant de .site-header");
+    assert.ok(head.trimEnd().endsWith("</div></div></div>") && head.includes(OPEN), f + " : zone = dernier enfant de .site-header");
+    const btn = head.match(/<button class="header-search" type="button" aria-controls="wsy-search" aria-expanded="false" data-i18n-attr="aria-label:search\.open,data-tip:search\.open" aria-label="([^"]*)" data-tip="([^"]*)">/);
+    assert.ok(btn, f + " : loupe = bouton nommé qui contrôle la zone (aria-controls / aria-expanded)");
+    assert.equal(btn[1], fr["search.open"], f + " : nom accessible = dictionnaire");
+    assert.equal((head.match(/class="header-search"/g) || []).length, 1, f + " : une seule loupe");
+    assert.ok(head.indexOf('class="header-search"') < head.indexOf('class="header-help"'), f + " : loupe avant le Centre d'aide (ordre DOM = ordre visuel)");
+    assert.match(head, /<svg class="header-search__open"[\s\S]*?<svg class="header-search__close"/, f + " : loupe et croix");
   });
 });
 
 test("le HTML statique = le gabarit JS de repli (mêmes classes, rôles et attributs ARIA)", () => {
   const expected = skeleton(jsBand());
-  PAGES.forEach((f) => assert.equal(skeleton(staticBand(read(f))), expected, f + " : bande statique divergente de search.js → bandHTML()"));
+  PAGES.forEach((f) => assert.equal(skeleton(staticBand(read(f))), expected, f + " : zone statique divergente de search.js → bandHTML()"));
 });
 
-test("libellés statiques = français du dictionnaire (traduits ensuite par js/search.js)", () => {
+test("libellés statiques = français du dictionnaire (traduits ensuite par js/search.js) ; libellés de la loupe dans les 10 langues", () => {
   PAGES.forEach((f) => {
     const band = staticBand(read(f));
     assert.ok(band.includes('placeholder="' + fr["search.placeholder"] + '"'), f + " : placeholder");
     assert.equal((band.match(new RegExp('aria-label="' + fr["search.aria_label"] + '"', "g")) || []).length, 2, f + " : nom accessible du champ et de la zone de recherche");
     assert.ok(band.includes('aria-label="' + fr["search.clear"] + '"'), f + " : bouton d'effacement");
   });
+  LANGS.forEach((l) => ["search.open", "search.close", "search.placeholder", "search.aria_label", "search.clear"].forEach((k) =>
+    assert.ok(I18N[l][k] && I18N[l][k].trim(), l + " : " + k)));
 });
 
-test("js/search.js anime la bande existante (sans doublon) et ne l'injecte qu'en repli", () => {
-  const src = read("js/search.js");
-  assert.match(src, /root = header\.querySelector\("\.wsy-search"\);\s*if \(!root\) \{[\s\S]*?header\.appendChild\(root\);/, "injection seulement si la bande est absente");
-  /* la réserve d'espace CSS reste un filet pour toute page future sans bande statique */
-  assert.match(read("css/search.css"), /body:not\(\.faqc-page\) \.site-header:not\(:has\(\.wsy-search\)\)::after/);
-});
-
-/* ------------------------------------------------------------------ barre « suggestive » (d'après Aceternity UI, 21st.dev) */
-const I18N_ALL = (() => {
-  const ctx = { window: {} }; ctx.window.I18N = {}; vm.createContext(ctx);
-  ["common", "search"].forEach((n) => vm.runInContext(read("js/i18n-data-" + n + ".js"), ctx));
-  return ctx.window.I18N;
-})();
-const LANGS = ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"];
-
-test("suggestions animées : 7 vraies recherches par langue, gabarit {q}, nom du bouton d'envoi — dans les 10 langues", () => {
-  LANGS.forEach((l) => {
-    const d = I18N_ALL[l], list = d["search.fx_list"].split("|");
-    assert.equal(list.length, 7, l + " : 7 suggestions");
-    list.forEach((q) => assert.ok(q.trim() && q.trim() === q && q.length <= 40, l + " : suggestion propre et courte « " + q + " »"));
-    assert.equal(new Set(list).size, 7, l + " : aucune suggestion en double");
-    assert.ok(d["search.fx_try"].includes("{q}"), l + " : gabarit avec {q}");
-    assert.ok(d["search.go"] && d["search.go"].trim(), l + " : nom accessible du bouton d'envoi");
-  });
-});
-
-test("bande : calque des suggestions masqué aux lecteurs d'écran, bouton d'envoi désactivé tant que le champ est vide", () => {
+test("version simple : plus de suggestions animées, de filtres, d'aperçu ni de bouton d'envoi (code, styles et textes retirés)", () => {
   PAGES.forEach((f) => {
     const band = staticBand(read(f));
-    assert.ok(band.includes('<span class="wsy-search__fx" aria-hidden="true"></span>'), f + " : calque des suggestions");
-    assert.ok(band.includes('<button class="wsy-search__go" type="button" disabled aria-label="' + fr["search.go"] + '">'), f + " : bouton d'envoi nommé, désactivé au départ");
+    assert.doesNotMatch(band, /wsy-search__(fx|go|tries|scopes|main|preview)/, f + " : éléments de l'ancienne barre retirés");
   });
+  assert.doesNotMatch(SRC, /fxStart|fxStop|is-fx|wsy-search__preview|wsy-search__scopes/, "search.js sans l'ancienne barre animée");
+  assert.doesNotMatch(CSS, /wsy-search__(fx|go|tries|scopes|preview)|--wsy-search-h/, "search.css sans styles morts ni réserve d'espace");
+  LANGS.forEach((l) => ["search.fx_list", "search.fx_try", "search.go", "search.scope_all", "search.pv_open", "search.try", "search.hint_navigate"].forEach((k) =>
+    assert.equal(I18N[l][k], undefined, l + " : " + k + " retiré")));
 });
 
-test("mouvement et robustesse : rien d'animé en mouvement réduit, suggestions limitées à 2 tours hors focus, navigation jamais bloquée", () => {
-  const src = read("js/search.js");
-  assert.match(src, /if \(fx && !reduceMotion\) \{ root\.classList\.add\("is-fx"\); fxStart\(\); \}/, "suggestions animées seulement sans mouvement réduit");
-  assert.match(src, /if \(reduceMotion \|\| !text\.trim\(\) \|\| !W\) \{ done\(\); return; \}/, "dissolution ignorée en mouvement réduit");
-  assert.match(src, /document\.activeElement !== input && fxTurns >= 2\) \{ fxStop\(\); return; \}/, "pas de défilement infini hors focus");
-  assert.match(src, /setTimeout\(finish, 1100\)/, "filet de sécurité : la navigation a lieu même si requestAnimationFrame est suspendu");
-  assert.match(src, /if \(document\.hidden \|\| root\.classList\.contains\("has-text"\)\) return;/, "pause quand l'onglet est masqué ou que l'on tape");
-  assert.match(read("css/search.css"), /\.wsy-search\.is-entering \.wsy-search__item \{ animation: none; \}/, "cascade coupée en mouvement réduit");
+test("js/search.js anime la zone existante (sans doublon) et ne l'injecte — loupe comprise — qu'en repli", () => {
+  assert.match(SRC, /root = header\.querySelector\("\.wsy-search"\);\s*if \(!root\) \{[\s\S]*?header\.appendChild\(root\);/, "zone injectée seulement si absente");
+  assert.match(SRC, /trigger = header\.querySelector\("\.header-search"\);\s*if \(!trigger\) \{[\s\S]*?inner\.insertBefore\(trigger, inner\.querySelector\("\.header-help"\)\);/, "loupe injectée seulement si absente");
 });
 
-test("mode Spotlight : filtres, aperçu et pastilles « Essayez » dans la bande ; voile au niveau du <body> ; tarif de l'aperçu = règles de la liste", () => {
-  const src = read("js/search.js");
-  PAGES.forEach((f) => {
-    const band = staticBand(read(f));
-    ["wsy-search__tries", "wsy-search__scopes", "wsy-search__main", "wsy-search__preview"].forEach((c) => assert.ok(band.includes('<div class="' + c + '">'), f + " : " + c));
-  });
-  assert.match(src, /document\.body\.appendChild\(scrim\)/, "voile hors de la bande (son backdrop-filter piégerait un position:fixed)");
-  assert.match(src, /var pt = x\.priceLabel \? priceText\(x\) : "", unit = x\.priceUnit === "participant" \? t\("search\.per_person"\) : x\.priceUnit === "day" \? t\("price\.unit_day"\) : ""/, "aperçu : tarif « / personne » ou « / jour de formation » (fibre), mêmes règles que la liste");
-  assert.match(src, /x\.priceIndicative \? " · " \+ t\("search\.indicative"\)/, "aperçu : « tarif indicatif » signalé");
-  assert.match(src, /var path = e\.composedPath \? e\.composedPath\(\) : \[e\.target\];/, "clic sur un filtre re-rendu : le panneau reste ouvert");
-  LANGS.forEach((l) => ["search.scope_all", "search.pv_open", "search.pv_call", "search.pv_mail", "search.try"].forEach((k) =>
-    assert.ok(I18N_ALL[l][k] && I18N_ALL[l][k].trim(), l + " : " + k)));
+test("ouverture / fermeture : un seul état, la loupe devient ✕, Échap et clic extérieur referment, focus rendu à la loupe", () => {
+  assert.match(SRC, /function isOpen\(\) \{ return !!header && header\.classList\.contains\("is-search-open"\); \}/);
+  assert.match(SRC, /trigger\.addEventListener\("click", function \(\) \{\s*if \(isOpen\(\)\) close\(true\); else focusSearch\(\);/, "même bouton pour ouvrir et fermer");
+  assert.match(SRC, /trigger\.setAttribute\("aria-expanded", on \? "true" : "false"\);/, "état annoncé aux lecteurs d'écran");
+  assert.match(SRC, /var label = t\(on \? "search\.close" : "search\.open"\);/, "nom de la loupe = action disponible");
+  assert.match(SRC, /case "Escape":\s*e\.preventDefault\(\);\s*close\(true\);/, "Échap referme et rend le focus");
+  assert.match(SRC, /if \(returnFocus && trigger\) trigger\.focus\(\);/);
+  assert.match(SRC, /var path = e\.composedPath \? e\.composedPath\(\) : \[e\.target\];/, "clic extérieur (chemin figé au moment du clic)");
+  assert.match(SRC, /document\.body\.appendChild\(scrim\)/, "voile au niveau du <body> (un backdrop-filter d'ancêtre piégerait un position:fixed)");
+  assert.match(SRC, /\(e\.metaKey \|\| e\.ctrlKey\) && \(e\.key === "k" \|\| e\.key === "K"\)/, "⌘K / Ctrl+K");
+  /* CSS : repliée = rien à l'écran (aucune place prise) ; dépliée sous l'en-tête collant */
+  assert.match(CSS, /\.wsy-search\s*\{[^}]*display:\s*none/, "repliée par défaut");
+  assert.match(CSS, /\.site-header\.is-search-open \.wsy-search\s*\{[^}]*display:\s*block/, "dépliée par l'état de l'en-tête");
+  assert.match(CSS, /prefers-reduced-motion: reduce/, "mouvement réduit respecté");
 });
-

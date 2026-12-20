@@ -310,11 +310,12 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
         <a href="?lang=sl" data-lang-option="sl" role="menuitem">Slovenščina<span class="lc">SL</span></a>
       </div>
     </div>
+    <button class="header-search" type="button" aria-controls="wsy-search" aria-expanded="false" data-i18n-attr="aria-label:search.open,data-tip:search.open" aria-label="Rechercher" data-tip="Rechercher"><svg class="header-search__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg class="header-search__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <a class="header-help" href="faq.html" data-i18n-attr="aria-label:footer.faq,data-tip:footer.faq" aria-label="Centre d'aide" data-tip="Centre d'aide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></a>
-    <div class="header-actions"><a class="btn btn--outline" href="contact.html" data-i18n="header.contact">Contact</a><a class="btn btn--cta" href="agenda.html#sessions-a-venir" data-i18n="header.register">S'inscrire</a></div>
+    <div class="header-actions"><a class="btn btn--outline" href="contact.html" data-i18n="header.contact">Contact</a><a class="btn btn--cta header-book" href="agenda.html#sessions-a-venir"><svg class="header-book__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18M9 15l2 2 4-4.5"/></svg><span class="header-book__long" data-i18n="header.book">Réserver une place</span><span class="header-book__short" data-i18n="header.book_short">Réserver</span></a></div>
     <button class="nav-toggle" data-i18n-attr="aria-label:aria.open_menu" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="m-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div></div>
-<div class="wsy-search"><div class="wsy-search__wrap"><div class="wsy-search__inner"><div class="wsy-search__tries"></div><div class="wsy-search__box" role="search" aria-label="Rechercher sur le site"><span class="wsy-search__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input class="wsy-search__input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="wsy-search-listbox" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Rechercher une formation, un thème…" aria-label="Rechercher sur le site"><span class="wsy-search__fx" aria-hidden="true"></span><kbd class="wsy-search__kbd"></kbd><button class="wsy-search__clear" type="button" tabindex="-1" aria-label="Effacer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="wsy-search__go" type="button" disabled aria-label="Aller au premier résultat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="wsy-search__shaft" d="M5 12h14"/><path d="m13 18 6-6"/><path d="m13 6 6 6"/></svg></button></div><div class="wsy-search__panel"><div class="wsy-search__scopes"></div><div class="wsy-search__main"><div class="wsy-search__results" id="wsy-search-listbox" role="listbox"></div><div class="wsy-search__preview"></div></div><div class="wsy-search__foot"></div></div><span class="wsy-search__live" aria-live="polite"></span></div></div></div>
+<div class="wsy-search" id="wsy-search"><div class="wsy-search__wrap"><div class="wsy-search__inner"><div class="wsy-search__box" role="search" aria-label="Rechercher sur le site"><span class="wsy-search__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><input class="wsy-search__input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="wsy-search-listbox" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Rechercher une formation, un thème…" aria-label="Rechercher sur le site"><button class="wsy-search__clear" type="button" tabindex="-1" aria-label="Effacer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wsy-search__panel"><div class="wsy-search__results" id="wsy-search-listbox" role="listbox"></div></div><span class="wsy-search__live" aria-live="polite"></span></div></div></div>
 </header>
 <div class="m-scrim" aria-hidden="true"></div>
 <aside class="m-panel" id="m-panel" data-i18n-attr="aria-label:aria.mobile_menu" aria-label="Menu mobile">
@@ -329,7 +330,7 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
     <li><a href="vca-entreprise.html" data-i18n="nav.vca_entreprise">VCA Entreprise</a></li><li><a href="peb-wallonie-bruxelles.html" data-i18n="nav.peb">PEB Wallonie &amp; Bruxelles</a></li><li><a href="coordination.html" data-i18n="nav.coordination">Coordination</a></li><li><a href="certificats.html" data-i18n="nav.certificat">Certificat</a></li><li><a href="agenda.html" data-i18n="nav.agenda">Agenda</a></li><li><a href="avis.html" data-i18n="nav.avis">Avis</a></li>
   </ul>
   <a class="m-help" href="faq.html"><span class="m-help__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span><span data-i18n="footer.faq">Centre d'aide</span><svg class="m-help__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-  <div class="m-actions"><a class="btn btn--outline" href="contact.html" data-i18n="header.contact">Contact</a><a class="btn btn--cta" href="agenda.html#sessions-a-venir" data-i18n="header.register">S'inscrire</a></div>
+  <div class="m-actions"><a class="btn btn--outline" href="contact.html" data-i18n="header.contact">Contact</a><a class="btn btn--cta" href="agenda.html#sessions-a-venir" data-i18n="header.book">Réserver une place</a></div>
   <div class="m-lang">
     <div class="lang-switch">
       <div class="lang-menu" role="menu">
@@ -357,7 +358,7 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
     <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
     <symbol id="i-team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></g></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18M9 15l2 2 4-4.5"/></g></symbol><symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
     <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
     <symbol id="i-tool" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.6 5.6L3 18l3 3 6.1-6.1a4 4 0 0 0 5.6-5.6l-2.5 2.5-2.1-.4-.4-2.1z"/></symbol>
     <symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></g></symbol>
@@ -386,12 +387,12 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
         </h1>
         <p class="home-hero__lead" data-hero-step data-i18n="home.hero_lead">VCA, premiers secours, nacelles élévatrices, certificateur PEB&nbsp;: des formations concrètes, avec des experts du terrain, pour vous comme pour vos équipes.</p>
         <div class="home-hero__actions" data-hero-step>
-          <a class="home-btn home-btn--primary" href="formations.html"><span data-i18n="home.hero_cta1">Découvrir nos formations</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="home-btn home-btn--primary" href="agenda.html#sessions-a-venir"><svg class="home-btn__ic" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="header.book">Réserver une place</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="home-btn home-btn--ghost" href="contact.html?subject=devis#wisy-contact-form"><span data-i18n="home.hero_cta2">Former mon équipe</span></a>
         </div>
         <ul class="home-hero__assure" data-hero-step>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="home.hero_as1">Inscription en ligne</span></li>
-          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="home.hero_as2">Récapitulatif immédiat</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="home.hero_as1">Réservation en ligne</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="home.hero_as2">Aucun paiement en ligne</span></li>
           <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="home.hero_as3">Devis pour les entreprises</span></li>
         </ul>
       </div>
@@ -476,6 +477,28 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
           <div class="home-logo home-logo--ghost home-reveal"></div>
           <div class="home-logo home-logo--ghost home-reveal"></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== COMMENT RÉSERVER (juste après le hero : la réservation se voit tout de suite) ==================== -->
+  <section class="home-section home-steps" id="etapes" aria-labelledby="home-steps-title">
+    <div class="home-wrap">
+      <header class="home-head home-head--split">
+        <div>
+          <p class="home-eyebrow home-reveal" data-i18n="home.steps_eyebrow">Comment réserver</p>
+          <h2 class="home-h2 home-reveal" id="home-steps-title" data-i18n="home.steps_title">Réservez votre place en quatre étapes.</h2>
+        </div>
+        <p class="home-lead home-reveal" data-i18n="home.steps_lead">Tout se fait en ligne, sans créer de compte ni payer à l'avance. Vous préférez être accompagné&nbsp;? Notre équipe réserve avec vous.</p>
+      </header>
+      <ol class="home-steps__list" data-stagger data-steps>
+        <li class="home-reveal"><a class="home-step home-spot" href="agenda.html#sessions-a-venir"><span class="home-step__num" aria-hidden="true">01</span><h3 class="home-step__title" data-i18n="home.step1_t">Choisissez une date</h3><p class="home-step__text" data-i18n="home.step1_d">Dans l'agenda, chaque session affiche sa date et ses places restantes, mises à jour en direct.</p><span class="home-step__go"><span data-i18n="home.step1_go">Voir les dates</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="home-reveal"><a class="home-step home-spot" href="faq.html#faq-inscription-informations"><span class="home-step__num" aria-hidden="true">02</span><h3 class="home-step__title" data-i18n="home.step2_t">Indiquez les participants</h3><p class="home-step__text" data-i18n="home.step2_d">Le nombre de participants et les coordonnées de la personne responsable&nbsp;: nom, e-mail, téléphone.</p><span class="home-step__go"><span data-i18n="home.step2_go">Informations demandées</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="home-reveal"><a class="home-step home-spot" href="agenda.html#sessions-a-venir"><span class="home-step__num" aria-hidden="true">03</span><h3 class="home-step__title" data-i18n="home.step3_t">Confirmez</h3><p class="home-step__text" data-i18n="home.step3_d">Vos places sont réservées dès que vous confirmez. Un e-mail de confirmation vous est envoyé.</p><span class="home-step__go"><span data-i18n="home.step3_go">Réserver maintenant</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+        <li class="home-reveal"><a class="home-step home-spot" href="faq.html#faq-tarifs-paiement"><span class="home-step__num" aria-hidden="true">04</span><h3 class="home-step__title" data-i18n="home.step4_t">Payez sur place</h3><p class="home-step__text" data-i18n="home.step4_d">Aucun paiement en ligne&nbsp;: vous réglez sur place, le jour de votre formation.</p><span class="home-step__go"><span data-i18n="home.step4_go">Modalités de paiement</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
+      </ol>
+      <div class="home-steps__cta home-reveal">
+        <a class="home-btn home-btn--primary" href="agenda.html#sessions-a-venir"><svg class="home-btn__ic" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="home.steps_cta">Voir les prochaines dates</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -696,28 +719,6 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
     </div>
   </section>
 
-  <!-- ==================== COMMENT ÇA MARCHE ==================== -->
-  <section class="home-section home-steps" id="etapes" aria-labelledby="home-steps-title">
-    <div class="home-wrap">
-      <header class="home-head home-head--split">
-        <div>
-          <p class="home-eyebrow home-reveal" data-i18n="home.steps_eyebrow">Comment ça marche</p>
-          <h2 class="home-h2 home-reveal" id="home-steps-title" data-i18n="home.steps_title">Votre inscription en quatre étapes.</h2>
-        </div>
-        <p class="home-lead home-reveal" data-i18n="home.steps_lead">L'inscription se fait en ligne. Vous préférez être accompagné&nbsp;? Notre équipe finalise l'inscription avec vous.</p>
-      </header>
-      <ol class="home-steps__list" data-stagger data-steps>
-        <li class="home-reveal"><a class="home-step home-spot" href="formations.html"><span class="home-step__num" aria-hidden="true">01</span><h3 class="home-step__title" data-i18n="home.step1_t">Choisissez</h3><p class="home-step__text" data-i18n="home.step1_d">Parcourez le catalogue et trouvez la formation adaptée à votre objectif.</p><span class="home-step__go"><span data-i18n="home.step1_go">Voir les formations</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="home-reveal"><a class="home-step home-spot" href="agenda.html#sessions-a-venir"><span class="home-step__num" aria-hidden="true">02</span><h3 class="home-step__title" data-i18n="home.step2_t">Réservez une date</h3><p class="home-step__text" data-i18n="home.step2_d">Choisissez une session dans l'agenda&nbsp;: date, places restantes, puis inscription en ligne.</p><span class="home-step__go"><span data-i18n="home.step2_go">Voir les dates</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="home-reveal"><a class="home-step home-spot" href="faq.html#faq-inscription-informations"><span class="home-step__num" aria-hidden="true">03</span><h3 class="home-step__title" data-i18n="home.step3_t">Complétez</h3><p class="home-step__text" data-i18n="home.step3_d">Participants et coordonnées&nbsp;: ces informations figurent sur votre confirmation de réservation.</p><span class="home-step__go"><span data-i18n="home.step3_go">Informations demandées</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-        <li class="home-reveal"><a class="home-step home-spot" href="agenda.html"><span class="home-step__num" aria-hidden="true">04</span><h3 class="home-step__title" data-i18n="home.step4_t">Participez</h3><p class="home-step__text" data-i18n="home.step4_d">Les sessions confirmées sont publiées dans l'agenda, avec leurs horaires.</p><span class="home-step__go"><span data-i18n="home.step4_go">Consulter l'agenda</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span></a></li>
-      </ol>
-      <div class="home-steps__cta home-reveal">
-        <a class="home-btn home-btn--primary" href="agenda.html#sessions-a-venir"><span data-i18n="home.steps_cta">Commencer mon inscription</span><svg class="home-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== LE CENTRE (CTA FINAL) ==================== -->
   <section class="home-section home-centre" id="centre" aria-labelledby="home-centre-title">
     <div class="home-wrap home-centre__grid">
@@ -766,7 +767,7 @@ if(!seen&&!location.hash&&document.visibilityState!=="hidden"&&!/bot\b|crawl|spi
         <img class="f-brand__logo" src="assets/images/logo/logo-102.webp" srcset="assets/images/logo/logo-102.webp 102w, assets/images/logo/logo-204.webp 204w" sizes="102px" alt="Wisy Safety" width="102" height="112" loading="lazy">
         <p class="f-tagline" data-i18n="footer.tagline">Sécurité &amp; certifications VCA</p>
         <p class="f-pitch" data-i18n-html="footer.pitch">La sécurité de vos équipes commence par la <span class="hl">bonne formation.</span></p>
-        <div class="f-brand__actions"><a class="btn btn--cta" href="agenda.html#sessions-a-venir"><span data-i18n="header.register">S'inscrire</span> <span class="btn__arrow" aria-hidden="true">↗</span></a><a class="btn btn--ghost" href="contact.html"><span data-i18n="header.contact">Contact</span> <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
+        <div class="f-brand__actions"><a class="btn btn--cta" href="agenda.html#sessions-a-venir"><span data-i18n="header.book">Réserver une place</span> <span class="btn__arrow" aria-hidden="true">↗</span></a><a class="btn btn--ghost" href="contact.html"><span data-i18n="header.contact">Contact</span> <span class="btn__arrow" aria-hidden="true">↗</span></a></div>
       </div>
       <nav class="f-col reveal" style="--d:.08s" aria-labelledby="fs-serv">
         <h2 class="f-col__title" id="fs-serv" data-i18n="footer.col_services">Nos services</h2>

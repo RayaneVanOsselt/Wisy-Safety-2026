@@ -63,11 +63,27 @@ test("css/site-header.css : l'icône n'est jamais masquée, cibles tactiles ≥ 
   assert.match(css, /\.lang-btn\s*\{\s*min-height:\s*44px/, "sélecteur de langue ≥ 44 px sur mobile");
   assert.match(css, /\.header-help:focus-visible/, "focus visible");
   assert.match(css, /\.header-help\[aria-current="page"\]/, "état actif (forme + remplissage)");
-  assert.match(css, /@media \(max-width: 1359px\)[\s\S]*\.header-actions\s*\{\s*display:\s*none/, "seules les actions sont masquées en mode hamburger");
+  /* mode hamburger (≤ 1359 px) : seul « Contact » passe dans le menu ; « Réserver une place » reste dans l'en-tête (20/12/2026) */
+  const burger = css.slice(css.indexOf("@media (max-width: 1359px)"));
+  assert.match(burger, /\.header-actions \.btn--outline\s*\{\s*display:\s*none/, "Contact masqué en mode hamburger");
+  assert.match(burger, /\.main-inner \.header-actions\s*\{\s*display:\s*flex/, "« Réserver » visible en mode hamburger");
+  assert.match(css, /\.header-search,\s*\.site-header \.main-inner \.header-help\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s, "loupe 44 × 44 px, même gabarit que l'aide");
+  assert.match(css, /\.header-search:focus-visible/, "focus visible sur la loupe");
   assert.match(css, /prefers-reduced-motion: reduce/, "mouvement réduit respecté");
   /* aucune couleur hors palette */
   const HEX = new Set(["#1f6f64", "#2f7d8c", "#48d6c2", "#3fa69b", "#f4faf9", "#5e6d6a", "#1b2d28"]);
   (css.match(/#[0-9a-fA-F]{3,8}\b/g) || []).forEach((h) => assert.ok(HEX.has(h.toLowerCase()), "couleur hors palette : " + h));
+});
+
+test("« Réserver une place » dans l'en-tête de chaque page, à toutes les tailles : vers les sessions de l'agenda, libellé court sur téléphone", () => {
+  PAGES.forEach((name) => {
+    const html = read(name + ".html");
+    const actions = html.match(/<div class="header-actions">[\s\S]*?<\/div>/)[0];
+    assert.match(actions, /<a class="btn btn--cta header-book" href="agenda\.html#sessions-a-venir"><svg class="header-book__ic"[^>]*aria-hidden="true">[\s\S]*?<\/svg><span class="header-book__long" data-i18n="header\.book">Réserver une place<\/span><span class="header-book__short" data-i18n="header\.book_short">Réserver<\/span><\/a>/, name + " : bouton de réservation");
+    assert.match(html, /<div class="m-actions">[\s\S]*?href="agenda\.html#sessions-a-venir" data-i18n="header\.book">Réserver une place<\/a>/, name + " : menu mobile");
+  });
+  const css = read("css/site-header.css");
+  assert.match(css, /@media \(max-width: 600px\)[\s\S]*?\.header-book__long \{ display: none; \}[\s\S]*?\.header-book__short \{ display: inline; \}/, "libellé court sur téléphone");
 });
 
 test("le breakpoint du hamburger (≤ 1359 px) remplace la nav cassée : nav sur une seule ligne au-dessus", () => {

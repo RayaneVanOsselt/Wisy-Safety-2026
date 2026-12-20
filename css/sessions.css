@@ -102,7 +102,8 @@
 
 .wsc-detail { padding: clamp(1rem, 2.6vw, 1.75rem); background: var(--wsc-cr); border-top: 1px solid var(--wsc-line); min-width: 0; }
 @media (min-width: 960px) { .wsc-detail { border-top: 0; border-inline-start: 1px solid var(--wsc-line); } }
-@media (min-width: 960px) { .wsc-detail .wss-card { position: sticky; top: calc(var(--ag-hh, 7rem) + 1rem); } }
+/* fiche collante seulement si l'écran est assez haut pour la montrer en entier (portables Windows 125-150 % : 600-730 px) */
+@media (min-width: 960px) and (min-height: 820px) { .wsc-detail .wss-card { position: sticky; top: calc(var(--ag-hh, 7rem) + 1rem); } }
 
 /* Calendrier étroit (téléphone, ou colonne à côté de la fiche) : cases compactes, pastille = places restantes
    (le nom de la formation est dans l'étiquette accessible et dans la fiche). Suit la largeur RÉELLE du calendrier. */

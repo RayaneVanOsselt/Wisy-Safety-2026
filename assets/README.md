@@ -15,6 +15,7 @@ assets/
 │   ├── ba4-ba5/      Illustration de la page BA4 et BA5 (petite taille) + miniature de recherche
 │   ├── coordination/ Photo hero de la page WiSy Coordination
 │   ├── diisocyanates/ Visuels des 3 articles de la page Formation Diisocyanates + miniature de recherche
+│   ├── emails/       Dessins d'en-tête des e-mails d'inscription, un par formation (1092 × 380) — voir docs/README-RESERVATIONS.md, section 3 ter
 │   ├── faq/          Décor du Centre d'aide
 │   ├── fibre-optique/ Visuels des 2 articles fibre (modale + pages d'articles) + miniature de recherche
 │   ├── fiches/       Aperçus (2 pages) des 11 fiches lues en ligne — voir docs/README-FICHES.md

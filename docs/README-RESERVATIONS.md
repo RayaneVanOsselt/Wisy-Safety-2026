@@ -7,15 +7,19 @@ de serveur à louer, pas de mot de passe supplémentaire.
 
 ```
  Visiteur (site GitHub Pages)            Script de la feuille (Google)             Feuille PRIVÉE « Réservations - Wisy Safety »
- Agenda · page Nacelles · Inscription ─▶ calcule les places, réserve          ─▶  Formations · Sessions · Réservations · Participants
-                                          (UNE réservation à la fois : verrou)     Écarts Outlook · File d'envoi · Journal
+ Agenda · page Nacelles · Inscription ─▶ calcule les places, réserve          ─▶  Accueil · Réservations · Participants · Sessions
+                                          (UNE réservation à la fois : verrou)     Demandes · Formations · File d'envoi
                                                │ toutes les 10 minutes
                                                ▼
                                e-mails (Gmail, ou Microsoft 365 une fois branché) · calendrier Outlook dédié (optionnel)
 ```
 
 > 📄 **Guide imprimable des onglets** (à quoi sert chaque onglet, menu, « je veux… je fais… ») :
-> [guide-feuille-reservations.pdf](guide-feuille-reservations.pdf) — 6 pages.
+> [guide-feuille-reservations.pdf](guide-feuille-reservations.pdf) — 6 pages. ⚠ Écrit avant la version 1.8.0 : il montre encore les
+> onglets *Écarts Outlook* et *Journal*, supprimés depuis. La section 3 ci-dessous est à jour.
+>
+> 🧹 **Feuille simplifiée (25/12/2026, version 1.8.0)** : page *Accueil* avec un lien vers chaque onglet, onglets et colonnes inutiles
+> retirés, formations à jour. Voir section 3, « Une feuille simple ».
 >
 > 📅 **Planning des sessions, inscription sans paiement en ligne, e-mails vers info@ (27/11/2026, version 1.2.0)** :
 > [GUIDE-SESSIONS-INSCRIPTIONS.md](GUIDE-SESSIONS-INSCRIPTIONS.md).
@@ -54,7 +58,7 @@ de serveur à louer, pas de mot de passe supplémentaire.
    `google-sheets/reservations.gs` › 💾 Enregistrer.
 3. **Installer** : dans l'éditeur Apps Script, choisissez la fonction `installer` › ▶ Exécuter › autorisez l'accès
    (Google affiche « application non validée » : *Paramètres avancés › Accéder au projet* — c'est votre propre script).
-   Revenez dans la feuille : les 7 onglets existent, **les 7 formations du site** sont dans *Formations* et la session
+   Revenez dans la feuille : les 7 onglets existent, **les formations et services du site** sont dans *Formations* et la session
    **Nacelles élévatrices du dimanche 18/10/2026, 10:00–18:00, 10 places** est dans *Sessions*.
 4. **Publier le script** : Apps Script › **Déployer › Nouveau déploiement** › type **Application Web** ›
    *Exécuter en tant que* : **Moi** › *Qui a accès* : **Tout le monde** › Déployer. Copiez l'adresse qui se termine par
@@ -74,6 +78,31 @@ par e-mail, comme avant.
 
 ## 3. Utilisation au quotidien (menu « Wisy Safety » de la feuille)
 
+### Une feuille simple (version 1.8.0, demande du 25/12/2026)
+
+| Onglet | Ce qu'on y trouve |
+|---|---|
+| **Accueil** | Un lien vers chaque page, les chiffres du moment, les prochaines sessions avec des inscrits. Renouvelé à l'ouverture, puis toutes les 10 minutes. Aucun nom de personne. |
+| **Réservations** | Qui s'est inscrit, à quelle formation et à quelle date |
+| **Participants** | Les noms des personnes à former |
+| **Sessions** | Les dates de l'agenda du site (les sessions passées ou annulées sont masquées, jamais supprimées) |
+| **Demandes** | Les messages des formulaires du site |
+| **Formations** | Les formations et services du site. « Réservable en ligne » décochée (BA5, CP2, CP1, accompagnement) : la page du site mène au formulaire de contact |
+| **File d'envoi** | Les e-mails envoyés automatiquement, et les échecs |
+
+*🧹 Ranger la feuille…* fait tout cela en une fois et peut être relancé quand on veut (par exemple chaque mois, pour masquer les sessions
+passées). Il supprime les onglets *Écarts Outlook* et *Journal* ; retire de *Réservations* les colonnes *Montant à payer*, *Communication
+structurée*, *Paiement reçu le*, et, si elles sont vides, *N° de TVA* et *Adresse de facturation* ; remet les participants en face de leur
+inscription si des cellules ont été supprimées. Pour revenir en arrière : *Fichier › Historique des versions*.
+
+> ⚠ **Pour effacer un essai**, supprimez la **ligne entière** (clic droit sur son numéro › *Supprimer la ligne*), jamais seulement des
+> cellules : les colonnes suivantes ne seraient plus en face de la bonne personne.
+
+*Écarts Outlook* n'est recréé que si Microsoft 365 est branché et qu'un événement a été déplacé ou supprimé dans Outlook. Les erreurs du
+script se lisent dans Apps Script › **Exécutions**.
+
+### Je veux… je fais…
+
 | Je veux… | Je fais… |
 |---|---|
 | **Créer une session** | *➕ Nouvelle session* (ou une nouvelle ligne dans *Sessions*) : formation (liste), date, début, fin, places. L'identifiant se remplit tout seul. Cochez **Publiée sur le site** quand tout est prêt. |
@@ -84,8 +113,8 @@ par e-mail, comme avant.
 | **Annuler une session** | Sélectionnez la session › *⛔ Annuler la session sélectionnée…* : elle disparaît du site, ses réservations passent en « Annulée » et chaque client reçoit un e-mail. |
 | **Annuler une réservation** | Onglet *Réservations*, sélectionnez la ligne › *✖ Annuler la réservation sélectionnée…* : places libérées immédiatement, e-mail au client si vous le souhaitez. **Ne supprimez jamais une ligne.** |
 | **Liste des participants** | Sélectionnez la session › *📋 Liste des participants* : un onglet « Liste … » est créé ; *Fichier › Télécharger* en CSV, Excel ou PDF. |
-| Voir les erreurs (e-mails, Outlook) | Onglets *Journal* (niveau « Erreur ») et *File d'envoi* (statut « Échec »), ou *🔎 Vérifier la cohérence*. |
-| Forcer l'envoi / la synchronisation | *🔄 Synchroniser maintenant* (sinon c'est fait automatiquement toutes les 10 minutes). |
+| Voir les erreurs (e-mails, Outlook) | Page *Accueil* (ligne *File d'envoi*), onglet *File d'envoi* (statut « Échec »), ou *⚙ Réglages et outils › 🔎 Vérifier la cohérence*. |
+| Forcer l'envoi / la synchronisation | *⚙ Réglages et outils › 🔄 Envoyer les e-mails en attente maintenant* (sinon c'est fait automatiquement toutes les 10 minutes). |
 | Valider à la main chaque réservation | Dans le script, `CONFIRMATION: "manual"` : les réservations arrivent « En attente » (places bloquées 72 h) ; *✔ Confirmer la réservation sélectionnée* envoie la confirmation. |
 | **Ancienne ligne « En attente de paiement »** | Onglet *Réservations*, sélectionnez la ligne › *✔ Confirmer la réservation sélectionnée* : confirmée s'il reste de la place (sinon le menu le dit). Voir section 3 bis. |
 
@@ -107,7 +136,7 @@ date).
   est prise s'il en reste et la personne reçoit « Votre inscription est confirmée ». S'il n'y a plus assez de place, le menu refuse et vous le dit. Prévenez ces personnes qu'elles ne doivent
   **pas** faire de virement (et remboursez celles qui l'auraient déjà fait).
 - Les colonnes *Montant à payer*, *Communication structurée* et *Paiement reçu le*, si elles existent dans votre
-  feuille, ne sont plus lues ni remplies : vous pouvez les masquer (ne lancez pas *Installer / réparer* pour ça).
+  feuille, ne sont plus lues ni remplies : *🧹 Ranger la feuille…* les supprime (version 1.8.0).
 
 ## 3 ter. Les e-mails d'inscription (versions 1.6.0 et 1.7.0, demandes du 25/12/2026)
 
@@ -152,7 +181,7 @@ Votre messagerie wisysafety.be est chez Microsoft 365 : la feuille peut tenir à
   **Ignorer** (Outlook est remis comme la feuille), puis *↔ Traiter les écarts Outlook décidés*. Une suppression par
   erreur dans Outlook n'annule donc **aucune** réservation.
 - **Aucun doublon** : chaque événement porte l'identifiant (caché) de sa session et un identifiant de transaction.
-- **Erreurs** : réessai automatique (5 min, 15 min, 1 h, 3 h…), détail dans le *Journal*.
+- **Erreurs** : réessai automatique (5 min, 15 min, 1 h, 3 h…), détail dans la colonne *Outlook* de la session.
 - **Vie privée** : l'application n'a accès qu'à **une** boîte dédiée ; votre calendrier personnel lui reste
   inaccessible et le site public ne lit jamais Outlook. Les événements ne contiennent aucun nom de client.
 
@@ -188,6 +217,12 @@ par jour avec Gmail, 1 500 avec Google Workspace) et rien n'est envoyé à Outlo
 
 ## 5. Mettre à jour le script
 
+> **Version 1.8.0 (25/12/2026)** : feuille simplifiée (section 3), menu raccourci (*⚙ Réglages et outils* regroupe le reste), formations à
+> jour (BA5, CP2, CP1, accompagnement ; tarifs et adresses du site). Places, réservations, e-mails et réponses au site inchangés, aucune
+> nouvelle autorisation Google. **Mise en place** : coller › Enregistrer › recharger la feuille › *Wisy Safety › 🧹 Ranger la feuille…*.
+> **Pas besoin de déployer** : l'adresse du site peut rester sur la 1.7.0, qui lit les colonnes par leur nom (vérifié sur une copie de la
+> feuille rangée). `?action=health` affiche donc 1.7.0 jusqu'au prochain déploiement.
+>
 > **Version 1.7.0 (25/12/2026)** : confirmation du client enrichie, en trois langues, avec un rendez-vous joint (section 3 ter). Une
 > colonne masquée s'ajoute seule dans *File d'envoi* ; places, réservations et réponses au site inchangées, aucune nouvelle
 > autorisation Google. **Mise en ligne** : fusionner d'abord la PR (les dessins sont servis par le site), puis coller ›

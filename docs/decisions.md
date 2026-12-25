@@ -261,6 +261,14 @@ chaque formation, déroulement, examen en chiffres, rendez-vous pour l'agenda, e
 faits viennent des fiches du site, un test le contrôle. Un rappel automatique avant la formation n'est **pas** inclus : ce
 serait un nouvel envoi aux clients, à décider par Wisy Safety, et les sessions n'ont pas encore d'horaire.
 
+**55 quater. Feuille Google simplifiée, script 1.8.0** (demande de Wisy Safety du 25/12/2026 : « un google sheet simple d'utilisation »).
+Onglets *Écarts Outlook* et *Journal* supprimés, colonnes du virement et de la facturation retirées de *Réservations*, page *Accueil*,
+formations à jour. La synchronisation Outlook reste dans le script (elle n'est pas branchée) : l'onglet des écarts n'apparaît que si
+elle en trouve un. Les erreurs vont dans Apps Script › Exécutions. Tout passe par un seul menu relançable, *🧹 Ranger la feuille…*, qui
+ne supprime aucune inscription. Il répare aussi un décalage constaté ce jour-là (participants en face de la mauvaise personne après une
+suppression de cellules), seulement si l'onglet *Participants* le prouve. BA5, CP2, CP1 et accompagnement sont dans *Formations* sans
+réservation en ligne, comme sur le site. Mode d'emploi : `docs/README-RESERVATIONS.md`, section 3.
+
 ## Seules la VCA Base et les Nacelles gardent un prix affiché (17/12/2026)
 
 56. **Prix affichés : VCA Base (300 € TVAC, examen inclus, payée le jour de l'examen) et Nacelles élévatrices (329 € TVAC

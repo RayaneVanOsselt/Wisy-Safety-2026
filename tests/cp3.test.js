@@ -158,7 +158,7 @@ test("inscription : aucun prix inventé, paiement le jour de la formation, parco
   const block = reg.slice(reg.indexOf('id: "conseiller-prevention"'), reg.indexOf('id: "conseiller-prevention"') + 2500);
   assert.match(block, /onQuote: !registryPriceCents\("conseillerPrevention"\)/, "sur devis tant que le registre n'a pas de prix");
   assert.match(block, /priceCents: registryPriceCents\("conseillerPrevention"\)/);
-  assert.match(fs.readFileSync(path.join(ROOT, "google-sheets/reservations.gs"), "utf8"), /\["conseiller-prevention", "[^"]+", "Formation", PAY_ON_SITE/);
+  assert.match(fs.readFileSync(path.join(ROOT, "google-sheets/reservations.gs"), "utf8"), /\["conseiller-prevention", "[^"]+", "Formation", ON_QUOTE/);
 });
 
 test("documentation : docs/README-CP3.md reflète l'état réel de l'inscription sur la liste", () => {

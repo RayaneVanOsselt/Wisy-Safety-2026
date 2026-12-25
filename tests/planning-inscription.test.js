@@ -143,7 +143,7 @@ test("feuille déjà utilisée : les sessions s'écrivent juste sous la dernièr
   assert.equal(grid[2][t.col.id], "2026-11-28-nacelle", "1re session du planning en ligne 3");
   assert.equal(grid[1][t.col.id], "2026-10-18-nacelle", "la session existante est intacte");
   const h = plain(G.get({ action: "health" }));
-  assert.equal(h.version, "1.7.0"); assert.ok(h.features.includes("planning")); assert.ok(h.features.includes("cycles"));
+  assert.equal(h.version, "1.8.0"); assert.ok(h.features.includes("planning")); assert.ok(h.features.includes("cycles"));
   assert.deepEqual(h.sessions.problems, {}, "les lignes de cases vides ne sont plus signalées comme sessions incomplètes");
 });
 
@@ -240,8 +240,9 @@ test("feuille 1.2.1 : une réservation SANS adresse de facturation est acceptée
   assert.match(G.mails.filter((m) => m.to === "info@wisysafety.be").pop().htmlBody, /Chantiers Dupont<br>Rue de l&#39;Exemple 1, 1070 Anderlecht, BE|Chantiers Dupont<br>Rue de l'Exemple 1, 1070 Anderlecht, BE/);
   const rows = G.sheet("Réservations").records();
   assert.equal(rows.length, 2);
-  assert.equal(rows[0]["Adresse de facturation"], "", "rien d'inventé quand le client n'a rien donné");
-  assert.equal(rows[1]["Adresse de facturation"], "Rue de l'Exemple 1, 1070 Anderlecht, BE");
+  /* Depuis la 1.8.0, la feuille n'a plus de colonnes de facturation : une adresse envoyée par un ancien site est dans l'avis à l'équipe. */
+  assert.equal(rows[0]["Entreprise"], ""); assert.equal(rows[1]["Entreprise"], "Chantiers Dupont");
+  assert.ok(!("Adresse de facturation" in rows[1]) && !("N° de TVA" in rows[1]));
 });
 
 test("inscription : l'étape 3 ne demande plus d'adresse de facturation (page, moteur, 10 langues, FAQ, confidentialité)", () => {

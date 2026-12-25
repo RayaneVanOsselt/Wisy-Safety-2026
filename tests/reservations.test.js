@@ -59,10 +59,10 @@ test("installer : 8 onglets (dont « Demandes » des formulaires), TOUTES les fo
   rows.forEach((r, i) => {
     assert.equal(r["Formation"], site[i].title, "nom = titre du site : " + r["Identifiant"]);
     assert.equal(r["Page du site"], "https://wisysafety.be/" + (site[i].inscriptionOnly ? site[i].signupUrl : site[i].url), "domaine officiel (plus l'adresse github.io)");
-    /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base, payée le jour de l'examen) ou « Paiement le
+    /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base) ou « Paiement le
        jour de la formation » (la feuille ne recopie pas leur montant ; le site, l'inscription et l'assistant l'affichent depuis le
        registre). Jamais un autre montant, jamais hors TVA. La feuille réelle n'est pas modifiée par ce test. */
-    if (r["Tarif"] === "Paiement le jour de la formation") assert.notEqual(ctx.window.WisyTrainings.priceOf(site[i].id).payment, "exam-day", "payée le jour de l'examen → montant affiché : " + r["Identifiant"]);
+    if (r["Tarif"] === "Paiement le jour de la formation") assert.notEqual(ctx.window.WisyTrainings.priceOf(site[i].id).payment, "exam-day", "VCA Base → montant affiché : " + r["Identifiant"]);
     else assert.ok(site[i].priceLabel && r["Tarif"].startsWith(site[i].priceLabel), "tarif du site : " + r["Tarif"]);
     assert.doesNotMatch(String(r["Tarif"]), /HTVA|hors TVA/i);
   });
@@ -209,7 +209,7 @@ test("annuler la SESSION : retirée du site, réservations annulées, un e-mail 
   assert.equal(G.get().sessions.length, 0, "session annulée = plus affichée");
   assert.ok(bookings(G).every((b) => b["Statut"] === "Annulée"));
   assert.equal(G.mails.length - before, 2, "un e-mail d'annulation par réservation");
-  assert.match(G.mails[G.mails.length - 1].subject, /session annulée/);
+  assert.match(G.mails[G.mails.length - 1].subject, /^Session annulée : /);
   assert.equal(G.post(order(1)).problems[0].reason, "cancelled", "plus aucune réservation possible");
 });
 
@@ -294,9 +294,9 @@ test("e-mails : confirmation au client + avis à Wisy Safety ; en cas d'échec �
   const G = sheetGas({ now: () => now });
   G.post(order(2));
   assert.equal(G.mails.length, 2);
-  assert.equal(G.mails[0].to, "client" + seq + "@exemple.be"); assert.match(G.mails[0].subject, /réservation confirmée WSR-/);
-  assert.match(G.mails[0].htmlBody, /dimanche 18 octobre 2026, 10:00–18:00/);
-  assert.equal(G.mails[1].to, "info@wisysafety.be"); assert.match(G.mails[1].htmlBody, /8 place\(s\) restante\(s\) sur 10/);
+  assert.equal(G.mails[0].to, "client" + seq + "@exemple.be"); assert.match(G.mails[0].subject, /^Inscription confirmée : Nacelles élévatrices, 18\/10\/2026 \(WSR-/);
+  assert.match(G.mails[0].htmlBody, /dimanche<br><b[^>]*>18<\/b><br>octobre<br>2026/); assert.match(G.mails[0].htmlBody, /De 10:00 à 18:00/);
+  assert.equal(G.mails[1].to, "info@wisysafety.be"); assert.match(G.mails[1].htmlBody, /8 places restantes sur 10/);
   assert.equal(G.mails[0].replyTo, "info@wisysafety.be", "le client répond à l'équipe");
   assert.equal(G.mails[1].replyTo, "client" + seq + "@exemple.be", "« Répondre » depuis l'avis à l'équipe écrit directement au client");
   const F = loadGas("google-sheets/reservations.gs", { now: () => now, mailFails: true });
@@ -310,6 +310,51 @@ test("e-mails : confirmation au client + avis à Wisy Safety ; en cas d'échec �
   q = F.sheet("File d'envoi").records();
   assert.ok(q.every((x) => x["Statut"] === "Échec"), "abandon après 6 essais");
   assert.ok(F.sheet("Journal").records().some((l) => l["Niveau"] === "Erreur" && /Abandon après 6 essais/.test(l["Message"])));
+});
+
+test("e-mails 1.6.0 : l'avis à l'équipe dit si la confirmation du client est VRAIMENT partie", () => {
+  const G = sheetGas();
+  G.post(order(1));
+  const email = "client" + seq + "@exemple.be";
+  assert.equal(G.mails[0].to, email, "la confirmation part avant l'avis");
+  assert.ok(G.mails[1].htmlBody.includes("Envoyée à " + email + "."));
+  /* Adresse du client refusée par la messagerie : l'équipe est prévenue quand même, et le sait. */
+  const F = sheetGas(), send = F.ctx.MailApp.sendEmail;
+  F.ctx.MailApp.sendEmail = (o) => { if (o.to !== "info@wisysafety.be") throw new Error("adresse refusée"); send(o); };
+  assert.equal(F.post(order(1)).status, "ok");
+  assert.equal(F.mails.length, 1);
+  assert.match(F.mails[0].htmlBody, /Pas encore envoyée à client\d+@exemple\.be\. Un nouvel essai est automatique\./);
+  assert.doesNotMatch(F.mails[0].htmlBody, /Envoyée à/);
+});
+
+test("e-mails 1.6.0 : noms transmis et HTML échappés ; le client ne reçoit jamais les noms saisis ; prénom suspect non repris", () => {
+  const G = sheetGas(), o = order(2);
+  o.customer.firstName = "Gagnez https://exemple.test"; o.customer.lastName = "<b>Dupont</b>";
+  o.items[0].participants = [{ firstName: "<img src=x>", lastName: "Martin" }, { firstName: "Paul", lastName: "Petit" }];
+  assert.equal(G.post(o).status, "ok");
+  const [client, team] = G.mails;
+  assert.match(client.htmlBody, /<p>Bonjour,<\/p>/);
+  assert.doesNotMatch(client.subject + client.htmlBody, /exemple\.test|Martin|Petit|Dupont/);
+  assert.match(client.htmlBody, /Vos 2 places sont réservées\./);
+  assert.match(team.htmlBody, /&lt;img src=x&gt; Martin, Paul Petit/);
+  assert.doesNotMatch(team.htmlBody, /<img src=x>|<b>Dupont/);
+});
+
+test("e-mails 1.6.0 : lieu de la feuille, sinon adresse du centre ; « Prévenir les inscrits » annonce l'horaire sans dire « a changé »", () => {
+  const G = sheetGas();
+  G.ctx.SpreadsheetApp.getUi().alert = () => "YES";
+  G.post(order(1));
+  assert.match(G.mails[0].htmlBody, /Avenue d'Itterbeek 378, 1070 Anderlecht \(<a [^>]*maps\/dir/);
+  const line = G.sheet("Sessions").records().findIndex((r) => r["Identifiant"] === SESSION) + 2;
+  const t = G.ctx.table_("Sessions");
+  G.ctx.setCell_(t, line, "location", "Hall 3, Zellik"); G.ctx.setCell_(t, line, "start", "08:30");
+  G.sheet("Sessions").select(line, 1);
+  G.ctx.prevenirLesInscrits();
+  const mail = G.mails[G.mails.length - 1];
+  assert.equal(mail.to, "client" + seq + "@exemple.be");
+  assert.match(mail.subject, /^Horaire de votre formation : Nacelles élévatrices, 18\/10\/2026, 08:30–18:00 \(WSR-/);
+  assert.match(mail.htmlBody, /De 08:30 à 18:00/); assert.match(mail.htmlBody, /Hall 3, Zellik/);
+  assert.doesNotMatch(mail.htmlBody, /a changé/);
 });
 
 /* ------------------------------------------------------------------ Outlook (Microsoft Graph simulé) */
@@ -597,7 +642,7 @@ test("heure gardée avec son apostrophe par Google (« '10:00 ») : la session r
 test("diagnostic à distance (?action=health) : onglets, tâche automatique, nombre de sessions et raisons — sans aucune donnée personnelle", () => {
   const fresh = loadGas("google-sheets/reservations.gs", { now: NOW });
   let h = fresh.get({ action: "health" });
-  assert.equal(h.version, "1.5.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
+  assert.equal(h.version, "1.6.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
   assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles) — plus de virement (17/12/2026)");
   assert.equal(h.sessions.rows, 0); assert.equal(h.automaticTask, false);
   const G = sheetGas();

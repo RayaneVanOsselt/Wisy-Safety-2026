@@ -249,6 +249,12 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
     version, **sans** *Installer / réparer*, décision 48), **site ensuite**. Sinon la version 1.4.0 continue d'envoyer
     les instructions de virement par e-mail.
 
+**55 bis. E-mails d'inscription refaits, script 1.6.0** (demande de Wisy Safety du 25/12/2026). Une seule phrase pour toutes les
+formations : « Le paiement se fait sur place, le jour de la formation. » Les e-mails ne parlent plus de virement ni de paiement en
+ligne, même pour dire qu'il n'y en a pas, et la ligne « Détail dans la feuille… » est retirée. L'avis à l'équipe dit si la
+confirmation du client est vraiment partie. Les textes du site (« le jour de l'examen » pour la VCA Base) n'ont pas été modifiés.
+Détails : `docs/README-RESERVATIONS.md`, section 3 ter.
+
 ## Seules la VCA Base et les Nacelles gardent un prix affiché (17/12/2026)
 
 56. **Prix affichés : VCA Base (300 € TVAC, examen inclus, payée le jour de l'examen) et Nacelles élévatrices (329 € TVAC

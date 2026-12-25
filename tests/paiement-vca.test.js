@@ -3,7 +3,7 @@
    SUPPRIMÉS. La VCA Base coûte 300 € TVAC par participant (examen inclus) et se paie SUR PLACE, LE JOUR DE L'EXAMEN ; les
    autres formations se règlent sur place, le jour de la formation. Aucun paiement en ligne.
    Vérifie : le registre du site, l'absence de tout module de virement et de tout numéro de compte dans le dépôt, et le script
-   de la feuille Google 1.5.0 (sur une FAUSSE feuille — tests/helpers/gas-fake.js), y compris les anciennes lignes
+   de la feuille Google 1.6.0 (sur une FAUSSE feuille — tests/helpers/gas-fake.js), y compris les anciennes lignes
    « En attente de paiement » écrites par la version 1.4.0.
    `node --test tests/*.test.js` — aucune dépendance. */
 const { test } = require("node:test");
@@ -93,7 +93,7 @@ test("pages servies : la VCA Base affiche 300 € TVAC et le paiement le jour de
   assert.match(visible(read("formations.html")), /Sur place, le jour de l'examen/, "tableau des tarifs");
 });
 
-/* ------------------------------------------------------------------ script de la feuille Google 1.5.0 */
+/* ------------------------------------------------------------------ script de la feuille Google 1.6.0 */
 const NOW = "2026-10-15T08:00:00Z";                    // jeudi 15/10/2026, 10 h à Bruxelles
 const VCA = "2026-10-21-vca-base";
 
@@ -118,9 +118,9 @@ function order(q) {
 const sessionOf = (G) => G.get().sessions.find((s) => s.id === VCA);
 const rows = (G) => G.sheet("Réservations").records();
 
-test("script 1.5.0 : plus de virement ni de compte ; « Paiement reçu » retiré du menu", () => {
+test("script 1.6.0 : plus de virement ni de compte ; « Paiement reçu » retiré du menu", () => {
   const src = read("google-sheets/reservations.gs");
-  assert.match(src, /var VERSION = "1\.5\.0";/);
+  assert.match(src, /var VERSION = "1\.6\.0";/);
   assert.doesNotMatch(src, /TRANSFER|IBAN|BENEFICIARY|paiementRecu|transferBoxHtml_|newOgm_|paymentOut_/);
   const G = sheetGas();
   assert.ok(!("TRANSFER" in G.ctx.CONFIG));
@@ -129,7 +129,7 @@ test("script 1.5.0 : plus de virement ni de compte ; « Paiement reçu » retir�
   ["Montant à payer", "Communication structurée", "Paiement reçu le"].forEach((h) => assert.ok(!headers.includes(h), "colonne retirée : " + h));
 });
 
-test("script 1.5.0 : réservation VCA Base confirmée tout de suite (place prise), e-mails « payez le jour de l'examen »", () => {
+test("script 1.6.0 : réservation VCA Base confirmée tout de suite (place prise), e-mails « sur place, le jour de la formation »", () => {
   const G = sheetGas();
   assert.equal(sessionOf(G).seatsLeft, 2);
   const r = G.post(order(1));
@@ -139,11 +139,14 @@ test("script 1.5.0 : réservation VCA Base confirmée tout de suite (place prise
   assert.equal(sessionOf(G).seatsLeft, 1, "la place est prise dès l'inscription");
   assert.equal(rows(G)[0]["Statut"], "Confirmée");
   const client = G.mails.find((m) => m.to === "client" + seq + "@exemple.be");
-  assert.match(client.subject, /réservation confirmée/);
-  assert.match(client.htmlBody, /<b>Paiement :<\/b> sur place, le jour de la formation \(VCA Base : le jour de l'examen\)\. Aucun paiement en ligne/);
+  assert.match(client.subject, /^Inscription confirmée : VCA Base, 21\/10\/2026 \(WSR-/);
+  assert.match(client.htmlBody, /Le paiement se fait sur place, le jour de la formation\./);
+  assert.match(client.htmlBody, /pièce d'identité valide/, "VCA Base : à apporter (page formation-vca-base.html)");
   const team = G.mails.find((m) => m.to === "info@wisysafety.be");
-  assert.match(team.htmlBody, /VCA Base : le jour de l'examen/);
-  [client, team].forEach((m) => assert.doesNotMatch(m.subject + m.htmlBody, /IBAN|BE\d{2} \d{4}|communication structurée|virement à effectuer|Paiement reçu/));
+  assert.match(team.htmlBody, /Sur place, le jour de la formation\./);
+  assert.doesNotMatch(team.htmlBody, /Détail dans la feuille|onglet Réservations/, "ligne retirée le 25/12/2026");
+  /* Demande de Wisy Safety du 25/12/2026 : ne plus parler de virement ni de paiement en ligne, même pour dire qu'il n'y en a pas. */
+  [client, team].forEach((m) => assert.doesNotMatch(m.subject + m.htmlBody, /virement|en ligne|jour de l'examen|IBAN|BE\d{2} \d{4}|communication structurée|virement à effectuer|Paiement reçu/));
   assert.equal(G.post(order(2)).problems[0].reason, "insufficient", "jamais au-delà de la capacité");
 });
 
@@ -166,7 +169,8 @@ test("anciennes lignes « En attente de paiement » (1.4.0) : aucune place prise
   assert.equal(rows(G).find((r) => r["Référence"] === "WSR-2026-OLDA1")["Statut"], "Confirmée");
   assert.equal(sessionOf(G).seatsLeft, 1);
   const mail = G.mails.find((m) => m.to === "wsr-2026-olda1@exemple.be");
-  assert.match(mail.htmlBody, /le jour de l'examen/); assert.doesNotMatch(mail.htmlBody, /IBAN|virement à effectuer/);
+  assert.match(mail.subject, /^Inscription confirmée : VCA Base, 21\/10\/2026/);
+  assert.match(mail.htmlBody, /sur place, le jour de la formation/); assert.doesNotMatch(mail.htmlBody, /IBAN|virement|en ligne/);
   /* 2e ligne (2 places, 1 seule restante) : refusée, rien n'est changé */
   const lineB = rows(G).findIndex((r) => r["Référence"] === "WSR-2026-OLDB2") + 2;
   G.sheet("Réservations").select(lineB, 1);

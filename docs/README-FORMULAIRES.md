@@ -22,7 +22,7 @@ Navigateur ── POST text/plain ──▶ script Google (…/exec, action "con
   · bouton bloqué pendant l'envoi   2. robots : champ piège ou envoi < 2,5 s → réponse normale, rien d'enregistré
   · « envoyé » SEULEMENT si         3. même clé de requête = même référence (un nouvel essai ne crée pas de doublon)
     la réponse est positive         4. limites : 5 demandes / adresse / heure, 40 / heure, 150 / 6 h
-  · échec : champs conservés,       5. ligne écrite dans l'onglet « Demandes » (statut « Nouvelle »)
+  · échec : champs conservés,       5. ligne écrite dans l'onglet « Demandes »
     Réessayer / e-mail / tél.       6. e-mail à info@ (Répondre à = visiteur) + accusé de réception au visiteur
                                        (sans recopier son message) ; un e-mail en échec est réessayé
                                        automatiquement (5 min, 15 min, 1 h…), la demande est déjà en sécurité
@@ -95,7 +95,7 @@ Tests réels du 23/10/2026 (messages marqués « TEST — ne pas traiter ») :
 | Nouveau formulaire de contact (repli EmailJS) | script v1.0.1 : refus sans écriture, puis EmailJS HTTP 200 — réf. **WSW-2026-BJP9Z** | à confirmer |
 
 Après la mise en service (§ 2), refaire un envoi depuis chaque page et vérifier : la ligne dans « Demandes », le statut
-« Envoyé » dans « File d'envoi », l'e-mail reçu, et que **Répondre** s'adresse bien au visiteur.
+« Envoyé » dans « File d'envoi » (onglet masqué : *Affichage › Feuilles masquées*), l'e-mail reçu, et que **Répondre** s'adresse bien au visiteur.
 
 ## 5. Données personnelles (RGPD)
 

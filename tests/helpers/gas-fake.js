@@ -31,7 +31,7 @@ function fakeSheet(name, grid, env) {
   const blank = (v) => v === "" || v == null;
   const lastRow = () => { for (let r = g.length; r >= 1; r--) if (g[r - 1].some((v) => !blank(v))) return r; return 0; };
   const lastCol = () => { for (let c = cols; c >= 1; c--) if (g.some((row) => !blank(row[c - 1]))) return c; return 0; };
-  let sheet, sheetName = name, active = { row: 2, rows: 1 };
+  let sheet, sheetName = name, active = { row: 2, rows: 1 }, hidden = false;
   const links = {}, hiddenRows = new Set(), hiddenCols = new Set(), id = (env.nextId = (env.nextId || 0) + 1);
   const shiftDown = (set, from, n) => { const v = [...set]; set.clear(); v.forEach((x) => { if (x < from) set.add(x); else if (x >= from + n) set.add(x - n); }); };
   const ensure = (r, c) => {
@@ -56,6 +56,7 @@ function fakeSheet(name, grid, env) {
         if (env.onWrite) env.onWrite(sheetName);
         return self;
       },
+      clearContent: () => { for (let i = 0; i < nr; i++) for (let j = 0; j < nc; j++) g[r - 1 + i][c - 1 + j] = ""; return self; },
       setRichTextValue: (x) => { g[r - 1][c - 1] = x.text; links[r + ":" + c] = x.url; return self; },
       setValue: (x) => { g[r - 1][c - 1] = store(x); if (env.onWrite) env.onWrite(sheetName); return self; },
       getRow: () => r, getColumn: () => c, getNumRows: () => nr, getNumColumns: () => nc,
@@ -77,7 +78,21 @@ function fakeSheet(name, grid, env) {
       if (first < 1 || first + n - 1 > maxRows) throw new Error("deleteRows : hors de la feuille");
       g.splice(first - 1, n); maxRows -= n; shiftDown(hiddenRows, first, n); return sheet;
     },
-    deleteColumn: (c) => { g.forEach((row) => row.splice(c - 1, 1)); cols--; maxCols--; shiftDown(hiddenCols, c, 1); return sheet; },
+    deleteColumn: (c) => sheet.deleteColumns(c, 1),
+    deleteColumns: (first, n) => {
+      if (first < 1 || first + n - 1 > maxCols) throw new Error("deleteColumns : hors de la feuille");
+      g.forEach((row) => row.splice(first - 1, n)); cols = Math.min(cols, maxCols) - n; maxCols -= n; shiftDown(hiddenCols, first, n); return sheet;
+    },
+    insertColumnAfter: (after) => {
+      g.forEach((row) => row.splice(after, 0, "")); cols++; maxCols++;
+      const v = [...hiddenCols]; hiddenCols.clear(); v.forEach((x) => hiddenCols.add(x > after ? x + 1 : x)); return sheet;
+    },
+    clear: () => { g.forEach((row) => row.fill("")); Object.keys(links).forEach((k) => { delete links[k]; }); return sheet; },
+    hideSheet: () => {
+      if (env.sheets && !env.sheets.some((s) => s !== sheet && !s.isSheetHidden())) throw new Error("hideSheet : au moins un onglet doit rester visible");
+      hidden = true; return sheet;
+    },
+    showSheet: () => { hidden = false; return sheet; }, isSheetHidden: () => hidden,
     hideRows: (first, n = 1) => { for (let r = first; r < first + n; r++) hiddenRows.add(r); return sheet; },
     showRows: (first, n = 1) => { for (let r = first; r < first + n; r++) hiddenRows.delete(r); return sheet; },
     hideColumns: (first, n = 1) => { for (let c = first; c < first + n; c++) hiddenCols.add(c); return sheet; },
@@ -135,6 +150,7 @@ function loadGas(file, opts) {
   opts = opts || {};
   const env = { onWrite: null, maxRows: opts.maxRows };
   const sheets = [];
+  env.sheets = sheets;
   const cache = new Map(), props = new Map(Object.entries(opts.props || {}));
   const mails = [], alerts = [], toasts = [], logs = [], http = [], triggers = [];
   let fileName = "Feuille de calcul sans titre", flushes = 0, locks = 0;
@@ -160,7 +176,7 @@ function loadGas(file, opts) {
   const nowFn = () => (typeof opts.now === "function" ? opts.now() : new Date(opts.now || "2026-10-15T08:00:00Z"));
   const ctx = {
     SpreadsheetApp: chain({
-      newRichTextValue: () => { const v = {}, b = { setText: (x) => { v.text = x; return b; }, setLinkUrl: (x) => { v.url = x; return b; }, build: () => v }; return b; },
+      newRichTextValue: () => { const v = {}, b = { setText: (x) => { v.text = x; return b; }, setLinkUrl: (x) => { v.url = x; return b; }, setTextStyle: () => b, build: () => v }; return b; },
       getActiveSpreadsheet: () => ss, getUi: () => ui, flush: () => { flushes++; }, ProtectionType: { RANGE: "RANGE", SHEET: "SHEET" } }),
     CacheService: { getScriptCache: () => ({
       get: (k) => (cache.has(k) ? cache.get(k) : null),

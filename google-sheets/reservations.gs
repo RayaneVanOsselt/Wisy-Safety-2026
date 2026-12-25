@@ -8,10 +8,11 @@
  * Guide pas à pas : docs/README-RESERVATIONS.md (dépôt du site).
  *
  * Ce que fait ce script :
- *   - « Installer » crée les onglets (Accueil, Réservations, Participants, Sessions, Demandes, Formations, File d'envoi),
+ *   - « Installer » crée les onglets (Accueil, Réservations, Participants, Sessions, Demandes, Formations ; File d'envoi, masqué),
  *     y range TOUTES les formations du site et la première session demandée (Nacelles, 18/10/2026, 10 places) ;
- *   - « 🧹 Ranger la feuille » (menu) la garde simple : page d'accueil avec un lien vers chaque onglet, onglets dans l'ordre,
- *     colonnes et onglets inutiles retirés, sessions passées ou annulées masquées, lignes décalées réparées ;
+ *   - « 🧹 Ranger la feuille » (menu) la garde simple : tableau de bord en page d'accueil, onglets dans l'ordre et dans la même
+ *     présentation, colonnes et onglets inutiles retirés, tout ce qui est avant CLEAN_BEFORE supprimé (après confirmation),
+ *     sessions passées ou annulées masquées, lignes décalées réparées ;
  *   - il répond au site (déploiement « Application Web ») :
  *       GET  → les sessions publiées, avec les places restantes CALCULÉES à partir des réservations enregistrées ;
  *       POST → une réservation : vérifiée puis enregistrée SOUS VERROU (une réservation à la fois), jamais au-delà
@@ -37,7 +38,7 @@
  * =========================================================================
  */
 
-var VERSION = "1.8.0";
+var VERSION = "1.9.0";
 
 var CONFIG = {
   FILE_NAME: "Réservations - Wisy Safety",
@@ -82,23 +83,26 @@ var TAB = {
   GAPS: "Écarts Outlook"   // n'existe que si Outlook est branché ET qu'un événement a été déplacé ou supprimé (gapsTab_)
 };
 
-/* Ordre des onglets : [onglet, couleur, à quoi il sert (page d'accueil)]. */
-var TAB_ORDER = [
-  [TAB.HOME, "#16302A", ""],
-  [TAB.BOOKINGS, "#1F6F64", "Qui s'est inscrit, à quelle formation et à quelle date"],
-  [TAB.PEOPLE, "#1F6F64", "Les noms des personnes à former"],
-  [TAB.SESSIONS, "#1D4E89", "Les dates affichées dans l'agenda du site : horaires, places, statut"],
-  [TAB.REQUESTS, "#C77700", "Les messages reçus par les formulaires du site"],
-  [TAB.FORMATIONS, "#5E6D6A", "La liste des formations et des services du site"],
-  [TAB.OUTBOX, "#B8C4C1", "Les e-mails envoyés automatiquement"]
-];
+/* Onglets visibles, dans l'ordre : [onglet, couleur (onglet et bouton de la page d'accueil)]. */
+var TAB_ORDER = [[TAB.HOME, "#16302A"], [TAB.BOOKINGS, "#1F6F64"], [TAB.PEOPLE, "#2F7D8C"], [TAB.SESSIONS, "#1D4E89"], [TAB.REQUESTS, "#B86E00"], [TAB.FORMATIONS, "#5E6D6A"]];
 
-/* Retirés le 25/12/2026 (demande de Wisy Safety : une feuille simple) et supprimés par « 🧹 Ranger la feuille ».
-   Journal : les erreurs du script se lisent dans Apps Script › Exécutions (log_), les e-mails non partis dans « File d'envoi ».
-   Colonnes : restes du virement (version 1.4.0) et de la facturation, que le site n'envoie plus depuis le 27/11/2026. */
+/* « File d'envoi » est MASQUÉ (demande de Wisy Safety du 25/12/2026 : « elle ne me sert à rien »), jamais supprimé : chaque e-mail
+   y attend son départ et ses nouveaux essais. Sans lui, plus aucune confirmation ne partirait. Un e-mail non parti est signalé
+   sur la page d'accueil. */
+
+/* Retirés à la demande de Wisy Safety (25/12/2026 : une feuille simple) et supprimés par « 🧹 Ranger la feuille ».
+   Journal : les erreurs du script se lisent dans Apps Script › Exécutions (log_), les e-mails non partis sur l'accueil.
+   Réservations : restes du virement (version 1.4.0) et de la facturation, que le site n'envoie plus depuis le 27/11/2026 ; Notes.
+   Demandes : ces renseignements sont dans l'e-mail reçu par l'équipe ; les « Détails » sont repris sous le message. */
 var RETIRED_TABS = ["Journal"];
-var RETIRED_BOOKING_COLUMNS = ["Montant à payer", "Communication structurée", "Paiement reçu le"];
+var RETIRED_BOOKING_COLUMNS = ["Montant à payer", "Communication structurée", "Paiement reçu le", "Notes"];
 var RETIRED_IF_EMPTY = ["N° de TVA", "Adresse de facturation"];
+var RETIRED_REQUEST_COLUMNS = ["Détails", "Page", "Langue du site", "Statut", "Notes", "E-mail à l'équipe"];
+
+/* « 🧹 Ranger la feuille » supprime ce qui est AVANT ce jour (demande de Wisy Safety du 25/12/2026) : sessions, inscriptions à ces
+   sessions, demandes sans date et messages reçus avant, e-mails déjà envoyés. Une inscription prise avant ce jour pour une session
+   qui a lieu ce jour-là ou après est GARDÉE. "" = ne rien supprimer. */
+var CLEAN_BEFORE = "2026-12-25";
 
 /* Formations et services du site (registre js/site-content.js — tests/reservations.test.js vérifie que la liste est identique).
    [identifiant du site, nom, type, tarif affiché, durée, page du site, réservable en ligne]. « Tarif » : ce que dit le site, pour
@@ -165,8 +169,7 @@ var B_CONFIRMED = "Confirmée", B_PENDING = "En attente", B_CANCELLED = "Annulé
 var B_AWAITING = "En attente de paiement";   // ANCIEN statut (virement, version 1.4.0) : plus jamais écrit ; aucune place bloquée
 var BOOKING_STATUSES = [B_CONFIRMED, B_AWAITING, B_PENDING, B_CANCELLED, B_REQUEST, B_EXPIRED];
 var Q_TODO = "À envoyer", Q_SENT = "Envoyé", Q_FAILED = "Échec";
-var R_NEW = "Nouvelle", R_DOING = "En cours", R_DONE = "Traitée", R_SPAM = "Indésirable", R_ERASED = "Effacée";
-var REQUEST_STATUSES = [R_NEW, R_DOING, R_DONE, R_SPAM, R_ERASED];
+var SPAM_MARK = "Indésirable ? ";   // message à liens : gardé dans « Demandes » avec ce début de sujet, sans e-mail à l'équipe
 var G_TODO = "À décider", G_APPLY = "Appliquer", G_IGNORE = "Ignorer", G_DONE = "Traité";
 
 var LANGUAGES = [["fr", "Français"], ["nl", "Néerlandais"], ["en", "Anglais"], ["de", "Allemand"], ["it", "Italien"],
@@ -175,18 +178,18 @@ var LANGUAGES = [["fr", "Français"], ["nl", "Néerlandais"], ["en", "Anglais"],
 /* Colonnes : [champ, en-tête, note affichée sur l'en-tête, largeur, technique (masquée)] */
 var COLS = {};
 COLS[TAB.FORMATIONS] = [
-  ["id", "Identifiant", "Identifiant de la formation sur le site. Ne pas modifier.", 150, false],
+  ["id", "Identifiant", "Identifiant de la formation sur le site. Ne pas modifier.", 150, true],
   ["name", "Formation", "Nom affiché dans la liste des sessions et dans les e-mails.", 290, false],
   ["kind", "Type", "Formation ou accompagnement.", 130, false],
   ["price", "Tarif", "Tarif publié sur le site (information).", 230, false],
-  ["duration", "Durée", "Information.", 100, false],
-  ["page", "Page du site", "Adresse de la page de la formation.", 330, false],
+  ["duration", "Durée", "Information.", 150, false],
+  ["page", "Page du site", "Adresse de la page de la formation.", 430, false],
   ["bookable", "Réservable en ligne", "Décochée = le site refuse les réservations : les personnes passent par le formulaire de contact.", 110, false]
 ];
 COLS[TAB.SESSIONS] = [
-  ["id", "Identifiant", "Rempli automatiquement (date + formation). Ne pas modifier : les réservations y sont rattachées.", 175, false],
-  ["training", "Formation", "Choisissez dans la liste (onglet « Formations »).", 250, false],
-  ["date", "Date", "JJ/MM/AAAA.", 105, false],
+  ["id", "Identifiant", "Rempli automatiquement (date + formation). Ne pas modifier : les réservations y sont rattachées.", 175, true],
+  ["training", "Formation", "Choisissez dans la liste (onglet « Formations »).", 280, false],
+  ["date", "Date", "JJ/MM/AAAA.", 130, false],
   ["start", "Début", "HH:MM (ex. 09:00). Vide = « Horaire à confirmer » sur le site.", 70, false],
   ["end", "Fin", "HH:MM (ex. 17:00).", 70, false],
   ["capacity", "Places (total)", "Nombre maximal de participants.", 90, false],
@@ -208,7 +211,7 @@ COLS[TAB.SESSIONS] = [
 COLS[TAB.BOOKINGS] = [
   ["received", "Reçue le", "Rempli automatiquement.", 135, false],
   ["ref", "Référence", "Donnée au client (WSR-AAAA-XXXXX). Une demande peut avoir plusieurs lignes (une par formation).", 135, false],
-  ["session", "Session", "Identifiant de la session. Vide = date à convenir.", 175, false],
+  ["session", "Session", "Identifiant de la session. Vide = date à convenir.", 175, true],
   ["training", "Formation", "", 210, false],
   ["when", "Date de la session", "", 165, false],
   ["seats", "Places", "Places prises par cette ligne.", 70, false],
@@ -221,11 +224,11 @@ COLS[TAB.BOOKINGS] = [
   ["lang", "Langue du site", "", 80, false],
   ["expires", "Expire le", "Mode « validation manuelle » : sans validation, les places sont libérées à cette date.", 135, true],
   ["cancelled", "Annulée le", "", 135, false],
-  ["notes", "Notes", "Libre.", 220, false],
   ["request", "Clé de requête (technique)", "", 120, true]
 ];
 COLS[TAB.PEOPLE] = [
-  ["ref", "Référence", "", 135, false], ["session", "Session", "", 175, false], ["training", "Formation", "", 210, false],
+  ["ref", "Référence", "", 135, false], ["session", "Session", "Identifiant de la session.", 175, true],
+  ["when", "Date de la session", "", 165, false], ["training", "Formation", "", 210, false],
   ["first", "Prénom", "", 140, false], ["last", "Nom", "", 160, false], ["email", "E-mail", "", 220, false]
 ];
 COLS[TAB.GAPS] = [
@@ -255,13 +258,7 @@ COLS[TAB.REQUESTS] = [
   ["email", "E-mail", "Répondre directement depuis votre messagerie : l'e-mail reçu a cette adresse en « Répondre à ».", 210, false],
   ["phone", "Téléphone", "", 130, false],
   ["company", "Société", "", 170, false],
-  ["message", "Message", "", 380, false],
-  ["details", "Détails", "Champs propres au formulaire (services, phase du projet, Région…).", 300, false],
-  ["page", "Page", "Page du site d'où la demande a été envoyée.", 190, false],
-  ["lang", "Langue du site", "", 80, false],
-  ["status", "Statut", "Nouvelle · En cours · Traitée · Indésirable · Effacée (anonymisée).", 110, false],
-  ["notes", "Notes", "Libre.", 220, false],
-  ["mailed", "E-mail à l'équipe", "Envoyé = parti vers " + CONFIG.NOTIFY_EMAIL + " ; sinon voir l'onglet « File d'envoi ».", 130, false],
+  ["message", "Message", "Réponse envoyée ? Supprimez la ligne entière : il ne reste ici que les messages à traiter (l'e-mail reste dans " + CONFIG.NOTIFY_EMAIL + ").", 560, false],
   ["request", "Clé de requête (technique)", "", 120, true]
 ];
 
@@ -672,7 +669,7 @@ function publicSessions_() {
     permet de diagnostiquer une installation à distance. */
 function health_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), tabs = {};
-  TAB_ORDER.forEach(function (o) { tabs[o[0]] = !!ss.getSheetByName(o[0]); });
+  TAB_ORDER.map(function (o) { return o[0]; }).concat(TAB.OUTBOX).forEach(function (n) { tabs[n] = !!ss.getSheetByName(n); });
   var formations = readFormations_(), sessions = readSessions_(formations), now = now_();
   var reasons = {};
   sessions.list.forEach(function (s) { s.problems.forEach(function (p) { var k = p.replace(/ligne \d+/, "ligne ?"); reasons[k] = (reasons[k] || 0) + 1; }); });
@@ -686,12 +683,8 @@ function health_() {
     else if (st === Q_SENT) { outbox.sent++; var c = get_(ob, ob.values[r], "created"); if (isDate_(c) && (!outbox.lastSentAt || c > outbox.lastSentAt)) outbox.lastSentAt = c; }
   }
   if (outbox.lastSentAt) outbox.lastSentAt = fmt_(outbox.lastSentAt, "yyyy-MM-dd'T'HH:mm");
-  var requests = { total: 0, open: 0 }, rq = table_(TAB.REQUESTS);
-  if (rq) for (var q = 1; q < rq.values.length; q++) {
-    if (emptyRow_(rq.values[q])) continue;
-    requests.total++;
-    if (clean_(get_(rq, rq.values[q], "status")) === R_NEW) requests.open++;
-  }
+  var requests = { total: 0 }, rq = table_(TAB.REQUESTS);
+  if (rq) for (var q = 1; q < rq.values.length; q++) if (!emptyRow_(rq.values[q])) requests.total++;
   var quotaLow = false;
   try { quotaLow = !msConfig_() && MailApp.getRemainingDailyQuota() < CONFIG.CONTACT_ACK_MIN_QUOTA; } catch (e) { quotaLow = null; }
   return {
@@ -899,7 +892,7 @@ function submitBooking_(body) {
         request: order.requestId
       }));
       (it.participants || []).forEach(function (p) {
-        if (people) peopleRows.push(rowFor_(people, { ref: ref, session: s ? s.id : "", training: it.trainingName, first: asText_(p.firstName), last: asText_(p.lastName), email: asText_(p.email) }));
+        if (people) peopleRows.push(rowFor_(people, { ref: ref, session: s ? s.id : "", when: s ? whenText_(s) : "À convenir", training: it.trainingName, first: asText_(p.firstName), last: asText_(p.lastName), email: asText_(p.email) }));
       });
       items.push({ training: it.training, sessionId: s ? s.id : null, seats: it.quantity,
         status: s ? (manual ? "pending" : "confirmed") : "request" });
@@ -952,8 +945,8 @@ function doPost(e) {
    2. enregistrée dans l'onglet « Demandes » SOUS VERROU (une même clé de requête renvoie la même référence : un nouvel
       essai après une coupure réseau ne crée jamais de doublon) ;
    3. envoyée à l'équipe (CONFIG.NOTIFY_EMAIL) avec « Répondre à » = le visiteur, + accusé de réception au visiteur ;
-      un e-mail qui échoue reste dans la « File d'envoi » et est réessayé (5 min, 15 min, 1 h…) — la demande, elle,
-      est déjà en sécurité dans la feuille.
+      un e-mail qui échoue reste dans la « File d'envoi » (onglet masqué) et est réessayé (5 min, 15 min, 1 h…) — la demande,
+      elle, est déjà en sécurité dans la feuille.
    Le site n'affiche « demande reçue » qu'après la réponse « ok » de ce script. */
 
 var CONTACT_FORMS = {
@@ -1032,7 +1025,7 @@ function submitContact_(body) {
 
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return { status: "busy" };
-  var ref, line, spam = looksLikeSpam_(req);
+  var ref, spam = looksLikeSpam_(req);
   try {
     ensureTab_(TAB.REQUESTS); ensureOutboxColumns_();
     var t = table_(TAB.REQUESTS), refs = {};
@@ -1045,13 +1038,11 @@ function submitContact_(body) {
     if (wait > 0) return { status: "rate_limited", retryAfter: wait };
     ref = newReference_(refs, "WSC");
     appendRows_(t, [rowFor_(t, {
-      received: now_(), ref: ref, form: form.label, subject: req.subject, name: asText_(req.name), email: asText_(req.email),
-      phone: asText_(req.phone), company: asText_(req.company), message: asText_(req.message),
-      details: asText_(req.details.map(function (d) { return d[0] + " : " + d[1]; }).join("\n")),
-      page: asText_(req.page), lang: req.lang, status: spam ? R_SPAM : R_NEW, mailed: spam ? "Non (indésirable)" : "En file",
+      received: now_(), ref: ref, form: form.label, subject: (spam ? SPAM_MARK : "") + req.subject, name: asText_(req.name), email: asText_(req.email),
+      phone: asText_(req.phone), company: asText_(req.company),
+      message: asText_([req.message, req.details.map(function (d) { return d[0] + " : " + d[1]; }).join("\n")].filter(Boolean).join("\n\n")),
       request: req.requestId
     })]);
-    line = t.values.length;
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -1064,8 +1055,6 @@ function submitContact_(body) {
     processOutbox_(4);
     var ob = table_(TAB.OUTBOX);
     notified = !!(teamLine && ob && clean_(get_(ob, ob.values[teamLine - 1] || [], "status")) === Q_SENT);
-    var t2 = table_(TAB.REQUESTS);
-    if (t2) setCell_(t2, line, "mailed", notified ? "Envoyé" : "En file (réessai automatique)");
   } catch (err) {
     log_("Demande", ref, "Erreur", "Envoi différé : " + String(err && err.message || err).slice(0, 300));
   }
@@ -1090,7 +1079,7 @@ function queueContactEmails_(ref, req, form) {
   var message = req.message ? '<p style="margin:18px 0 6px;color:#5E6D6A">Message</p><div style="white-space:pre-wrap;background:#F4FAF9;border-radius:8px;padding:12px 14px">' + esc_(req.message) + "</div>" : "";
   var team = emailFrame_("Nouvelle demande depuis le site — " + req.subject,
     "<p>Pour répondre à <b>" + esc_(req.name) + "</b>, utilisez simplement « Répondre » : la réponse part vers " + esc_(req.email) + ".</p>" +
-    table + message + '<p style="color:#5E6D6A;font-size:13px">Suivi : onglet « ' + esc_(TAB.REQUESTS) + " » de la feuille « " + esc_(CONFIG.FILE_NAME) + " » (colonne Statut).</p>");
+    table + message + '<p style="color:#5E6D6A;font-size:13px">Ce message est aussi dans l\'onglet « ' + esc_(TAB.REQUESTS) + " » de la feuille des réservations. Réponse envoyée ? Supprimez la ligne.</p>");
   var who = clean_(req.name, 60);
   var teamLine = queue_("Demande (équipe)", CONFIG.NOTIFY_EMAIL, "[Site] " + req.subject + " — " + who + " (" + ref + ")", team, ref, req.email);
 
@@ -1138,18 +1127,14 @@ function ensureOutboxColumns_() {
   if (!t) { setupTab_(SpreadsheetApp.getActiveSpreadsheet(), TAB.OUTBOX); return; }
   if (t.col.reply === undefined || t.col.calendar === undefined) setupTab_(SpreadsheetApp.getActiveSpreadsheet(), TAB.OUTBOX);
 }
-/** Mise en forme de l'onglet « Demandes » : liste des statuts, couleurs, dates. */
+/** Mise en forme de l'onglet « Demandes » : dates, message sur plusieurs lignes. */
 function formatRequestsTab_() {
   var t = table_(TAB.REQUESTS);
   if (!t) return;
-  var rows = Math.max(1, t.sheet.getMaxRows() - 1), status = t.sheet.getRange(2, t.col.status + 1, rows, 1);
-  status.setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(REQUEST_STATUSES, true).setAllowInvalid(true).build());
-  t.sheet.getRange(2, t.col.received + 1, rows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
-  t.sheet.getRange(2, t.col.message + 1, rows, 1).setWrap(true);
-  t.sheet.getRange(2, t.col.details + 1, rows, 1).setWrap(true);
-  var byText = function (text, bg, fg) { return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(bg).setFontColor(fg).setRanges([status]).build(); };
-  t.sheet.setConditionalFormatRules([byText(R_NEW, "#FFF1D6", "#8A5A00"), byText(R_DOING, "#E3EEFF", "#1D4E89"), byText(R_DONE, "#DDF4EE", "#1F6F64"),
-    byText(R_SPAM, "#ECEFEE", "#5E6D6A"), byText(R_ERASED, "#ECEFEE", "#5E6D6A")]);
+  var column = columnRange_(t);
+  column("received").setNumberFormat("dd/mm/yyyy hh:mm").setHorizontalAlignment("left");
+  column("message").setWrap(true);
+  t.sheet.setConditionalFormatRules([]);
 }
 
 /** Anonymise les demandes plus anciennes que CONFIG.REQUEST_RETENTION_MONTHS (0 = jamais). Renvoie le nombre traité. */
@@ -1160,9 +1145,9 @@ function purgeOldRequests_() {
   limit.setMonth(limit.getMonth() - months);
   for (var r = 1; r < t.values.length; r++) {
     var row = t.values[r], when = get_(t, row, "received");
-    if (!isDate_(when) || when.getTime() >= limit.getTime() || clean_(get_(t, row, "status")) === R_ERASED) continue;
-    ["name", "email", "phone", "company", "message", "details", "page", "notes"].forEach(function (f) { setCell_(t, r + 1, f, ""); });
-    setCell_(t, r + 1, "status", R_ERASED);
+    var personal = ["name", "email", "phone", "company", "message"].filter(function (f) { return clean_(get_(t, row, f)) !== ""; });
+    if (!isDate_(when) || when.getTime() >= limit.getTime() || !personal.length) continue;
+    personal.forEach(function (f) { setCell_(t, r + 1, f, ""); });
     n++;
   }
   if (n) log_("Demande", "", "Info", n + " demande(s) de plus de " + months + " mois anonymisée(s) (durée de conservation).");
@@ -1929,6 +1914,7 @@ function tick() {
       });
     }
     refreshAll_();
+    fillPeopleDates_();
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -1946,7 +1932,7 @@ function onOpen() {
   var ui = SpreadsheetApp.getUi(), outlook = false;
   try { outlook = !!msConfig_(); } catch (e) { /* réglages illisibles : menu sans Outlook */ }
   var tools = ui.createMenu("⚙ Réglages et outils")
-    .addItem("🔄 Envoyer les e-mails en attente maintenant", "synchroniserMaintenant")
+    .addItem("🔄 Renvoyer maintenant les e-mails non partis", "synchroniserMaintenant")
     .addItem("✉ Envoyer un e-mail de test à l'équipe", "envoyerUnEmailDeTest")
     .addItem("🌐 Voir ce que le site affiche", "voirLeSite")
     .addItem("🔎 Vérifier la cohérence", "verifierLaCoherence")
@@ -1972,7 +1958,8 @@ function onOpen() {
     .addSeparator()
     .addSubMenu(tools)
     .addToUi();
-  try { refreshHome_(); } catch (e) { /* la page d'accueil sera renouvelée par la tâche automatique */ }
+  /* À l'ouverture : chiffres à jour, sessions passées ou annulées masquées (feuille rangée seulement). */
+  try { if (refreshHome_()) hideOldSessions_(); } catch (e) { /* la page d'accueil sera renouvelée par la tâche automatique */ }
 }
 
 /** Modification à la main : identifiants complétés, compteurs recalculés, liste publique renouvelée. */
@@ -2294,7 +2281,6 @@ function annulerLaSession() {
       if (r.session !== s.id || !concerned_(r, now)) return;
       setCell_(b.t, r.line, "status", B_CANCELLED);
       setCell_(b.t, r.line, "cancelled", now);
-      setCell_(b.t, r.line, "notes", "Session annulée par Wisy Safety");
     });
     active.forEach(function (r) {
       var lang = mailLang_(r.lang), name = trainingName_(s.training, lang, s.trainingName);
@@ -2311,7 +2297,7 @@ function annulerLaSession() {
   }
   clearCache_();
   processOutbox_(20);
-  ui.alert("Session annulée. " + notified + " e-mail(s) d'annulation préparé(s) (voir l'onglet « " + TAB.OUTBOX + " »)." + (msConfig_() ? " Outlook sera mis à jour à la prochaine synchronisation." : ""));
+  ui.alert("Session annulée. " + notified + " e-mail(s) d'annulation préparé(s)." + (msConfig_() ? " Outlook sera mis à jour à la prochaine synchronisation." : ""));
 }
 
 function prevenirLesInscrits() {
@@ -2328,7 +2314,7 @@ function prevenirLesInscrits() {
     queue_("Horaire de la session", r.email, mail.subject, mail.html, r.ref, "", mail.calendar);
   });
   processOutbox_(20);
-  ui.alert(active.length + " e-mail(s) préparé(s) (voir l'onglet « " + TAB.OUTBOX + " »).");
+  ui.alert(active.length + " e-mail(s) préparé(s). Un e-mail non parti est signalé sur la page « " + TAB.HOME + " ».");
 }
 
 function listeDesParticipants() {
@@ -2468,10 +2454,18 @@ function confirmerLaReservation() {
   ui.alert(msg);
 }
 
+/** Menu : renvoie tout de suite les e-mails en attente ou abandonnés, puis fait la tâche automatique. */
 function synchroniserMaintenant() {
+  var t = table_(TAB.OUTBOX);
+  if (t) for (var r = 1; r < t.values.length; r++) {
+    var status = clean_(get_(t, t.values[r], "status"));
+    if (status !== Q_FAILED && status !== Q_TODO) continue;
+    if (status === Q_FAILED) { setCell_(t, r + 1, "status", Q_TODO); setCell_(t, r + 1, "tries", 0); }
+    setCell_(t, r + 1, "next", now_());
+  }
   tick();
   var ms = msConfig_();
-  SpreadsheetApp.getActiveSpreadsheet().toast(ms ? "E-mails et Outlook synchronisés (détail : colonne Outlook de l'onglet Sessions)." : "E-mails en attente envoyés.", "Synchronisation", 8);
+  SpreadsheetApp.getActiveSpreadsheet().toast(ms ? "E-mails et Outlook synchronisés (détail : colonne Outlook de l'onglet Sessions)." : "C'est fait. Un e-mail encore non parti est signalé sur la page d'accueil.", "Synchronisation", 8);
 }
 
 function traiterLesEcarts() {
@@ -2545,7 +2539,7 @@ function verifierLaCoherence() {
     if (!(b.seats >= 1)) problems.push("Réservations ligne " + b.line + " : nombre de places invalide.");
   });
   var outbox = table_(TAB.OUTBOX);
-  if (outbox) for (var r = 1; r < outbox.values.length; r++) if (clean_(get_(outbox, outbox.values[r], "status")) === Q_FAILED) problems.push("File d'envoi ligne " + (r + 1) + " : e-mail non envoyé (" + clean_(get_(outbox, outbox.values[r], "error"), 120) + ").");
+  if (outbox) for (var r = 1; r < outbox.values.length; r++) if (clean_(get_(outbox, outbox.values[r], "status")) === Q_FAILED) problems.push("E-mail non parti vers " + clean_(get_(outbox, outbox.values[r], "to"), 160) + " (" + clean_(get_(outbox, outbox.values[r], "error"), 120) + ").");
   ui_().alert(problems.length ? "À corriger :\n\n" + problems.slice(0, 40).join("\n") : "Tout est cohérent : " + sessions.list.length + " session(s), " + bookings.rows.length + " ligne(s) de réservation.");
 }
 
@@ -2604,73 +2598,169 @@ function testerOutlook() {
 
 /* ======================================================================= une feuille simple : accueil et rangement */
 
-var HOME_SESSIONS_ROW = 15, HOME_MAX_SESSIONS = 25;   // 1re ligne et nombre de lignes de « Prochaines sessions avec des inscrits »
+var FONT = "Inter", FONT_TITLE = "Poppins";   // polices du site (disponibles dans Google Sheets)
 
 function n_(n, one, many) { return n + " " + (n > 1 ? many : one); }
+function cut_(text, max) { return text.length > max ? text.slice(0, max - 1) + "…" : text; }
 
-/** Page d'accueil : { now: { onglet: chiffre du moment }, sessions: [[date, formation, inscrits, horaire]] }. Aucun nom de personne. */
-function homeData_() {
-  var now = now_(), formations = readFormations_(), sessions = readSessions_(formations), bookings = readBookings_();
-  var taken = taken_(bookings.rows, now), next = {}, people = table_(TAB.PEOPLE), requests = table_(TAB.REQUESTS), outbox = table_(TAB.OUTBOX);
-  var upcoming = sessions.list.filter(function (s) { return s.valid && s.published && s.status !== "cancelled" && endOf_(s).getTime() > now.getTime(); });
-  upcoming.forEach(function (s) { next[s.id] = true; });
-  var count = function (t, test) {
-    var n = 0;
-    if (t) for (var r = 1; r < t.values.length; r++) if (test(t.values[r])) n++;
-    return n;
-  };
-  var booked = upcoming.filter(function (s) { return taken[s.id] > 0; }).sort(function (a, b) { return a.date + a.start < b.date + b.start ? -1 : 1; });
-  var seats = booked.reduce(function (sum, s) { return sum + taken[s.id]; }, 0);
-  var undated = bookings.rows.filter(function (b) { return b.status === "request"; }).length;
-  var named = count(people, function (row) { return next[clean_(get_(people, row, "session"))] === true; });
-  var open = count(requests, function (row) { return clean_(get_(requests, row, "status")) === R_NEW; });
-  var failed = count(outbox, function (row) { return clean_(get_(outbox, row, "status")) === Q_FAILED; });
-  var online = formations.list.filter(function (f) { return f.bookable; }).length, figures = {};
-  figures[TAB.BOOKINGS] = n_(seats, "inscrit", "inscrits") + " aux prochaines sessions" + (undated ? ", " + n_(undated, "demande sans date à rappeler", "demandes sans date à rappeler") : "");
-  figures[TAB.PEOPLE] = n_(named, "nom", "noms") + " pour les prochaines sessions";
-  figures[TAB.SESSIONS] = n_(upcoming.length, "date à venir", "dates à venir") + " sur le site";
-  figures[TAB.REQUESTS] = open ? n_(open, "message à traiter", "messages à traiter") : "Tout est traité";
-  figures[TAB.FORMATIONS] = formations.list.length + " au total, dont " + online + " réservables en ligne";
-  figures[TAB.OUTBOX] = failed ? "⚠ " + n_(failed, "e-mail non envoyé", "e-mails non envoyés") : "Aucun échec";
-  return { now: figures, sessions: booked.map(function (s) {
-    return [longWhen_(s), s.trainingName, taken[s.id] + " sur " + s.capacity, s.start ? s.start + (s.end ? " à " + s.end : "") : "À compléter (onglet Sessions, colonnes Début et Fin)"];
-  }) };
+/** Accès à une colonne par son nom de champ : columnRange_(t)("status") → la zone sous l'en-tête. */
+function columnRange_(t) {
+  var rows = Math.max(1, t.sheet.getMaxRows() - 1);
+  return function (f) { return t.sheet.getRange(2, t.col[f] + 1, rows, 1); };
 }
 
-/** Renouvelle les chiffres de l'onglet « Accueil » (à l'ouverture, puis toutes les 10 minutes). Sans cet onglet : ne fait rien. */
+/** « aujourd'hui », « demain », « dans 12 jours », « en cours » (cycle commencé). */
+function inDays_(day, today) {
+  var utc = function (d) { var p = d.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }, n = Math.round((utc(day) - utc(today)) / 86400000);
+  return n < 0 ? "en cours" : n === 0 ? "aujourd'hui" : n === 1 ? "demain" : "dans " + n + " jours";
+}
+
+/** Places prises en points (●●○○○), lisibles d'un coup d'œil ; au-delà de 12 places, seulement le nombre. */
+function dots_(taken, capacity) {
+  if (capacity > 12) return "";
+  var out = "";
+  for (var i = 0; i < Math.max(capacity, taken); i++) out += i < taken ? "●" : "○";
+  return out + "  ";
+}
+
+/**
+ * Contenu du tableau de bord : { cards: { onglet: [chiffre, légende] }, mail, todo: [[quoi, détail, onglet]],
+ * sessions: [[date, formation, inscrits, participants, horaire]] }.
+ */
+function homeData_() {
+  var now = now_(), today = fmt_(now, "yyyy-MM-dd"), formations = readFormations_(), sessions = readSessions_(formations), bookings = readBookings_().rows;
+  var taken = taken_(bookings, now), people = table_(TAB.PEOPLE), requests = table_(TAB.REQUESTS), outbox = table_(TAB.OUTBOX);
+  var lines = function (t) { return t ? t.values.slice(1).filter(function (row) { return !emptyRow_(row); }) : []; };
+
+  var names = {};   // "référence|session" → noms transmis
+  lines(people).forEach(function (row) {
+    var key = clean_(get_(people, row, "ref")) + "|" + clean_(get_(people, row, "session")), n = clean_(get_(people, row, "first") + " " + get_(people, row, "last"));
+    if (n) (names[key] = names[key] || []).push(n);
+  });
+  var upcoming = sessions.list.filter(function (s) { return s.valid && s.published && s.status !== "cancelled" && endOf_(s).getTime() > now.getTime(); });
+  var booked = upcoming.filter(function (s) { return taken[s.id] > 0; }).sort(function (a, b) { return a.date + a.start < b.date + b.start ? -1 : 1; });
+  var seats = 0, known = 0, unscheduled = [], unnamed = [], todo = [];
+
+  var rows = booked.map(function (s) {
+    var who = bookings.filter(function (b) { return b.session === s.id && holdsSeats_(b, now); }).map(function (b) {
+      var list = names[b.ref + "|" + s.id] || [], missing = Math.max(0, (b.seats || 0) - list.length);
+      known += Math.min(list.length, b.seats || 0);
+      if (missing) unnamed.push(b.name + " (" + frDate_(s.date).slice(0, 5) + ")");
+      return list.length ? list.join("\n") + (missing ? "\n+ " + n_(missing, "nom à demander", "noms à demander") : "") : b.name + " : " + n_(missing, "nom à demander", "noms à demander");
+    });
+    seats += taken[s.id];
+    if (!s.start) unscheduled.push(frDate_(s.date).slice(0, 5) + " " + s.trainingName);
+    return [longDate_(s.date, "fr") + "\n" + inDays_(s.date, today) + (isMultiDay_(s) ? ", " + s.days.length + " jours" : ""), s.trainingName,
+      dots_(taken[s.id], s.capacity) + taken[s.id] + " sur " + s.capacity, who.join("\n"), s.start ? s.start + (s.end ? " à " + s.end : "") : HOME_NO_TIME];
+  });
+
+  /* À faire : d'abord ce qui bloque un client. */
+  var recent = now.getTime() - 30 * 86400000, failed = lines(outbox).filter(function (row) {
+    var created = get_(outbox, row, "created");
+    return clean_(get_(outbox, row, "status")) === Q_FAILED && (!isDate_(created) || created.getTime() > recent);
+  });
+  failed.forEach(function (row) { todo.push(["E-mail non parti", clean_(get_(outbox, row, "to")) + " : " + clean_(get_(outbox, row, "subject")), "Menu › Renvoyer"]); });
+  if (unscheduled.length) todo.push(["Fixer l'horaire", unscheduled.join("  ·  "), TAB.SESSIONS]);
+  bookings.forEach(function (b) {
+    var s = sessions.byId[b.session];
+    if (b.status === "request") todo.push(["Proposer une date", [b.name, b.phone, b.training].filter(Boolean).join("  ·  "), TAB.BOOKINGS]);
+    else if ((b.status === "awaiting" || b.status === "pending" && holdsSeats_(b, now)) && s && s.date && endOf_(s).getTime() > now.getTime()) {
+      todo.push(["Confirmer ou annuler", [b.name, b.phone, b.training + " du " + frDate_(s.date)].filter(Boolean).join("  ·  "), TAB.BOOKINGS]);
+    }
+  });
+  if (unnamed.length) todo.push(["Demander les noms", unnamed.join("  ·  "), TAB.BOOKINGS]);
+  var messages = lines(requests);
+  messages.forEach(function (row) {
+    var when = get_(requests, row, "received");
+    todo.push(["Répondre", clean_(get_(requests, row, "name")) + "  ·  " + clean_(get_(requests, row, "subject")) + (isDate_(when) ? "  ·  reçu le " + fmt_(when, "dd/MM") : ""), TAB.REQUESTS]);
+  });
+
+  var online = formations.list.filter(function (f) { return f.bookable; }).length, cards = {};
+  cards[TAB.BOOKINGS] = [seats, seats ? (seats > 1 ? "inscrits" : "inscrit") + " pour " + n_(booked.length, "session", "sessions") + " à venir" : "aucune inscription à venir"];
+  cards[TAB.PEOPLE] = [known, seats > known ? n_(seats - known, "nom à demander", "noms à demander") : seats ? "tous les noms sont connus" : "aucun nom attendu"];
+  cards[TAB.SESSIONS] = [upcoming.length, upcoming.length > 1 ? "dates en ligne sur le site" : "date en ligne sur le site"];
+  cards[TAB.REQUESTS] = [messages.length, messages.length > 1 ? "messages à traiter" : messages.length ? "message à traiter" : "aucun message en attente"];
+  cards[TAB.FORMATIONS] = [formations.list.length, "dont " + online + " réservables en ligne"];
+  return { cards: cards, todo: todo, sessions: rows, mail: failed.length ? "⚠ " + n_(failed.length, "e-mail non parti", "e-mails non partis") : "E-mails de confirmation : tous partis" };
+}
+
+/* Tableau de bord : colonnes B à F (A et G = marges), en-tête (lignes 1 à 5), boutons et chiffres (7 à 9), listes à partir de la 11. */
+var HOME_BRAND = "WISY SAFETY", HOME_LIST_ROW = 11, HOME_LIST_ROWS = 60, HOME_MAX_TODO = 12, HOME_MAX_SESSIONS = 25, HOME_NO_TIME = "À compléter";
+var HOME_LOOK = {   // [couleur du texte, taille, graisse, police, hauteur minimale de la ligne]
+  title: ["#1F6F64", 14, "bold", FONT_TITLE, 38], head: ["#5E6D6A", 9, "bold", FONT, 26], row: ["#1B2D28", 10, "normal", FONT, 40],
+  todo: ["#1B2D28", 10, "normal", FONT, 32], good: ["#1F6F64", 10, "normal", FONT, 32], blank: ["#1B2D28", 10, "normal", FONT, 21]
+};
+
+/** Renouvelle le tableau de bord (à l'ouverture, puis toutes les 10 minutes). Page absente ou d'une ancienne version : ne fait rien. */
 function refreshHome_() {
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB.HOME);
-  if (!sh) return false;
-  var data = homeData_(), pages = TAB_ORDER.slice(1), rows = data.sessions.slice(0, HOME_MAX_SESSIONS);
-  if (!rows.length) rows.push(["Aucune inscription à venir", "", "", ""]);
-  while (rows.length < HOME_MAX_SESSIONS) rows.push(["", "", "", ""]);
-  sh.getRange(2, 1).setValue("Cliquez sur un nom pour ouvrir la page. Chiffres du " + fmt_(now_(), "dd/MM/yyyy 'à' HH:mm") + ".");
-  sh.getRange(5, 3, pages.length, 1).setValues(pages.map(function (p) { return [asText_(data.now[p[0]])]; }));
-  sh.getRange(HOME_SESSIONS_ROW, 1, rows.length, 4).setValues(rows.map(function (row) { return row.map(asText_); }));
+  if (!sh || sh.getRange(2, 2).getValue() !== HOME_BRAND) return false;
+  var data = homeData_(), pages = TAB_ORDER.slice(1), list = [], add = function (look, cells) { while (cells.length < 5) cells.push(""); list.push([look, cells]); };
+
+  add("title", ["À faire"]);
+  data.todo.slice(0, HOME_MAX_TODO).forEach(function (t) { add("todo", [t[0], cut_(t[1], 100), "", "", t[2]]); });
+  if (data.todo.length > HOME_MAX_TODO) add("todo", ["Et " + n_(data.todo.length - HOME_MAX_TODO, "autre point", "autres points"), "Voir les onglets « " + TAB.BOOKINGS + " » et « " + TAB.REQUESTS + " »"]);
+  if (!data.todo.length) add("good", ["✔ Rien à faire", "Horaires, noms et messages sont à jour."]);
+  add("blank", []);
+  add("title", ["Prochaines sessions avec des inscrits"]);
+  add("head", ["DATE", "FORMATION", "INSCRITS", "PARTICIPANTS", "HORAIRE"]);
+  data.sessions.slice(0, HOME_MAX_SESSIONS).forEach(function (cells) { add("row", cells); });
+  if (!data.sessions.length) add("row", ["Aucune inscription à venir"]);
+  while (list.length < HOME_LIST_ROWS) add("blank", []);
+
+  sh.getRange(4, 2).setValue("Mis à jour le " + fmt_(now_(), "dd/MM/yyyy 'à' HH:mm") + "   ·   " + data.mail);
+  sh.getRange(8, 2, 2, 5).setValues([0, 1].map(function (i) { return pages.map(function (p) { return data.cards[p[0]][i]; }); }));
+
+  var zone = sh.getRange(HOME_LIST_ROW, 2, HOME_LIST_ROWS, 5);
+  var matrix = function (of) { return list.map(function (line) { return line[1].map(function (v, c) { return of(HOME_LOOK[line[0]], line[0], c, v); }); }); };
+  zone.setValues(list.map(function (line) { return line[1].map(asText_); }));
+  zone.setFontColors(matrix(function (look, kind, c, v) { return kind === "todo" && c === 0 || v === HOME_NO_TIME ? "#B86E00" : kind === "todo" && c === 4 ? "#5E6D6A" : look[0]; }));
+  zone.setFontSizes(matrix(function (look) { return look[1]; }));
+  zone.setFontWeights(matrix(function (look, kind, c) { return (kind === "todo" || kind === "good") && c === 0 || kind === "row" && c < 2 ? "bold" : look[2]; }));
+  zone.setFontFamilies(matrix(function (look) { return look[3]; }));
+  /* Le détail d'une chose à faire continue sur les cellules vides de droite ; les autres textes passent à la ligne. */
+  zone.setWrapStrategies(matrix(function (look, kind) { return kind === "row" ? SpreadsheetApp.WrapStrategy.WRAP : SpreadsheetApp.WrapStrategy.OVERFLOW; }));
+  zone.setBorder(false, false, false, false, false, false);
+  list.forEach(function (line, i) {
+    var kind = line[0], row = HOME_LIST_ROW + i;
+    if (kind === "blank" && list[Math.max(0, i - 1)][0] === "blank") return;
+    sh.setRowHeight(row, HOME_LOOK[kind][4]);
+    if (kind === "blank" || kind === "title") return;
+    sh.getRange(row, 2, 1, 5).setBorder(null, null, true, null, null, null, kind === "head" ? "#1F6F64" : "#DCE7E4", SpreadsheetApp.BorderStyle.SOLID);
+  });
   return true;
 }
 
-/** Crée (ou remet en forme) l'onglet « Accueil » : un lien vers chaque page, puis les prochaines sessions avec des inscrits. */
+/** Crée (ou refait) la page d'accueil. Elle est entièrement écrite par le script : ne rien y noter à la main. */
 function setupHome_(ss) {
-  var sh = ss.getSheetByName(TAB.HOME) || ss.insertSheet(TAB.HOME), pages = TAB_ORDER.slice(1);
-  var head = function (row, titles) {
-    sh.getRange(row, 1, 1, 4).setValues([titles]).setFontWeight("bold").setFontColor("#FFFFFF").setBackground("#16302A").setVerticalAlignment("middle");
-  };
-  sh.getRange(1, 1).setValue("Wisy Safety : réservations des formations").setFontSize(18).setFontWeight("bold").setFontColor("#1F6F64");
-  sh.getRange(2, 1).setFontColor("#5E6D6A");
-  head(4, ["Page", "Ce qu'on y trouve", "En ce moment", ""]);
+  var sh = ss.getSheetByName(TAB.HOME) || ss.insertSheet(TAB.HOME), pages = TAB_ORDER.slice(1), last = HOME_LIST_ROW + HOME_LIST_ROWS;
+  sh.clear();
+  if (sh.getMaxColumns() > 7) sh.deleteColumns(8, sh.getMaxColumns() - 7);
+  if (sh.getMaxRows() > last) sh.deleteRows(last + 1, sh.getMaxRows() - last);
+  if (sh.getMaxRows() < last) sh.insertRowsAfter(sh.getMaxRows(), last - sh.getMaxRows());
+  sh.setHiddenGridlines(true);
+  [24, 210, 210, 210, 210, 210, 24].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
+  sh.getRange(1, 1, last, 7).setFontFamily(FONT).setFontColor("#1B2D28").setVerticalAlignment("middle").setHorizontalAlignment("left");
+
+  sh.getRange(1, 1, 5, 7).setBackground("#16302A");
+  sh.getRange(2, 2).setValue(HOME_BRAND).setFontFamily(FONT_TITLE).setFontSize(10).setFontWeight("bold").setFontColor("#48D6C2");
+  sh.getRange(3, 2).setValue("Tableau de bord des formations").setFontFamily(FONT_TITLE).setFontSize(22).setFontWeight("bold").setFontColor("#FFFFFF");
+  sh.getRange(4, 2).setFontSize(10).setFontColor("#CFE3DE");
+  [14, 22, 42, 24, 14, 18, 38, 58, 30, 18].forEach(function (h, i) { sh.setRowHeight(i + 1, h); });
+
+  /* Un bouton par page (lien), son chiffre et sa légende ; les traits blancs séparent les cinq cartes. */
+  var white = SpreadsheetApp.newTextStyle().setForegroundColor("#FFFFFF").setUnderline(false).setBold(true).build();
+  sh.getRange(8, 2, 2, 5).setBackground("#EAF3F1").setHorizontalAlignment("center");
+  sh.getRange(8, 2, 1, 5).setFontFamily(FONT_TITLE).setFontSize(26).setFontWeight("bold");
+  sh.getRange(9, 2, 1, 5).setFontSize(9).setFontColor("#5E6D6A").setWrap(true).setVerticalAlignment("top");
   pages.forEach(function (p, i) {
     var target = ss.getSheetByName(p[0]);
     if (!target) return;
-    sh.getRange(5 + i, 1).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(p[0]).setLinkUrl("#gid=" + target.getSheetId()).build()).setFontSize(12).setFontWeight("bold");
-    sh.getRange(5 + i, 2).setValue(p[2]);
+    sh.getRange(7, 2 + i).setRichTextValue(SpreadsheetApp.newRichTextValue().setText(p[0]).setLinkUrl("#gid=" + target.getSheetId()).setTextStyle(white).build())
+      .setBackground(p[1]).setFontFamily(FONT_TITLE).setFontSize(12).setFontWeight("bold").setFontColor("#FFFFFF").setFontLine("none").setHorizontalAlignment("center");
+    sh.getRange(8, 2 + i).setFontColor(p[1]);
   });
-  sh.getRange(HOME_SESSIONS_ROW - 2, 1).setValue("Prochaines sessions avec des inscrits").setFontSize(14).setFontWeight("bold").setFontColor("#1F6F64");
-  head(HOME_SESSIONS_ROW - 1, ["Date", "Formation", "Inscrits", "Horaire"]);
-  sh.getRange(5, 1, pages.length, 4).setVerticalAlignment("middle").setWrap(true);
-  sh.getRange(HOME_SESSIONS_ROW, 1, HOME_MAX_SESSIONS, 4).setVerticalAlignment("middle").setWrap(true);
-  [230, 360, 330, 300].forEach(function (w, i) { sh.setColumnWidth(i + 1, w); });
-  sh.setHiddenGridlines(true);
+  sh.getRange(7, 2, 3, 5).setBorder(null, null, null, null, true, null, "#FFFFFF", SpreadsheetApp.BorderStyle.SOLID_THICK);
   return sh;
 }
 
@@ -2696,7 +2786,7 @@ function ghostLines_(t, fields) {
 }
 
 var BOOKING_LEFT = ["ref", "session", "training", "when", "status", "name", "email", "phone"];
-var BOOKING_RIGHT = ["participants", "lang", "request", "expires", "cancelled", "notes"];
+var BOOKING_RIGHT = ["participants", "lang", "request", "expires", "cancelled"];
 
 /**
  * Répare un décalage de l'onglet « Réservations » : supprimer des CELLULES (et non des lignes entières) dans les colonnes de
@@ -2746,7 +2836,7 @@ function dropColumns_(name, headers, onlyIfEmpty) {
   var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name), values = sheet.getDataRange().getValues(), dropped = [];
   for (var c = values[0].length - 1; c >= 0; c--) {
     var title = String(values[0][c]).trim();
-    if (headers.indexOf(title) < 0) continue;
+    if (headers.map(normalizeHeader_).indexOf(normalizeHeader_(title)) < 0) continue;
     if (onlyIfEmpty && values.slice(1).some(function (row) { return String(row[c]).trim() !== ""; })) continue;
     sheet.deleteColumn(c + 1);
     dropped.unshift(title);
@@ -2763,53 +2853,123 @@ function hideOldSessions_() {
   return old.length;
 }
 
+/** Colonne « Date de la session » de « Participants » : ajoutée à côté de l'identifiant si elle manque, puis complétée d'après
+    l'inscription. Une date déjà écrite n'est jamais modifiée. */
+function fillPeopleDates_(create) {
+  var t = table_(TAB.PEOPLE);
+  if (!t) return;
+  if (t.col.when === undefined) {
+    if (!create) return;
+    var after = (t.col.session === undefined ? t.width - 1 : t.col.session) + 1;
+    t.sheet.insertColumnAfter(after);
+    t.sheet.showColumns(after + 1);   // l'identifiant voisin est masqué : la nouvelle colonne ne doit pas l'être
+    t.sheet.getRange(1, after + 1).setValue("Date de la session");
+    t = table_(TAB.PEOPLE);
+  }
+  var blank = [];
+  for (var r = 1; r < t.values.length; r++) if (!emptyRow_(t.values[r]) && get_(t, t.values[r], "when") === "") blank.push(r + 1);
+  if (!blank.length) return;
+  var b = table_(TAB.BOOKINGS), dates = {}, key = function (tab, row) { return clean_(get_(tab, row, "ref")) + "|" + clean_(get_(tab, row, "session")); };
+  if (b) b.values.slice(1).forEach(function (row) { dates[key(b, row)] = get_(b, row, "when"); });
+  blank.forEach(function (line) {
+    var row = t.values[line - 1], day = clean_(get_(t, row, "session")).slice(0, 10);
+    setCell_(t, line, "when", dates[key(t, row)] || (cellDate_(day) ? at_(day, "12:00") : "À convenir"));
+  });
+}
+
 /**
- * Range la feuille. Relançable : la 2e fois, seules les sessions passées depuis sont masquées. Aucune inscription n'est
- * supprimée ; les places et ce que le site affiche ne changent pas.
+ * Ce qui est AVANT le jour `limit` (AAAA-MM-JJ) : { sessions, dated, undated, people, requests, emails } = numéros de lignes, `kept` = lignes
+ * d'inscription gardées. La date qui compte est celle de la SESSION (dernier jour d'un cycle) ; sans date, celle de réception.
+ * Une date illisible n'est jamais considérée comme ancienne.
+ */
+function oldLines_(limit) {
+  var sessions = readSessions_(readFormations_()), out = { sessions: [], dated: [], undated: [], people: [], requests: [], emails: [], kept: 0 }, gone = {};
+  if (!limit) return out;
+  var before = function (day) { return !!day && day < limit; };
+  var receivedDay = function (v) { var d = cellDateTime_(v); return d ? fmt_(d, "yyyy-MM-dd") : ""; };
+  var sessionDay = function (id, when) {
+    var s = sessions.byId[id];
+    return s && s.date ? s.lastDate || s.date : cellDate_(id.slice(0, 10)) || cellDate_(when);
+  };
+  var each = function (name, visit) {
+    var t = table_(name);
+    if (t) for (var r = 1; r < t.values.length; r++) if (!emptyRow_(t.values[r])) visit(t, t.values[r], r + 1);
+  };
+  sessions.list.forEach(function (s) { if (s.date && before(s.lastDate || s.date)) out.sessions.push(s.line); });
+  each(TAB.BOOKINGS, function (t, row, line) {
+    var id = clean_(get_(t, row, "session")), day = sessionDay(id, get_(t, row, "when"));
+    if (day ? before(day) : !id && before(receivedDay(get_(t, row, "received")))) {
+      (day ? out.dated : out.undated).push(line);
+      gone[clean_(get_(t, row, "ref")) + "|" + id] = true;
+    } else if (clean_(get_(t, row, "ref"))) out.kept++;
+  });
+  each(TAB.PEOPLE, function (t, row, line) {
+    var id = clean_(get_(t, row, "session"));
+    if (gone[clean_(get_(t, row, "ref")) + "|" + id] || id && before(sessionDay(id, ""))) out.people.push(line);
+  });
+  each(TAB.REQUESTS, function (t, row, line) { if (before(receivedDay(get_(t, row, "received")))) out.requests.push(line); });
+  each(TAB.OUTBOX, function (t, row, line) { if (clean_(get_(t, row, "status")) !== Q_TODO && before(receivedDay(get_(t, row, "created")))) out.emails.push(line); });
+  return out;
+}
+
+/** Supprime des lignes entières, en partant du bas (les numéros des autres lignes restent justes). */
+function deleteLines_(name, lines) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(name);
+  runs_(lines).reverse().forEach(function (g) { sheet.deleteRows(g[0], g[1]); });
+  return lines.length;
+}
+
+/**
+ * Range la feuille. Relançable sans effet. Les places et ce que le site affiche ne changent pas.
+ * `limit` (AAAA-MM-JJ) : supprime en plus tout ce qui est avant ce jour (oldLines_). Sans lui, aucune inscription n'est supprimée.
  * À appeler SOUS VERROU : des lignes et des colonnes de « Réservations » peuvent bouger.
  */
-function tidy_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), res = { tabs: [], columns: [], shift: 0, ghosts: 0, hidden: 0, added: 0 };
+function tidy_(limit) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), res = { tabs: [], columns: [], shift: 0, ghosts: 0, hidden: 0, added: 0, removed: null };
   res.added = ensureFormations_();
   trainingValidation_();
 
   /* Réservations et Participants : d'abord le décalage, puis les lignes fantômes, puis les colonnes. */
   res.shift = realignBookings_();
-  [[TAB.BOOKINGS, BOOKING_LEFT], [TAB.PEOPLE, ["ref", "training", "first", "last", "email"]]].forEach(function (x) {
-    var t = table_(x[0]), ghosts = ghostLines_(t, x[1]);
-    res.ghosts += ghosts.length;
-    runs_(ghosts).reverse().forEach(function (g) { t.sheet.deleteRows(g[0], g[1]); });
+  [[TAB.BOOKINGS, BOOKING_LEFT], [TAB.PEOPLE, ["ref", "training", "first", "last", "email"]]].forEach(function (x) { res.ghosts += deleteLines_(x[0], ghostLines_(table_(x[0]), x[1])); });
+  keepDetails_();
+  res.columns = dropColumns_(TAB.BOOKINGS, RETIRED_BOOKING_COLUMNS, false).concat(dropColumns_(TAB.BOOKINGS, RETIRED_IF_EMPTY, true), dropColumns_(TAB.REQUESTS, RETIRED_REQUEST_COLUMNS, false));
+
+  /* Ce qui est avant la date demandée. File d'envoi : lignes VIDÉES et masquées, jamais supprimées (un envoi en cours retient ses
+     numéros de ligne) ; idem pour ses lignes fantômes. */
+  var old = oldLines_(limit), ob = table_(TAB.OUTBOX);
+  res.removed = { sessions: deleteLines_(TAB.SESSIONS, old.sessions), dated: old.dated.length, undated: old.undated.length, people: deleteLines_(TAB.PEOPLE, old.people),
+    requests: deleteLines_(TAB.REQUESTS, old.requests), emails: old.emails.length };
+  deleteLines_(TAB.BOOKINGS, old.dated.concat(old.undated));
+  runs_(old.emails.concat(ghostLines_(ob, ["kind", "to", "subject", "status"]))).forEach(function (g) {
+    ob.sheet.getRange(g[0], 1, g[1], ob.width).clearContent();
+    ob.sheet.hideRows(g[0], g[1]);
   });
-  res.columns = dropColumns_(TAB.BOOKINGS, RETIRED_BOOKING_COLUMNS, false).concat(dropColumns_(TAB.BOOKINGS, RETIRED_IF_EMPTY, true));
-  /* File d'envoi : lignes fantômes masquées, jamais supprimées (un envoi en cours retient ses numéros de ligne). */
-  var ob = table_(TAB.OUTBOX);
-  runs_(ghostLines_(ob, ["kind", "to", "subject", "status"])).forEach(function (g) { ob.sheet.hideRows(g[0], g[1]); });
+  fillPeopleDates_(true);
 
   /* Sessions : un statut resté seul sur une ligne vide (session commencée puis abandonnée) ferait écrire les suivantes en dessous. */
-  var st = table_(TAB.SESSIONS);
+  var st = table_(TAB.SESSIONS), outlook = !!msConfig_();
   ghostLines_(st, ["id", "training", "date", "start", "end", "capacity", "language", "location", "days"]).forEach(function (line) {
     if (clean_(get_(st, st.values[line - 1], "status"))) setCell_(st, line, "status", "");
   });
+
+  /* Même présentation partout, colonnes techniques masquées ; « Outlook » n'est utile que si Microsoft 365 est branché. */
+  setupTabs_();
+  formatBookingsTab_();
+  formatSessionsTab_();
+  formatRequestsTab_();
+  var column = table_(TAB.SESSIONS).col.outlook + 1;
+  if (outlook) st.sheet.showColumns(column); else st.sheet.hideColumns(column);
   res.hidden = hideOldSessions_();
 
-  /* Colonnes techniques masquées ; « Outlook » n'est utile que si Microsoft 365 est branché. */
-  var outlook = !!msConfig_();
-  Object.keys(COLS).forEach(function (name) {
-    var t = table_(name);
-    if (!t) return;
-    COLS[name].forEach(function (c) { if (c[4] && t.col[c[0]] !== undefined) t.sheet.hideColumns(t.col[c[0]] + 1); });
-  });
-  if (st.col.outlook !== undefined) { if (outlook) st.sheet.showColumns(st.col.outlook + 1); else st.sheet.hideColumns(st.col.outlook + 1); }
-
-  /* Onglets : les inutiles partent, les autres dans l'ordre, avec une couleur. */
+  /* Onglets : les inutiles partent, les autres dans l'ordre, avec une couleur ; « File d'envoi » n'est plus visible. */
   RETIRED_TABS.concat(outlook ? [] : [TAB.GAPS]).forEach(function (name) {
-    var old = ss.getSheetByName(name);
-    if (old) { ss.deleteSheet(old); res.tabs.push(name); }
+    var retired = ss.getSheetByName(name);
+    if (retired) { ss.deleteSheet(retired); res.tabs.push(name); }
   });
   setupHome_(ss);
   TAB_ORDER.forEach(function (o, i) {
     var sheet = ss.getSheetByName(o[0]);
-    if (!sheet) return;
     sheet.setTabColor(o[1]);
     ss.setActiveSheet(sheet);
     ss.moveActiveSheet(i + 1);
@@ -2817,45 +2977,79 @@ function tidy_() {
   refreshAll_();
   refreshHome_();
   ss.setActiveSheet(ss.getSheetByName(TAB.HOME));
+  ob.sheet.hideSheet();
   clearCache_();
   return res;
 }
 
-/** Menu : range la feuille, après confirmation. */
+/** « Détails » d'une demande (services, phase du projet, Région…) : repris sous le message avant de retirer la colonne. */
+function keepDetails_() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(TAB.REQUESTS), values = sheet.getDataRange().getValues();
+  var head = values[0].map(normalizeHeader_), from = head.indexOf("details"), to = head.indexOf("message");
+  if (from < 0 || to < 0) return;
+  for (var r = 1; r < values.length; r++) {
+    var details = String(values[r][from]).trim(), message = String(values[r][to]).trim();
+    if (details && message.indexOf(details) < 0) sheet.getRange(r + 1, to + 1).setValue(asText_([message, details].filter(Boolean).join("\n\n")));
+  }
+}
+
+/** Ce qui sera ou a été supprimé, en clair (une ligne par sorte). */
+function removedText_(n) {
+  return [[n.dated, "inscription à une session passée", "inscriptions à des sessions passées"], [n.undated, "demande sans date", "demandes sans date"],
+    [n.requests, "message des formulaires", "messages des formulaires"], [n.sessions, "session passée", "sessions passées"], [n.emails, "ancien e-mail envoyé", "anciens e-mails envoyés"]]
+    .filter(function (x) { return x[0] > 0; }).map(function (x) { return "• " + n_(x[0], x[1], x[2]); }).join("\n");
+}
+
+/** Menu : range la feuille, après confirmation (la liste de ce qui sera supprimé est affichée avant). */
 function rangerLaFeuille() {
-  var ui = ui_(), ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ui = ui_();
   if (!table_(TAB.BOOKINGS) || !table_(TAB.SESSIONS)) { ui.alert("Cette feuille n'est pas encore installée : menu Wisy Safety › Réglages et outils › Installer."); return null; }
+  var old = oldLines_(CLEAN_BEFORE), day = CLEAN_BEFORE ? frDate_(CLEAN_BEFORE) : "", counts = {};
+  ["dated", "undated", "requests", "sessions", "emails"].forEach(function (k) { counts[k] = old[k].length; });
+  var list = removedText_(counts);
   var answer = ui.alert("🧹 Ranger la feuille",
-    "• Formations mises à jour comme sur le site\n• Onglets « " + TAB.GAPS + " » et « Journal » supprimés\n" +
-    "• Colonnes de paiement et de facturation inutiles retirées de « " + TAB.BOOKINGS + " »\n• Sessions passées ou annulées masquées\n" +
-    "• Page « " + TAB.HOME + " » avec un lien vers chaque onglet\n\n" +
-    "Aucune inscription n'est supprimée et le site continue de fonctionner.\n" +
-    "Pour revenir en arrière : Fichier › Historique des versions.\n\nContinuer ?", ui.ButtonSet.YES_NO);
+    (list ? "SUPPRIMÉ DÉFINITIVEMENT (avant le " + day + ") :\n" + list + "\n\n" +
+      "GARDÉ : " + n_(old.kept, "inscription", "inscriptions") + " pour une session à partir du " + day + ", quelle que soit la date d'inscription.\n\n" +
+      "Il vous faut une copie de la feuille avant de continuer (Fichier › Créer une copie).\n\n" : "") +
+    "PRÉSENTATION : colonnes inutiles retirées, page « " + TAB.OUTBOX + " » masquée (les confirmations partent toujours), page d'accueil refaite.\n\n" +
+    "Les sessions affichées sur le site ne changent pas.\n\nContinuer ?", ui.ButtonSet.YES_NO);
   if (answer !== ui.Button.YES) return null;
   var lock = LockService.getScriptLock();
   if (!lock.tryLock(30000)) { ui.alert("Une réservation est en cours d'enregistrement : réessayez dans quelques secondes."); return null; }
   var res;
-  try { ensureTab_(TAB.REQUESTS); ensureOutboxColumns_(); res = tidy_(); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
-  ui.alert("Feuille rangée ✔\n\n" +
-    (res.added ? "• " + n_(res.added, "formation ou service ajouté", "formations et services ajoutés") + "\n" : "") +
-    (res.tabs.length ? "• Onglets supprimés : " + res.tabs.join(", ") + "\n" : "") +
-    (res.columns.length ? "• Colonnes retirées : " + res.columns.join(", ") + "\n" : "") +
-    (res.shift ? "• Noms des participants remis en face de la bonne inscription\n" : "") +
-    (res.hidden ? "• " + n_(res.hidden, "session passée ou annulée masquée", "sessions passées ou annulées masquées") + "\n" : "") +
-    "\nCommencez par la page « " + TAB.HOME + " ».");
+  try { ensureTab_(TAB.REQUESTS); ensureOutboxColumns_(); res = tidy_(CLEAN_BEFORE); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
+  var removed = removedText_(res.removed);
+  ui.alert("Feuille rangée ✔\n\n" + (removed ? "Supprimé :\n" + removed + "\n\n" : "") +
+    (res.columns.length ? "Colonnes retirées : " + res.columns.join(", ") + "\n\n" : "") +
+    (res.shift ? "Noms des participants remis en face de la bonne inscription.\n\n" : "") +
+    "Commencez par la page « " + TAB.HOME + " ».");
   return res;
 }
 
-/** Menu : montre aussi les sessions passées et annulées (« Ranger la feuille » les masque à nouveau). */
+/** Menu : montre aussi les sessions passées et annulées (masquées à nouveau à la prochaine ouverture de la feuille). */
 function afficherToutesLesSessions() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), sheet = ss.getSheetByName(TAB.SESSIONS);
   if (!sheet) return;
   sheet.showRows(2, Math.max(1, sheet.getMaxRows() - 1));
   ss.setActiveSheet(sheet);
-  ss.toast("Toutes les sessions sont affichées. Pour les masquer à nouveau : menu Wisy Safety › Ranger la feuille.", "Sessions", 8);
+  ss.toast("Toutes les sessions sont affichées. Elles seront masquées à nouveau à la prochaine ouverture de la feuille.", "Sessions", 8);
 }
 
 /* ======================================================================= installation / mise en forme */
+
+/** Présentation commune : en-tête foncé, lignes alternées, polices et largeurs. « File d'envoi » reste masqué. */
+function dressTab_(t) {
+  var sheet = t.sheet, rows = sheet.getMaxRows();
+  sheet.setFrozenRows(1);
+  if (t.name === TAB.OUTBOX) { sheet.hideSheet(); return; }
+  sheet.getRange(1, 1, rows, t.width).setFontFamily(FONT).setFontSize(10).setVerticalAlignment("middle");
+  sheet.getBandings().forEach(function (b) { b.remove(); });
+  sheet.getRange(1, 1, rows, t.width).applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, true, false)
+    .setHeaderRowColor("#16302A").setFirstRowColor("#FFFFFF").setSecondRowColor("#F4FAF9");
+  sheet.setRowHeights(2, Math.max(1, rows - 1), 30);
+  sheet.setRowHeight(1, 42);
+  sheet.getRange(1, 1, 1, t.width).setFontFamily(FONT_TITLE).setFontWeight("bold").setFontColor("#FFFFFF").setBackground("#16302A").setWrap(true);
+}
 
 function setupTab_(ss, name) {
   var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
@@ -2871,8 +3065,7 @@ function setupTab_(ss, name) {
     cols.forEach(function (c) { if (!have[normalizeHeader_(c[1])]) sheet.getRange(1, next++).setValue(c[1]); });
   }
   var t = table_(name);
-  sheet.setFrozenRows(1);
-  sheet.getRange(1, 1, 1, t.width).setFontWeight("bold").setFontColor("#FFFFFF").setBackground("#16302A").setVerticalAlignment("middle").setWrap(true);
+  dressTab_(t);
   cols.forEach(function (c) {
     var i = t.col[c[0]];
     if (i === undefined) return;
@@ -2888,6 +3081,42 @@ function setupTabs_() {
   [TAB.FORMATIONS, TAB.SESSIONS, TAB.BOOKINGS, TAB.PEOPLE, TAB.OUTBOX, TAB.REQUESTS].forEach(function (n) { setupTab_(ss, n); });
 }
 
+/** Règle de couleur « le texte est … ». */
+function textRule_(text, bg, fg, range) { return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(bg).setFontColor(fg).setRanges([range]).build(); }
+
+/** Mise en forme de l'onglet « Sessions » : dates, listes, cases, couleurs des statuts. */
+function formatSessionsTab_() {
+  var t = table_(TAB.SESSIONS), column = columnRange_(t), status = column("status");
+  column("date").setNumberFormat("ddd dd/mm/yyyy").setHorizontalAlignment("left").setFontWeight("bold").setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText("Date de la session, JJ/MM/AAAA.").build());
+  /* « 10:00 » et « 30/11/2026, 04/12/2026… » restent du texte (jamais convertis par Google Sheets). */
+  ["start", "end"].forEach(function (f) { column(f).setNumberFormat("@").setHorizontalAlignment("center"); });
+  if (t.col.days !== undefined) column("days").setNumberFormat("@");
+  column("capacity").setHorizontalAlignment("center").setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(1, 500).setAllowInvalid(false).setHelpText("Nombre de places, de 1 à 500.").build());
+  column("booked").setHorizontalAlignment("center").setFontColor("#5E6D6A");
+  column("remaining").setHorizontalAlignment("center").setFontWeight("bold");
+  status.setHorizontalAlignment("center").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(SESSION_STATUSES, true).setAllowInvalid(false).setHelpText("Ouverte · Fermée · Annulée").build());
+  column("closes").setNumberFormat("dd/mm/yyyy hh:mm");
+  column("language").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(LANGUAGES.map(function (l) { return l[1]; }), true).setAllowInvalid(true).build());
+  column("outlook").setFontColor("#5E6D6A");
+  column("id").setFontColor("#5E6D6A");
+  t.sheet.setConditionalFormatRules([textRule_(S_OPEN, "#DDF4EE", "#1F6F64", status), textRule_(S_CLOSED, "#FFF1D6", "#8A5A00", status), textRule_(S_CANCELLED, "#ECEFEE", "#5E6D6A", status),
+    SpreadsheetApp.newConditionalFormatRule().whenNumberEqualTo(0).setBackground("#FDE2E1").setFontColor("#A3221B").setRanges([column("remaining")]).build()]);
+}
+
+/** Mise en forme de « Réservations » et de « Participants » : dates, statuts en couleur, noms sur plusieurs lignes. */
+function formatBookingsTab_() {
+  var t = table_(TAB.BOOKINGS), column = columnRange_(t), status = column("status"), people = table_(TAB.PEOPLE);
+  status.setHorizontalAlignment("center").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(BOOKING_STATUSES, true).setAllowInvalid(false).build());
+  ["received", "expires", "cancelled"].forEach(function (f) { column(f).setNumberFormat("dd/mm/yyyy hh:mm").setHorizontalAlignment("left"); });
+  column("when").setNumberFormat("ddd dd/mm/yyyy").setHorizontalAlignment("left").setFontWeight("bold");
+  column("seats").setHorizontalAlignment("center");
+  column("phone").setHorizontalAlignment("left");
+  column("participants").setWrap(true);
+  t.sheet.setConditionalFormatRules([textRule_(B_CONFIRMED, "#DDF4EE", "#1F6F64", status), textRule_(B_AWAITING, "#E3EEFC", "#1D4E89", status), textRule_(B_PENDING, "#FFF1D6", "#8A5A00", status),
+    textRule_(B_REQUEST, "#FFF1D6", "#8A5A00", status), textRule_(B_CANCELLED, "#ECEFEE", "#5E6D6A", status), textRule_(B_EXPIRED, "#ECEFEE", "#5E6D6A", status)]);
+  if (people && people.col.when !== undefined) columnRange_(people)("when").setNumberFormat("ddd dd/mm/yyyy").setHorizontalAlignment("left").setFontWeight("bold");
+}
+
 function installer() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   try { ss.setSpreadsheetTimeZone(CONFIG.TIMEZONE); } catch (e) { /* déjà réglé */ }
@@ -2899,11 +3128,8 @@ function installer() {
   ensureFormations_();
 
   /* Sessions : mise en forme, puis première session (seulement si l'onglet est vide et la date à venir). */
-  var st = table_(TAB.SESSIONS), sh = st.sheet, rows = Math.max(1, sh.getMaxRows() - 1);
-  var c = st.col, range = function (f) { return sh.getRange(2, c[f] + 1, rows, 1); };
-  range("start").setNumberFormat("@");   // « 10:00 » reste un texte (jamais converti en heure par Google Sheets)
-  range("end").setNumberFormat("@");
-  if (c.days !== undefined) range("days").setNumberFormat("@");   // « 30/11/2026, 04/12/2026… » reste un texte
+  formatSessionsTab_();
+  var st = table_(TAB.SESSIONS), sh = st.sheet, rows = Math.max(1, sh.getMaxRows() - 1), c = st.col;
   if (st.values.length < 2 || st.values.slice(1).every(emptyRow_)) {
     var today = fmt_(now_(), "yyyy-MM-dd");
     appendRows_(st, SEED_SESSIONS.filter(function (s) { return s.date >= today; }).map(function (s) {
@@ -2912,25 +3138,7 @@ function installer() {
     }));
   }
   trainingValidation_();
-  range("date").setNumberFormat("dd/mm/yyyy").setDataValidation(SpreadsheetApp.newDataValidation().requireDate().setAllowInvalid(false).setHelpText("Date de la session, JJ/MM/AAAA.").build());
-  range("start").setNumberFormat("@").setHorizontalAlignment("center");
-  range("end").setNumberFormat("@").setHorizontalAlignment("center");
-  range("capacity").setHorizontalAlignment("center").setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(1, 500).setAllowInvalid(false).setHelpText("Nombre de places, de 1 à 500.").build());
-  range("booked").setHorizontalAlignment("center").setFontColor("#5E6D6A").setBackground("#F4FAF9");
-  range("remaining").setHorizontalAlignment("center").setFontWeight("bold").setBackground("#F4FAF9");
-  range("status").setHorizontalAlignment("center").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(SESSION_STATUSES, true).setAllowInvalid(false).setHelpText("Ouverte · Fermée · Annulée").build());
-  range("closes").setNumberFormat("dd/mm/yyyy hh:mm");
-  range("language").setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(LANGUAGES.map(function (l) { return l[1]; }), true).setAllowInvalid(true).build());
-  range("published").insertCheckboxes();
-  range("outlook").setFontColor("#5E6D6A");
-  range("id").setFontColor("#5E6D6A");
-  var byText = function (text, bg, fg, rg) { return SpreadsheetApp.newConditionalFormatRule().whenTextEqualTo(text).setBackground(bg).setFontColor(fg).setRanges([rg]).build(); };
-  sh.setConditionalFormatRules([
-    byText(S_OPEN, "#DDF4EE", "#1F6F64", range("status")),
-    byText(S_CLOSED, "#FFF1D6", "#8A5A00", range("status")),
-    byText(S_CANCELLED, "#ECEFEE", "#5E6D6A", range("status")),
-    SpreadsheetApp.newConditionalFormatRule().whenNumberEqualTo(0).setBackground("#FDE2E1").setFontColor("#A3221B").setRanges([range("remaining")]).build()
-  ]);
+  columnRange_(st)("published").insertCheckboxes();
   ["id", "booked", "remaining", "outlook"].forEach(function (f) {
     if (c[f] === undefined) return;
     sh.getProtections(SpreadsheetApp.ProtectionType.RANGE).forEach(function (p) { if (p.getDescription() === "Calculé : " + f) p.remove(); });
@@ -2943,18 +3151,7 @@ function installer() {
     sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET).forEach(function (p) { p.remove(); });
     sheet.protect().setDescription("Écrit par le script Wisy Safety : utilisez le menu pour annuler une réservation").setWarningOnly(true);
   });
-  var bt = table_(TAB.BOOKINGS), bRows = Math.max(1, bt.sheet.getMaxRows() - 1);
-  bt.sheet.getRange(2, bt.col.status + 1, bRows, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(BOOKING_STATUSES, true).setAllowInvalid(false).build());
-  bt.sheet.getRange(2, bt.col.received + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
-  bt.sheet.getRange(2, bt.col.expires + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
-  bt.sheet.getRange(2, bt.col.cancelled + 1, bRows, 1).setNumberFormat("dd/mm/yyyy hh:mm");
-  bt.sheet.setConditionalFormatRules([
-    byText(B_CONFIRMED, "#DDF4EE", "#1F6F64", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
-    byText(B_AWAITING, "#E3EEFC", "#1D4E89", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
-    byText(B_PENDING, "#FFF1D6", "#8A5A00", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
-    byText(B_CANCELLED, "#ECEFEE", "#5E6D6A", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1)),
-    byText(B_EXPIRED, "#ECEFEE", "#5E6D6A", bt.sheet.getRange(2, bt.col.status + 1, bRows, 1))
-  ]);
+  formatBookingsTab_();
   formatRequestsTab_();
 
   /* Tâche automatique toutes les 10 minutes (une seule). */

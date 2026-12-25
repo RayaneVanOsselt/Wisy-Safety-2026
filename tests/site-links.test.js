@@ -11,7 +11,7 @@ const Site = require("../js/site-content.js");
 const FAQ = require("../js/faq-data.js");
 
 const ROOT = path.join(__dirname, "..");
-const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles", "formation-vca-base", "vca-entreprise", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "article-vca-cout-financement", "article-vca-erreurs-examen", "inscription", "contact", "avis", "faq", "agenda", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding"].map((n) => n + ".html");
+const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles", "formation-vca-base", "vca-entreprise", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "article-vca-cout-financement", "article-vca-erreurs-examen", "inscription", "contact", "avis", "faq", "agenda", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding"].map((n) => n + ".html");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 /* Existence sensible à la casse. Renvoie true, false, ou le vrai nom si seule la casse diffère. */
@@ -161,7 +161,9 @@ test("target=_blank : toujours rel=noopener ; liens sortants limités aux domain
     "www.emailjs.com", "supabase.com", "www.jsdelivr.com", "policies.google.com",
     /* Fiches formation du 2026-10-01 : documents OFFICIELS et professionnels tracés dans js/sources-data.js (scripts/check-sources.js
        refuse tout lien externe qui n'y figure pas). */
-    "eur-lex.europa.eu", "echa.europa.eu", "www.isopa.org", "www.alipa.org", "www.ap.be", "www.thefoa.org", "www.itu.int", "www.cisco.com"]);
+    "eur-lex.europa.eu", "echa.europa.eu", "www.isopa.org", "www.alipa.org", "www.ap.be", "www.thefoa.org", "www.itu.int", "www.cisco.com",
+    /* BA4 et BA5 (2026-12-25) : guide de Volta (secteur électrotechnique) et fiche de Prevent, tracés dans js/sources-data.js. */
+    "volta-org.be", "www.prevent.be"]);
   PAGES.forEach((f) => {
     refs(f).forEach(({ url, a, tag }) => {
       if (a.target === "_blank") assert.match(a.rel || "", /noopener/, f + " : target=_blank sans noopener : " + url);
@@ -210,8 +212,8 @@ test("registre : chaque page publique et chaque fiche formation pointe vers une 
     assert.equal(existsExact(p0), true, "fiche " + f.id);
     if (frag) assert.ok(idsOf(p0).has(frag), "ancre de la fiche " + f.id + " : #" + frag);
     /* « S'inscrire » : l'agenda filtré sur la formation (sessions publiées, décision du 07/12/2026) ou l'inscription pré-remplie */
-    assert.match(f.signupUrl, /^(inscription\.html\?formation=[a-z-]+|agenda\.html\?formation=[a-z-]+#sessions-a-venir)$/, "inscription " + f.id);
-    assert.equal(f.signupUrl.match(/formation=([a-z-]+)/)[1], f.id, "le lien vise la formation elle-même : " + f.id);
+    assert.match(f.signupUrl, /^(inscription\.html\?formation=[a-z0-9-]+|agenda\.html\?formation=[a-z0-9-]+#sessions-a-venir)$/, "inscription " + f.id);
+    assert.equal(f.signupUrl.match(/formation=([a-z0-9-]+)/)[1], (f.sessionIds || [f.id])[0], "le lien vise la formation elle-même : " + f.id);
     if (/^agenda/.test(f.signupUrl)) assert.ok(idsOf("agenda.html").has("sessions-a-venir"), "ancre des sessions de l'agenda");
   });
 });

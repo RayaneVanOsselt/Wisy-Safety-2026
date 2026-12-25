@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "inscription", "contact", "avis", "faq", "agenda", "peb-wallonie-bruxelles", "formation-beps-premiers-secours", "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding"].map((n) => n + ".html");
+const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "inscription", "contact", "avis", "faq", "agenda", "peb-wallonie-bruxelles", "formation-beps-premiers-secours", "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding"].map((n) => n + ".html");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const size = (f) => fs.statSync(path.join(ROOT, f)).size;
 const noScripts = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
@@ -143,7 +143,10 @@ test("JS et CSS partagés : budgets non minifiés (chemin critique de chaque pag
      bouton de réservation dans les 10 langues de 320 à 1536 px, en-tête resserré sur les écrans peu hauts). Bilan : −26 Ko. */
   /* Nouveau menu (25/12/2026) : css/site-menu.css + js/site-menu.js (panneaux et menu mobile) remplacent ~28 règles et ~25 lignes de script
      recopiées dans chaque page ; i18n.js 9 → 10 Ko (espaces insécables devant la ponctuation : plus de « ? » seul en début de ligne). */
-  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 33, "js/search.js": 51, "js/i18n.js": 10, "js/trainings-data.js": 49, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
+  /* BA4 et BA5, page des niveaux CP1 / CP2 / CP3, accompagnement en sécurité (25/12/2026) : site-content 33 → 36 Ko (3 pages décrites pour
+     la recherche et l'assistant), trainings-data 49 → 53 Ko (8e formation : faits sourcés, mots-clés, affirmations interdites). ~2 Ko de plus
+     une fois compressé, pour l'ensemble du site. */
+  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 36, "js/search.js": 51, "js/i18n.js": 10, "js/trainings-data.js": 53, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
   Object.keys(budget).forEach((f) => assert.ok(size(f) <= budget[f] * KB, f + " : " + Math.round(size(f) / KB) + " Ko > " + budget[f] + " Ko"));
   /* le FAQ (37 Ko) n'est JAMAIS sur le chemin critique : il ne se charge qu'à la première utilisation de la recherche */
   PAGES.filter((f) => f !== "faq.html").forEach((f) => assert.doesNotMatch(read(f), /<script[^>]+js\/faq-data\.js/, f + " : faq-data.js chargé d'emblée"));

@@ -106,7 +106,7 @@ WisyFAQ.register("en", {
   },
   "faq-choisir-catalogue": {
    "question": "Which courses do you offer?",
-   "answer": "We currently offer seven courses:\n- VCA Basic\n- VCA for Supervisors\n- Aerial work platform\n- Optical fibre\n- BEPS — First aid\n- Diisocyanates & hazardous substances\n- Prevention adviser level III\n\nThe details of each programme are presented on the Training page.",
+   "answer": "We currently offer eight courses:\n- VCA Basic\n- VCA for Supervisors\n- Aerial work platform\n- Optical fibre\n- BEPS — First aid\n- Diisocyanates & hazardous substances\n- BA4 and BA5 (electrical safety)\n- Prevention adviser level III (CP3)\n\nThe CP2 and CP1 prevention adviser levels are available on request from our team.\n\nThe details of each programme are presented on the Training page.",
    "keywords": [
     "courses",
     "training",
@@ -355,7 +355,7 @@ WisyFAQ.register("en", {
   },
   "faq-tarifs-prix": {
    "question": "How much do the courses cost?",
-   "answer": "All prices include VAT and are per person:\n\n- VCA Basic: €300 incl. VAT, exam included\n- Aerial work platforms: €329 incl. VAT, per type of platform\n- VCA for Supervisors (VOL-VCA), BA4 — instructed person, BEPS — first aid, Diisocyanates, Prevention adviser level III, Optical fibre, PEB certifier, VCA for Companies, WiSy Coordination, groups of 6 people or more or training at your premises: on quotation",
+   "answer": "All prices include VAT and are per person:\n\n- VCA Basic: €300 incl. VAT, exam included\n- Aerial work platforms: €329 incl. VAT, per type of platform\n- VCA for Supervisors (VOL-VCA), BA4 and BA5, BEPS — first aid, Diisocyanates, Prevention adviser, Optical fibre, PEB certifier, VCA for Companies, WiSy Coordination, groups of 6 people or more or training at your premises: on quotation",
    "keywords": [
     "fee",
     "fees",

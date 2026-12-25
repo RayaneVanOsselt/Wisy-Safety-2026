@@ -50,3 +50,14 @@ qu'elles sont libres de droits pour un usage commercial ; sinon les remplacer pa
 Les textes alternatifs décrivent uniquement ce qui est visible (aucune personne identifiée, aucun lieu présenté
 comme « notre centre » ni comme « nos formateurs »). Les images de partage (1200 × 630) sont fabriquées à partir de ces
 photos par `scripts/optimize-images.py` (fond flouté + photo, sans texte incrusté).
+
+
+# Provenance des images — pages BA4 et BA5, CP1 / CP2 / CP3, Accompagnement (25/12/2026)
+
+| Fichier | Utilisé par | Origine | Licence |
+|---|---|---|---|
+| `assets/images/formations/ba4-ba5.webp` (960 × 720), `assets/images/ba4-ba5/ba4-ba5-tableau-480.webp`, `assets/images/ba4-ba5/ba4-ba5-thumb-192.webp`, `assets/images/partage/formation-ba4-ba5-1200x630.jpg` | `formation-ba4-ba5.html`, catalogue, recherche, partage | Illustration 3D modélisée et calculée pour ce site avec Blender (tableau électrique, cadenas de consignation, panneau de danger) | Création propre : aucun élément de tiers, aucune marque |
+
+La page Accompagnement et le bloc d'orientation du catalogue réutilisent `assets/images/vca-ligne-hierarchique/vca-lh-encadrants-chantier-*.webp`
+(visuel IA déjà recensé dans [images-manifest.md](images-manifest.md)). Aucune de ces images ne montre un lieu, une session ou une personne de
+Wisy Safety : elles sont à remplacer par de vraies photos dès que possible, en gardant les mêmes noms de fichiers et les mêmes dimensions.

@@ -8,8 +8,6 @@
  "fx.verified": "Informații verificate la <time datetime=\"2026-10-01\">01/10/2026</time> — sursele oficiale se află în partea de jos a paginii.",
  "fx.photo_illustration": "Fotografie ilustrativă.",
  "fx.essentials": "Informații esențiale",
- "fx.f_practical_t": "Durată, tarif și date",
- "fx.f_practical_d": "comunicate la cerere — <a href=\"contact.html\">contactați echipa</a>",
  "fx.card_note": "Diploma oficială este eliberată de centrul de examinare; Wisy Safety asigură formarea.",
  "fx.rel_vca_base": "Cursul VCA de bază",
  "fx.sources": "Surse",
@@ -33,5 +31,12 @@
  "fx.no": "Nu",
  "fx.unknown": "Nu știu",
  "fx.reset": "Reîncepeți",
- "fx.open_page": "Deschideți pagina articolului"
+ "fx.open_page": "Deschideți pagina articolului",
+ "fx.f_fee_t": "Preț",
+ "fx.f_dur_t": "Durată",
+ "fx.dur_vlh": "2 zile",
+ "fx.f_dates_t": "Date",
+ "fx.f_dates_d": "comunicate la cerere — <a href=\"contact.html\">contactați echipa</a>",
+ "fx.dur_dii": "½ zi",
+ "fx.dur_cp3": "7 zile (minimum 40 de ore)"
 }

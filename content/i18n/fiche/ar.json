@@ -8,8 +8,6 @@
  "fx.verified": "معلومات تم التحقق منها في <time datetime=\"2026-10-01\">01/10/2026</time> — المصادر الرسمية أسفل الصفحة.",
  "fx.photo_illustration": "صورة توضيحية.",
  "fx.essentials": "المعلومات الأساسية",
- "fx.f_practical_t": "المدة والسعر والمواعيد",
- "fx.f_practical_d": "تُبلَّغ عند الطلب — <a href=\"contact.html\">اتصلوا بالفريق</a>",
  "fx.card_note": "يُصدِر مركزُ الامتحان الشهادةَ الرسمية؛ وتتولى Wisy Safety التدريب.",
  "fx.rel_vca_base": "دورة VCA الأساسي",
  "fx.sources": "المصادر",
@@ -33,5 +31,12 @@
  "fx.no": "لا",
  "fx.unknown": "لا أعرف",
  "fx.reset": "البدء من جديد",
- "fx.open_page": "فتح صفحة المقال"
+ "fx.open_page": "فتح صفحة المقال",
+ "fx.f_fee_t": "السعر",
+ "fx.f_dur_t": "المدة",
+ "fx.dur_vlh": "يومان",
+ "fx.f_dates_t": "المواعيد",
+ "fx.f_dates_d": "تُبلَّغ عند الطلب — <a href=\"contact.html\">اتصلوا بالفريق</a>",
+ "fx.dur_dii": "½ يوم",
+ "fx.dur_cp3": "7 أيام (40 ساعة على الأقل)"
 }

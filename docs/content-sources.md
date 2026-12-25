@@ -48,6 +48,10 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 | DOC-SPF-SIPP-EN | Official | FPS Employment, Labour and Social Dialogue | Internal service for prevention and protection at work (anglais) | https://werk.belgie.be/en/themes/well-being-workers/internal-service-prevention-and-protection-work |
 | DOC-CODE-II-1 | Official | SPF Emploi, Travail et Concertation sociale | Code du bien-être au travail, livre II, titre 1 — Le service interne pour la prévention et la protection au travail (PDF) | https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%201%20SIPP.pdf |
 | DOC-CODE-II-4 | Official | SPF Emploi, Travail et Concertation sociale | Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) | https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf |
+| DOC-SPF-RGIE | Official | SPF Emploi, Travail et Concertation sociale | Installations électriques et RGIE — prescriptions minimales, travailleurs avertis (BA4) et qualifiés (BA5) | https://emploi.belgique.be/fr/themes/bien-etre-au-travail/lieux-de-travail/installations-electriques-et-rgie |
+| DOC-VOLTA-BA4-BA5 | Professional | Volta — centre du secteur électrotechnique | Guide BA4 / BA5 (PDF) | https://volta-org.be/media/q02gejqk/guide-ba4-ba5.pdf |
+| DOC-PREVENT-BA4-BA5 | Professional | Prevent | Travailler en sécurité avec l'électricité : personnes averties (BA4) et qualifiées (BA5), citation du RGIE, section 2.10.11 | https://www.prevent.be/fr/print/pdf/node/4586 |
+| DOC-SPF-CP-AGREMENT | Official | SPF Emploi, Travail et Concertation sociale | Agrément : cours de formation complémentaire pour conseillers en prévention (niveau I et niveau II) — liste des organisateurs | https://emploi.belgique.be/fr/agrements/agrement-cours-de-formation-complementaire-pour-conseillers-en-prevention-niveau-i-et |
 
 ## Affirmations publiées
 
@@ -907,7 +911,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — L'employeur organise un service interne pour la prévention et la protection au travail, avec au moins un conseiller en prévention ; à partir de 20 travailleurs, ce conseiller est un travailleur sous contrat de travail ; en dessous, l'employeur peut exercer lui-même la fonction.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html, accompagnement-securite.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Service interne pour la prévention et la protection au travail — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/structures-organisationnelles/service-interne-pour-la-prevention-et-la
 
@@ -925,7 +929,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Art. II.1-20 : connaissance suffisante de la législation sur le bien-être et connaissances techniques et scientifiques, notamment : 1° analyse des risques ; 2° coordination des activités de prévention ; 3° hygiène ; 4° premiers secours et danger grave et immédiat ; 5° missions des conseillers en prévention ; 6° rédaction des rapports.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Code du bien-être au travail, livre II, titre 1 — Le service interne pour la prévention et la protection au travail (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%201%20SIPP.pdf
 
@@ -943,7 +947,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Formation complémentaire minimale : groupe A — niveau I (direction), niveau II (autres) ; groupe B — niveau II (direction) ; groupes C et D — aucune formation complémentaire, connaissances de base.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Formation et recyclage des conseillers en prévention — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/structures-organisationnelles/le-conseiller-en-prevention/formation-et
 
@@ -959,7 +963,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Art. II.4-24 : le conseiller qui a suivi le cours de base dans un établissement figurant sur la liste publiée par le Ministre est réputé satisfaire à l'art. II.1-20.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf
 
@@ -977,7 +981,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Art. II.4-25 : contenu conforme à l'art. II.1-20, chargés de cours ayant une expérience pratique, 40 heures minimum, équipements appropriés, attestation de participation.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf
 
@@ -1011,7 +1015,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Tout conseiller en prévention a le droit et le devoir de se recycler chaque année ; la réglementation ne fixe pas le volume du recyclage, convenu avec l'employeur (3 jours recommandés pour les niveaux I et II).
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Formation et recyclage des conseillers en prévention — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/structures-organisationnelles/le-conseiller-en-prevention/formation-et
 
@@ -1027,7 +1031,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Groupes (art. II.1-2) : A plus de 1 000 travailleurs ; B 200 à 1 000 ; C moins de 200 ; D moins de 20 avec l'employeur conseiller ; seuils abaissés pour certains secteurs (ex. 50 travailleurs dans la construction pour le groupe B).
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Code du bien-être au travail, livre II, titre 1 — Le service interne pour la prévention et la protection au travail (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%201%20SIPP.pdf
 
@@ -1045,7 +1049,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Art. II.4-4, § 4 : les candidats qui ont suivi le cours de base et justifient d'au moins cinq ans d'expérience pratique utile dans un service interne ou externe peuvent être admis à la formation de niveau II.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf
 
@@ -1061,7 +1065,7 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 
 **Affirmation publiée** — Wisy Safety figure, sous le nom « Wisy asbl » (Avenue d'Itterbeek 378, Anderlecht), sur la liste publiée par le SPF Emploi des établissements qui dispensent le cours de base de conseiller en prévention (niveau III) — constat du 19/11/2026.
 
-*Pages* : formation-conseiller-prevention-niveau-3.html · *langues* : 10 (traductions : docs/translations-review.md)
+*Pages* : formation-conseiller-prevention-niveau-3.html, formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
 
 **Source** — Notification : liste des institutions qui dispensent des cours de base pour les conseillers en prévention (niveau III) — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/agrements/notification-liste-des-institutions-qui-dispensent-des-cours-de-base-pour-les-conseillers
 
@@ -1090,6 +1094,174 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 **Consulté le** — 2026-10-01
 
 **Deuxième source** — Procédure d'inscription sur la liste des établissements qui dispensent des cours de base pour conseillers en prévention (niveau III) — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/structures-organisationnelles/le-conseiller-en-prevention/formation-1 — 2026-10-01 — « La demande de notification est envoyée de préférence par e-mail » ; « Si la demande est complète et correcte sur le fond, l'établissement sera inscrit sur la liste »
+
+**Statut** — Verified
+
+### SRC-BA-001
+
+**Affirmation publiée** — Lorsque les risques électriques ne peuvent pas être éliminés, l'accès est réservé aux travailleurs avertis (BA4) ou qualifiés (BA5). Il n'existe pas de formation générale BA4 ou BA5 ; les connaissances viennent d'une formation, interne ou externe, ou de l'expérience.
+
+*Pages* : formation-ba4-ba5.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Installations électriques et RGIE — prescriptions minimales, travailleurs avertis (BA4) et qualifiés (BA5) — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/lieux-de-travail/installations-electriques-et-rgie
+
+**Type** — Official
+
+**Passage justificatif** — SPF Emploi, « Installations électriques et RGIE » : pas de formation BA4/BA5 générale ; accès réservé aux travailleurs BA4 ou BA5 si les risques ne peuvent être éliminés (Livres 1 à 3 du RGIE, AR du 8/9/2019)
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+### SRC-BA-002
+
+**Affirmation publiée** — C'est l'employeur qui reconnaît la qualité BA4 ou BA5 (chapitre 9.2 des Livres du RGIE), seulement si le travailleur connaît l'état de l'installation, ses risques et les procédures de travail. Il l'informe des risques propres à l'installation et lui remet un document écrit précisant les parties d'installation et les travaux visés.
+
+*Pages* : formation-ba4-ba5.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Installations électriques et RGIE — prescriptions minimales, travailleurs avertis (BA4) et qualifiés (BA5) — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/lieux-de-travail/installations-electriques-et-rgie
+
+**Type** — Official
+
+**Passage justificatif** — SPF Emploi, « Installations électriques et RGIE » : reconnaissance par l'employeur, information sur les risques spécifiques de l'installation et document écrit mentionnant les parties de l'installation et les travaux
+
+**Consulté le** — 2026-10-01
+
+**Deuxième source** — Travailler en sécurité avec l'électricité : personnes averties (BA4) et qualifiées (BA5), citation du RGIE, section 2.10.11 — Prevent — https://www.prevent.be/fr/print/pdf/node/4586 — 2026-10-01 — Seul l'employeur peut délivrer l'attestation BA4 ou BA5
+
+**Statut** — Verified
+
+### SRC-BA-003
+
+**Affirmation publiée** — Section 2.10.11 du RGIE : BA4, personnes averties, suffisamment informées des risques électriques des travaux qui leur sont confiés (ou surveillées par une personne qualifiée) ; BA5, personnes qualifiées, capables d'évaluer elles-mêmes les risques par leur formation ou leur expérience.
+
+*Pages* : formation-ba4-ba5.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Travailler en sécurité avec l'électricité : personnes averties (BA4) et qualifiées (BA5), citation du RGIE, section 2.10.11 — Prevent — https://www.prevent.be/fr/print/pdf/node/4586
+
+**Type** — Professional
+
+**Passage justificatif** — « Personnes qui soit sont suffisamment informées des risques liés à l'électricité pour les travaux qui leur sont confiés » (BA4) ; « Personnes qui, par leurs connaissances acquises par formation ou par expérience, peuvent évaluer elles-mêmes les risques » (BA5)
+
+**Consulté le** — 2026-10-01
+
+**Deuxième source** — Installations électriques et RGIE — prescriptions minimales, travailleurs avertis (BA4) et qualifiés (BA5) — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/themes/bien-etre-au-travail/lieux-de-travail/installations-electriques-et-rgie — 2026-10-01 — Codification des compétences des personnes : section 2.10.11 (ancien article 47 du RGIE)
+
+**Statut** — Verified
+
+### SRC-BA-004
+
+**Affirmation publiée** — Contenu conseillé de l'attestation : nom et fonction, qualité BA4 ou BA5, base de la reconnaissance (diplôme, formation, expérience), installations et tâches, conditions supplémentaires (par exemple les EPI), durée de validité fixée avec le conseiller en prévention.
+
+*Pages* : formation-ba4-ba5.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Guide BA4 / BA5 (PDF) — Volta — centre du secteur électrotechnique — https://volta-org.be/media/q02gejqk/guide-ba4-ba5.pdf
+
+**Type** — Professional
+
+**Passage justificatif** — Guide BA4 / BA5 de Volta : modèle et contenu de l'attestation ; durée de validité déterminée par l'employeur avec le conseiller en prévention
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+### SRC-BA-005
+
+**Affirmation publiée** — BA4 : tâches non électriques à proximité d'installations et petites modifications sous la surveillance permanente d'une personne qualifiée. BA5 : travaux sur l'installation ou à proximité, évaluation des dangers et mesures qui limitent les risques.
+
+*Pages* : formation-ba4-ba5.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Guide BA4 / BA5 (PDF) — Volta — centre du secteur électrotechnique — https://volta-org.be/media/q02gejqk/guide-ba4-ba5.pdf
+
+**Type** — Professional
+
+**Passage justificatif** — Guide BA4 / BA5 de Volta : tâches des personnes averties et des personnes qualifiées
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+### SRC-CPN-001
+
+**Affirmation publiée** — Art. II.4-8 : module multidisciplinaire commun d'au moins 120 heures, puis module de spécialisation d'au moins 280 heures (niveau I) ou 90 heures (niveau II), soit 400 heures et 210 heures au minimum.
+
+*Pages* : formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf
+
+**Type** — Official
+
+**Passage justificatif** — Art. II.4-8 : module commun « 120 heures au moins » ; spécialisation du premier niveau « 280 heures au moins » ; du deuxième niveau « 90 heures au moins »
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+### SRC-CPN-002
+
+**Affirmation publiée** — Art. II.4-4 : niveau I — diplôme de bachelier universitaire ou de l'enseignement supérieur de niveau universitaire, ou certificat du niveau II et cinq ans d'expérience pratique utile ; niveau II — certificat de l'enseignement secondaire supérieur, ou cours de base et cinq ans d'expérience pratique utile dans un service interne ou externe.
+
+*Pages* : formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf
+
+**Type** — Official
+
+**Passage justificatif** — Art. II.4-4, §§ 1er à 4 : conditions d'admission aux formations complémentaires du premier et du deuxième niveau
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+### SRC-CPN-003
+
+**Affirmation publiée** — Art. II.4-16 à II.4-19 : les cours de formation complémentaire des niveaux I et II sont agréés par le ministre, pour cinq ans au plus.
+
+*Pages* : formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Code du bien-être au travail, livre II, titre 4 — Formation et recyclage des conseillers en prévention (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%204%20Formation%20et%20recyclage%20des%20conseillers%20en%20pr%C3%A9vention.pdf
+
+**Type** — Official
+
+**Passage justificatif** — Art. II.4-16 à II.4-19 : agrément des cours par le ministre, durée maximale de cinq ans
+
+**Consulté le** — 2026-10-01
+
+**Deuxième source** — Agrément : cours de formation complémentaire pour conseillers en prévention (niveau I et niveau II) — liste des organisateurs — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/agrements/agrement-cours-de-formation-complementaire-pour-conseillers-en-prevention-niveau-i-et — 2026-10-01 — Liste publiée des organisateurs de cours agréés, niveau I et niveau II
+
+**Statut** — Verified
+
+### SRC-CPN-004
+
+**Affirmation publiée** — Le SPF Emploi publie la liste des organisateurs dont le cours de niveau I ou II est agréé. Wisy Safety n'y figure pas au 25/12/2026 : le site ne présente donc jamais ses cours CP1 et CP2 comme agréés et renvoie à la liste officielle.
+
+*Pages* : formations-conseiller-prevention.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Agrément : cours de formation complémentaire pour conseillers en prévention (niveau I et niveau II) — liste des organisateurs — SPF Emploi, Travail et Concertation sociale — https://emploi.belgique.be/fr/agrements/agrement-cours-de-formation-complementaire-pour-conseillers-en-prevention-niveau-i-et
+
+**Type** — Official
+
+**Passage justificatif** — Liste relue en entier le 25/12/2026 (5 pages, 42 organisateurs) : aucune entrée « Wisy »
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+**Notes** — Décision de Wisy Safety du 25/12/2026 : CP1 et CP2 affichés « Sur demande », sans promettre le titre (docs/decisions.md).
+
+### SRC-ACC-001
+
+**Affirmation publiée** — Art. II.1-10, §§ 2 et 3 : dans les entreprises du groupe C dont le conseiller n'a pas de formation complémentaire et dans celles du groupe D, certaines missions, dont l'analyse des risques, sont confiées à un service externe.
+
+*Pages* : accompagnement-securite.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Code du bien-être au travail, livre II, titre 1 — Le service interne pour la prévention et la protection au travail (PDF) — SPF Emploi, Travail et Concertation sociale — https://werk.belgie.be/sites/default/files/content/documents/Bien-%C3%AAtre%20au%20travail/R%C3%A9glementation/Code%20livre%20II%20titre%201%20SIPP.pdf
+
+**Type** — Official
+
+**Passage justificatif** — Art. II.1-10, §§ 2 et 3 : répartition des missions entre service interne et service externe pour les groupes C et D
+
+**Consulté le** — 2026-10-01
 
 **Statut** — Verified
 

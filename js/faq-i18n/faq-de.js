@@ -106,7 +106,7 @@ WisyFAQ.register("de", {
   },
   "faq-choisir-catalogue": {
    "question": "Welche Schulungen bieten Sie an?",
-   "answer": "Wir bieten derzeit sieben Schulungen an:\n- VCA Grundlagen\n- VCA für Führungskräfte\n- Hubarbeitsbühne\n- Glasfaser\n- BEPS — Erste Hilfe\n- Diisocyanate & Gefahrstoffe\n- Gefahrenverhütungsberater Stufe III\n\nDie Details zu jedem Programm finden Sie auf der Seite „Schulungen“.",
+   "answer": "Wir bieten derzeit acht Schulungen an:\n- VCA Grundlagen\n- VCA für Führungskräfte\n- Hubarbeitsbühne\n- Glasfaser\n- BEPS — Erste Hilfe\n- Diisocyanate & Gefahrstoffe\n- BA4 und BA5 (elektrische Sicherheit)\n- Gefahrenverhütungsberater Stufe III (CP3)\n\nDie Stufen CP2 und CP1 für Gefahrenverhütungsberater können Sie bei unserem Team anfragen.\n\nDie Details zu jedem Programm finden Sie auf der Seite „Schulungen“.",
    "keywords": [
     "schulungen",
     "katalog",
@@ -354,7 +354,7 @@ WisyFAQ.register("de", {
   },
   "faq-tarifs-prix": {
    "question": "Wie hoch sind die Preise der Schulungen?",
-   "answer": "Alle Preise verstehen sich inkl. MwSt., pro Person:\n\n- VCA Grundlagen: 300 € inkl. MwSt., Prüfung inklusive\n- Hubarbeitsbühnen: 329 € inkl. MwSt., pro Typ von Hubarbeitsbühne\n- VCA für Führungskräfte (VOL-VCA), BA4 — unterwiesene Person, BEPS — Erste Hilfe, Diisocyanate, Gefahrenverhütungsberater Stufe III, Glasfaser, PEB-Zertifizierer, VCA für Unternehmen, WiSy Coordination, Gruppen ab 6 Personen oder Schulung in Ihren Räumen: nach Angebot",
+   "answer": "Alle Preise verstehen sich inkl. MwSt., pro Person:\n\n- VCA Grundlagen: 300 € inkl. MwSt., Prüfung inklusive\n- Hubarbeitsbühnen: 329 € inkl. MwSt., pro Typ von Hubarbeitsbühne\n- VCA für Führungskräfte (VOL-VCA), BA4 und BA5, BEPS — Erste Hilfe, Diisocyanate, Gefahrenverhütungsberater, Glasfaser, PEB-Zertifizierer, VCA für Unternehmen, WiSy Coordination, Gruppen ab 6 Personen oder Schulung in Ihren Räumen: nach Angebot",
    "keywords": [
     "preis",
     "preise",

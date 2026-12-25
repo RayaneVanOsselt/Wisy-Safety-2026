@@ -305,7 +305,7 @@ test("contact : sujets à codes stables (= ceux du script), présélection ?subj
   assert.deepEqual(codes, Object.keys(F.SUBJECTS));
   const G = loadGas("google-sheets/reservations.gs", { now: NOW });
   assert.deepEqual(plain(Object.keys(G.ctx.CONTACT_FORMS.contact.subjects)), codes, "mêmes codes côté serveur");
-  assert.match(html, /params\.get\("subject"\)/); assert.match(html, /wanted === "vca-entreprise"/);
+  assert.match(html, /params\.get\("subject"\)/); ["vca-entreprise", "ba5", "cp1", "cp2", "accompagnement", "etat-des-lieux"].forEach((k) => assert.match(html, new RegExp(`"${k}": \\["(conseil|inscription)", "`), k));
   assert.match(html, /id="wf-message" name="message"[^>]*maxlength="5000"/); assert.match(html, /id="wf-email"[^>]*maxlength="160"/);
 });
 

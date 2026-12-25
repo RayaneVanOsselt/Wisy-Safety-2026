@@ -148,6 +148,7 @@
 @media (min-width: 720px) { .fx-related { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fx-related a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: center; padding: 1rem 1.1rem; border: 1px solid var(--fx-rule); border-radius: var(--radius-sm); background: #fff; transition: border-color var(--motion-fast) var(--ease), transform var(--motion-fast) var(--ease); }
 .fx-related a:hover { border-color: var(--brume); transform: translateY(-1px); }
+[dir="rtl"] .fx-related .fx-ic { transform: scaleX(-1); }   /* la flèche suit le sens de lecture */
 .fx-related small { grid-column: 1; color: var(--granit); font-size: var(--fs-small); }
 .fx-related b { grid-column: 1; font-family: var(--font-titre); font-weight: 600; }
 .fx-related .fx-ic { grid-column: 2; grid-row: 1 / span 2; color: var(--epinette); }

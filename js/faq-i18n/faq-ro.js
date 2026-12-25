@@ -105,7 +105,7 @@ WisyFAQ.register("ro", {
   },
   "faq-choisir-catalogue": {
    "question": "Ce formări oferiți?",
-   "answer": "În prezent oferim șapte formări:\n- VCA de bază\n- VCA pentru personalul de conducere\n- Nacelă elevatoare\n- Fibră optică\n- BEPS — Prim ajutor\n- Diizocianați & substanțe periculoase\n- Consilier în prevenire nivel III\n\nDetaliile fiecărui program sunt prezentate în pagina Cursuri.",
+   "answer": "În prezent oferim opt formări:\n- VCA de bază\n- VCA pentru personalul de conducere\n- Nacelă elevatoare\n- Fibră optică\n- BEPS — Prim ajutor\n- Diizocianați & substanțe periculoase\n- BA4 și BA5 (securitate electrică)\n- Consilier în prevenire nivel III (CP3)\n\nNivelurile CP2 și CP1 de consilier în prevenire se solicită echipei noastre.\n\nDetaliile fiecărui program sunt prezentate în pagina Cursuri.",
    "keywords": [
     "formări",
     "catalog",
@@ -353,7 +353,7 @@ WisyFAQ.register("ro", {
   },
   "faq-tarifs-prix": {
    "question": "Care sunt tarifele formărilor?",
-   "answer": "Toate prețurile sunt cu TVA inclus, pe persoană:\n\n- VCA de bază: 300 € cu TVA inclus, examen inclus\n- Nacele elevatoare: 329 € cu TVA inclus, pe tip de nacelă\n- VCA pentru personalul de conducere (VOL-VCA), BA4 — persoană instruită, BEPS — prim ajutor, Diizocianați, Consilier în prevenire nivel III, Fibră optică, Certificator PEB, VCA pentru companii, WiSy Coordination, grupuri de 6 persoane sau mai mult ori curs la sediul dumneavoastră: pe bază de ofertă",
+   "answer": "Toate prețurile sunt cu TVA inclus, pe persoană:\n\n- VCA de bază: 300 € cu TVA inclus, examen inclus\n- Nacele elevatoare: 329 € cu TVA inclus, pe tip de nacelă\n- VCA pentru personalul de conducere (VOL-VCA), BA4 și BA5, BEPS — prim ajutor, Diizocianați, Consilier în prevenire, Fibră optică, Certificator PEB, VCA pentru companii, WiSy Coordination, grupuri de 6 persoane sau mai mult ori curs la sediul dumneavoastră: pe bază de ofertă",
    "keywords": [
     "tarif",
     "tarife",

@@ -181,6 +181,8 @@
     return false;
   }
 
+  /* « CP1 », « cp 2 », « conseiller en prévention niveau 2 / II » — jamais le CP3 (niveau III), qui a sa fiche. */
+  function isAdviserLevel(q) { return /(^|[^a-z0-9])(cp ?[12]|prevention (de )?niveau (1|2|ii?))(?![a-z0-9])/.test(q); }
   function isGreeting(q) {
     return /^(bonjour|bonsoir|salut|coucou|hello|hey|hi|hallo|yo|bjr)\b/.test(q) && q.length <= 24;
   }
@@ -305,7 +307,8 @@
 
   /* Formations dont le public visé recoupe le message (toutes, pas seulement la première). */
   function audienceMatches(rawMessage) {
-    var tokens = Retrieval.tokenize(rawMessage), found = [];
+    /* « je travaille dans… » n'indique aucun métier (et « travaille » désignerait tous les « travailleurs »). */
+    var tokens = Retrieval.tokenize(rawMessage).filter(function (t) { return t.indexOf("travaill") !== 0; }), found = [];
     Knowledge.formations().forEach(function (f) {
       if (!f.audience) return;
       var hay = " " + Retrieval.normalize(f.audience.join(" ")) + " ";
@@ -320,7 +323,8 @@
      Le moteur ne fait que les mettre en phrase ; sans session, il renvoie vers l'agenda et l'équipe. */
   function sessionsFor(opts, formation) {
     var list = (opts && Array.isArray(opts.sessions)) ? opts.sessions : [];
-    return list.filter(function (s) { return !formation || s.training === formation.id; });
+    /* sessionIds : sessions portées par un autre identifiant de l'agenda (page « BA4 et BA5 » → sessions « ba4 »). */
+    return list.filter(function (s) { return !formation || s.training === formation.id || (formation.sessionIds || []).indexOf(s.training) >= 0; });
   }
   function frDay(day) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day), d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
@@ -477,6 +481,19 @@
     /* Formation évoquée dans le message (ou contexte de page) */
     var mentioned = Retrieval.bestFormation(withoutBrand(rawMessage));
     if (!mentioned && opts.context && opts.context.formationId) mentioned = Knowledge.byId(opts.context.formationId);
+
+    /* 2a) Conseiller en prévention CP1 / CP2 : pas de fiche propre, la page des trois niveaux répond (jamais « agréé » pour Wisy Safety). */
+    var levels = isAdviserLevel(q) ? Knowledge.byId("page-conseiller-prevention-niveaux") : null;
+    if (levels) {
+      return {
+        message: "Les formations de conseiller en prévention CP2 (niveau II) et CP1 (niveau I) sont proposées sur demande et sur devis. Le cours doit être agréé par le ministre de l’Emploi : l’équipe Wisy Safety fait le point avec vous avant toute inscription. " +
+          "Le CP3 (niveau III) est le cours de base, avec ses propres sessions. La page des trois niveaux vous aide à trouver celui que votre entreprise doit avoir.",
+        cards: cardsOf(navigationCard(levels), contactCard()),
+        suggestions: ["Conseiller en prévention niveau III", "Contacter Wisy Safety"],
+        sources: [{ title: levels.title, url: levels.url }],
+        meta: { intent: "adviser_levels" }
+      };
+    }
 
     /* 2a') Formation à CADRE RÉGLEMENTAIRE sourcé (diisocyanates : règlement (UE) 2020/1149) — obligation, validité, attestation,
        amende : on ne dit QUE ce que dit le texte officiel du registre (jamais d'avis juridique, jamais de montant d'amende). */
@@ -692,7 +709,7 @@
       return {
         message: cat
           ? "Voici nos formations dans la catégorie " + Knowledge.CATEGORIES[cat].label + " :"
-          : "Wisy Safety propose 6 formations : " + names.join(", ") + ". En voici quelques-unes — vous pouvez aussi voir le catalogue complet.",
+          : "Wisy Safety propose " + names.length + " formations : " + names.join(", ") + ". En voici quelques-unes — vous pouvez aussi voir le catalogue complet.",
         cards: cards,
         suggestions: cat ? ["Voir toutes les formations", "Comment m’inscrire ?"] : ["Formations sécurité", "Premiers secours", "Voir le catalogue complet"],
         sources: [{ title: "Toutes les formations", url: "formations.html" }],
@@ -775,6 +792,7 @@
         return {
           message: mentioned.duration
             ? "La formation « " + mentioned.title + " » dure " + mentioned.duration + " (niveau " + mentioned.level.toLowerCase() + ")."
+            : mentioned.durationNote ? "Durée de la formation « " + mentioned.title + " » : " + mentioned.durationNote
             : "La durée de la formation « " + mentioned.title + " » n’est pas publiée sur le site : l’équipe Wisy Safety vous la communique sur demande, selon la formule choisie.",
           cards: [trainingCard(mentioned)],
           suggestions: ["Comment m’inscrire ?", "Voir d’autres formations"],

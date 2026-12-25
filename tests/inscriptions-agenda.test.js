@@ -36,6 +36,7 @@ const i18n = (...files) => { const ctx = { window: {} }; files.forEach((n) => vm
 test("formations à sessions planifiées : « S'inscrire » = agenda filtré ; sans session : inscription « date à convenir »", () => {
   assert.ok(PLANNED.has("vca-base") && PLANNED.has("nacelle"), "le planning ouvre bien VCA Base et Nacelles");
   Site.formations().forEach((f) => {
+    if (f.sessionIds) { assert.ok(f.sessionIds.every((id) => PLANNED.has(id)), f.id); assert.equal(f.signupUrl, agendaUrl(f.sessionIds[0]), f.id + " : sessions portées par « " + f.sessionIds[0] + " »"); return; }
     if (PLANNED.has(f.id)) assert.equal(f.signupUrl, agendaUrl(f.id), f.id + " : sessions planifiées → agenda filtré");
     else assert.equal(f.signupUrl, "inscription.html?formation=" + f.id, f.id + " : aucune session → demande « date à convenir »");
   });

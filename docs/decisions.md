@@ -266,3 +266,24 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 58. **Rien à changer dans la feuille Google ni dans le script** (`google-sheets/reservations.gs` ne porte aucun prix).
     Tests : `tests/prices.test.js` (grille réduite + tableau des tarifs), PEB, CP3, FAQ, assistant, SEO et registre
     adaptés à la nouvelle règle.
+
+## BA4 et BA5, CP1 / CP2 / CP3, accompagnement en sécurité (25/12/2026)
+
+59. **Trois pages ajoutées** (demande de Wisy Safety du 25/12/2026) : `formation-ba4-ba5.html`,
+    `formations-conseiller-prevention.html` (page d'orientation CP1 / CP2 / CP3) et `accompagnement-securite.html`. Chacune répond
+    à une seule question et renvoie vers les deux autres. La fiche CP3 existante reste la page du cours de base.
+60. **CP2 et CP1 : « sur demande », sans promettre le titre** (choix de Wisy Safety du 25/12/2026). Le cours des niveaux II et I doit
+    être agréé par le ministre de l'Emploi et Wisy Safety ne figure pas sur la liste des cours agréés (relue le 25/12/2026). Le site
+    ne dit donc jamais que ces cours sont donnés ou agréés chez Wisy Safety : il explique la règle et ouvre le formulaire.
+    `tests/ba4-cp-accompagnement.test.js` le vérifie. Si un agrément est obtenu : mettre à jour la page, le registre et ce test.
+61. **BA4 et BA5 : une seule page.** C'est l'employeur qui reconnaît le travailleur BA4 ou BA5, par écrit ; Wisy Safety remet une
+    attestation de participation. Jamais « certification » ni « habilitation délivrée ». La BA4 dure 1 jour (agenda) ; la durée et les
+    dates de la BA5 ne sont pas confirmées : « sur demande ».
+62. **La feuille Google ne change pas.** Le registre du site a une formation `ba4-ba5` sans `registrationId`, dont `sessionIds: ["ba4"]`
+    désigne les sessions de l'agenda. Les inscriptions BA4 gardent l'identifiant `ba4`, le seul que le script connaisse. La BA5 passe
+    par le formulaire de contact (`contact.html?subject=ba5`).
+63. **Accompagnement en sécurité** : quatre services (former le conseiller, appuyer la politique de prévention, état des lieux,
+    coordination de chantier), sur devis. La page dit clairement qu'il ne remplace ni le service interne ni le service externe.
+64. **`content/i18n/` resynchronisé.** Des textes avaient été corrigés directement dans `js/i18n-data-{fiche,vlh,diiso,fibre,cp3}.js`
+    (tarifs de décembre) sans passer par `content/i18n/` : la génération suivante les aurait effacés. Les JSON reprennent maintenant
+    les textes publiés, et un test lance `build-i18n-fiches.js --check` pour que l'écart ne revienne pas.

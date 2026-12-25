@@ -74,6 +74,8 @@
     /* VCA Ligne hiérarchique, Diisocyanates, Fibre optique : pages dédiées « fiche » (2026-10-01), faits du registre
        js/trainings-data.js — prix, durée et format NON confirmés : absents (jamais affichés ni affirmés). */
     { id: "vca-hierarchique", fromTrainings: true },
+    /* BA4 et BA5 : page commune (2026-12-25), faits du registre ; les sessions BA4 gardent leur nom propre (INSCRIPTION_ONLY). */
+    { id: "ba4-ba5", fromTrainings: true },
     { id: "diisocyanates", fromTrainings: true },
     /* Conseiller en prévention niveau III (CP3) : page dédiée (2026-11-19), faits du registre — prix, durée exacte non confirmés. */
     { id: "conseiller-prevention", fromTrainings: true },
@@ -120,6 +122,8 @@
     if (T.pricePending === true && !T.price) { e.pricePending = true; }   /* tarif retiré en attendant sa publication : « En cours de préparation » */
     if (T.priceUnit) { e.priceUnit = T.priceUnit; }
     if (T.venue) { e.venue = T.venue; }
+    if (T.durationNote) { e.durationNote = T.durationNote; }              /* page à plusieurs niveaux : une durée par niveau (assistant) */
+    if (T.sessionIds) { e.sessionIds = T.sessionIds.slice(); }            /* sessions de l'agenda rattachées à cette page (BA4 → « ba4-ba5 ») */
     if (T.exam) { e.exam = { included: T.exam.included === true }; }
     if (T.certification) { e.certification = T.certification; }
     if (T.official) {
@@ -256,6 +260,18 @@
       content: "Devenir certificateur PEB (performance énergétique des bâtiments) en Wallonie ou à Bruxelles : conditions d'accès, formation réglementaire, examen, demande d'agrément et sessions. Les deux Régions ont des procédures et des autorités distinctes : un agrément wallon ou bruxellois ne permet d'exercer que dans sa propre Région. Tarif de la formation Wisy Safety communiqué sur demande.",
       keywords: ["peb", "certificateur peb", "certificateur peb bruxelles", "certificateur peb wallonie", "formation peb", "formation peb bruxelles", "formation peb wallonie", "formation certificateur peb", "performance energetique des batiments", "performance energetique batiment", "agrement peb", "agrement certificateur peb", "examen peb", "examen certificateur peb", "prix peb", "prix formation peb", "tarif peb", "devenir certificateur", "devenir certificateur peb", "spw energie", "bruxelles environnement", "epb", "certificateur epb", "energieprestatie", "energy performance certificate"]
     },
+    /* Conseiller en prévention CP1 / CP2 / CP3 : page d'orientation (2026-12-25). CP3 = formation du registre (sa propre page) ; CP2 et CP1
+       « sur demande », jamais présentés comme des cours agréés de Wisy Safety (décision du 25/12/2026, docs/decisions.md). */
+    {
+      id: "conseiller-prevention-niveaux", url: "formations-conseiller-prevention.html", title: "Conseiller en prévention CP1, CP2, CP3", titleKey: "search.page_cpn_t", descKey: "search.page_cpn_d",
+      content: "Les trois niveaux de conseiller en prévention en Belgique. CP3 (niveau III) : cours de base, 40 heures minimum, pour les entreprises de moins de 200 travailleurs ; sessions ouvertes à l'inscription. CP2 (niveau II, 210 heures minimum) et CP1 (niveau I, 400 heures minimum) : formations complémentaires, sur demande ; le cours doit être agréé par le ministre de l'Emploi. La page aide à trouver le niveau exigé selon la taille de l'entreprise (groupes A, B, C et D).",
+      keywords: ["cp1", "cp 1", "cp2", "cp 2", "cp1 cp2 cp3", "niveau 1", "niveau 2", "niveau i", "niveau ii", "conseiller en prevention niveau 1", "conseiller en prevention niveau 2", "formation cp1", "formation cp2", "formation complementaire", "groupe a", "groupe b", "quel niveau conseiller en prevention", "preventieadviseur niveau 1", "preventieadviseur niveau 2"]
+    },
+    {
+      id: "accompagnement-securite", url: "accompagnement-securite.html", title: "Accompagnement en sécurité", titleKey: "search.page_acc_t", descKey: "search.page_acc_d",
+      content: "Accompagnement en sécurité des entreprises à Bruxelles et en Wallonie par un conseiller en prévention : formation de votre conseiller (CP3), appui à la politique de prévention, état des lieux avec visite, rapport écrit et plan d'action, coordination de vos chantiers. Premier échange sans engagement, sur devis. L'accompagnement ne remplace ni le service interne ni le service externe de prévention.",
+      keywords: ["accompagnement", "accompagnement securite", "accompagnement en securite", "accompagnement entreprise", "conseil en securite", "conseil en prevention", "plan d'action", "etat des lieux", "politique de prevention", "analyse des risques", "plan global de prevention", "audit de securite", "consultant securite"]
+    },
     {
       id: "coordination", url: "coordination.html", title: "WiSy Coordination", titleKey: "search.page_coordination_t", descKey: "search.page_coordination_d",
       content: "Coordination sécurité-santé de chantier (niveaux A et B) : plan de sécurité et de santé (PSS), coordination des intervenants, visites de chantier, dossier d'intervention ultérieure (DIU), conseil en prévention et accompagnement réglementaire pour maîtres d'ouvrage, architectes et entreprises. Cadre légal belge : loi du 4 août 1996 relative au bien-être des travailleurs et arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles.",
@@ -308,11 +324,11 @@
   var FORMATIONS = buildFormations();
   var SERVICES = (Trainings && Trainings.vcaEntreprise ? [Trainings.vcaEntreprise] : []).map(fromService);
 
-  /* Formations ouvertes à l'inscription SANS page (BA4, 27/11/2026) : hors formations() / recherche / sitemap ;
-     formation(id) les trouve pour nommer leurs sessions. Durée : Wisy Safety. Page créée → CATALOGUE. */
+  /* Formations de l'agenda sans fiche PROPRE (BA4, 27/11/2026) : hors formations() / recherche / sitemap ; formation(id) les trouve
+     pour nommer leurs sessions. La BA4 partage la page « ba4-ba5 » du CATALOGUE avec la BA5. Durée : Wisy Safety. */
   var INSCRIPTION_ONLY = [
     { id: "ba4", registrationId: "ba4", title: "BA4 — Personne avertie", fullTitle: "Formation BA4 — personne avertie (risque électrique)",
-      titleKey: "dd.ba4", fullTitleKey: "dd.ba4_full", signupUrl: "inscription.html?formation=ba4", inscriptionOnly: true,
+      titleKey: "dd.ba4", fullTitleKey: "dd.ba4_full", url: "formation-ba4-ba5.html", signupUrl: "inscription.html?formation=ba4", inscriptionOnly: true,
       duration: "1 jour" }
   ];
 

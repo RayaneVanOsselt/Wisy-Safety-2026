@@ -61,9 +61,13 @@ test("formations mises en avant = registre du site (route, titre traduit, durée
   Site.formations().forEach((f) => { byUrl[f.url] = f; });
   const cards = [...MAIN.matchAll(/<a class="home-(?:tr|tr-row)\b[^"]*" href="([^"]+)"[\s\S]*?<\/a>/g)];
   const seen = cards.map((m) => m[1]).filter((u) => u !== "peb-wallonie-bruxelles.html");
-  assert.deepEqual(seen.slice().sort(), Site.formations().map((f) => f.url).sort(), "les six formations du registre, chacune une fois");
+  /* 25/12/2026 : la ligne « conseiller en prévention » mène à la page des trois niveaux (CP1, CP2, CP3), qui renvoie vers la fiche CP3 ;
+     s'y ajoute l'accompagnement en sécurité (service). */
+  const HUB = "formations-conseiller-prevention.html", EXTRA = ["accompagnement-securite.html"];
+  const expected = Site.formations().map((f) => (f.id === "conseiller-prevention" ? HUB : f.url)).concat(EXTRA);
+  assert.deepEqual(seen.slice().sort(), expected.sort(), "chaque formation du registre une fois, + l'accompagnement");
   cards.forEach(([block, url]) => {
-    if (url === "peb-wallonie-bruxelles.html") { assert.ok(Site.pages().some((p) => p.url === url)); return; }
+    if (url === "peb-wallonie-bruxelles.html" || url === HUB || EXTRA.includes(url)) { assert.ok(Site.pages().some((p) => p.url === url)); return; }
     const f = byUrl[url];
     assert.ok(block.includes('data-i18n="' + f.titleKey + '"'), url + " : titre = clé du registre " + f.titleKey);
     /* Carte sans durée (durée non confirmée, ou carte qui montre un autre fait) : un fait vérifié du registre (factKeys).

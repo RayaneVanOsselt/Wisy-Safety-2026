@@ -38,7 +38,7 @@ const PAGES = ["index", "formations", "contact", "avis", "inscription", "faq", "
   "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles",
   "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination",
   "politique-de-confidentialite", "conditions-generales-utilisation", "404",
-  "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert",
+  "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert",
   "certificats",
   /* version linguistique indexable (néerlandais, rendue par scripts/build-seo.js) */ "vca-basis-opleiding"].map((n) => n + ".html");
 
@@ -218,7 +218,9 @@ const ALLOW_EXACT = new Set([].concat(NAMES_OF_LANGS, LANGS.map((l) => l.toUpper
   "Wisy Safety ASBL",
   /* Page VCA Entreprise : niveaux du référentiel (sigles officiels), code de produit du parcours d'inscription et noms des
      organismes cités comme sources officielles — des noms propres, jamais traduits. */
-  "VCA*", "VCA**", "VCA-P", "VCA-E", "SSVV", "BeSaCC-VCA", "Prévention et Intérim"
+  "VCA*", "VCA**", "VCA-P", "VCA-E", "SSVV", "BeSaCC-VCA", "Prévention et Intérim",
+  /* Codes du RGIE (BA4, BA5) et abréviations belges des niveaux de conseiller en prévention : identiques partout. */
+  "BA4", "BA5", "CP1", "CP2", "CP3"
 ]));
 const ALLOW_PATTERNS = [
   /^[^\p{L}]*$/u,                                           // uniquement chiffres / ponctuation / symboles

@@ -106,7 +106,7 @@ WisyFAQ.register("it", {
   },
   "faq-choisir-catalogue": {
    "question": "Quali corsi offrite?",
-   "answer": "Attualmente offriamo sette corsi:\n- VCA base\n- VCA per responsabili\n- Piattaforma elevatrice\n- Fibra ottica\n- BEPS — Primo soccorso\n- Diisocianati & sostanze pericolose\n- Consulente in prevenzione livello III\n\nI dettagli di ogni programma sono presentati nella pagina Corsi.",
+   "answer": "Attualmente offriamo otto corsi:\n- VCA base\n- VCA per responsabili\n- Piattaforma elevatrice\n- Fibra ottica\n- BEPS — Primo soccorso\n- Diisocianati & sostanze pericolose\n- BA4 e BA5 (sicurezza elettrica)\n- Consulente in prevenzione livello III (CP3)\n\nI livelli CP2 e CP1 di consulente in prevenzione si richiedono al nostro team.\n\nI dettagli di ogni programma sono presentati nella pagina Corsi.",
    "keywords": [
     "corsi",
     "catalogo",
@@ -353,7 +353,7 @@ WisyFAQ.register("it", {
   },
   "faq-tarifs-prix": {
    "question": "Quali sono le tariffe dei corsi?",
-   "answer": "Tutti i prezzi sono IVA inclusa, a persona:\n\n- VCA base: 300 € IVA inclusa, esame incluso\n- Piattaforme elevatrici: 329 € IVA inclusa, per tipo di piattaforma\n- VCA per responsabili (VOL-VCA), BA4 — persona avvertita, BEPS — primo soccorso, Diisocianati, Consulente in prevenzione livello III, Fibra ottica, Certificatore PEB, VCA aziende, WiSy Coordination, gruppi di 6 persone o più o corso nella tua sede: su preventivo",
+   "answer": "Tutti i prezzi sono IVA inclusa, a persona:\n\n- VCA base: 300 € IVA inclusa, esame incluso\n- Piattaforme elevatrici: 329 € IVA inclusa, per tipo di piattaforma\n- VCA per responsabili (VOL-VCA), BA4 e BA5, BEPS — primo soccorso, Diisocianati, Consulente in prevenzione, Fibra ottica, Certificatore PEB, VCA aziende, WiSy Coordination, gruppi di 6 persone o più o corso nella tua sede: su preventivo",
    "keywords": [
     "tariffa",
     "tariffe",

@@ -166,7 +166,7 @@ test("les prix : montants du registre, toujours TVA comprise (TVAC), jamais hors
   assert.match(ask("Prix du VCA de base ?").message, /examen inclus/);
   /* Formations sur devis : aucun montant, jamais deviné */
   const QUOTE = [["Prix de la VCA hiérarchique ?", "vca-hierarchique"], ["Quel est le tarif de la formation fibre optique ?", "fibre-optique"],
-    ["Prix du BEPS ?", "beps"], ["Prix des diisocyanates ?", "diisocyanates"], ["Prix du conseiller en prévention niveau 3 ?", "conseiller-prevention"]];
+    ["Prix du BEPS ?", "beps"], ["Prix des diisocyanates ?", "diisocyanates"], ["Prix du conseiller en prévention niveau 3 ?", "conseiller-prevention"], ["Combien coûte la BA4 ?", "ba4-ba5"]];
   QUOTE.forEach(([q, id]) => {
     assert.equal(T.priceOf(id).price, null, id + " : sur devis (décision du 17/12/2026)");
     const r = ask(q);
@@ -174,7 +174,7 @@ test("les prix : montants du registre, toujours TVA comprise (TVAC), jamais hors
     assert.doesNotMatch(r.message, /\d+(?:,\d+)?\s?€/, q + " : aucun montant");
     assert.ok(hasCard(r, "contact"), q + " : contact proposé");
   });
-  ["Combien coûte la BA4 ?", "Prix de la formation PEB ?"].forEach((q) => {
+  ["Prix de la formation PEB ?"].forEach((q) => {
     const m = ask(q).message;
     assert.match(m, /sur devis/i, q);
     assert.deepEqual(m.match(/\d+(?:,\d+)?\s?€/g), [A("vca-base"), A("nacelle")], q + " : seuls les montants de la grille (VCA Base, Nacelles)");

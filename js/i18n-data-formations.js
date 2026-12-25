@@ -12,7 +12,7 @@
     "meta.title": "Formations sécurité à Bruxelles : VCA, nacelles, BEPS | Wisy Safety",
     "fo.hero_pill": "Centre de formation à la sécurité · Anderlecht",
     "fo.hero_title": "Nos <span class=\"mark\">formations</span>",
-    "fo.hero_desc": "Six formations, de la VCA aux premiers secours. Chaque fiche dit ce qui est vérifié, et d'où vient l'information.",
+    "fo.hero_desc": "Huit formations, de la VCA aux premiers secours. Chaque fiche dit ce qui est vérifié, et d'où vient l'information.",
     "fo.badge1": "Faits sourcés et datés", "fo.badge2": "Anderlecht, Bruxelles",
     "fo.badge3": "Inscription en ligne", "fo.badge4": "Financement possible",
     "fo.cat_title": "Notre catalogue de formations",
@@ -43,7 +43,7 @@
     "meta.title": "Safety training in Brussels: VCA, aerial platforms, BEPS | Wisy Safety",
     "fo.hero_pill": "Safety training centre · Anderlecht",
     "fo.hero_title": "Our <span class=\"mark\">courses</span>",
-    "fo.hero_desc": "Six courses, from VCA to first aid. Each page states what has been checked, and where the information comes from.",
+    "fo.hero_desc": "Eight courses, from VCA to first aid. Each page states what has been checked, and where the information comes from.",
     "fo.badge1": "Sourced, dated facts", "fo.badge2": "Anderlecht, Brussels",
     "fo.badge3": "Online registration", "fo.badge4": "Funding available",
     "fo.cat_title": "Our course catalogue",
@@ -74,7 +74,7 @@
     "meta.title": "Veiligheidsopleidingen in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
     "fo.hero_pill": "Opleidingscentrum voor veiligheid · Anderlecht",
     "fo.hero_title": "Onze <span class=\"mark\">opleidingen</span>",
-    "fo.hero_desc": "Zes opleidingen, van VCA tot eerste hulp. Elke pagina vermeldt wat gecontroleerd is en waar de informatie vandaan komt.",
+    "fo.hero_desc": "Acht opleidingen, van VCA tot eerste hulp. Elke pagina vermeldt wat gecontroleerd is en waar de informatie vandaan komt.",
     "fo.badge1": "Feiten met bron en datum", "fo.badge2": "Anderlecht, Brussel",
     "fo.badge3": "Online inschrijving", "fo.badge4": "Financiering mogelijk",
     "fo.cat_title": "Onze opleidingscatalogus",
@@ -105,7 +105,7 @@
     "meta.title": "Veiligheidsopleiding in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
     "fo.hero_pill": "Veiligheidsopleidingsentrum · Anderlecht",
     "fo.hero_title": "Ons <span class=\"mark\">opleiding</span>",
-    "fo.hero_desc": "Ses opleidings, van VCA tot noodhulp. Elke bladsy sê wat nagegaan is en waar die inligting vandaan kom.",
+    "fo.hero_desc": "Agt opleidings, van VCA tot noodhulp. Elke bladsy sê wat nagegaan is en waar die inligting vandaan kom.",
     "fo.badge1": "Feite met bron en datum", "fo.badge2": "Anderlecht, Brussel",
     "fo.badge3": "Aanlyn inskrywing", "fo.badge4": "Finansiering beskikbaar",
     "fo.cat_title": "Ons opleidingskatalogus",
@@ -136,7 +136,7 @@
     "meta.title": "دورات السلامة في بروكسل: VCA، المنصات المرتفعة، BEPS | Wisy Safety",
     "fo.hero_pill": "مركز تدريب على السلامة · أندرلخت",
     "fo.hero_title": "<span class=\"mark\">دوراتنا</span> التدريبية",
-    "fo.hero_desc": "ست دورات، من VCA إلى الإسعافات الأولية. تذكر كل صفحة ما تم التحقق منه ومصدر المعلومات.",
+    "fo.hero_desc": "ثماني دورات، من VCA إلى الإسعافات الأولية. تذكر كل صفحة ما تم التحقق منه ومصدر المعلومات.",
     "fo.badge1": "معلومات موثّقة ومؤرخة", "fo.badge2": "أندرلخت، بروكسل",
     "fo.badge3": "التسجيل عبر الإنترنت", "fo.badge4": "إمكانية التمويل",
     "fo.cat_title": "كتالوج دوراتنا التدريبية",
@@ -167,7 +167,7 @@
     "meta.title": "Обучения по безопасност в Брюксел: VCA, автовишки, BEPS | Wisy Safety",
     "fo.hero_pill": "Учебен център по безопасност · Андерлехт",
     "fo.hero_title": "Нашите <span class=\"mark\">обучения</span>",
-    "fo.hero_desc": "Шест обучения — от VCA до първа помощ. Всяка страница посочва какво е проверено и откъде идва информацията.",
+    "fo.hero_desc": "Осем обучения — от VCA до първа помощ. Всяка страница посочва какво е проверено и откъде идва информацията.",
     "fo.badge1": "Факти с източник и дата", "fo.badge2": "Андерлехт, Брюксел",
     "fo.badge3": "Записване онлайн", "fo.badge4": "Възможност за финансиране",
     "fo.cat_title": "Нашият каталог с обучения",
@@ -198,7 +198,7 @@
     "meta.title": "Sicherheitsschulungen in Brüssel: VCA, Hubarbeitsbühnen, BEPS | Wisy Safety",
     "fo.hero_pill": "Schulungszentrum für Sicherheit · Anderlecht",
     "fo.hero_title": "Unsere <span class=\"mark\">Schulungen</span>",
-    "fo.hero_desc": "Sechs Schulungen, von VCA bis Erste Hilfe. Jede Seite sagt, was geprüft wurde und woher die Information stammt.",
+    "fo.hero_desc": "Acht Schulungen, von VCA bis Erste Hilfe. Jede Seite sagt, was geprüft wurde und woher die Information stammt.",
     "fo.badge1": "Belegte, datierte Fakten", "fo.badge2": "Anderlecht, Brüssel",
     "fo.badge3": "Online-Anmeldung", "fo.badge4": "Finanzierung möglich",
     "fo.cat_title": "Unser Schulungskatalog",
@@ -229,7 +229,7 @@
     "meta.title": "Cursuri de securitate la Bruxelles: VCA, nacele, BEPS | Wisy Safety",
     "fo.hero_pill": "Centru de formare în securitate · Anderlecht",
     "fo.hero_title": "<span class=\"mark\">Cursurile</span> noastre",
-    "fo.hero_desc": "Șase cursuri, de la VCA la prim ajutor. Fiecare pagină arată ce a fost verificat și de unde provine informația.",
+    "fo.hero_desc": "Opt cursuri, de la VCA la prim ajutor. Fiecare pagină arată ce a fost verificat și de unde provine informația.",
     "fo.badge1": "Informații cu sursă și dată", "fo.badge2": "Anderlecht, Bruxelles",
     "fo.badge3": "Înscriere online", "fo.badge4": "Finanțare posibilă",
     "fo.cat_title": "Catalogul nostru de cursuri",
@@ -260,7 +260,7 @@
     "meta.title": "Corsi sulla sicurezza a Bruxelles: VCA, piattaforme, BEPS | Wisy Safety",
     "fo.hero_pill": "Centro di formazione sulla sicurezza · Anderlecht",
     "fo.hero_title": "I nostri <span class=\"mark\">corsi</span>",
-    "fo.hero_desc": "Sei corsi, dalla VCA al primo soccorso. Ogni pagina indica che cosa è stato verificato e da dove viene l'informazione.",
+    "fo.hero_desc": "Otto corsi, dalla VCA al primo soccorso. Ogni pagina indica che cosa è stato verificato e da dove viene l'informazione.",
     "fo.badge1": "Fatti con fonte e data", "fo.badge2": "Anderlecht, Bruxelles",
     "fo.badge3": "Iscrizione online", "fo.badge4": "Finanziamento possibile",
     "fo.cat_title": "Il nostro catalogo corsi",
@@ -291,7 +291,7 @@
     "meta.title": "Varnostna usposabljanja v Bruslju: VCA, dvižne ploščadi, BEPS | Wisy Safety",
     "fo.hero_pill": "Center za varnostno usposabljanje · Anderlecht",
     "fo.hero_title": "Naša <span class=\"mark\">usposabljanja</span>",
-    "fo.hero_desc": "Šest usposabljanj, od VCA do prve pomoči. Vsaka stran pove, kaj je preverjeno in od kod izvira informacija.",
+    "fo.hero_desc": "Osem usposabljanj, od VCA do prve pomoči. Vsaka stran pove, kaj je preverjeno in od kod izvira informacija.",
     "fo.badge1": "Dejstva z virom in datumom", "fo.badge2": "Anderlecht, Bruselj",
     "fo.badge3": "Spletna prijava", "fo.badge4": "Možnost financiranja",
     "fo.cat_title": "Naš katalog usposabljanj",
@@ -494,4 +494,16 @@
   m("ro", {"fo.tar_eyebrow": "Prețurile noastre", "fo.tar_title": "Prețuri clare, cu TVA inclus", "fo.tar_lead": "Preț pe persoană, cu TVA inclus: aceasta este suma pe care o plătiți. Fără plată online.", "fo.tar_caption": "Prețurile cursurilor Wisy Safety, pe persoană, cu TVA inclus", "fo.tar_h_name": "Curs", "fo.tar_h_dur": "Durată", "fo.tar_h_price": "Preț pe persoană", "fo.tar_h_pay": "Plată", "fo.tar_h_go": "Vedeți pagina cursului", "fo.tar_pay_exam": "La fața locului, în ziua examenului", "fo.tar_pay_onsite": "La fața locului, în ziua cursului", "fo.tar_pay_quote": "Ofertă la cerere", "fo.tar_pay_contact": "Contactați-ne", "fo.tar_d_vca": "1 zi · examen inclus", "fo.tar_d_vlh": "2 zile · examen inclus", "fo.tar_d_nac": "1 zi · pe tip de nacelă", "fo.tar_d_ba4": "1 zi", "fo.tar_d_beps": "15 ore", "fo.tar_d_dii": "½ zi", "fo.tar_d_cp3": "7 zile (minimum 40 de ore)", "fo.tar_d_fib": "Numărul de zile depinde de parcursul ales", "fo.tar_d_peb_bxl": "Aproximativ 5 zile · taxele administrative regionale se adaugă", "fo.tar_d_peb_wal": "Aproximativ 7 zile · taxele administrative regionale se adaugă", "fo.tar_d_vcae": "Însoțirea firmei dumneavoastră", "fo.tar_d_coord": "Coordonarea securității și sănătății pe șantierele dumneavoastră", "fo.tar_peb_bxl": "Certificator PEB — Bruxelles", "fo.tar_peb_wal": "Certificator PEB — Valonia", "fo.tar_coord": "WiSy Coordination", "fo.tar_note_vca": "VCA de bază: plătiți la fața locului, în ziua examenului. Nimic de plătit în avans.", "fo.tar_note_fib": "Fibră optică: {price}; totalul depinde de numărul de zile al parcursului ales.", "fo.tar_note_peb": "Certificator PEB: prețul doar al cursului. Taxele administrative regionale (taxa de dosar, examen) sunt stabilite de autoritatea competentă și se adaugă.", "fo.tag_halfday": "½ zi", "fo.tag_7days": "7 zile"});
   m("it", {"fo.tar_eyebrow": "I nostri prezzi", "fo.tar_title": "Prezzi chiari, IVA inclusa", "fo.tar_lead": "Prezzo a persona, IVA inclusa: è l'importo che paghi. Nessun pagamento online.", "fo.tar_caption": "Prezzi dei corsi Wisy Safety, a persona, IVA inclusa", "fo.tar_h_name": "Corso", "fo.tar_h_dur": "Durata", "fo.tar_h_price": "Prezzo a persona", "fo.tar_h_pay": "Pagamento", "fo.tar_h_go": "Vedi la scheda del corso", "fo.tar_pay_exam": "In sede, il giorno dell'esame", "fo.tar_pay_onsite": "In sede, il giorno del corso", "fo.tar_pay_quote": "Preventivo su richiesta", "fo.tar_pay_contact": "Contattaci", "fo.tar_d_vca": "1 giorno · esame incluso", "fo.tar_d_vlh": "2 giorni · esame incluso", "fo.tar_d_nac": "1 giorno · per tipo di piattaforma", "fo.tar_d_ba4": "1 giorno", "fo.tar_d_beps": "15 ore", "fo.tar_d_dii": "½ giornata", "fo.tar_d_cp3": "7 giorni (almeno 40 ore)", "fo.tar_d_fib": "Numero di giorni secondo il percorso scelto", "fo.tar_d_peb_bxl": "Circa 5 giorni · spese amministrative regionali escluse", "fo.tar_d_peb_wal": "Circa 7 giorni · spese amministrative regionali escluse", "fo.tar_d_vcae": "Accompagnamento della tua azienda", "fo.tar_d_coord": "Coordinamento sicurezza e salute dei tuoi cantieri", "fo.tar_peb_bxl": "Certificatore PEB — Bruxelles", "fo.tar_peb_wal": "Certificatore PEB — Vallonia", "fo.tar_coord": "WiSy Coordination", "fo.tar_note_vca": "VCA base: paghi in sede, il giorno dell'esame. Niente da pagare in anticipo.", "fo.tar_note_fib": "Fibra ottica: {price}; il totale dipende dal numero di giorni del percorso scelto.", "fo.tar_note_peb": "Certificatore PEB: prezzo del solo corso. Le spese amministrative regionali (diritti di pratica, esame) sono fissate dall'autorità competente e si aggiungono.", "fo.tag_halfday": "½ giornata", "fo.tag_7days": "7 giorni"});
   m("sl", {"fo.tar_eyebrow": "Naše cene", "fo.tar_title": "Jasne cene, z DDV", "fo.tar_lead": "Cena na osebo, z DDV: to je znesek, ki ga plačate. Brez spletnega plačila.", "fo.tar_caption": "Cene usposabljanj Wisy Safety, na osebo, z DDV", "fo.tar_h_name": "Usposabljanje", "fo.tar_h_dur": "Trajanje", "fo.tar_h_price": "Cena na osebo", "fo.tar_h_pay": "Plačilo", "fo.tar_h_go": "Oglejte si stran usposabljanja", "fo.tar_pay_exam": "Na kraju samem, na dan izpita", "fo.tar_pay_onsite": "Na kraju samem, na dan usposabljanja", "fo.tar_pay_quote": "Ponudba na zahtevo", "fo.tar_pay_contact": "Pišite nam", "fo.tar_d_vca": "1 dan · izpit vključen", "fo.tar_d_vlh": "2 dni · izpit vključen", "fo.tar_d_nac": "1 dan · za vsako vrsto dvižne ploščadi", "fo.tar_d_ba4": "1 dan", "fo.tar_d_beps": "15 ur", "fo.tar_d_dii": "½ dneva", "fo.tar_d_cp3": "7 dni (najmanj 40 ur)", "fo.tar_d_fib": "Število dni je odvisno od izbrane poti", "fo.tar_d_peb_bxl": "Približno 5 dni · regionalne upravne pristojbine niso vključene", "fo.tar_d_peb_wal": "Približno 7 dni · regionalne upravne pristojbine niso vključene", "fo.tar_d_vcae": "Spremljanje vašega podjetja", "fo.tar_d_coord": "Koordinacija varnosti in zdravja na vaših gradbiščih", "fo.tar_peb_bxl": "Certifikator PEB — Bruselj", "fo.tar_peb_wal": "Certifikator PEB — Valonija", "fo.tar_coord": "WiSy Coordination", "fo.tar_note_vca": "VCA osnovni: plačate na kraju samem, na dan izpita. Vnaprej ne plačate ničesar.", "fo.tar_note_fib": "Optična vlakna: {price}; skupni znesek je odvisen od števila dni izbrane poti.", "fo.tar_note_peb": "Certifikator PEB: cena samo za usposabljanje. Regionalne upravne pristojbine (pristojbina za vlogo, izpit) določi pristojni organ in se prištejejo.", "fo.tag_halfday": "½ dneva", "fo.tag_7days": "7 dni"});
+
+  /* BA4 et BA5, conseiller en prévention CP1 / CP2 / CP3, accompagnement en sécurité (2026-12-25). */
+  m("fr", {"fo.ba_alt": "Tableau électrique ouvert, interrupteur général verrouillé par un cadenas rouge, et panneau jaune de danger électrique", "fo.ba_aria": "Découvrir les formations BA4 et BA5", "fo.baa": "Dates BA4 dans l'agenda", "fo.bab": "Attestation de participation", "fo.or_title": "Vous cherchez un conseiller en prévention ?", "fo.or_text": "Formez une personne de votre équipe, ou faites-vous aider par l'un de nos conseillers.", "fo.or_cp": "Trois niveaux comparés, avec celui qu'exige la taille de votre entreprise.", "fo.or_acc": "État des lieux, plan d'action et suivi, avec un conseiller en prévention à vos côtés.", "fo.tar_ba5": "BA5 — Personne qualifiée", "fo.tar_d_req": "Durée et dates sur demande", "fo.tar_cp12": "Conseiller en prévention CP1 et CP2", "fo.tar_d_cp12": "Formations complémentaires, sur demande", "fo.tar_d_acc": "Appui à votre politique de prévention"});
+  m("en", {"fo.ba_alt": "Open electrical panel, main switch locked with a red padlock, and yellow electrical hazard sign", "fo.ba_aria": "Discover the BA4 and BA5 courses", "fo.baa": "BA4 dates in the calendar", "fo.bab": "Certificate of attendance", "fo.or_title": "Looking for a prevention adviser?", "fo.or_text": "Train someone from your team, or get help from one of our advisers.", "fo.or_cp": "Three levels compared, with the one required for the size of your company.", "fo.or_acc": "Assessment, action plan and follow-up, with a prevention adviser at your side.", "fo.tar_ba5": "BA5 — Skilled person", "fo.tar_d_req": "Duration and dates on request", "fo.tar_cp12": "Prevention adviser CP1 and CP2", "fo.tar_d_cp12": "Complementary training, on request", "fo.tar_d_acc": "Support for your prevention policy"});
+  m("nl", {"fo.ba_alt": "Open elektrisch bord, hoofdschakelaar vergrendeld met een rood hangslot, en geel bord voor elektrisch gevaar", "fo.ba_aria": "Ontdek de opleidingen BA4 en BA5", "fo.baa": "BA4-data in de agenda", "fo.bab": "Attest van deelname", "fo.or_title": "Op zoek naar een preventieadviseur?", "fo.or_text": "Leid iemand uit uw team op, of laat u helpen door een van onze adviseurs.", "fo.or_cp": "Drie niveaus vergeleken, met het niveau dat de grootte van uw bedrijf vereist.", "fo.or_acc": "Doorlichting, actieplan en opvolging, met een preventieadviseur aan uw zijde.", "fo.tar_ba5": "BA5 — Vakbekwame persoon", "fo.tar_d_req": "Duur en data op aanvraag", "fo.tar_cp12": "Preventieadviseur CP1 en CP2", "fo.tar_d_cp12": "Aanvullende vormingen, op aanvraag", "fo.tar_d_acc": "Ondersteuning van uw preventiebeleid"});
+  m("af", {"fo.ba_alt": "Oop elektriese bord, hoofskakelaar met 'n rooi hangslot gesluit, en geel teken vir elektriese gevaar", "fo.ba_aria": "Ontdek die opleidings BA4 en BA5", "fo.baa": "BA4-datums in die agenda", "fo.bab": "Sertifikaat van bywoning", "fo.or_title": "Op soek na 'n voorkomingsadviseur?", "fo.or_text": "Lei iemand uit u span op, of laat een van ons adviseurs u help.", "fo.or_cp": "Drie vlakke vergelyk, met die vlak wat die grootte van u maatskappy vereis.", "fo.or_acc": "Stand van sake, aksieplan en opvolging, met 'n voorkomingsadviseur aan u sy.", "fo.tar_ba5": "BA5 — Vakbekwame persoon", "fo.tar_d_req": "Duur en datums op versoek", "fo.tar_cp12": "Voorkomingsadviseur CP1 en CP2", "fo.tar_d_cp12": "Aanvullende opleidings, op versoek", "fo.tar_d_acc": "Ondersteuning van u voorkomingsbeleid"});
+  m("ar", {"fo.ba_alt": "لوحة كهربائية مفتوحة، ومفتاح رئيسي مقفل بقفل أحمر، ولافتة صفراء لخطر الكهرباء", "fo.ba_aria": "اكتشف دورتي BA4 و BA5", "fo.baa": "مواعيد BA4 في جدول المواعيد", "fo.bab": "شهادة حضور", "fo.or_title": "هل تبحثون عن مستشار وقاية؟", "fo.or_text": "درّبوا شخصًا من فريقكم، أو استعينوا بأحد مستشارينا.", "fo.or_cp": "مقارنة بين المستويات الثلاثة، مع المستوى المطلوب حسب حجم شركتكم.", "fo.or_acc": "تقييم الوضع وخطة عمل ومتابعة، مع مستشار وقاية إلى جانبكم.", "fo.tar_ba5": "BA5 — شخص مؤهَّل", "fo.tar_d_req": "المدة والمواعيد عند الطلب", "fo.tar_cp12": "مستشار الوقاية CP1 و CP2", "fo.tar_d_cp12": "تدريبات تكميلية، عند الطلب", "fo.tar_d_acc": "دعم سياسة الوقاية لديكم"});
+  m("bg", {"fo.ba_alt": "Отворено електрическо табло, главен прекъсвач, заключен с червен катинар, и жълт знак за електрическа опасност", "fo.ba_aria": "Открийте обученията BA4 и BA5", "fo.baa": "Дати за BA4 в календара", "fo.bab": "Удостоверение за участие", "fo.or_title": "Търсите консултант по превенция?", "fo.or_text": "Обучете човек от екипа си или потърсете помощ от наш консултант.", "fo.or_cp": "Сравнение на трите нива и нивото, което изисква размерът на вашата фирма.", "fo.or_acc": "Преглед, план за действие и проследяване с консултант по превенция до вас.", "fo.tar_ba5": "BA5 — Квалифицирано лице", "fo.tar_d_req": "Продължителност и дати при запитване", "fo.tar_cp12": "Консултант по превенция CP1 и CP2", "fo.tar_d_cp12": "Допълнителни обучения, при запитване", "fo.tar_d_acc": "Подкрепа за вашата политика по превенция"});
+  m("de", {"fo.ba_alt": "Offener Schaltschrank, Hauptschalter mit rotem Vorhängeschloss gesichert, und gelbes Warnschild vor elektrischer Spannung", "fo.ba_aria": "Die Schulungen BA4 und BA5 entdecken", "fo.baa": "BA4-Termine im Kalender", "fo.bab": "Teilnahmebescheinigung", "fo.or_title": "Sie suchen einen Gefahrenverhütungsberater?", "fo.or_text": "Bilden Sie jemanden aus Ihrem Team aus oder lassen Sie sich von einem unserer Berater helfen.", "fo.or_cp": "Drei Stufen im Vergleich, mit der Stufe, die für die Größe Ihres Unternehmens verlangt wird.", "fo.or_acc": "Bestandsaufnahme, Aktionsplan und Betreuung, mit einem Gefahrenverhütungsberater an Ihrer Seite.", "fo.tar_ba5": "BA5 — Elektrofachkraft", "fo.tar_d_req": "Dauer und Termine auf Anfrage", "fo.tar_cp12": "Gefahrenverhütungsberater CP1 und CP2", "fo.tar_d_cp12": "Zusatzausbildungen, auf Anfrage", "fo.tar_d_acc": "Unterstützung Ihrer Präventionspolitik"});
+  m("ro", {"fo.ba_alt": "Tablou electric deschis, întrerupător general blocat cu un lacăt roșu și panou galben de pericol electric", "fo.ba_aria": "Descoperiți cursurile BA4 și BA5", "fo.baa": "Date BA4 în agendă", "fo.bab": "Atestat de participare", "fo.or_title": "Căutați un consilier în prevenire?", "fo.or_text": "Formați o persoană din echipă sau cereți ajutorul unuia dintre consilierii noștri.", "fo.or_cp": "Trei niveluri comparate, cu cel cerut de mărimea firmei dumneavoastră.", "fo.or_acc": "Evaluare, plan de acțiune și monitorizare, cu un consilier în prevenire alături de dumneavoastră.", "fo.tar_ba5": "BA5 — Persoană calificată", "fo.tar_d_req": "Durata și datele la cerere", "fo.tar_cp12": "Consilier în prevenire CP1 și CP2", "fo.tar_d_cp12": "Formări complementare, la cerere", "fo.tar_d_acc": "Sprijin pentru politica dumneavoastră de prevenire"});
+  m("it", {"fo.ba_alt": "Quadro elettrico aperto, interruttore generale bloccato con un lucchetto rosso e cartello giallo di pericolo elettrico", "fo.ba_aria": "Scopri i corsi BA4 e BA5", "fo.baa": "Date BA4 nell'agenda", "fo.bab": "Attestato di partecipazione", "fo.or_title": "Cercate un consulente in prevenzione?", "fo.or_text": "Formate una persona del vostro team o fatevi aiutare da uno dei nostri consulenti.", "fo.or_cp": "Tre livelli a confronto, con quello richiesto dalle dimensioni della vostra azienda.", "fo.or_acc": "Valutazione, piano d'azione e monitoraggio, con un consulente in prevenzione al vostro fianco.", "fo.tar_ba5": "BA5 — Persona qualificata", "fo.tar_d_req": "Durata e date su richiesta", "fo.tar_cp12": "Consulente in prevenzione CP1 e CP2", "fo.tar_d_cp12": "Formazioni complementari, su richiesta", "fo.tar_d_acc": "Supporto alla vostra politica di prevenzione"});
+  m("sl", {"fo.ba_alt": "Odprta električna omarica, glavno stikalo, zaklenjeno z rdečo ključavnico, in rumen znak za električno nevarnost", "fo.ba_aria": "Odkrijte usposabljanji BA4 in BA5", "fo.baa": "Datumi BA4 v koledarju", "fo.bab": "Potrdilo o udeležbi", "fo.or_title": "Iščete svetovalca za preventivo?", "fo.or_text": "Usposobite nekoga iz svoje ekipe ali si pomagajte z enim od naših svetovalcev.", "fo.or_cp": "Primerjava treh ravni, tudi tiste, ki jo zahteva velikost vašega podjetja.", "fo.or_acc": "Pregled stanja, akcijski načrt in spremljanje s svetovalcem za preventivo ob vas.", "fo.tar_ba5": "BA5 — Strokovna oseba", "fo.tar_d_req": "Trajanje in datumi na zahtevo", "fo.tar_cp12": "Svetovalec za preventivo CP1 in CP2", "fo.tar_d_cp12": "Dopolnilni usposabljanji, na zahtevo", "fo.tar_d_acc": "Podpora vaši politiki preventive"});
 })();

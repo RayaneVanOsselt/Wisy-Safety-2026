@@ -18,6 +18,7 @@
        reçoit `noindex,follow` et sort du sitemap
      • dans formations.html, la section « Nos tarifs » (#tarifs), générée depuis js/trainings-data.js (scripts/build-tarifs.js)
      • dans toutes les pages, le menu (ordinateur et mobile), généré depuis scripts/build-menu.js
+     • dans les 11 pages de formation ou de service et dans formations.html, l'encart « fiche », et js/fiches/*.js (scripts/build-fiches.js)
      • dans toutes les pages, le texte des prix (repères data-price-of / data-price-tpl), réécrit depuis le registre dans la
        langue de la page (scripts/build-prices.js) : tous TVA comprise, jamais un montant hors TVA
 
@@ -34,6 +35,7 @@ const vm = require("node:vm");
 const Tarifs = require("./build-tarifs.js");
 const PriceText = require("./build-prices.js");
 const Menu = require("./build-menu.js");
+const Fiches = require("./build-fiches.js");
 
 const ROOT = path.join(__dirname, "..");
 const Site = require("../js/site-content.js");
@@ -173,7 +175,7 @@ let FR = null, ALL = null;
 function fr(key) {
   if (!FR) {
     const ctx = { window: {} }; ctx.window.I18N = {}; vm.createContext(ctx);
-    ["common", "search", "formations", "home", "nacelles", "vca"].forEach((n) => vm.runInContext(read("js/i18n-data-" + n + ".js"), ctx));
+    ["common", "search", "formations", "home", "nacelles", "vca", "fiches"].forEach((n) => vm.runInContext(read("js/i18n-data-" + n + ".js"), ctx));
     ALL = ctx.window.I18N; FR = ALL.fr;
   }
   return FR[key];
@@ -533,6 +535,8 @@ function generate() {
     let html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : Menu.inject(doc.file, read(doc.file), fr);
     /* Section « Nos tarifs » (formations.html#tarifs) : régénérée depuis le registre des prix (scripts/build-tarifs.js). */
     if (doc.file === "formations.html") html = Tarifs.inject(html, fr);
+    /* Fiches d'information lues en ligne : encart de la page, depuis scripts/build-fiches.js (la version linguistique vient de sa source). */
+    if (!doc.source) html = Fiches.inject(doc.file, html, fr);
     /* Texte des prix de la page (TVA comprise), dans la langue de la page : registre → scripts/build-prices.js. */
     html = PriceText.inject(html);
     out[doc.file] = withBlock(html, headBlock(doc, metaOf(html)));
@@ -540,6 +544,7 @@ function generate() {
   TECHNICAL.forEach((f) => { if (exists(f)) out[f] = withBlock(read(f), technicalBlock()); });
   out["sitemap.xml"] = sitemap();
   out["robots.txt"] = robots();
+  Object.assign(out, Fiches.scripts());
   return out;
 }
 

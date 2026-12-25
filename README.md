@@ -43,6 +43,7 @@ Les fichiers et dossiers ci-dessous ont une place imposée par les adresses du s
 | Session de secours (tant que la feuille n'est pas branchée) | `js/sessions-data.js` | [docs/README-SESSIONS.md](docs/README-SESSIONS.md) |
 | Synchroniser le calendrier Outlook | menu de la feuille « Wisy Safety › Configurer Microsoft 365 » | [docs/README-RESERVATIONS.md](docs/README-RESERVATIONS.md) § 4 |
 | Formation **Conseiller en prévention niveau III (CP3)** : faits, inscription SPF à faire, prix | `js/trainings-data.js` (`conseillerPrevention`), `formation-conseiller-prevention-niveau-3.html` | [docs/README-CP3.md](docs/README-CP3.md) |
+| Changer une **fiche d'information** (lecture en ligne, sans téléchargement) | `content/fiches/fr.json`, `nl.json`, `en.json`, puis `node scripts/build-seo.js` | [docs/README-FICHES.md](docs/README-FICHES.md) |
 | Pages **BA4 et BA5**, **CP1 / CP2 / CP3** et **Accompagnement en sécurité** : faits, durée de la BA5, sessions, sujets du formulaire | `js/trainings-data.js` (`BA45`), `formation-ba4-ba5.html`, `formations-conseiller-prevention.html`, `accompagnement-securite.html` ; style : `css/fiche-parcours.css` | [docs/README-BA4-CP-ACCOMPAGNEMENT.md](docs/README-BA4-CP-ACCOMPAGNEMENT.md) |
 | Changer les faits PEB (Wallonie/Bruxelles), le tarif ou les sessions | `js/peb-data.js` | [docs/README-PEB.md](docs/README-PEB.md) |
 | Changer les services, l'équipe ou les affirmations non confirmées de **WiSy Coordination** | `js/coordination-data.js` | [docs/README-COORDINATION.md](docs/README-COORDINATION.md) |

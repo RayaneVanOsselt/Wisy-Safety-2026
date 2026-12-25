@@ -11,7 +11,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const EXCLUDED = [...read("_config.yml").matchAll(/^\s*-\s*(\S+)\s*$/gm)].map((m) => m[1].replace(/\/$/, ""));
 
 test("_config.yml : dossiers de travail exclus de la publication, domaine conservé", () => {
-  ["docs", "tests", "scripts", "google-sheets", "supabase", "assets/originaux"].forEach((d) => assert.ok(EXCLUDED.includes(d), d + " exclu"));
+  ["docs", "tests", "scripts", "google-sheets", "supabase", "assets/originaux", "RECHERCHE"].forEach((d) => assert.ok(EXCLUDED.includes(d), d + " exclu"));
   assert.ok(!EXCLUDED.includes("CNAME"), "CNAME publié (domaine wisysafety.be)");
   assert.equal(read("CNAME").trim(), "wisysafety.be");
 });

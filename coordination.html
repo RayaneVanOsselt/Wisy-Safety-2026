@@ -182,6 +182,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 }
 </style>
 <link rel="stylesheet" href="css/coordination.css">
+<link rel="stylesheet" href="css/fiches.css">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <style>.skip-link{position:absolute;z-index:3000;inset-inline-start:1rem;top:0;padding:.75rem 1.1rem;background:var(--noir-jais);color:var(--creme);border-radius:0 0 var(--radius-sm,8px) var(--radius-sm,8px);font-family:var(--font-titre);font-weight:600;transform:translateY(-120%);transition:transform .2s ease}.skip-link:focus{transform:none;outline:3px solid var(--turquoise);outline-offset:2px}</style>
 </head>
@@ -344,6 +345,18 @@ a.f-c-value:hover{color:var(--turquoise)}
   <a class="co-hero__scroll" href="#co-why" aria-hidden="true" tabindex="-1"><svg><use href="#ci-chevron"/></svg></a>
 </section>
 
+<!-- fiche:start — généré par scripts/build-fiches.js ; ne pas éditer à la main -->
+<section class="fi-band" id="fiche" aria-labelledby="fiche-t">
+  <div class="fi-wrap"><div class="fi-card">
+    <span class="fi-vue" aria-hidden="true"><img class="fi-vue__dos" src="assets/images/fiches/coordination-verso.webp" alt="" width="420" height="594" loading="lazy" decoding="async" draggable="false"><img class="fi-vue__face" src="assets/images/fiches/coordination-recto.webp" alt="" width="420" height="594" loading="lazy" decoding="async" draggable="false"></span>
+    <div class="fi-card__tx">
+      <h2 class="fi-card__t" id="fiche-t" data-i18n="fiche.t_service">Le service sur une fiche</h2>
+      <p class="fi-card__p" data-i18n="fiche.p_service">Ce que nous faisons, pour qui, et les questions à poser avant de choisir.</p>
+      <p class="fi-card__a"><button class="btn btn--cta" type="button" data-fiche-open="coordination" aria-haspopup="dialog" data-i18n="fiche.btn">Lire la fiche</button><span class="fi-card__n" data-i18n="fiche.note">À lire en ligne, sans téléchargement</span></p>
+    </div>
+  </div></div>
+</section>
+<!-- fiche:end -->
 <!-- ==================== 01 · APPROCHE — explorateur des piliers (onglets ; sans JS : les 4 fiches empilées) ==================== -->
 <section class="co-why" id="co-why" aria-labelledby="co-why-title">
   <span class="co-ghost" aria-hidden="true">01</span>
@@ -817,6 +830,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 <script src="js/i18n-data-search.js"></script>
 <script src="js/i18n-data-assistant.js"></script>
 <script src="js/i18n-data-coordination.js"></script>
+<script src="js/i18n-data-fiches.js"></script>
 <script src="js/i18n.js"></script>
 <!-- Registre central des faits (source unique) + recherche globale -->
 <script src="js/trainings-data.js"></script>
@@ -833,6 +847,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 <script defer src="js/assistant/launcher.js"></script>
 <!-- Consentement aux cookies : bandeau + centre de préférences (voir js/cookie-consent.js) -->
 <script defer src="js/cookie-consent.js"></script>
+<script defer src="js/fiches.js"></script>
 <!-- Formulaire de demande de coordination : envoi par js/forms.js (feuille Google) ; EmailJS = secours (même compte que contact.html) -->
 <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous"></script>
 

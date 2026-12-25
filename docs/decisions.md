@@ -287,3 +287,15 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 64. **`content/i18n/` resynchronisé.** Des textes avaient été corrigés directement dans `js/i18n-data-{fiche,vlh,diiso,fibre,cp3}.js`
     (tarifs de décembre) sans passer par `content/i18n/` : la génération suivante les aurait effacés. Les JSON reprennent maintenant
     les textes publiés, et un test lance `build-i18n-fiches.js --check` pour que l'écart ne revienne pas.
+
+## Fiches d'information lues en ligne, sans téléchargement (25/12/2026)
+
+65. **Une fiche par formation et par service, dans la page concernée** (demande de Wisy Safety du 25/12/2026 : « je ne veux pas qu'elle
+    soit téléchargeable, ça doit être à titre informatif »). Les 11 fiches s'ouvrent dans une fenêtre de lecture ; le catalogue les
+    réunit aussi, avant les tarifs. Le Certificateur PEB n'a pas de fiche.
+66. **Aucun PDF n'est publié.** Un PDF affiché dans une page reste un fichier que le navigateur a déjà téléchargé. La fiche est donc une
+    vraie page de texte, lisible sur un téléphone et traduisible. Clic droit, copie, glisser, Ctrl/Cmd + S, P, C et A sont neutralisés
+    pendant la lecture, et l'impression ne donne qu'une phrase. Limite connue : aucun site ne peut empêcher une capture d'écran.
+67. **Français, néerlandais, anglais.** Les sept autres langues du site affichent la fiche en français et le disent.
+68. **`RECHERCHE/` exclu de la publication.** Rien n'empêchait wisysafety.be de servir ce dossier de travail (prospects, e-mails, fiches).
+    Il reste visible dans le dépôt GitHub, qui est public : à déplacer hors du dossier du site.

@@ -1,0 +1,1896 @@
+{
+ "commun": {
+  "formation": "Fiche formation",
+  "service": "Fiche service",
+  "reponses": "Voici nos réponses.",
+  "dates": "Voir les dates",
+  "offre": "Demander une offre",
+  "offreTitre": "Pour votre équipe, demandez une offre",
+  "offreTitreService": "Parlons de votre projet",
+  "horaires": "Du lundi au jeudi, de 10 h à 16 h",
+  "edition": "Édition décembre 2026.",
+  "sources": "Sources :"
+ },
+ "fiches": {
+  "vca-base": {
+   "titre": "VCA de base",
+   "sous": "La formation de sécurité des ouvriers et des techniciens, examen compris",
+   "faits": [
+    [
+     "Durée",
+     "1 jour"
+    ],
+    [
+     "Examen",
+     "Compris"
+    ],
+    [
+     "Langues",
+     "8 au choix"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "La VCA de base est un diplôme personnel de sécurité. Il montre qu'un travailleur connaît les risques de son métier et sait comment s'en protéger. On l'obtient en réussissant un examen officiel, et il est valable dix ans.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant la formation",
+    "parties": [
+     [
+      "Préparer le travail",
+      [
+       "Les règles de sécurité, les droits et les devoirs de chacun, le permis de travail",
+       "La concertation avant et pendant les travaux",
+       "Repérer les dangers et faire une dernière analyse des risques avant de commencer (LMRA)"
+      ]
+     ],
+     [
+      "Travailler en sécurité",
+      [
+       "Le lieu de travail : bruit, éclairage, charges, panneaux et marquages",
+       "Le choix de la bonne protection : casque, gants, lunettes, harnais",
+       "Les machines, les outils à main, les engins de levage et les chariots élévateurs",
+       "Les travaux à risque : hauteur, fouilles, espaces confinés, soudage, démolition"
+      ]
+     ],
+     [
+      "Connaître les dangers",
+      [
+       "Les produits dangereux : pictogrammes, étiquettes, amiante, bouteilles de gaz",
+       "L'électricité et les rayonnements",
+       "L'incendie et l'explosion : quel extincteur choisir, comment réagir"
+      ]
+     ],
+     [
+      "Réagir à temps",
+      [
+       "La bonne réaction en cas d'accident",
+       "L'alarme et l'évacuation"
+      ]
+     ]
+    ],
+    "note": "Ce programme suit les 12 sujets de l'examen officiel."
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Ouvriers",
+      "Techniciens et personnel de maintenance",
+      "Intérimaires",
+      "Sous-traitants et indépendants"
+     ]
+    ],
+    [
+     "Langues",
+     [
+      "Français, néerlandais, anglais, allemand, italien, roumain, bulgare ou arabe."
+     ]
+    ],
+    [
+     "À la fin",
+     [
+      "Le diplôme VCA de base, délivré par le centre d'examen après réussite et inscrit au Registre central des diplômes."
+     ]
+    ],
+    [
+     "À prévoir",
+     [
+      "Une pièce d'identité valide. Le candidat doit bien comprendre la langue choisie : un interprète n'est pas admis à l'examen."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "Sur un chantier temporaire ou mobile, une formation de base en sécurité est en principe obligatoire depuis le 15 avril 2023. Le SPF Emploi accepte la VCA comme preuve, si la formation a été suivie et l'examen réussi.",
+     "Beaucoup de donneurs d'ordre demandent aussi ce diplôme avant d'ouvrir leur site à un sous-traitant.",
+     "En 2024, la construction belge a encore compté 7 166 accidents du travail avec au moins un jour d'arrêt. Le but de cette journée est qu'un travailleur voie le danger avant l'accident."
+    ]
+   },
+   "schema": {
+    "titre": "L'examen en bref",
+    "blocs": [
+     {
+      "type": "examen",
+      "groupes": [
+       [
+        "Préparer le travail",
+        "6 questions"
+       ],
+       [
+        "Travailler en sécurité",
+        "21 questions"
+       ],
+       [
+        "Connaître les dangers",
+        "11 questions"
+       ],
+       [
+        "Réagir à temps",
+        "2 questions"
+       ]
+      ],
+      "faits": [
+       [
+        "40 questions",
+        "à choix multiple ou autre"
+       ],
+       [
+        "60 minutes",
+        "pour répondre"
+       ],
+       [
+        "64,5 %",
+        "pour réussir"
+       ],
+       [
+        "10 ans",
+        "de validité du diplôme"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Chaque carré est une question. La réussite dépend du résultat de chacun : aucun centre sérieux ne peut la garantir."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "L'examen est-il compris ?",
+      "Oui.",
+      "Il se passe dans nos locaux, avec le Centre CFS, centre d'examen reconnu par BeSaCC-VCA."
+     ],
+     [
+      "Mes ouvriers comprendront-ils le cours ?",
+      "Huit langues au choix.",
+      "La formation et l'examen se font dans la même langue, celle que l'équipe parle."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chacun a le temps de poser ses questions."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, les dates ouvertes sont dans l'agenda."
+     ],
+     [
+      "Que se passe-t-il ensuite ?",
+      "Vous gardez le même contact.",
+      "Nous formons aussi vos chefs d'équipe et nous préparons votre entreprise à la certification VCA* ou VCA**."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous combien de personnes sont à former et quelles langues elles parlent. Vous recevez un prix et des propositions de dates.",
+   "sources": "SPF Emploi, formation de base en sécurité. BeSaCC-VCA, matrice d'évaluation B-VCA et règlement des examens. Embuild, d'après Fedris (accidents 2024)."
+  },
+  "vca-ligne-hierarchique": {
+   "titre": "VCA ligne hiérarchique",
+   "sous": "La formation de sécurité des chefs d'équipe (VOL-VCA), examen compris",
+   "faits": [
+    [
+     "Durée",
+     "2 jours"
+    ],
+    [
+     "Examen",
+     "Compris"
+    ],
+    [
+     "Langues",
+     "FR, NL, EN ou DE"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "La VCA ligne hiérarchique, ou VOL-VCA, est le diplôme de sécurité des personnes qui dirigent une équipe. Elle reprend les bases de la VCA et y ajoute ce qu'un responsable doit savoir : préparer le travail, donner des consignes claires, contrôler et réagir.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant la formation",
+    "parties": [
+     [
+      "Le rôle du responsable",
+      [
+       "La législation et les responsabilités d'un chef d'équipe",
+       "Les tâches, les droits, les obligations et la concertation avec l'équipe"
+      ]
+     ],
+     [
+      "Consignes et comportement",
+      [
+       "Les procédures, les instructions et la signalisation",
+       "Le comportement en matière de sécurité"
+      ]
+     ],
+     [
+      "Risques et accidents",
+      [
+       "Les dangers, les risques et les mesures de prévention",
+       "Les causes d'un accident et les moyens d'éviter qu'il se répète"
+      ]
+     ],
+     [
+      "Situations d'urgence",
+      [
+       "La préparation aux situations d'urgence",
+       "L'incendie et l'explosion"
+      ]
+     ],
+     [
+      "Dangers du chantier",
+      [
+       "Les substances dangereuses, l'électricité et les rayonnements",
+       "Les travaux spécifiques et leurs circonstances"
+      ]
+     ],
+     [
+      "Matériel et protections",
+      [
+       "Les équipements de travail et les protections individuelles",
+       "L'ergonomie du poste de travail"
+      ]
+     ]
+    ],
+    "note": "Ce programme reprend les 14 thèmes officiels de l'examen."
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Chefs d'équipe",
+      "Chefs de chantier",
+      "Superviseurs",
+      "Toute personne responsable de personnel opérationnel"
+     ]
+    ],
+    [
+     "À la fin",
+     [
+      "Le diplôme VOL-VCA, délivré par le centre d'examen après réussite. Il est valable dix ans et inscrit au Registre central des diplômes."
+     ]
+    ],
+    [
+     "À prévoir",
+     [
+      "Une pièce d'identité valide et une bonne compréhension de la langue choisie."
+     ]
+    ],
+    [
+     "Vous n'encadrez personne ?",
+     [
+      "La VCA de base est la formation qui convient."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "Sur un chantier, c'est le chef d'équipe qui donne les consignes, corrige un mauvais geste et arrête un travail dangereux. S'il n'est pas préparé à ce rôle, toute l'équipe est exposée.",
+     "Le Code du bien-être au travail lui confie des missions précises : faire respecter les instructions, contrôler les équipements, examiner les accidents et accueillir les nouveaux.",
+     "Dans une entreprise certifiée VCA, toute personne qui dirige une équipe doit avoir ce diplôme. S'il manque, cela apparaît à l'audit."
+    ]
+   },
+   "schema": {
+    "titre": "VCA de base ou ligne hiérarchique ?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "VCA de base",
+       "VCA ligne hiérarchique"
+      ],
+      "lignes": [
+       [
+        "Pour qui ?",
+        "Les personnes qui font le travail",
+        "Les personnes qui dirigent l'équipe"
+       ],
+       [
+        "Durée",
+        "1 jour",
+        "2 jours"
+       ],
+       [
+        "Contenu",
+        "Reconnaître les risques et s'en protéger",
+        "La même base, plus la préparation du travail, les consignes et l'analyse des accidents"
+       ],
+       [
+        "Langues",
+        "FR, NL, EN, DE, italien, roumain, bulgare, arabe",
+        "FR, NL, EN, DE"
+       ],
+       [
+        "Diplôme",
+        "Valable 10 ans",
+        "Valable 10 ans"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "L'examen est-il compris ?",
+      "Oui.",
+      "Il se passe dans nos locaux, avec le Centre CFS, centre d'examen reconnu par BeSaCC-VCA."
+     ],
+     [
+      "Peut-on former aussi les ouvriers ?",
+      "Oui, nous organisons les deux.",
+      "La VCA de base pour l'équipe, la ligne hiérarchique pour ses responsables, avec un seul contact."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chaque responsable peut parler des situations de son chantier."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, nous vous communiquons les prochaines dates."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous combien de responsables vous devez former et dans quelle langue. Vous recevez un prix et des propositions de dates.",
+   "sources": "BeSaCC-VCA, diplôme VOL-VCA et termes finaux de l'examen. Code du bien-être au travail, livre I, titre 2. Checklist VCA 2026/6.1, question 3.3."
+  },
+  "nacelles": {
+   "titre": "Nacelles élévatrices",
+   "sous": "Apprendre à vérifier, placer et conduire une nacelle en sécurité",
+   "faits": [
+    [
+     "Durée",
+     "1 jour"
+    ],
+    [
+     "Format",
+     "Théorie et pratique"
+    ],
+    [
+     "Langues",
+     "FR, NL ou EN"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "Une nacelle élévatrice permet de travailler en hauteur depuis une plateforme entourée d'un garde-corps. La formation apprend à contrôler la machine avant de monter, à la placer au bon endroit, à la manœuvrer et à réagir en cas de problème en hauteur.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant la formation",
+    "parties": [
+     [
+      "Les bases et les règles",
+      [
+       "Le vocabulaire de la nacelle et le cadre réglementaire"
+      ]
+     ],
+     [
+      "Les types de nacelles",
+      [
+       "Reconnaître les sept types et savoir à quoi chacun sert"
+      ]
+     ],
+     [
+      "Les risques",
+      [
+       "Les dangers liés à la machine et au travail en hauteur, et les mesures de prévention"
+      ]
+     ],
+     [
+      "Les vérifications",
+      [
+       "Les contrôles à faire avant de mettre la nacelle en service"
+      ]
+     ],
+     [
+      "La prise en main",
+      [
+       "Les commandes et les manœuvres, dans le respect des règles"
+      ]
+     ],
+     [
+      "Le travail en hauteur",
+      [
+       "Placer la nacelle correctement et travailler depuis la plateforme"
+      ]
+     ],
+     [
+      "L'urgence",
+      [
+       "Les réflexes et les procédures en cas d'incident"
+      ]
+     ],
+     [
+      "L'évaluation",
+      [
+       "Des questions théoriques, puis une mise en situation pratique"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Opérateurs",
+      "Techniciens de maintenance",
+      "Personnel d'entretien",
+      "Toute personne qui utilise une nacelle dans son travail"
+     ]
+    ],
+    [
+     "Méthode",
+     [
+      "Le formateur explique et montre. Les participants s'exercent ensuite, puis sont évalués."
+     ]
+    ],
+    [
+     "À nous préciser",
+     [
+      "Le type de nacelle que vous utilisez. La formation est organisée par type de machine."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "En hauteur, une petite erreur a vite de lourdes conséquences : un sol mal vérifié, une machine mal placée, un harnais oublié. En 2021, les chutes représentaient plus d'un quart des accidents du travail avec incapacité permanente en Belgique.",
+     "Le Code du bien-être au travail réserve la conduite des équipements de travail automoteurs aux personnes qui ont reçu une formation adéquate. En cas de contrôle ou d'accident, l'employeur doit pouvoir le montrer."
+    ]
+   },
+   "schema": {
+    "titre": "Les sept types de nacelles",
+    "blocs": [
+     {
+      "type": "nacelles",
+      "items": [
+       [
+        "Ciseaux",
+        "Grande plateforme, sol plat"
+       ],
+       [
+        "Verticale",
+        "Compacte, pour l'intérieur"
+       ],
+       [
+        "Télescopique",
+        "Grande hauteur, longue portée"
+       ],
+       [
+        "Articulée",
+        "Contourne les obstacles"
+       ],
+       [
+        "Araignée",
+        "Terrain irrégulier, accès étroit"
+       ],
+       [
+        "Sur camion",
+        "Pour passer d'un site à l'autre"
+       ],
+       [
+        "Automotrice",
+        "Se déplace plateforme levée"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "La formation comprend-elle de la pratique ?",
+      "Oui.",
+      "Chaque participant manœuvre, et la journée se termine par une mise en situation."
+     ],
+     [
+      "Travaille-t-on sur ma machine ?",
+      "Sur le type que vous utilisez.",
+      "Dites-nous lequel : nous adaptons la formation à vos travaux."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chacun a le temps de passer aux commandes."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, les dates ouvertes sont dans l'agenda."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous le type de nacelle et le nombre de personnes qui l'utilisent. Vous recevez un prix et des propositions de dates.",
+   "sources": "Fedris, communiqué du 22 novembre 2022 (chutes, chiffres 2021). Code du bien-être au travail, art. IV.3-7 et I.2-21."
+  },
+  "ba4-ba5": {
+   "titre": "BA4 et BA5",
+   "sous": "Travailler en sécurité près d'une installation électrique, ou dessus",
+   "faits": [
+    [
+     "Durée",
+     "BA4 : 1 jour"
+    ],
+    [
+     "Document",
+     "Attestation de participation"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "BA4 et BA5 sont deux niveaux de compétence face au risque électrique. Une personne BA4 est avertie des dangers. Une personne BA5 est qualifiée : elle évalue elle-même les risques. L'employeur attribue ce niveau par écrit, et la formation lui donne une base sérieuse pour décider.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant la formation",
+    "parties": [
+     [
+      "Les dangers",
+      [
+       "Choc, brûlure, arc électrique : ce qui peut arriver, et pourquoi"
+      ]
+     ],
+     [
+      "Les règles belges",
+      [
+       "Le RGIE, le Code du bien-être au travail, les rôles BA4 et BA5"
+      ]
+     ],
+     [
+      "L'installation",
+      [
+       "Repérer les parties sous tension et les zones à ne pas franchir"
+      ]
+     ],
+     [
+      "Les procédures de travail",
+      [
+       "Préparer l'intervention, travailler hors tension, respecter les consignes"
+      ]
+     ],
+     [
+      "Les protections",
+      [
+       "Lire les panneaux, choisir et contrôler ses équipements de protection"
+      ]
+     ],
+     [
+      "L'accident électrique",
+      [
+       "Se protéger, couper le courant, alerter et donner les premiers soins"
+      ]
+     ]
+    ],
+    "note": "Le contenu est adapté au niveau visé, BA4 ou BA5. La durée de la BA5 est précisée dans l'offre."
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "BA4 : peintre, agent d'entretien, magasinier ou technicien qui entre dans un local électrique",
+      "BA5 : électricien, technicien de maintenance électrique"
+     ]
+    ],
+    [
+     "À la fin",
+     [
+      "Une attestation de participation, que l'employeur joint à son dossier."
+     ]
+    ],
+    [
+     "Vous hésitez ?",
+     [
+      "Décrivez-nous le travail de vos équipes. Nous vous indiquons le niveau à envisager."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "Le danger électrique ne se voit pas, et il ne concerne pas seulement les électriciens. Un peintre ou un magasinier peut ouvrir une armoire sans mesurer le risque.",
+     "La réglementation demande à l'employeur de former ses travailleurs à ces risques et de réserver l'accès aux installations dangereuses aux personnes compétentes. La formation sert à ce que chacun sache ce qu'il peut faire, et où il doit s'arrêter."
+    ]
+   },
+   "schema": {
+    "titre": "BA4 ou BA5 : la différence",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "BA4, personne avertie",
+       "BA5, personne qualifiée"
+      ],
+      "lignes": [
+       [
+        "Compétence",
+        "Elle est informée des risques liés aux travaux qu'on lui confie",
+        "Elle évalue elle-même les risques, par sa formation ou son expérience"
+       ],
+       [
+        "Travaux",
+        "Des tâches non électriques à proximité, et de petites modifications sous la surveillance permanente d'une personne qualifiée",
+        "Des travaux sur l'installation ou à proximité, avec les mesures qui limitent les risques"
+       ]
+      ]
+     },
+     {
+      "type": "etapes",
+      "items": [
+       [
+        "L'employeur analyse",
+        "Il décide qui doit être BA4 ou BA5, et pour quels travaux."
+       ],
+       [
+        "Wisy Safety forme",
+        "Vos travailleurs suivent la formation et reçoivent une attestation."
+       ],
+       [
+        "L'employeur attribue",
+        "Il remet un document écrit avec le niveau et les travaux autorisés."
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "Le centre peut-il délivrer la BA4 ou la BA5 ?",
+      "Non, aucun centre ne le peut.",
+      "C'est l'employeur qui l'attribue, par écrit. Méfiez-vous d'une promesse contraire."
+     ],
+     [
+      "Que recevons-nous alors ?",
+      "Une attestation et une explication claire.",
+      "Nous vous indiquons ce que votre document d'habilitation doit mentionner."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chacun peut poser les questions de son poste."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, les dates ouvertes sont dans l'agenda."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous le métier des personnes à former et le type d'installation. Vous recevez un prix et des propositions de dates.",
+   "sources": "SPF Emploi, installations électriques et RGIE. Volta, guide BA4 / BA5. Prevent, personnes averties et qualifiées."
+  },
+  "fibre-optique": {
+   "titre": "Fibre optique",
+   "sous": "Raccorder, souder, mesurer et concevoir un réseau fibre",
+   "faits": [
+    [
+     "Contenu",
+     "3 niveaux, 6 modules"
+    ],
+    [
+     "Durée",
+     "Selon les modules"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht, sur chantier ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "La fibre optique transporte les données par la lumière, dans un fil de verre très fin. La formation apprend à la préparer, à la raccorder, à la souder, à la mesurer et à trouver un défaut. Vous choisissez les modules utiles à votre activité.",
+   "programme": {
+    "titre": "Ce que l'on voit dans chaque module",
+    "parties": [
+     [
+      "Les bases de la fibre",
+      [
+       "Les principes, les types de fibres, les connecteurs, les outils et la sécurité"
+      ]
+     ],
+     [
+      "Connecteurs et raccordements",
+      [
+       "La préparation et le nettoyage de la fibre, les connecteurs à souder et mécaniques"
+      ]
+     ],
+     [
+      "La soudure par fusion",
+      [
+       "La soudeuse, l'alignement, la soudure et le contrôle de sa qualité"
+      ]
+     ],
+     [
+      "Mesures et diagnostic",
+      [
+       "Le réflectomètre (OTDR), les mesures de puissance, la localisation d'un défaut"
+      ]
+     ],
+     [
+      "Installation sur chantier",
+      [
+       "La pose des câbles, le raccordement des abonnés, le respect des normes"
+      ]
+     ],
+     [
+      "Conception d'un réseau",
+      [
+       "Les topologies FTTH et FTTx, le budget optique, la planification"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Débutant : artisans et électriciens",
+      "Intermédiaire : techniciens et installateurs",
+      "Avancé : ingénieurs et chefs de projet"
+     ]
+    ],
+    [
+     "Quatre formules",
+     [
+      "Intensive, en jours consécutifs",
+      "Modulaire, à la carte",
+      "Mixte, en plusieurs périodes",
+      "Sur chantier, en conditions réelles"
+     ]
+    ],
+    [
+     "À nous préciser",
+     [
+      "Ce que vos techniciens savent déjà faire. Nous vous proposons le niveau et les modules."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "Le réseau belge change vite : 25 % des ménages avaient accès à la fibre en janvier 2024, et près de 36 % en janvier 2026. Le travail existe, mais il demande des techniciens qui savent souder, mesurer et trouver un défaut.",
+     "Un raccordement mal fait oblige à revenir, retarde le chantier et mécontente le client. Former vos électriciens permet aussi de les faire évoluer, au lieu de chercher longtemps des techniciens déjà formés."
+    ]
+   },
+   "schema": {
+    "titre": "Quel niveau pour vos techniciens ?",
+    "blocs": [
+     {
+      "type": "niveaux",
+      "items": [
+       [
+        "Débutant",
+        "Artisans et électriciens",
+        "Les bases de la fibre : principes, câbles, connecteurs, outils et sécurité."
+       ],
+       [
+        "Intermédiaire",
+        "Techniciens et installateurs",
+        "Connecteurs et raccordements, soudure par fusion, installation sur chantier."
+       ],
+       [
+        "Avancé",
+        "Ingénieurs et chefs de projet",
+        "Mesures et diagnostic à l'OTDR, conception et planification d'un réseau."
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Chaque niveau s'appuie sur le précédent. Vos techniciens entrent au niveau qui correspond à leur expérience."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "Faut-il suivre tout le programme ?",
+      "Non.",
+      "Vous choisissez les modules utiles et vous les combinez."
+     ],
+     [
+      "Peut-on se former sur un vrai chantier ?",
+      "Oui.",
+      "Une formule se donne sur chantier, de la pose du câble aux tests de réception."
+     ],
+     [
+      "Et la sécurité de ces équipes ?",
+      "Nous la donnons aussi.",
+      "VCA de base et nacelles pour les mêmes techniciens, avec un seul contact."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, nous vous communiquons les prochaines dates."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous le nombre de techniciens et ce qu'ils savent déjà faire. Vous recevez un prix et des propositions de dates.",
+   "sources": "IBPT, communiqué du 16 juillet 2026 (accès à la fibre)."
+  },
+  "premiers-secours": {
+   "titre": "Premiers secours",
+   "sous": "Les gestes à faire en attendant l'ambulance",
+   "faits": [
+    [
+     "Durée",
+     "15 heures"
+    ],
+    [
+     "Format",
+     "Surtout pratique"
+    ],
+    [
+     "Langues",
+     "FR, NL ou EN"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "Quand une personne s'effondre, ses collègues sont là avant l'ambulance. La formation apprend à protéger, à alerter le 112 et à secourir une victime. Aucune connaissance médicale n'est nécessaire.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant la formation",
+    "parties": [
+     [
+      "Protéger",
+      [
+       "Repérer le danger, sécuriser la zone et ne pas s'exposer soi-même"
+      ]
+     ],
+     [
+      "Alerter",
+      [
+       "Appeler le 112 et donner les bonnes informations"
+      ]
+     ],
+     [
+      "Arrêt cardiaque",
+      [
+       "Le reconnaître, masser et utiliser un défibrillateur"
+      ]
+     ],
+     [
+      "Victime inconsciente",
+      [
+       "Contrôler la respiration et placer la personne sur le côté"
+      ]
+     ],
+     [
+      "Étouffement",
+      [
+       "Les claques dans le dos et les compressions abdominales"
+      ]
+     ],
+     [
+      "Saignements et plaies",
+      [
+       "Arrêter une hémorragie et protéger la plaie"
+      ]
+     ],
+     [
+      "Malaises et brûlures",
+      [
+       "Reconnaître un malaise cardiaque ou un AVC, refroidir une brûlure, réagir à une intoxication"
+      ]
+     ],
+     [
+      "Mises en situation",
+      [
+       "Des scénarios concrets, répétés en petits groupes"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Tout le personnel, dans tous les secteurs. Aucun prérequis."
+     ]
+    ],
+    [
+     "Matériel",
+     [
+      "Mannequin de massage cardiaque et défibrillateur d'entraînement."
+     ]
+    ],
+    [
+     "À la fin",
+     [
+      "Un certificat de participation, remis aux personnes qui ont suivi tout le programme."
+     ]
+    ],
+    [
+     "Bon à savoir",
+     [
+      "Cette formation ne remplace pas celle de secouriste en entreprise prévue par la réglementation. Elle la complète."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "Les gestes faits pendant les premières minutes comptent beaucoup. Or il arrive souvent qu'une seule personne les connaisse dans l'entreprise, et elle n'est pas toujours présente.",
+     "La loi demande aussi à l'employeur d'organiser les premiers secours, pour ses travailleurs comme pour les autres personnes présentes sur place : clients, visiteurs ou sous-traitants."
+    ]
+   },
+   "schema": {
+    "titre": "Trois réflexes, toujours dans cet ordre",
+    "blocs": [
+     {
+      "type": "niveaux",
+      "items": [
+       [
+        "Protéger",
+        "",
+        "Écarter le danger pour la victime, pour les autres et pour soi. On ne secourt pas en devenant la deuxième victime."
+       ],
+       [
+        "Alerter",
+        "",
+        "Appeler le 112. Dire où l'on est, ce qui s'est passé et dans quel état est la victime. Rester en ligne."
+       ],
+       [
+        "Secourir",
+        "",
+        "Faire le bon geste et surveiller la victime jusqu'à l'arrivée des professionnels."
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "Va-t-on vraiment s'exercer ?",
+      "Oui, l'essentiel du temps.",
+      "Le formateur montre chaque geste, puis chacun le répète et est corrigé."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chacun passe sur le mannequin et sur le défibrillateur."
+     ],
+     [
+      "Est-ce la formation légale de secouriste ?",
+      "Non, elle la complète.",
+      "Elle s'ajoute à celle de secouriste en entreprise, pour que plus de personnes sachent agir."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, nous vous communiquons les prochaines dates."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous combien de personnes vous souhaitez former et dans quelle langue. Vous recevez un prix et des propositions de dates.",
+   "sources": "SPF Emploi, premiers secours (Code du bien-être au travail, livre I, titre 5)."
+  },
+  "diisocyanates": {
+   "titre": "Diisocyanates et substances dangereuses",
+   "sous": "La formation obligatoire pour les mousses, colles, mastics, vernis et peintures polyuréthanes",
+   "faits": [
+    [
+     "Durée",
+     "½ journée"
+    ],
+    [
+     "Obligatoire",
+     "Depuis août 2023"
+    ],
+    [
+     "À renouveler",
+     "Tous les 5 ans"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "Les diisocyanates sont des substances chimiques présentes dans beaucoup de produits à base de polyuréthane. Ils peuvent provoquer de l'asthme et des allergies de la peau. La formation apprend à reconnaître ces produits et à les utiliser en se protégeant.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant la formation",
+    "parties": [
+     [
+      "Les produits",
+      [
+       "Ce que sont les diisocyanates, où on les trouve, comment lire l'étiquette"
+      ]
+     ],
+     [
+      "Les effets sur la santé",
+      [
+       "L'asthme, les allergies de la peau et la façon dont on devient allergique"
+      ]
+     ],
+     [
+      "L'exposition",
+      [
+       "Par les poumons et par la peau, et les valeurs limites à respecter"
+      ]
+     ],
+     [
+      "Les protections",
+      [
+       "Le choix et l'usage des équipements de protection individuelle"
+      ]
+     ],
+     [
+      "Le poste de travail",
+      [
+       "La ventilation et l'hygiène personnelle"
+      ]
+     ],
+     [
+      "Les incidents",
+      [
+       "La réaction en cas de contact, le nettoyage et les fuites"
+      ]
+     ],
+     [
+      "Les déchets",
+      [
+       "L'élimination des emballages vides"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Peintres et carrossiers",
+      "Étancheurs et façadiers",
+      "Poseurs de châssis et menuisiers",
+      "Opérateurs industriels",
+      "Les personnes qui dirigent ce travail"
+     ]
+    ],
+    [
+     "À la fin",
+     [
+      "Le règlement demande à l'employeur d'attester que la formation a été réussie, et de la renouveler au moins tous les cinq ans."
+     ]
+    ],
+    [
+     "Un doute ?",
+     [
+      "Envoyez-nous une photo de l'étiquette. Nous vous disons si la formation est nécessaire."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi la suivre ?",
+    "textes": [
+     "Une personne devenue allergique le reste souvent, et elle peut être obligée de changer de métier. De bonnes habitudes de travail réduisent ce risque.",
+     "Depuis le 24 août 2023, toute personne qui utilise au travail un produit contenant 0,1 % ou plus de diisocyanates doit avoir réussi cette formation. Les personnes qui dirigent ce travail sont aussi concernées."
+    ]
+   },
+   "schema": {
+    "titre": "Trois niveaux, selon vos usages",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Niveau",
+       "Quand faut-il ce niveau ?"
+      ],
+      "lignes": [
+       [
+        "Général",
+        "Pour tous les usages professionnels"
+       ],
+       [
+        "Intermédiaire",
+        "Application au rouleau ou à la brosse, pulvérisation en cabine ventilée, mélanges ouverts à température ambiante"
+       ],
+       [
+        "Avancé",
+        "Pulvérisation en plein air ou avec une ventilation limitée, produits chauffés à plus de 45 °C"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "À chercher sur l'emballage : « À partir du 24 août 2023, une formation adéquate est requise avant toute utilisation industrielle ou professionnelle »."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "Sommes-nous concernés ?",
+      "Nous le vérifions avec vous.",
+      "Une photo de l'étiquette et le nombre d'utilisateurs suffisent pour commencer."
+     ],
+     [
+      "Quel niveau faut-il ?",
+      "Il dépend de vos usages.",
+      "Nous vous confirmons le niveau couvert avant l'inscription."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chacun peut parler des produits qu'il utilise."
+     ],
+     [
+      "Quand et où se donne la formation ?",
+      "En semaine ou le week-end, à Anderlecht ou dans votre entreprise.",
+      "Pour un groupe, nous fixons la date avec vous. Pour une inscription individuelle, nous vous communiquons les prochaines dates."
+     ]
+    ]
+   },
+   "offre": "Envoyez-nous une photo de l'étiquette et le nombre d'utilisateurs. Vous recevez un prix et des propositions de dates.",
+   "sources": "Règlement (UE) 2020/1149, REACH, annexe XVII, entrée 74."
+  },
+  "conseiller-prevention": {
+   "titre": "Conseiller en prévention niveau III",
+   "sous": "Le cours de base (CP3) pour exercer la fonction dans votre entreprise",
+   "faits": [
+    [
+     "Durée",
+     "7 jours (40 h minimum)"
+    ],
+    [
+     "Langue",
+     "Français"
+    ],
+    [
+     "Document",
+     "Attestation de participation"
+    ],
+    [
+     "Groupe",
+     "10 personnes au maximum"
+    ],
+    [
+     "Lieu",
+     "À Anderlecht ou dans votre entreprise"
+    ],
+    [
+     "Quand",
+     "En semaine ou le week-end"
+    ]
+   ],
+   "lead": "Le conseiller en prévention aide l'employeur à appliquer la loi sur le bien-être au travail. Chaque entreprise doit en avoir au moins un. Le niveau III est le cours de base : il donne les connaissances demandées pour commencer à exercer cette fonction.",
+   "programme": {
+    "titre": "Ce que l'on voit pendant le cours",
+    "parties": [
+     [
+      "L'analyse des risques",
+      [
+       "Repérer les dangers, évaluer les risques et choisir les mesures de prévention"
+      ]
+     ],
+     [
+      "La coordination",
+      [
+       "Travailler avec le service interne, le service externe et les entreprises extérieures"
+      ]
+     ],
+     [
+      "L'hygiène",
+      [
+       "Les mesures d'hygiène à mettre en place et à suivre sur le lieu de travail"
+      ]
+     ],
+     [
+      "Les premiers secours",
+      [
+       "Organiser les secours en cas d'accident ou de malaise, réagir à un danger grave"
+      ]
+     ],
+     [
+      "Les missions du conseiller",
+      [
+       "Son rôle envers l'employeur, les responsables d'équipe et les travailleurs"
+      ]
+     ],
+     [
+      "Les rapports",
+      [
+       "Rédiger les rapports, les avis et les documents demandés"
+      ]
+     ]
+    ],
+    "note": "Le programme suit les six domaines de l'article II.1-20 du Code du bien-être au travail."
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "La personne désignée dans une entreprise de moins de 200 travailleurs",
+      "L'employeur de moins de 20 travailleurs qui remplit lui-même la fonction",
+      "Le responsable qui veut comprendre les règles"
+     ]
+    ],
+    [
+     "À la fin",
+     [
+      "Une attestation de participation, à conserver en cas de contrôle."
+     ]
+    ],
+    [
+     "Et après ?",
+     [
+      "Le conseiller se recycle chaque année. Avec cinq ans d'expérience utile, il peut accéder au niveau II."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi le suivre ?",
+    "textes": [
+     "La loi du 4 août 1996 demande à chaque employeur de disposer d'un conseiller en prévention, quelle que soit la taille de l'entreprise.",
+     "Dans la pratique, la personne désignée a souvent reçu le titre sans les outils. Elle se retrouve seule devant l'inspection, le service externe ou un accident. Ce cours lui apprend quoi faire, pour que les problèmes soient vus avant l'accident."
+    ]
+   },
+   "schema": {
+    "titre": "Quel niveau pour votre entreprise ?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Travailleurs",
+       "Qui dirige la prévention ?",
+       "Le niveau III suffit-il ?"
+      ],
+      "lignes": [
+       [
+        "Moins de 20",
+        "L'employeur peut le faire lui-même",
+        "Oui"
+       ],
+       [
+        "De 20 à 199",
+        "Un membre du personnel",
+        "Oui"
+       ],
+       [
+        "De 200 à 1 000",
+        "Un conseiller de niveau II",
+        "Seulement pour les autres conseillers"
+       ],
+       [
+        "Plus de 1 000",
+        "Un conseiller de niveau I",
+        "Non"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Ces seuils baissent dans les secteurs à risques. Dans la construction, par exemple, le niveau II est demandé dès 50 travailleurs."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un centre, posez ces questions",
+    "items": [
+     [
+      "Le centre figure-t-il sur la liste du SPF Emploi ?",
+      "Oui, pour le niveau III.",
+      "Sous le nom « Wisy asbl ». Vérifiez-le sur le site du SPF, pour nous comme pour tout autre centre."
+     ],
+     [
+      "Le niveau III suffit-il pour nous ?",
+      "Nous le vérifions avant l'inscription.",
+      "Certains secteurs, dont la construction, demandent plus vite un niveau supérieur."
+     ],
+     [
+      "Combien de personnes par groupe ?",
+      "Dix au maximum.",
+      "Chacun peut travailler sur les cas de son entreprise."
+     ],
+     [
+      "Reste-t-on seul après le cours ?",
+      "Non.",
+      "Nous pouvons aider le conseiller sur le terrain : état des lieux, plan d'action et suivi."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous votre secteur et le nombre de travailleurs. Vous recevez un prix et des propositions de dates.",
+   "sources": "SPF Emploi, formation des conseillers en prévention et liste des cours de base. Code du bien-être au travail, art. II.1-2, II.1-20 et II.4-24."
+  },
+  "vca-entreprise": {
+   "titre": "Préparation à la certification VCA* ou VCA**",
+   "sous": "Du premier rendez-vous jusqu'à l'audit",
+   "faits": [
+    [
+     "Pour",
+     "Les entreprises, avec ou sans sous-traitants"
+    ],
+    [
+     "Première demande",
+     "3 mois d'application avant l'audit final"
+    ],
+    [
+     "Certificat",
+     "Valable 3 ans"
+    ],
+    [
+     "Contrôle",
+     "Chaque année"
+    ],
+    [
+     "Lieu",
+     "Dans votre entreprise"
+    ]
+   ],
+   "lead": "La VCA de base concerne une personne. Le certificat VCA* ou VCA** concerne toute l'entreprise : il montre que la sécurité y est organisée et suivie. Nous préparons avec vous le dossier et les équipes. L'audit est fait ensuite par un organisme de certification indépendant.",
+   "programme": {
+    "titre": "Ce que nous faisons avec vous",
+    "parties": [
+     [
+      "Choisir le niveau",
+      [
+       "Nous vérifions ce que vos clients demandent et si vous travaillez avec des sous-traitants"
+      ]
+     ],
+     [
+      "Faire le point",
+      [
+       "Nous partons de ce qui existe déjà chez vous et nous le comparons aux questions de l'audit"
+      ]
+     ],
+     [
+      "Établir un plan d'action",
+      [
+       "Les documents à créer, les personnes à former et le responsable de chaque point"
+      ]
+     ],
+     [
+      "Former les équipes",
+      [
+       "VCA de base pour les ouvriers, VCA ligne hiérarchique pour les chefs d'équipe"
+      ]
+     ],
+     [
+      "Appliquer sur le terrain",
+      [
+       "Réunions de sécurité, inspections et analyses : le système doit vivre avant l'audit"
+      ]
+     ],
+     [
+      "Préparer l'audit",
+      [
+       "Vous vous présentez avec un dossier complet et des équipes informées"
+      ]
+     ],
+     [
+      "Garder le certificat",
+      [
+       "Le suivi avant l'audit annuel, et les diplômes à tenir à jour"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Sous-traitants",
+      "Entreprises de construction, de maintenance et de technique",
+      "Entrepreneurs qui font appel à des sous-traitants"
+     ]
+    ],
+    [
+     "Ce que l'audit regarde",
+     [
+      "Le suivi de la législation",
+      "L'analyse des risques",
+      "Les diplômes du personnel",
+      "Les réunions de sécurité",
+      "Les inspections",
+      "L'analyse des accidents"
+     ]
+    ],
+    [
+     "Bon à savoir",
+     [
+      "Personne ne peut garantir le certificat : la décision revient à l'organisme de certification."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi vos clients le demandent",
+    "textes": [
+     "La loi belge oblige un donneur d'ordre à écarter une entreprise dont il sait qu'elle ne respecte pas les règles de bien-être au travail. Le SPF Emploi cite le certificat VCA parmi les éléments qui l'aident à vérifier.",
+     "Sans ce certificat, une entreprise sérieuse peut perdre un marché avant même d'avoir remis un prix. Le dossier demande du temps et de la méthode : c'est ce que nous prenons en charge avec vous."
+    ]
+   },
+   "schema": {
+    "titre": "VCA* ou VCA** ?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "VCA*",
+       "VCA**"
+      ],
+      "lignes": [
+       [
+        "Pour qui ?",
+        "L'entreprise qui travaille sans sous-traitants",
+        "L'entreprise qui fait travailler des sous-traitants"
+       ],
+       [
+        "Ce qui est vérifié",
+        "La sécurité sur le lieu de travail",
+        "La même chose, plus l'organisation, les plans de sécurité par projet et le suivi des sous-traitants"
+       ],
+       [
+        "Questions de l'audit",
+        "24 obligatoires",
+        "28 obligatoires, et au moins 4 des 8 complémentaires"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Checklist VCA 2026/6.1, en vigueur depuis le 1er juillet 2026. Vos clients peuvent demander un niveau précis : vérifions-le ensemble."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un accompagnement, posez ces questions",
+    "items": [
+     [
+      "Qui forme mes équipes ?",
+      "Nous aussi.",
+      "Préparation du dossier, VCA de base et ligne hiérarchique : un seul contact pour tout."
+     ],
+     [
+      "Et si mes ouvriers parlent plusieurs langues ?",
+      "Huit langues au choix.",
+      "La VCA de base se donne en français, néerlandais, anglais, allemand, italien, roumain, bulgare ou arabe."
+     ],
+     [
+      "En combien de temps est-ce possible ?",
+      "Trois mois d'application au minimum.",
+      "C'est la règle pour une première demande. Le délai total dépend de ce qui existe déjà chez vous."
+     ],
+     [
+      "Faut-il arrêter les chantiers ?",
+      "Non.",
+      "Les formations se donnent en semaine, le week-end ou dans votre entreprise."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous si vous avez déjà un certificat VCA et quand il arrive à échéance. Vous recevez une proposition écrite avec un prix.",
+   "sources": "BeSaCC-VCA, checklist VCA 2026/6.1. SPF Emploi, travaux avec des tiers (loi du 4 août 1996, art. 9)."
+  },
+  "etat-des-lieux": {
+   "titre": "État des lieux de la sécurité",
+   "sous": "Une visite, un rapport écrit et un plan d'action",
+   "faits": [
+    [
+     "Réalisé par",
+     "Un conseiller en prévention"
+    ],
+    [
+     "Où",
+     "Vos locaux ou votre chantier"
+    ],
+    [
+     "Vous recevez",
+     "Un rapport et un plan d'action"
+    ],
+    [
+     "Suivi",
+     "Si vous le souhaitez"
+    ],
+    [
+     "Premier échange",
+     "Sans engagement"
+    ]
+   ],
+   "lead": "Un état des lieux montre où en est la sécurité dans votre entreprise : ce qui est en ordre, ce qui manque et ce qu'il faut traiter en premier. Vous savez par quoi commencer, avant un accident, une visite de l'inspection ou la demande d'un client.",
+   "programme": {
+    "titre": "Comment cela se passe",
+    "parties": [
+     [
+      "Un premier échange",
+      [
+       "Vous nous présentez votre activité, votre équipe et ce qui vous préoccupe"
+      ]
+     ],
+     [
+      "La visite",
+      [
+       "Un conseiller en prévention regarde la situation sur place, dans vos locaux ou sur votre chantier"
+      ]
+     ],
+     [
+      "Les documents",
+      [
+       "Nous examinons ce que vous avez déjà : analyse des risques, plan global de prévention, plan d'action annuel"
+      ]
+     ],
+     [
+      "Le rapport écrit",
+      [
+       "Les constats, expliqués clairement"
+      ]
+     ],
+     [
+      "Le plan d'action",
+      [
+       "Les mesures à prendre, classées de la plus urgente à la moins urgente, avec les formations utiles"
+      ]
+     ],
+     [
+      "Le suivi",
+      [
+       "Si vous le souhaitez, nous avançons avec vous et nous répondons à vos questions"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Petites et moyennes entreprises",
+      "Entreprises sans personne disponible pour la prévention",
+      "Conseillers en prévention qui débutent"
+     ]
+    ],
+    [
+     "Ce que la loi demande",
+     [
+      "Une analyse des risques",
+      "Un plan global de prévention écrit, sur cinq ans",
+      "Un plan d'action chaque année"
+     ]
+    ],
+    [
+     "Bon à savoir",
+     [
+      "Cet accompagnement ne remplace ni votre service interne, ni votre service externe de prévention."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi le demander ?",
+    "textes": [
+     "Tout employeur doit analyser les risques de son entreprise, établir un plan global de prévention et prévoir chaque année un plan d'action. Ces obligations valent aussi pour une petite structure.",
+     "Beaucoup de dirigeants le savent, mais n'ont ni le temps ni la personne pour s'en occuper. Le sujet revient alors au plus mauvais moment."
+    ]
+   },
+   "schema": {
+    "titre": "À quoi ressemble un plan d'action",
+    "blocs": [
+     {
+      "type": "plan",
+      "tete": [
+       "Constat",
+       "Mesure",
+       "Délai"
+      ],
+      "lignes": [
+       [
+        "Des cartons bloquent la sortie de secours",
+        "Dégager la sortie et marquer la zone au sol",
+        "Tout de suite"
+       ],
+       [
+        "Le bord de la mezzanine n'a pas de garde-corps",
+        "Interdire l'accès, puis poser un garde-corps",
+        "Tout de suite"
+       ],
+       [
+        "La machine n'a pas d'instruction de sécurité affichée",
+        "Rédiger l'instruction et former les utilisateurs",
+        "Ce mois-ci"
+       ],
+       [
+        "L'extincteur n'est pas signalé",
+        "Poser le pictogramme",
+        "Ce trimestre"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Exemple inventé pour cette fiche. Les numéros renvoient au dessin en haut de la fiche."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un conseiller, posez ces questions",
+    "items": [
+     [
+      "Est-ce un contrôle ?",
+      "Non.",
+      "Notre rôle est de vous aider. Le rapport est pour vous."
+     ],
+     [
+      "Que reçoit-on à la fin ?",
+      "Un document que vous pouvez utiliser.",
+      "Un rapport écrit et un plan d'action, classé par priorité."
+     ],
+     [
+      "Et s'il faut former du personnel ?",
+      "Nous pouvons nous en charger.",
+      "VCA, nacelles, BA4 et BA5, premiers secours : en semaine, le week-end ou dans votre entreprise."
+     ],
+     [
+      "À quoi s'engage-t-on au départ ?",
+      "À rien.",
+      "Le premier échange dure une dizaine de minutes, par téléphone."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous votre activité, le nombre de travailleurs et votre question. Vous recevez une proposition écrite avec un prix.",
+   "sources": "Code du bien-être au travail, livre I, titre 2 (art. I.2-8 et I.2-9)."
+  },
+  "coordination": {
+   "titre": "Coordination sécurité-santé sur chantier",
+   "sous": "Un seul contact, de la conception à la réception",
+   "faits": [
+    [
+     "Quand",
+     "Dès 2 entreprises sur un chantier"
+    ],
+    [
+     "Phases",
+     "Projet et réalisation"
+    ],
+    [
+     "Documents",
+     "PSS et DIU"
+    ],
+    [
+     "Visites",
+     "Régulières, avec compte rendu"
+    ],
+    [
+     "Contact",
+     "Une seule personne"
+    ]
+   ],
+   "lead": "Quand plusieurs entreprises travaillent sur le même chantier, les risques de l'une deviennent ceux de l'autre. Le coordinateur sécurité-santé prévoit ces situations avant les travaux, suit le chantier et rassemble les documents utiles pour la suite.",
+   "programme": {
+    "titre": "Ce que nous faisons pour vous",
+    "parties": [
+     [
+      "Analyser le projet",
+      [
+       "Vous décrivez le chantier, nous identifions les obligations qui s'appliquent"
+      ]
+     ],
+     [
+      "Répartir les rôles",
+      [
+       "Maître d'ouvrage, architecte, entreprises : chacun sait ce qu'il doit faire"
+      ]
+     ],
+     [
+      "Rédiger le plan de sécurité",
+      [
+       "Le plan de sécurité et de santé (PSS) est prêt avant l'ouverture du chantier"
+      ]
+     ],
+     [
+      "Suivre le chantier",
+      [
+       "Des visites régulières et le suivi des mesures de prévention"
+      ]
+     ],
+     [
+      "Rendre compte",
+      [
+       "Après chaque visite, vous savez ce qui doit être corrigé"
+      ]
+     ],
+     [
+      "Remettre le dossier final",
+      [
+       "Le dossier d'intervention ultérieure (DIU), utile pour la réception, des travaux futurs ou une vente"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Pour qui ?",
+     [
+      "Architectes",
+      "Maîtres d'ouvrage",
+      "Entreprises de construction"
+     ]
+    ],
+    [
+     "Quels chantiers ?",
+     [
+      "Bâtiment résidentiel",
+      "Rénovation et transformation",
+      "Génie civil et infrastructures",
+      "Environnement industriel"
+     ]
+    ],
+    [
+     "Niveau A ou B",
+     [
+      "Le niveau demandé au coordinateur dépend de l'importance du chantier et de ses risques. Nous le vérifions avec vous."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Pourquoi un coordinateur ?",
+    "textes": [
+     "Le danger vient souvent de la rencontre entre deux entreprises : l'une retire une protection dont l'autre a besoin, deux équipes travaillent l'une au-dessus de l'autre, personne ne sait qui doit sécuriser une trémie.",
+     "C'est pourquoi la réglementation impose un coordinateur dès que deux entreprises au moins interviennent sur le même chantier, en même temps ou l'une après l'autre."
+    ]
+   },
+   "schema": {
+    "titre": "Qui désigne le coordinateur ?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Surface de l'ouvrage",
+       "Qui le désigne ?"
+      ],
+      "lignes": [
+       [
+        "Moins de 500 m²",
+        "En principe l'architecte ou, à défaut, l'entreprise principale"
+       ],
+       [
+        "500 m² ou plus",
+        "Le maître d'ouvrage"
+       ]
+      ]
+     },
+     {
+      "type": "etapes",
+      "items": [
+       [
+        "Avant les travaux",
+        "Le plan de sécurité et de santé (PSS)"
+       ],
+       [
+        "Pendant le chantier",
+        "Les visites et les comptes rendus"
+       ],
+       [
+        "À la fin",
+        "Le dossier d'intervention ultérieure (DIU)"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Avant de choisir un coordinateur, posez ces questions",
+    "items": [
+     [
+      "Aurons-nous toujours la même personne ?",
+      "Oui.",
+      "Un seul contact suit le chantier, du projet à la réception."
+     ],
+     [
+      "Verra-t-on le coordinateur sur place ?",
+      "Oui, régulièrement.",
+      "Chaque visite donne lieu à un compte rendu, avec ce qui doit être corrigé."
+     ],
+     [
+      "Et si une équipe n'est pas formée ?",
+      "Nous pouvons la former.",
+      "VCA de base, nacelles, BA4 et BA5 : en semaine, le week-end ou dans votre entreprise."
+     ],
+     [
+      "Que reste-t-il à la fin ?",
+      "Un dossier complet.",
+      "Le DIU sert encore lors de travaux futurs ou de la vente du bien."
+     ]
+    ]
+   },
+   "offre": "Indiquez-nous l'adresse, la surface et la date prévue du chantier. Vous recevez une proposition écrite avec un prix.",
+   "sources": "Arrêté royal du 25 janvier 2001 concernant les chantiers temporaires ou mobiles. Loi du 4 août 1996."
+  }
+ }
+}

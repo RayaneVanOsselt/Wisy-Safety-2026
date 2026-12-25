@@ -39,7 +39,7 @@ test("chapitres : sommaire du hero, rail et intertitres — 6 chapitres, même o
   assert.deepEqual(tocHrefs, ["co-why", "co-legal", "co-services", "co-process", "co-team", "co-cta"]);
   assert.deepEqual(railHrefs, tocHrefs, "le rail reprend exactement le sommaire");
   const sections = all(/<section class="[^"]*" id="([^"]+)"/g, MAIN);
-  assert.deepEqual(sections, ["co-hero-top"].concat(tocHrefs), "ordre des sections = ordre du sommaire");
+  assert.deepEqual(sections, ["co-hero-top", "fiche"].concat(tocHrefs), "ordre des sections = ordre du sommaire (l'encart de la fiche, hors chapitres, suit le hero)");
   assert.deepEqual(all(/<span class="co-kicker__n">(\d\d)<\/span>/g, MAIN), ["01", "02", "03", "04", "05", "06"]);
   assert.deepEqual(all(/<span class="co-toc__n">(\d\d)<\/span>/g, toc), ["01", "02", "03", "04", "05", "06"]);
   LANGS.forEach((l) => {

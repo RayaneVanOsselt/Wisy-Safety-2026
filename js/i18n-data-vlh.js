@@ -10,7 +10,7 @@
 
   /* ---------------- FRANÇAIS (langue source — lu dans le HTML) ---------------- */
   m("fr", {
-    "meta.title": "Formation VCA ligne hiérarchique à Bruxelles | Wisy Safety",
+    "meta.title": "Formation VOL-VCA (ligne hiérarchique) à Bruxelles | Wisy Safety",
     "vlh.kicker": "Formation · Management de la sécurité",
     "vlh.h1": "Formation VCA <span class=\"fx-mark\">Ligne hiérarchique</span> <span class=\"fx-nowrap\">(VOL-VCA)</span>",
     "vlh.lead": "La formation sécurité des chefs d'équipe, superviseurs et responsables qui encadrent du personnel opérationnel : elle prépare à l'examen officiel « Sécurité pour les cadres opérationnels » (VOL-VCA).",
@@ -217,7 +217,7 @@
 
   /* ---------------- ENGLISH ---------------- */
   m("en", {
-    "meta.title": "VCA for Supervisors course in Brussels | Wisy Safety",
+    "meta.title": "VOL-VCA course in Brussels: VCA for Supervisors | Wisy Safety",
     "vlh.kicker": "Course · Safety management",
     "vlh.h1": "VCA <span class=\"fx-mark\">for Supervisors</span> <span class=\"fx-nowrap\">(VOL-VCA)</span>",
     "vlh.lead": "The safety course for team leaders, supervisors and managers who lead operational staff: it prepares for the official exam “Safety for Operational Managers” (VOL-VCA).",
@@ -424,7 +424,7 @@
 
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
-    "meta.title": "Opleiding VCA voor Leidinggevenden in Brussel | Wisy Safety",
+    "meta.title": "VOL-VCA opleiding in Brussel: VCA leidinggevenden | Wisy Safety",
     "vlh.kicker": "Opleiding · Veiligheidsmanagement",
     "vlh.h1": "Opleiding VCA <span class=\"fx-mark\">voor Leidinggevenden</span> <span class=\"fx-nowrap\">(VOL-VCA)</span>",
     "vlh.lead": "De veiligheidsopleiding voor ploegbazen, toezichthouders en verantwoordelijken die operationeel personeel aansturen: ze bereidt voor op het officiële examen “Veiligheid voor Operationeel Leidinggevenden” (VOL-VCA).",

@@ -234,10 +234,10 @@
     venue: "centre",
     level: "Base",
     exam: { included: true },
-    /* Langues : NON confirmées (l'ancienne page citait FR / EN / NL, sans que cela soit vérifié) — la page
-       affiche « précisée pour chaque session » ; renseigner ici quand Wisy Safety les confirme. */
-    languages: null,
-    languageLabels: null,
+    /* Langues confirmées par Wisy Safety le 25/12/2026 : celles de ses sessions où l'examen B-VCA existe aussi (BeSaCC-VCA). */
+    languages: ["fr", "nl", "en", "de", "it", "ro", "bg", "ar"],
+    languageLabels: ["Français", "Néerlandais", "Anglais", "Allemand", "Italien", "Roumain", "Bulgare", "Arabe"],
+    factKeys: ["dd.vca_base_dur", "dd.vca_base_fmt", "dd.vca_base_exam"],
     audience: [
       "ouvriers et personnel opérationnel",
       "techniciens de maintenance",

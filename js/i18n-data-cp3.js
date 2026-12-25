@@ -10,7 +10,7 @@
 
   /* ---------------- FRANÇAIS (langue source — lu dans le HTML) ---------------- */
   m("fr", {
-    "meta.title": "Conseiller en prévention niveau III (CP3) | Wisy Safety",
+    "meta.title": "Formation conseiller en prévention niveau 3 à Bruxelles | Wisy Safety",
     "cp3.kicker": "Formation · Bien-être au travail · CP3",
     "cp3.h1": "Formation <span class=\"fx-mark\">conseiller en prévention</span> niveau III",
     "cp3.lead": "Chaque employeur doit pouvoir compter sur un conseiller en prévention qui connaît suffisamment la législation sur le bien-être au travail. Le cours de base de niveau III donne ces connaissances : analyse des risques, coordination de la prévention, premiers secours, rédaction des rapports. Wisy Safety l'organise à Anderlecht, pour les entreprises de Bruxelles et de Wallonie.",

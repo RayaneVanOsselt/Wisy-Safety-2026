@@ -171,7 +171,7 @@
     "coord.toc_title": "Sommaire du dossier",
     "coord.why_kicker": "Notre approche",
     "coord.why_title": "Une coordination qui ne s'arrête pas aux documents.",
-    "meta.title": "WiSy Coordination : sécurité-santé de chantier | Wisy Safety"
+    "meta.title": "Coordination sécurité-santé de chantier à Bruxelles | Wisy Safety"
   });
 
   /* ---------------- ENGLISH ---------------- */

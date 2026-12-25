@@ -75,7 +75,7 @@ test("lecture seulement : aucun PDF, aucun lien de téléchargement, aucune fich
     const html = read(f);
     assert.doesNotMatch(html, /(?:href|src)="(?!https?:)[^"]*\.pdf/i, f + " : lien vers un PDF du site (les sources officielles externes restent permises)");
     assert.doesNotMatch(html, /src="js\/fiches\//, f + " : la fiche ne se charge qu'à l'ouverture");
-    ["fiche:start|fiche:end", "fiches:start|fiches:end"].forEach((p) => { const [a, b] = p.split("|"); if (html.includes("<!-- " + a)) assert.doesNotMatch(bloc(html, a, b), /\sdownload\b/, f); });
+    ["fiche:start|fiche:end", "fiches:start|fiches:end"].forEach((p) => { const [a, b] = p.split("|"); if (html.includes("<!-- " + a)) assert.doesNotMatch(bloc(html, a, b), /<[^>]*\sdownload\b/, f); });   // l'attribut, pas le mot anglais « no download »
   });
   Object.entries(Fiches.scripts()).forEach(([f, s]) => assert.doesNotMatch(s, /\.pdf|\sdownload\b/i, f));
   const pdf = fs.readdirSync(path.join(ROOT, "assets"), { recursive: true }).filter((f) => /\.pdf$/i.test(f));

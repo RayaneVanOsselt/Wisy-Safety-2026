@@ -109,7 +109,17 @@ Plan d'action et constat concurrentiel : [`docs/README-SEO-VCA.md`](README-SEO-V
 ### Versions linguistiques indexables (2026-12-03)
 
 Le site traduit ses pages en JavaScript sur la même adresse (Google n'en indexe que le français). Une page stratégique peut
-AUSSI exister servie dans une autre langue, à sa propre adresse — aujourd'hui `vca-basis-opleiding.html` (néerlandais) :
+AUSSI exister servie dans une autre langue, à sa propre adresse. Sept versions existent (six ajoutées le 25/12/2026) :
+
+| Adresse | Langue | Page source |
+|---|---|---|
+| `veiligheidsopleidingen.html` | néerlandais | `formations.html` |
+| `vca-basis-opleiding.html` | néerlandais | `formation-vca-base.html` |
+| `vca-training-brussels.html` | anglais | `formation-vca-base.html` |
+| `vol-vca-opleiding.html` | néerlandais | `formation-vca-ligne-hierarchique.html` |
+| `hoogwerker-opleiding.html` | néerlandais | `formation-nacelles-elevatrices.html` |
+| `ba4-ba5-opleiding.html` | néerlandais | `formation-ba4-ba5.html` |
+| `diisocyanaten-opleiding.html` | néerlandais | `formation-diisocyanates.html` |
 
 - **Registre** : `ALTERNATES` de `js/site-content.js` (adresse, langue, page source) → `publicPaths()` / sitemap, jamais
   `pages()` (recherche, assistant). Rendu : `scripts/lang-pages.js` (description de la copie + petit analyseur HTML qui applique
@@ -120,6 +130,9 @@ AUSSI exister servie dans une autre langue, à sa propre adresse — aujourd'hui
 - **js/i18n.js** : la langue du HTML servi (`<html lang>`) est la langue de la page pour tous, robots compris (seul `?lang=`
   la remplace) ; le premier rendu dans cette langue ne réécrit rien. Dans le sélecteur, une langue qui a sa propre adresse
   (`<link rel="alternate" hreflang>`) OUVRE cette adresse (même origine) au lieu de traduire sur place.
+- **Liens entre versions** : dans une copie, un lien interne mène à la version de la même langue quand elle existe
+  (`localLinks`) ; le sélecteur de langue contient de vrais liens vers les versions existantes, sur la page française comme
+  sur les copies (`langLinks`). Google trouve donc ces pages par des liens, et pas seulement par le sitemap.
 - **Tests** : `tests/i18n-static.test.js` (copie = dictionnaire nl, mêmes liaisons, comportement de i18n.js), `tests/seo.test.js`
   (hreflang uniquement sur le groupe, réciproques ; données structurées néerlandaises), `tests/i18n-coverage.test.js`.
 - **Ajouter une version** : une entrée dans `ALTERNATES` + sa description dans `EXTRA` (`scripts/lang-pages.js`) + une entrée

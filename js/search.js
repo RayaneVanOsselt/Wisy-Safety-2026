@@ -912,7 +912,7 @@
      Lien profond : /formations.html?cat=xxx applique le filtre à l'arrivée
      ----------------------------------------------------------------------- */
   function initDeepLink() {
-    var isFormations = /(^|\/)formations\.html$/.test(location.pathname);
+    var isFormations = /(^|\/)(formations|veiligheidsopleidingen)\.html$/.test(location.pathname);
     if (!isFormations) return;
     var cat;
     try { cat = new URLSearchParams(location.search).get("cat"); } catch (e) { return; }

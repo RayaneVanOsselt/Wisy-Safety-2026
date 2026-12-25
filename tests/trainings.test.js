@@ -88,7 +88,8 @@ test("page : JSON-LD exact (Course + BreadcrumbList) — durée, langues, offre 
 test("page : SEO (title, description, canonical, Open Graph) et image OG existante", () => {
   const html = read(N.url);
   assert.match(html, /<title>Formation nacelles élévatrices \(PEMP\) à Bruxelles \| Wisy Safety<\/title>/);   /* titre enrichi (PEMP, Bruxelles) le 03/12/2026 */
-  assert.match(html, /<meta name="description" content="Formation nacelles élévatrices \(PEMP\) chez Wisy Safety : théorie et pratique/);   /* raccourcie à 149 caractères (audit 02/10/2026, M11) */
+  assert.match(html, /<meta name="description" content="Formation nacelles élévatrices \(PEMP\) à Bruxelles : 1 jour, théorie et pratique, 329 € TVAC/);   /* durée et prix visibles dans Google (25/12/2026) */
+  [N.url, "hoogwerker-opleiding.html"].forEach((f) => assert.ok(read(f).match(/<meta name="description" content="([^"]*)"/)[1].includes(String(N.price.amountCents / 100)), f + " : le prix de la description = registre"));
   assert.match(html, /<link rel="canonical" href="https:\/\/wisysafety\.be\/formation-nacelles-elevatrices\.html">/);
   assert.ok(html.includes('<meta property="og:image" content="https://wisysafety.be/' + N.images.og + '">'), "og:image = image de partage du registre");
   assert.equal(N.images.og, "assets/images/partage/formation-nacelles-1200x630.jpg");

@@ -299,3 +299,15 @@ Chaque décision donne : le choix, la raison, et ce qu'il faudrait faire pour la
 67. **Français, néerlandais, anglais.** Les sept autres langues du site affichent la fiche en français et le disent.
 68. **`RECHERCHE/` exclu de la publication.** Rien n'empêchait wisysafety.be de servir ce dossier de travail (prospects, e-mails, fiches).
     Il reste visible dans le dépôt GitHub, qui est public : à déplacer hors du dossier du site.
+
+## Visibilité sur Google en Belgique (25/12/2026)
+
+69. **Six pages de plus à leur propre adresse** : cinq en néerlandais (catalogue, VOL-VCA, nacelles, BA4/BA5, diisocyanates) et la VCA
+    de base en anglais. Google ne lit que le HTML servi, donc le français ; un Bruxellois néerlandophone qui cherche « hoogwerker
+    opleiding » ne pouvait pas trouver le site. Les copies sont générées depuis la page française, jamais éditées à la main.
+70. **Pas de version néerlandaise des premiers secours** tant que la question du brevet BEPS (Croix-Rouge) reste ouverte, ni des pages
+    PEB, qui portent sur des règles régionales. Mieux vaut peu de versions utiles que dix copies de chaque page.
+71. **Titres Google** : le nom de la formation d'abord, puis « Bruxelles ». Une description ne promet plus de tarif ou de session que la
+    page n'affiche pas (PEB). VCA entreprise : « Préparer la certification », car Wisy Safety accompagne et ne certifie pas.
+72. **Huit langues pour la VCA de base** (confirmées par Wisy Safety le 25/12/2026) : page, FAQ et données pour Google.
+73. **Rien n'a été changé pour la vitesse** : mesures du site en ligne sur mobile, 97 sur 100 en performance et 100 en SEO pour l'accueil.

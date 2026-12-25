@@ -32,6 +32,8 @@ function fakeSheet(name, grid, env) {
   const lastRow = () => { for (let r = g.length; r >= 1; r--) if (g[r - 1].some((v) => !blank(v))) return r; return 0; };
   const lastCol = () => { for (let c = cols; c >= 1; c--) if (g.some((row) => !blank(row[c - 1]))) return c; return 0; };
   let sheet, sheetName = name, active = { row: 2, rows: 1 };
+  const links = {}, hiddenRows = new Set(), hiddenCols = new Set(), id = (env.nextId = (env.nextId || 0) + 1);
+  const shiftDown = (set, from, n) => { const v = [...set]; set.clear(); v.forEach((x) => { if (x < from) set.add(x); else if (x >= from + n) set.add(x - n); }); };
   const ensure = (r, c) => {
     while (g.length < r) g.push(Array(cols).fill(""));
     if (c > cols) { cols = c; g.forEach((row) => { while (row.length < cols) row.push(""); }); }
@@ -54,6 +56,7 @@ function fakeSheet(name, grid, env) {
         if (env.onWrite) env.onWrite(sheetName);
         return self;
       },
+      setRichTextValue: (x) => { g[r - 1][c - 1] = x.text; links[r + ":" + c] = x.url; return self; },
       setValue: (x) => { g[r - 1][c - 1] = store(x); if (env.onWrite) env.onWrite(sheetName); return self; },
       getRow: () => r, getColumn: () => c, getNumRows: () => nr, getNumColumns: () => nc,
       getSheet: () => sheet,
@@ -69,6 +72,17 @@ function fakeSheet(name, grid, env) {
     getLastRow: lastRow, getLastColumn: lastCol, getMaxColumns: () => maxCols, getMaxRows: () => maxRows,
     insertRowsAfter: (after, n) => { maxRows += n; return sheet; },
     insertColumnsAfter: (after, n) => { maxCols += n; return sheet; },
+    /* Suppressions et masquage : les lignes et colonnes suivantes remontent, comme dans Google Sheets. */
+    deleteRows: (first, n) => {
+      if (first < 1 || first + n - 1 > maxRows) throw new Error("deleteRows : hors de la feuille");
+      g.splice(first - 1, n); maxRows -= n; shiftDown(hiddenRows, first, n); return sheet;
+    },
+    deleteColumn: (c) => { g.forEach((row) => row.splice(c - 1, 1)); cols--; maxCols--; shiftDown(hiddenCols, c, 1); return sheet; },
+    hideRows: (first, n = 1) => { for (let r = first; r < first + n; r++) hiddenRows.add(r); return sheet; },
+    showRows: (first, n = 1) => { for (let r = first; r < first + n; r++) hiddenRows.delete(r); return sheet; },
+    hideColumns: (first, n = 1) => { for (let c = first; c < first + n; c++) hiddenCols.add(c); return sheet; },
+    showColumns: (first, n = 1) => { for (let c = first; c < first + n; c++) hiddenCols.delete(c); return sheet; },
+    getSheetId: () => id, links, hiddenRows, hiddenCols,
     getProtections: () => [], getBandings: () => [],
     getActiveRange: () => range(active.row, 1, active.rows, cols),
     getActiveRangeList: () => ({ getRanges: () => [range(active.row, 1, active.rows, cols)] }),
@@ -122,13 +136,14 @@ function loadGas(file, opts) {
   const env = { onWrite: null, maxRows: opts.maxRows };
   const sheets = [];
   const cache = new Map(), props = new Map(Object.entries(opts.props || {}));
-  const mails = [], alerts = [], toasts = [], http = [], triggers = [];
+  const mails = [], alerts = [], toasts = [], logs = [], http = [], triggers = [];
   let fileName = "Feuille de calcul sans titre", flushes = 0, locks = 0;
   const ss = chain({
     _active: null,
     getSheetByName: (n) => sheets.find((s) => s.getName() === n) || null,
     getSheets: () => sheets,
     insertSheet: (n) => { const s = fakeSheet(n, [[]], env); sheets.push(s); return s; },
+    moveActiveSheet: (pos) => { const s = ss.getActiveSheet(); sheets.splice(sheets.indexOf(s), 1); sheets.splice(pos - 1, 0, s); },
     deleteSheet: (s) => { const i = sheets.indexOf(s); if (i >= 0) sheets.splice(i, 1); },
     getName: () => fileName, rename: (n) => { fileName = n; },
     getActiveSheet: () => ss._active || sheets[0],
@@ -144,7 +159,9 @@ function loadGas(file, opts) {
   });
   const nowFn = () => (typeof opts.now === "function" ? opts.now() : new Date(opts.now || "2026-10-15T08:00:00Z"));
   const ctx = {
-    SpreadsheetApp: chain({ getActiveSpreadsheet: () => ss, getUi: () => ui, flush: () => { flushes++; }, ProtectionType: { RANGE: "RANGE", SHEET: "SHEET" } }),
+    SpreadsheetApp: chain({
+      newRichTextValue: () => { const v = {}, b = { setText: (x) => { v.text = x; return b; }, setLinkUrl: (x) => { v.url = x; return b; }, build: () => v }; return b; },
+      getActiveSpreadsheet: () => ss, getUi: () => ui, flush: () => { flushes++; }, ProtectionType: { RANGE: "RANGE", SHEET: "SHEET" } }),
     CacheService: { getScriptCache: () => ({
       get: (k) => (cache.has(k) ? cache.get(k) : null),
       getAll: (keys) => { const o = {}; keys.forEach((k) => { if (cache.has(k)) o[k] = cache.get(k); }); return o; },
@@ -176,7 +193,7 @@ function loadGas(file, opts) {
       computeDigest: (alg, v) => Array.from(crypto.createHash("sha256").update(String(v)).digest()).map((b) => (b > 127 ? b - 256 : b)),
       DigestAlgorithm: { SHA_256: "sha256" }, Charset: { UTF_8: "utf8" }
     },
-    console: { log: () => {} },
+    console: { log: (m) => { logs.push({ level: "Info", message: String(m) }); }, error: (m) => { logs.push({ level: "Erreur", message: String(m) }); } },
     Date, JSON, Math
   };
   vm.createContext(ctx);
@@ -184,7 +201,7 @@ function loadGas(file, opts) {
   ctx.__now = nowFn;
   vm.runInContext("now_ = function () { return __now(); };", ctx);
   const api = {
-    ctx, ss, sheets, cache, props, mails, alerts, toasts, http, triggers, env,
+    ctx, ss, sheets, cache, props, mails, alerts, toasts, logs, http, triggers, env,
     sheet: (n) => ss.getSheetByName(n),
     get: (params) => JSON.parse(ctx.doGet({ parameter: params || {} }).text),
     post: (body) => JSON.parse(ctx.doPost({ postData: { contents: typeof body === "string" ? body : JSON.stringify(body) } }).text),

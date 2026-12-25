@@ -47,23 +47,29 @@ function edit(G, line, field, value) {
 const bookings = (G) => G.sheet("Réservations").records();
 
 /* ------------------------------------------------------------------ installation */
-test("installer : 8 onglets (dont « Demandes » des formulaires), TOUTES les formations du site, la session Nacelles du 18/10/2026 (10 places, publiée), tâche automatique", () => {
+test("installer : 7 onglets dans l'ordre (« Accueil » d'abord), TOUTES les formations et les services du site, la session Nacelles du 18/10/2026 (10 places, publiée), tâche automatique", () => {
   const G = sheetGas();
-  assert.deepEqual(G.sheets.map((s) => s.getName()), ["Formations", "Sessions", "Réservations", "Participants", "Écarts Outlook", "File d'envoi", "Journal", "Demandes"]);
+  assert.deepEqual(G.sheets.map((s) => s.getName()), ["Accueil", "Réservations", "Participants", "Sessions", "Demandes", "Formations", "File d'envoi"]);
   const ctx = { window: {} }; ctx.self = ctx.window;
   vm.runInNewContext(read("js/trainings-data.js"), ctx); vm.runInNewContext(read("js/site-content.js"), ctx);
   /* Une page sans registrationId propre (« BA4 et BA5 », 25/12/2026) n'a pas de ligne : ses sessions portent « ba4 ». */
   const site = ctx.window.WisySite.formations().filter((f) => f.registrationId).concat(ctx.window.WisySite.services(), ctx.window.WisySite.inscriptionOnly());
-  const rows = G.sheet("Formations").records();
-  assert.deepEqual(plain(rows.map((r) => r["Identifiant"])), plain(site.map((f) => f.id)), "mêmes formations, même ordre que le registre du site (+ BA4)");
+  const all = G.sheet("Formations").records(), rows = all.filter((r) => r["Réservable en ligne"] === true);
+  assert.deepEqual(plain(rows.map((r) => r["Identifiant"])), plain(site.map((f) => f.id)), "réservables : mêmes formations, même ordre que le registre du site (+ BA4)");
+  /* Présentés sur le site sans réservation en ligne (25/12/2026) : la page existe, et le site ne propose aucune inscription. */
+  const contactOnly = all.filter((r) => r["Réservable en ligne"] !== true);
+  assert.deepEqual(plain(contactOnly.map((r) => r["Identifiant"])), ["ba5", "cp2", "cp1", "accompagnement-securite"]);
+  contactOnly.forEach((r) => {
+    assert.equal(r["Réservable en ligne"], false); assert.equal(r["Tarif"], "Sur devis");
+    assert.ok(fs.existsSync(path.join(ROOT, r["Page du site"].replace("https://wisysafety.be/", ""))), "page du site : " + r["Page du site"]);
+    assert.equal(ctx.window.WisySite.formation(r["Identifiant"]), null, "pas d'inscription en ligne sur le site : " + r["Identifiant"]);
+  });
   rows.forEach((r, i) => {
     assert.equal(r["Formation"], site[i].title, "nom = titre du site : " + r["Identifiant"]);
-    assert.equal(r["Page du site"], "https://wisysafety.be/" + (site[i].inscriptionOnly ? site[i].signupUrl : site[i].url), "domaine officiel (plus l'adresse github.io)");
-    /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base) ou « Paiement le
-       jour de la formation » (la feuille ne recopie pas leur montant ; le site, l'inscription et l'assistant l'affichent depuis le
-       registre). Jamais un autre montant, jamais hors TVA. La feuille réelle n'est pas modifiée par ce test. */
-    if (r["Tarif"] === "Paiement le jour de la formation") assert.notEqual(ctx.window.WisyTrainings.priceOf(site[i].id).payment, "exam-day", "VCA Base → montant affiché : " + r["Identifiant"]);
-    else assert.ok(site[i].priceLabel && r["Tarif"].startsWith(site[i].priceLabel), "tarif du site : " + r["Tarif"]);
+    assert.equal(r["Page du site"], "https://wisysafety.be/" + site[i].url, "domaine officiel (plus l'adresse github.io)");
+    /* Colonne « Tarif » (information pour l'équipe) : ce que dit le site, un prix TVAC ou « Sur devis ». */
+    if (site[i].priceLabel) assert.ok(r["Tarif"].startsWith(site[i].priceLabel), "tarif du site : " + r["Tarif"]);
+    else assert.equal(r["Tarif"], "Sur devis", r["Identifiant"]);
     assert.doesNotMatch(String(r["Tarif"]), /HTVA|hors TVA/i);
   });
   const s = G.sheet("Sessions").records();
@@ -76,7 +82,7 @@ test("installer : 8 onglets (dont « Demandes » des formulaires), TOUTES les fo
   assert.equal(G.triggers.length, 1, "une seule tâche automatique"); assert.equal(G.triggers[0].fn, "tick");
   G.ctx.installer();
   assert.equal(G.sheet("Sessions").records().length, 1, "réinstaller ne duplique rien");
-  assert.equal(G.sheet("Formations").records().length, site.length);
+  assert.equal(G.sheet("Formations").records().length, all.length);
   assert.equal(G.triggers.length, 1);
 });
 
@@ -269,7 +275,7 @@ test("texte des visiteurs écrit comme TEXTE (jamais une formule) ; limites anti
   const G = sheetGas();
   assert.equal(G.ctx.asText_("=HYPERLINK(\"x\")"), "'=HYPERLINK(\"x\")");
   const src = read("google-sheets/reservations.gs");
-  ["name", "email", "phone", "company", "vat", "address", "participants"].forEach((f) =>
+  ["name", "email", "phone", "company", "participants"].forEach((f) =>
     assert.match(src, new RegExp(f + ": asText_\\("), "colonne « " + f + " » écrite avec asText_"));
   for (let i = 0; i < 5; i++) assert.equal(G.post(order(1, { customer: { firstName: "A", lastName: "B", email: "meme@exemple.be", phone: "1" } })).status, "ok");
   const r = G.post(order(1, { customer: { firstName: "A", lastName: "B", email: "meme@exemple.be", phone: "1" } }));
@@ -309,7 +315,7 @@ test("e-mails : confirmation au client + avis à Wisy Safety ; en cas d'échec �
   for (let i = 0; i < 6; i++) { now = new Date(now.getTime() + 25 * 3600000); F.ctx.processOutbox_(20); }
   q = F.sheet("File d'envoi").records();
   assert.ok(q.every((x) => x["Statut"] === "Échec"), "abandon après 6 essais");
-  assert.ok(F.sheet("Journal").records().some((l) => l["Niveau"] === "Erreur" && /Abandon après 6 essais/.test(l["Message"])));
+  assert.ok(F.logs.some((l) => l.level === "Erreur" && /Abandon après 6 essais/.test(l.message)), "trace dans Apps Script › Exécutions");
 });
 
 test("e-mails 1.6.0 : l'avis à l'équipe dit si la confirmation du client est VRAIMENT partie", () => {
@@ -361,7 +367,7 @@ test("e-mails 1.7.0 : contenu par formation identique aux fiches du site, en fra
   const G = loadGas("google-sheets/reservations.gs", { now: NOW });
   const M = G.ctx.TRAINING_MAIL, T = G.ctx.CLIENT_TEXT, C = G.ctx.CONFIG;
   const FICHE = { "vca-hierarchique": "vca-ligne-hierarchique", nacelle: "nacelles", ba4: "ba4-ba5", beps: "premiers-secours" };
-  assert.deepEqual(Object.keys(M).sort(), plain(G.ctx.FORMATIONS).map((f) => f[0]).sort(), "chaque formation de la feuille a son contenu");
+  assert.deepEqual(Object.keys(M).sort(), plain(G.ctx.FORMATIONS).filter((f) => f[6]).map((f) => f[0]).sort(), "chaque formation réservable a son contenu");
   ["nl", "en"].forEach((l) => assert.deepEqual(Object.keys(T[l]), Object.keys(T.fr), "mêmes textes en " + l));
   const file = (f) => fs.existsSync(path.join(__dirname, "..", f));
   ["fr", "nl", "en"].forEach((lang) => {
@@ -547,15 +553,16 @@ test("Outlook : événement déplacé ou supprimé DANS Outlook → écart à d�
   assert.equal([...M.events.values()][0].start.dateTime, "2026-10-18T11:00:00");
 });
 
-test("Outlook : panne Microsoft → réessai plus tard (5 min, 15 min…), erreur dans le Journal ; non configuré → rien n'est appelé", () => {
+test("Outlook : panne Microsoft → réessai plus tard (5 min, 15 min…), erreur dans la colonne Outlook ; non configuré → rien n'est appelé", () => {
   let now = new Date(NOW);
   const M = graphMock();
   const G = sheetGas({ http: M.http, props: MS, now: () => now });
   M.failNextCreate(1);
   G.ctx.tick();
   let row = G.sheet("Sessions").records()[0];
-  assert.equal(row["Essais Outlook (technique)"], 1); assert.match(row["Outlook"], /Erreur \(essai 1\)/);
-  assert.ok(G.sheet("Journal").records().some((l) => l["Type"] === "Outlook" && l["Niveau"] === "Erreur" && /503/.test(l["Message"])));
+  assert.equal(row["Essais Outlook (technique)"], 1); assert.match(row["Outlook"], /Erreur \(essai 1\) : .*503/);
+  assert.ok(G.logs.some((l) => l.level === "Erreur" && /^Outlook .*503/.test(l.message)));
+  assert.equal(G.sheet("Écarts Outlook"), null, "pas d'onglet « Écarts Outlook » sans écart");
   G.ctx.tick();
   assert.equal(M.events.size, 0, "pas de nouvel essai avant 5 minutes");
   now = new Date(now.getTime() + 6 * 60000);
@@ -730,14 +737,14 @@ test("heure gardée avec son apostrophe par Google (« '10:00 ») : la session r
 test("diagnostic à distance (?action=health) : onglets, tâche automatique, nombre de sessions et raisons — sans aucune donnée personnelle", () => {
   const fresh = loadGas("google-sheets/reservations.gs", { now: NOW });
   let h = fresh.get({ action: "health" });
-  assert.equal(h.version, "1.7.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
+  assert.equal(h.version, "1.8.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
   assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles) — plus de virement (17/12/2026)");
   assert.equal(h.sessions.rows, 0); assert.equal(h.automaticTask, false);
   const G = sheetGas();
   G.post(order(2));
   edit(G, 2, "capacity", "dix");
   h = G.get({ action: "health" });
-  assert.deepEqual(plain(h.tabs), { Formations: true, Sessions: true, "Réservations": true, Participants: true, "Écarts Outlook": true, "File d'envoi": true, Journal: true, Demandes: true });
+  assert.deepEqual(plain(h.tabs), { Accueil: true, "Réservations": true, Participants: true, Sessions: true, Demandes: true, Formations: true, "File d'envoi": true });
   assert.deepEqual(plain(h.mail.outbox), { pending: 0, sent: 2, failed: 0, lastSentAt: "2026-10-15T10:00" }, "file d'envoi : des COMPTES seulement");
   assert.equal(h.mail.sender, "google"); assert.equal(h.requests.total, 0);
   assert.equal(h.automaticTask, true);

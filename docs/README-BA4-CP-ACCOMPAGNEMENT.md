@@ -32,7 +32,8 @@ Chaque règle porte un `data-src="SRC-BA-…"`, `SRC-CPN-…`, `SRC-ACC-…` ou 
 
 - **Durée de la BA5 confirmée** : `durationNote`, `features` et `unconfirmedClaims` de `BA45` (`js/trainings-data.js`), puis `ba.r4_5` et
   `ba.q4_a` dans la page et dans `content/i18n/ba/*.json`.
-- **Sessions BA5 dans l'agenda** : ajouter d'abord la formation à la feuille Google et à `js/registration-data.js`, puis son identifiant
+- **Sessions BA5 dans l'agenda** : la BA5 est dans la feuille Google, non réservable (`FORMATIONS` du script). La rendre réservable (case
+  *Réservable en ligne*, `true` dans le script, contenu dans `TRAINING_MAIL`) et l'ajouter à `js/registration-data.js`, puis son identifiant
   dans `sessionIds`, et remplacer les liens `contact.html?subject=ba5`.
 - **Agrément CP2 ou CP1 obtenu** : décision n° 60.
 - **Sujets du formulaire** (`contact.html?subject=…`) : table `TOPICS` de `contact.html`.

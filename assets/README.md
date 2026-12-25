@@ -17,6 +17,7 @@ assets/
 │   ├── diisocyanates/ Visuels des 3 articles de la page Formation Diisocyanates + miniature de recherche
 │   ├── faq/          Décor du Centre d'aide
 │   ├── fibre-optique/ Visuels des 2 articles fibre (modale + pages d'articles) + miniature de recherche
+│   ├── fiches/       Aperçus (2 pages) des 11 fiches lues en ligne — voir docs/README-FICHES.md
 │   ├── formations/   Photos des 6 formations (catalogue + inscription)
 │   ├── logo/         Logo Wisy Safety (voir ci-dessous)
 │   ├── nacelles/     Photos de la page Formation Nacelles
@@ -61,6 +62,7 @@ s'ils échouent, ils indiquent le fichier en cause.
 | Dossier | Utilisé par |
 |---|---|
 | `images/formations/` | cartes de `formations.html` et étape 1 de `inscription.html` |
+| `images/fiches/` | aperçu de la fiche dans les 11 pages et dans `formations.html` (images légères, texte volontairement illisible à cette taille) — voir [docs/README-FICHES.md](../docs/README-FICHES.md) |
 | `images/nacelles/` | `formation-nacelles-elevatrices.html` (et l'aperçu dans la recherche) |
 | `images/beps/` | `formation-beps-premiers-secours.html` (et l'aperçu dans la recherche) |
 | `images/peb/` | `peb-wallonie-bruxelles.html` |

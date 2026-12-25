@@ -185,6 +185,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 <link rel="stylesheet" href="css/formation-fiche.css">
 <link rel="stylesheet" href="css/fiche-fib.css">
 <link rel="stylesheet" href="css/article-modal.css">
+<link rel="stylesheet" href="css/fiches.css">
 <noscript><style>.reveal{opacity:1;transform:none}.fx-mobile-bar{display:none}</style></noscript>
 </head>
 <body>
@@ -341,6 +342,18 @@ a.f-c-value:hover{color:var(--turquoise)}
     </div>
   </section>
 
+<!-- fiche:start — généré par scripts/build-fiches.js ; ne pas éditer à la main -->
+<section class="fi-band" id="fiche" aria-labelledby="fiche-t">
+  <div class="fi-wrap"><div class="fi-card">
+    <span class="fi-vue" aria-hidden="true"><img class="fi-vue__dos" src="assets/images/fiches/fibre-optique-verso.webp" alt="" width="420" height="594" loading="lazy" decoding="async" draggable="false"><img class="fi-vue__face" src="assets/images/fiches/fibre-optique-recto.webp" alt="" width="420" height="594" loading="lazy" decoding="async" draggable="false"></span>
+    <div class="fi-card__tx">
+      <h2 class="fi-card__t" id="fiche-t" data-i18n="fiche.t_formation">La formation sur une fiche</h2>
+      <p class="fi-card__p" data-i18n="fiche.p_formation">Le programme, le public, l'organisation et les questions à poser avant de choisir un centre.</p>
+      <p class="fi-card__a"><button class="btn btn--cta" type="button" data-fiche-open="fibre-optique" aria-haspopup="dialog" data-i18n="fiche.btn">Lire la fiche</button><span class="fi-card__n" data-i18n="fiche.note">À lire en ligne, sans téléchargement</span></p>
+    </div>
+  </div></div>
+</section>
+<!-- fiche:end -->
   <div class="container">
 
     <div class="fx-body">
@@ -695,6 +708,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 <script src="js/i18n-data-fiche.js"></script>
 <script src="js/i18n-data-fibre.js"></script>
 <script src="js/i18n-data-fibre-art.js"></script>
+<script src="js/i18n-data-fiches.js"></script>
 <script src="js/i18n.js"></script>
 <!-- Registre central des faits (source unique) + recherche globale -->
 <script src="js/trainings-data.js"></script>
@@ -708,6 +722,7 @@ a.f-c-value:hover{color:var(--turquoise)}
 <script defer src="js/assistant/launcher.js"></script>
 <!-- Consentement aux cookies : bandeau + centre de préférences (voir js/cookie-consent.js) -->
 <script defer src="js/cookie-consent.js"></script>
+<script defer src="js/fiches.js"></script>
 
 <!-- Page : coque commune, lecture des articles en modale, comportements de la fiche -->
 <script src="js/site-chrome.js"></script>

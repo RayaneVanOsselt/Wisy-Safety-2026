@@ -11,4 +11,5 @@ exclude:
   - supabase/
   - content/
   - assets/originaux/
+  - RECHERCHE/
   - "*.pdf"

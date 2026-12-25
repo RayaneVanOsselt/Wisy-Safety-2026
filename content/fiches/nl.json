@@ -1,0 +1,1896 @@
+{
+ "commun": {
+  "formation": "Opleidingsfiche",
+  "service": "Dienstenfiche",
+  "reponses": "Dit zijn onze antwoorden.",
+  "dates": "Data bekijken",
+  "offre": "Offerte aanvragen",
+  "offreTitre": "Vraag een offerte voor uw team",
+  "offreTitreService": "Laten we uw project bespreken",
+  "horaires": "Van maandag tot donderdag, van 10 tot 16 uur",
+  "edition": "Uitgave december 2026.",
+  "sources": "Bronnen:"
+ },
+ "fiches": {
+  "vca-base": {
+   "titre": "VCA Basis",
+   "sous": "De veiligheidsopleiding voor arbeiders en technici, examen inbegrepen",
+   "faits": [
+    [
+     "Duur",
+     "1 dag"
+    ],
+    [
+     "Examen",
+     "Inbegrepen"
+    ],
+    [
+     "Talen",
+     "8 naar keuze"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "VCA Basis is een persoonlijk veiligheidsdiploma. Het toont dat een werknemer de risico's van zijn beroep kent en weet hoe hij zich ertegen beschermt. Je behaalt het door te slagen voor een officieel examen, en het is tien jaar geldig.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de opleiding",
+    "parties": [
+     [
+      "Het werk voorbereiden",
+      [
+       "De veiligheidsregels, ieders rechten en plichten, de werkvergunning",
+       "Overleg voor en tijdens de werken",
+       "Gevaren herkennen en een laatste risicoanalyse maken voor de start (LMRA)"
+      ]
+     ],
+     [
+      "Veilig werken",
+      [
+       "De werkplek: lawaai, verlichting, lasten, borden en markeringen",
+       "De juiste bescherming kiezen: helm, handschoenen, bril, harnas",
+       "Machines, handgereedschap, hefwerktuigen en heftrucks",
+       "Risicovolle werken: hoogte, graafwerken, besloten ruimten, lassen, sloop"
+      ]
+     ],
+     [
+      "De gevaren kennen",
+      [
+       "Gevaarlijke producten: pictogrammen, etiketten, asbest, gasflessen",
+       "Elektriciteit en straling",
+       "Brand en explosie: welk blustoestel kiezen, hoe reageren"
+      ]
+     ],
+     [
+      "Op tijd reageren",
+      [
+       "De juiste reactie bij een ongeval",
+       "Alarm en evacuatie"
+      ]
+     ]
+    ],
+    "note": "Dit programma volgt de 12 onderwerpen van het officiële examen."
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Arbeiders",
+      "Technici en onderhoudspersoneel",
+      "Uitzendkrachten",
+      "Onderaannemers en zelfstandigen"
+     ]
+    ],
+    [
+     "Talen",
+     [
+      "Frans, Nederlands, Engels, Duits, Italiaans, Roemeens, Bulgaars of Arabisch."
+     ]
+    ],
+    [
+     "Na afloop",
+     [
+      "Het diploma VCA Basis, uitgereikt door het examencentrum na het slagen en ingeschreven in het Centraal Diplomaregister."
+     ]
+    ],
+    [
+     "Meebrengen",
+     [
+      "Een geldig identiteitsbewijs. De kandidaat moet de gekozen taal goed begrijpen: een tolk is op het examen niet toegelaten."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Op een tijdelijke of mobiele bouwplaats is een basisveiligheidsopleiding sinds 15 april 2023 in principe verplicht. De FOD Werkgelegenheid aanvaardt VCA als bewijs, als de opleiding gevolgd is en het examen geslaagd.",
+     "Veel opdrachtgevers vragen dit diploma ook voordat een onderaannemer op hun site mag.",
+     "In 2024 telde de Belgische bouw nog 7 166 arbeidsongevallen met minstens één dag werkverlet. Het doel van deze dag is dat een werknemer het gevaar ziet vóór het ongeval."
+    ]
+   },
+   "schema": {
+    "titre": "Het examen in het kort",
+    "blocs": [
+     {
+      "type": "examen",
+      "groupes": [
+       [
+        "Het werk voorbereiden",
+        "6 vragen"
+       ],
+       [
+        "Veilig werken",
+        "21 vragen"
+       ],
+       [
+        "De gevaren kennen",
+        "11 vragen"
+       ],
+       [
+        "Op tijd reageren",
+        "2 vragen"
+       ]
+      ],
+      "faits": [
+       [
+        "40 vragen",
+        "meerkeuze of andere vorm"
+       ],
+       [
+        "60 minuten",
+        "om te antwoorden"
+       ],
+       [
+        "64,5 %",
+        "om te slagen"
+       ],
+       [
+        "10 jaar",
+        "geldigheid van het diploma"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Elk vierkantje is een vraag. Of iemand slaagt, hangt af van zijn eigen resultaat: geen enkel ernstig centrum kan dat garanderen."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Is het examen inbegrepen?",
+      "Ja.",
+      "Het vindt plaats in onze lokalen, met Centre CFS, een door BeSaCC-VCA erkend examencentrum."
+     ],
+     [
+      "Zullen mijn arbeiders de les begrijpen?",
+      "Acht talen naar keuze.",
+      "Opleiding en examen verlopen in dezelfde taal, de taal die het team spreekt."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Iedereen heeft de tijd om vragen te stellen."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving staan de open data in de agenda."
+     ],
+     [
+      "Wat gebeurt er daarna?",
+      "U behoudt dezelfde contactpersoon.",
+      "We leiden ook uw ploegbazen op en bereiden uw bedrijf voor op de VCA*- of VCA**-certificering."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten hoeveel personen u wilt opleiden en welke talen ze spreken. U krijgt een prijs en voorstellen voor data.",
+   "sources": "FOD Werkgelegenheid, basisveiligheidsopleiding. BeSaCC-VCA, toetsmatrijs B-VCA en examenreglement. Embuild, op basis van Fedris (ongevallen 2024)."
+  },
+  "vca-ligne-hierarchique": {
+   "titre": "VCA voor Leidinggevenden",
+   "sous": "De veiligheidsopleiding voor ploegbazen (VOL-VCA), examen inbegrepen",
+   "faits": [
+    [
+     "Duur",
+     "2 dagen"
+    ],
+    [
+     "Examen",
+     "Inbegrepen"
+    ],
+    [
+     "Talen",
+     "FR, NL, EN of DE"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "VCA voor Leidinggevenden, of VOL-VCA, is het veiligheidsdiploma voor wie een ploeg leidt. Het herneemt de basis van VCA en voegt toe wat een verantwoordelijke moet kennen: het werk voorbereiden, duidelijke instructies geven, controleren en ingrijpen.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de opleiding",
+    "parties": [
+     [
+      "De rol van de leidinggevende",
+      [
+       "De wetgeving en de verantwoordelijkheden van een ploegbaas",
+       "Taken, rechten, plichten en overleg met de ploeg"
+      ]
+     ],
+     [
+      "Instructies en gedrag",
+      [
+       "Procedures, instructies en signalisatie",
+       "Veilig gedrag"
+      ]
+     ],
+     [
+      "Risico's en ongevallen",
+      [
+       "Gevaren, risico's en preventiemaatregelen",
+       "De oorzaken van een ongeval en hoe herhaling te vermijden"
+      ]
+     ],
+     [
+      "Noodsituaties",
+      [
+       "De voorbereiding op noodsituaties",
+       "Brand en explosie"
+      ]
+     ],
+     [
+      "Gevaren op de werf",
+      [
+       "Gevaarlijke stoffen, elektriciteit en straling",
+       "Specifieke werken en hun omstandigheden"
+      ]
+     ],
+     [
+      "Materiaal en bescherming",
+      [
+       "Arbeidsmiddelen en persoonlijke beschermingsmiddelen",
+       "De ergonomie van de werkplek"
+      ]
+     ]
+    ],
+    "note": "Dit programma herneemt de 14 officiële thema's van het examen."
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Ploegbazen",
+      "Werfleiders",
+      "Toezichthouders",
+      "Iedereen die verantwoordelijk is voor operationeel personeel"
+     ]
+    ],
+    [
+     "Na afloop",
+     [
+      "Het diploma VOL-VCA, uitgereikt door het examencentrum na het slagen. Het is tien jaar geldig en ingeschreven in het Centraal Diplomaregister."
+     ]
+    ],
+    [
+     "Meebrengen",
+     [
+      "Een geldig identiteitsbewijs en een goede kennis van de gekozen taal."
+     ]
+    ],
+    [
+     "Geeft u geen leiding?",
+     [
+      "Dan is VCA Basis de juiste opleiding."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Op een werf is het de ploegbaas die de instructies geeft, een verkeerde handeling corrigeert en gevaarlijk werk stillegt. Is hij niet voorbereid op die rol, dan loopt de hele ploeg gevaar.",
+     "De Codex over het welzijn op het werk geeft hem duidelijke taken: de instructies doen naleven, het materiaal controleren, ongevallen onderzoeken en nieuwkomers onthalen.",
+     "In een VCA-gecertificeerd bedrijf moet iedereen die een ploeg leidt dit diploma hebben. Ontbreekt het, dan komt dat bij de audit naar boven."
+    ]
+   },
+   "schema": {
+    "titre": "VCA Basis of voor Leidinggevenden?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "VCA Basis",
+       "VCA voor Leidinggevenden"
+      ],
+      "lignes": [
+       [
+        "Voor wie?",
+        "Wie het werk uitvoert",
+        "Wie de ploeg leidt"
+       ],
+       [
+        "Duur",
+        "1 dag",
+        "2 dagen"
+       ],
+       [
+        "Inhoud",
+        "Risico's herkennen en zich ertegen beschermen",
+        "Dezelfde basis, plus de werkvoorbereiding, de instructies en de analyse van ongevallen"
+       ],
+       [
+        "Talen",
+        "FR, NL, EN, DE, Italiaans, Roemeens, Bulgaars, Arabisch",
+        "FR, NL, EN, DE"
+       ],
+       [
+        "Diploma",
+        "10 jaar geldig",
+        "10 jaar geldig"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Is het examen inbegrepen?",
+      "Ja.",
+      "Het vindt plaats in onze lokalen, met Centre CFS, een door BeSaCC-VCA erkend examencentrum."
+     ],
+     [
+      "Kunnen ook de arbeiders opleiding krijgen?",
+      "Ja, we organiseren beide.",
+      "VCA Basis voor de ploeg, VOL-VCA voor de leidinggevenden, met één contactpersoon."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Elke leidinggevende kan situaties van zijn eigen werf bespreken."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving bezorgen we u de volgende data."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten hoeveel leidinggevenden u wilt opleiden en in welke taal. U krijgt een prijs en voorstellen voor data.",
+   "sources": "BeSaCC-VCA, diploma VOL-VCA en eindtermen van het examen. Codex over het welzijn op het werk, boek I, titel 2. VCA-checklist 2026/6.1, vraag 3.3."
+  },
+  "nacelles": {
+   "titre": "Hoogwerkers",
+   "sous": "Een hoogwerker veilig leren controleren, plaatsen en bedienen",
+   "faits": [
+    [
+     "Duur",
+     "1 dag"
+    ],
+    [
+     "Vorm",
+     "Theorie en praktijk"
+    ],
+    [
+     "Talen",
+     "FR, NL of EN"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "Met een hoogwerker werkt u op hoogte vanaf een platform met een leuning. In de opleiding leert u de machine te controleren voor u naar boven gaat, ze op de juiste plaats te zetten, ze te bedienen en te reageren als er in de hoogte iets misloopt.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de opleiding",
+    "parties": [
+     [
+      "De basis en de regels",
+      [
+       "De woordenschat van de hoogwerker en het reglementaire kader"
+      ]
+     ],
+     [
+      "De types hoogwerkers",
+      [
+       "De zeven types herkennen en weten waarvoor ze dienen"
+      ]
+     ],
+     [
+      "De risico's",
+      [
+       "De gevaren van de machine en van werken op hoogte, en de preventiemaatregelen"
+      ]
+     ],
+     [
+      "De controles",
+      [
+       "Wat u controleert voor u de hoogwerker in gebruik neemt"
+      ]
+     ],
+     [
+      "De bediening",
+      [
+       "De bedieningsorganen en de manoeuvres, volgens de regels"
+      ]
+     ],
+     [
+      "Werken op hoogte",
+      [
+       "De hoogwerker juist plaatsen en vanaf het platform werken"
+      ]
+     ],
+     [
+      "Noodgevallen",
+      [
+       "De reflexen en de procedures bij een incident"
+      ]
+     ],
+     [
+      "De evaluatie",
+      [
+       "Theorievragen, daarna een praktische oefening"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Operatoren",
+      "Onderhoudstechnici",
+      "Onderhoudspersoneel",
+      "Iedereen die een hoogwerker gebruikt op het werk"
+     ]
+    ],
+    [
+     "Methode",
+     [
+      "De lesgever legt uit en toont. Daarna oefenen de deelnemers en worden ze geëvalueerd."
+     ]
+    ],
+    [
+     "Laat ons weten",
+     [
+      "Welk type hoogwerker u gebruikt. De opleiding wordt per type machine georganiseerd."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Op hoogte heeft een kleine fout snel zware gevolgen: een slecht gecontroleerde ondergrond, een verkeerd geplaatste machine, een vergeten harnas. In 2021 waren vallen goed voor meer dan een kwart van de arbeidsongevallen met blijvende ongeschiktheid in België.",
+     "Volgens de Codex over het welzijn op het werk mogen zelfrijdende arbeidsmiddelen alleen worden bestuurd door wie een passende opleiding kreeg. Bij een controle of een ongeval moet de werkgever dat kunnen aantonen."
+    ]
+   },
+   "schema": {
+    "titre": "De zeven types hoogwerkers",
+    "blocs": [
+     {
+      "type": "nacelles",
+      "items": [
+       [
+        "Schaar",
+        "Groot platform, vlakke ondergrond"
+       ],
+       [
+        "Verticaal",
+        "Compact, voor binnen"
+       ],
+       [
+        "Telescoop",
+        "Grote hoogte, groot bereik"
+       ],
+       [
+        "Knikarm",
+        "Werkt om obstakels heen"
+       ],
+       [
+        "Spin",
+        "Oneffen terrein, smalle toegang"
+       ],
+       [
+        "Op vrachtwagen",
+        "Om van werf naar werf te rijden"
+       ],
+       [
+        "Zelfrijdend",
+        "Rijdt met geheven platform"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Is er praktijk in de opleiding?",
+      "Ja.",
+      "Elke deelnemer bedient de machine, en de dag eindigt met een praktische oefening."
+     ],
+     [
+      "Werken we met mijn machine?",
+      "Met het type dat u gebruikt.",
+      "Laat ons weten welk: we passen de opleiding aan uw werk aan."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Iedereen heeft de tijd om te bedienen."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving staan de open data in de agenda."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten welk type hoogwerker u gebruikt en hoeveel personen ermee werken. U krijgt een prijs en voorstellen voor data.",
+   "sources": "Fedris, persbericht van 22 november 2022 (vallen, cijfers 2021). Codex over het welzijn op het werk, art. IV.3-7 en I.2-21."
+  },
+  "ba4-ba5": {
+   "titre": "BA4 en BA5",
+   "sous": "Veilig werken bij of aan een elektrische installatie",
+   "faits": [
+    [
+     "Duur",
+     "BA4: 1 dag"
+    ],
+    [
+     "Document",
+     "Deelnameattest"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "BA4 en BA5 zijn twee bekwaamheidsniveaus voor elektrisch risico. Een BA4-persoon is gewaarschuwd voor de gevaren. Een BA5-persoon is bevoegd en beoordeelt de risico's zelf. De werkgever kent dit niveau schriftelijk toe, en de opleiding geeft hem een stevige basis om te beslissen.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de opleiding",
+    "parties": [
+     [
+      "De gevaren",
+      [
+       "Schok, brandwonde, vlamboog: wat er kan gebeuren, en waarom"
+      ]
+     ],
+     [
+      "De Belgische regels",
+      [
+       "Het AREI, de Codex over het welzijn op het werk, de rollen BA4 en BA5"
+      ]
+     ],
+     [
+      "De installatie",
+      [
+       "Delen onder spanning herkennen en zones die u niet mag betreden"
+      ]
+     ],
+     [
+      "De werkprocedures",
+      [
+       "De ingreep voorbereiden, spanningsloos werken, de instructies naleven"
+      ]
+     ],
+     [
+      "De bescherming",
+      [
+       "Borden lezen, beschermingsmiddelen kiezen en controleren"
+      ]
+     ],
+     [
+      "Het elektrisch ongeval",
+      [
+       "Zichzelf beschermen, de stroom uitschakelen, alarmeren en eerste zorgen geven"
+      ]
+     ]
+    ],
+    "note": "De inhoud wordt aangepast aan het beoogde niveau, BA4 of BA5. De duur van de BA5 staat in de offerte."
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "BA4: schilder, onderhoudsmedewerker, magazijnier of technicus die een elektrisch lokaal betreedt",
+      "BA5: elektricien, technicus elektrisch onderhoud"
+     ]
+    ],
+    [
+     "Na afloop",
+     [
+      "Een deelnameattest, dat de werkgever bij zijn dossier voegt."
+     ]
+    ],
+    [
+     "Twijfelt u?",
+     [
+      "Beschrijf het werk van uw ploegen. We laten u weten welk niveau in aanmerking komt."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Elektrisch gevaar ziet u niet, en het betreft niet alleen elektriciens. Een schilder of een magazijnier kan een kast openen zonder het risico te beseffen.",
+     "De regelgeving vraagt de werkgever om zijn werknemers over deze risico's op te leiden en gevaarlijke installaties alleen toegankelijk te maken voor bekwame personen. Dankzij de opleiding weet iedereen wat hij mag doen, en waar hij moet stoppen."
+    ]
+   },
+   "schema": {
+    "titre": "BA4 of BA5: het verschil",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "BA4, gewaarschuwde persoon",
+       "BA5, bevoegde persoon"
+      ],
+      "lignes": [
+       [
+        "Bekwaamheid",
+        "Is ingelicht over de risico's van het werk dat hem wordt toevertrouwd",
+        "Beoordeelt de risico's zelf, dankzij opleiding of ervaring"
+       ],
+       [
+        "Werken",
+        "Niet-elektrische taken in de buurt, en kleine wijzigingen onder permanent toezicht van een bevoegd persoon",
+        "Werken aan of bij de installatie, met de maatregelen die de risico's beperken"
+       ]
+      ]
+     },
+     {
+      "type": "etapes",
+      "items": [
+       [
+        "De werkgever analyseert",
+        "Hij beslist wie BA4 of BA5 moet zijn, en voor welke werken."
+       ],
+       [
+        "Wisy Safety leidt op",
+        "Uw werknemers volgen de opleiding en krijgen een attest."
+       ],
+       [
+        "De werkgever kent toe",
+        "Hij bezorgt een schriftelijk document met het niveau en de toegelaten werken."
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Kan het centrum BA4 of BA5 toekennen?",
+      "Nee, geen enkel centrum kan dat.",
+      "De werkgever kent het toe, schriftelijk. Wees op uw hoede als iemand iets anders belooft."
+     ],
+     [
+      "Wat krijgen we dan?",
+      "Een attest en een duidelijke uitleg.",
+      "We vertellen u wat uw bevoegdheidsdocument moet vermelden."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Iedereen kan vragen over zijn eigen functie stellen."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving staan de open data in de agenda."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten welk beroep de deelnemers hebben en om welk type installatie het gaat. U krijgt een prijs en voorstellen voor data.",
+   "sources": "FOD Werkgelegenheid, elektrische installaties en AREI. Volta, gids BA4 / BA5. Prevent, gewaarschuwde en bevoegde personen."
+  },
+  "fibre-optique": {
+   "titre": "Glasvezel",
+   "sous": "Glasvezel aansluiten, lassen, meten en een netwerk ontwerpen",
+   "faits": [
+    [
+     "Inhoud",
+     "3 niveaus, 6 modules"
+    ],
+    [
+     "Duur",
+     "Volgens de modules"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht, op de werf of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "Glasvezel vervoert gegevens met licht, door een heel dunne glasdraad. In de opleiding leert u glasvezel voorbereiden, aansluiten, lassen en meten, en een fout opsporen. U kiest de modules die nuttig zijn voor uw activiteit.",
+   "programme": {
+    "titre": "Wat in elke module aan bod komt",
+    "parties": [
+     [
+      "De basis van glasvezel",
+      [
+       "De principes, de soorten vezels, de connectoren, het gereedschap en de veiligheid"
+      ]
+     ],
+     [
+      "Connectoren en aansluitingen",
+      [
+       "De vezel voorbereiden en reinigen, las- en mechanische connectoren"
+      ]
+     ],
+     [
+      "Fusielassen",
+      [
+       "Het lasapparaat, de uitlijning, de las en de kwaliteitscontrole"
+      ]
+     ],
+     [
+      "Metingen en diagnose",
+      [
+       "De reflectometer (OTDR), vermogensmetingen, een fout lokaliseren"
+      ]
+     ],
+     [
+      "Installatie op de werf",
+      [
+       "Kabels leggen, abonnees aansluiten, de normen naleven"
+      ]
+     ],
+     [
+      "Een netwerk ontwerpen",
+      [
+       "FTTH- en FTTx-topologieën, het optisch budget, de planning"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Beginner: vakmensen en elektriciens",
+      "Gemiddeld: technici en installateurs",
+      "Gevorderd: ingenieurs en projectleiders"
+     ]
+    ],
+    [
+     "Vier formules",
+     [
+      "Intensief, op opeenvolgende dagen",
+      "Modulair, op maat",
+      "Gemengd, in verschillende periodes",
+      "Op de werf, in reële omstandigheden"
+     ]
+    ],
+    [
+     "Laat ons weten",
+     [
+      "Wat uw technici al kunnen. We stellen u het niveau en de modules voor."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Het Belgische netwerk verandert snel: 25 % van de gezinnen had in januari 2024 toegang tot glasvezel, en bijna 36 % in januari 2026. Het werk is er, maar het vraagt technici die kunnen lassen, meten en een fout vinden.",
+     "Bij een slechte aansluiting moet u terugkomen, loopt de werf vertraging op en is de klant ontevreden. Door uw elektriciens op te leiden laat u hen ook doorgroeien, in plaats van lang te zoeken naar technici die al opgeleid zijn."
+    ]
+   },
+   "schema": {
+    "titre": "Welk niveau voor uw technici?",
+    "blocs": [
+     {
+      "type": "niveaux",
+      "items": [
+       [
+        "Beginner",
+        "Vakmensen en elektriciens",
+        "De basis van glasvezel: principes, kabels, connectoren, gereedschap en veiligheid."
+       ],
+       [
+        "Gemiddeld",
+        "Technici en installateurs",
+        "Connectoren en aansluitingen, fusielassen, installatie op de werf."
+       ],
+       [
+        "Gevorderd",
+        "Ingenieurs en projectleiders",
+        "Metingen en diagnose met de OTDR, een netwerk ontwerpen en plannen."
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Elk niveau bouwt voort op het vorige. Uw technici starten op het niveau dat bij hun ervaring past."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Moet het hele programma gevolgd worden?",
+      "Nee.",
+      "U kiest de nuttige modules en combineert ze."
+     ],
+     [
+      "Kan de opleiding op een echte werf?",
+      "Ja.",
+      "Eén formule vindt plaats op de werf, van het leggen van de kabel tot de opleveringstests."
+     ],
+     [
+      "En de veiligheid van deze ploegen?",
+      "Die opleiding geven we ook.",
+      "VCA Basis en hoogwerkers voor dezelfde technici, met één contactpersoon."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving bezorgen we u de volgende data."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten hoeveel technici u wilt opleiden en wat ze al kunnen. U krijgt een prijs en voorstellen voor data.",
+   "sources": "BIPT, persbericht van 16 juli 2026 (toegang tot glasvezel)."
+  },
+  "premiers-secours": {
+   "titre": "Eerste hulp",
+   "sous": "Wat u doet in afwachting van de ziekenwagen",
+   "faits": [
+    [
+     "Duur",
+     "15 uur"
+    ],
+    [
+     "Vorm",
+     "Vooral praktijk"
+    ],
+    [
+     "Talen",
+     "FR, NL of EN"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "Als iemand instort, zijn de collega's er vóór de ziekenwagen. In de opleiding leert u beschermen, 112 alarmeren en een slachtoffer helpen. Medische kennis is niet nodig.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de opleiding",
+    "parties": [
+     [
+      "Beschermen",
+      [
+       "Het gevaar herkennen, de zone beveiligen en uzelf niet blootstellen"
+      ]
+     ],
+     [
+      "Alarmeren",
+      [
+       "112 bellen en de juiste informatie geven"
+      ]
+     ],
+     [
+      "Hartstilstand",
+      [
+       "Herkennen, hartmassage geven en een defibrillator gebruiken"
+      ]
+     ],
+     [
+      "Bewusteloos slachtoffer",
+      [
+       "De ademhaling controleren en de persoon op de zij leggen"
+      ]
+     ],
+     [
+      "Verstikking",
+      [
+       "Slagen op de rug en buikstoten"
+      ]
+     ],
+     [
+      "Bloedingen en wonden",
+      [
+       "Een bloeding stelpen en de wonde beschermen"
+      ]
+     ],
+     [
+      "Onwel worden en brandwonden",
+      [
+       "Een hartaanval of een beroerte herkennen, een brandwonde koelen, reageren op een vergiftiging"
+      ]
+     ],
+     [
+      "Praktijkoefeningen",
+      [
+       "Concrete scenario's, ingeoefend in kleine groepen"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Al het personeel, in alle sectoren. Geen voorkennis nodig."
+     ]
+    ],
+    [
+     "Materiaal",
+     [
+      "Oefenpop voor hartmassage en oefendefibrillator."
+     ]
+    ],
+    [
+     "Na afloop",
+     [
+      "Een deelnamecertificaat voor wie het volledige programma heeft gevolgd."
+     ]
+    ],
+    [
+     "Goed om te weten",
+     [
+      "Deze opleiding vervangt niet de reglementaire opleiding tot hulpverlener in de onderneming. Ze vult die aan."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Wat er in de eerste minuten gebeurt, telt zwaar. Vaak kent maar één persoon in het bedrijf die handelingen, en die is er niet altijd.",
+     "De wet vraagt de werkgever ook om de eerste hulp te organiseren, voor zijn werknemers en voor de andere aanwezigen: klanten, bezoekers of onderaannemers."
+    ]
+   },
+   "schema": {
+    "titre": "Drie reflexen, altijd in deze volgorde",
+    "blocs": [
+     {
+      "type": "niveaux",
+      "items": [
+       [
+        "Beschermen",
+        "",
+        "Het gevaar wegnemen voor het slachtoffer, voor de anderen en voor uzelf. U helpt niemand door het tweede slachtoffer te worden."
+       ],
+       [
+        "Alarmeren",
+        "",
+        "Bel 112. Zeg waar u bent, wat er gebeurd is en hoe het slachtoffer eraan toe is. Blijf aan de lijn."
+       ],
+       [
+        "Helpen",
+        "",
+        "De juiste handeling uitvoeren en het slachtoffer in het oog houden tot de hulpdiensten er zijn."
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Gaan we echt oefenen?",
+      "Ja, het grootste deel van de tijd.",
+      "De lesgever toont elke handeling, daarna doet iedereen ze na en krijgt correctie."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Iedereen oefent op de pop en met de defibrillator."
+     ],
+     [
+      "Is dit de wettelijke opleiding tot hulpverlener?",
+      "Nee, ze vult die aan.",
+      "Ze komt boven op de opleiding tot hulpverlener in de onderneming, zodat meer mensen kunnen ingrijpen."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving bezorgen we u de volgende data."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten hoeveel personen u wilt opleiden en in welke taal. U krijgt een prijs en voorstellen voor data.",
+   "sources": "FOD Werkgelegenheid, eerste hulp (Codex over het welzijn op het werk, boek I, titel 5)."
+  },
+  "diisocyanates": {
+   "titre": "Di-isocyanaten en gevaarlijke stoffen",
+   "sous": "De verplichte opleiding voor polyurethaanschuim, -lijm, -kit, -vernis en -verf",
+   "faits": [
+    [
+     "Duur",
+     "½ dag"
+    ],
+    [
+     "Verplicht",
+     "Sinds augustus 2023"
+    ],
+    [
+     "Te vernieuwen",
+     "Om de 5 jaar"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "Di-isocyanaten zijn chemische stoffen in veel producten op basis van polyurethaan. Ze kunnen astma en huidallergieën veroorzaken. In de opleiding leert u deze producten herkennen en ze beschermd gebruiken.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de opleiding",
+    "parties": [
+     [
+      "De producten",
+      [
+       "Wat di-isocyanaten zijn, waar u ze vindt, hoe u het etiket leest"
+      ]
+     ],
+     [
+      "De gevolgen voor de gezondheid",
+      [
+       "Astma, huidallergieën en hoe iemand allergisch wordt"
+      ]
+     ],
+     [
+      "De blootstelling",
+      [
+       "Via de longen en via de huid, en de grenswaarden die gelden"
+      ]
+     ],
+     [
+      "De bescherming",
+      [
+       "Persoonlijke beschermingsmiddelen kiezen en gebruiken"
+      ]
+     ],
+     [
+      "De werkplek",
+      [
+       "Ventilatie en persoonlijke hygiëne"
+      ]
+     ],
+     [
+      "Incidenten",
+      [
+       "Reageren bij contact, reinigen en lekken"
+      ]
+     ],
+     [
+      "Afval",
+      [
+       "Lege verpakkingen verwijderen"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Schilders en carrossiers",
+      "Dichtingswerkers en gevelwerkers",
+      "Raamplaatsers en schrijnwerkers",
+      "Industriële operatoren",
+      "Wie dit werk leidt"
+     ]
+    ],
+    [
+     "Na afloop",
+     [
+      "De verordening vraagt de werkgever om te documenteren dat de opleiding met succes is afgerond, en ze minstens om de vijf jaar te vernieuwen."
+     ]
+    ],
+    [
+     "Twijfel?",
+     [
+      "Stuur ons een foto van het etiket. We laten u weten of de opleiding nodig is."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze opleiding volgen?",
+    "textes": [
+     "Wie allergisch wordt, blijft dat vaak, en moet soms van beroep veranderen. Goede werkgewoonten verkleinen dat risico.",
+     "Sinds 24 augustus 2023 moet iedereen die op het werk een product met 0,1 % of meer di-isocyanaten gebruikt, voor deze opleiding geslaagd zijn. Dat geldt ook voor wie dit werk leidt."
+    ]
+   },
+   "schema": {
+    "titre": "Drie niveaus, volgens uw gebruik",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Niveau",
+       "Wanneer is dit niveau nodig?"
+      ],
+      "lignes": [
+       [
+        "Algemeen",
+        "Voor elk professioneel gebruik"
+       ],
+       [
+        "Gemiddeld",
+        "Aanbrengen met rol of borstel, spuiten in een geventileerde cabine, open mengen bij kamertemperatuur"
+       ],
+       [
+        "Gevorderd",
+        "Spuiten in open lucht of met beperkte ventilatie, producten warmer dan 45 °C"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Te zoeken op de verpakking: “Vanaf 24 augustus 2023 is adequate opleiding vereist voorafgaand aan industrieel of beroepsmatig gebruik”."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Geldt dit voor ons?",
+      "We gaan het samen met u na.",
+      "Een foto van het etiket en het aantal gebruikers volstaan om te beginnen."
+     ],
+     [
+      "Welk niveau is nodig?",
+      "Dat hangt af van uw gebruik.",
+      "We bevestigen u voor de inschrijving welk niveau gedekt is."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Iedereen kan de producten bespreken die hij gebruikt."
+     ],
+     [
+      "Wanneer en waar vindt de opleiding plaats?",
+      "Op weekdagen of in het weekend, in Anderlecht of in uw bedrijf.",
+      "Voor een groep leggen we de datum samen met u vast. Voor een individuele inschrijving bezorgen we u de volgende data."
+     ]
+    ]
+   },
+   "offre": "Stuur ons een foto van het etiket en het aantal gebruikers. U krijgt een prijs en voorstellen voor data.",
+   "sources": "Verordening (EU) 2020/1149, REACH, bijlage XVII, vermelding 74."
+  },
+  "conseiller-prevention": {
+   "titre": "Preventieadviseur niveau III",
+   "sous": "De basiscursus (CP3) om de functie in uw bedrijf uit te oefenen",
+   "faits": [
+    [
+     "Duur",
+     "7 dagen (minstens 40 uur)"
+    ],
+    [
+     "Taal",
+     "Frans"
+    ],
+    [
+     "Document",
+     "Deelnameattest"
+    ],
+    [
+     "Groep",
+     "Maximaal 10 personen"
+    ],
+    [
+     "Plaats",
+     "In Anderlecht of in uw bedrijf"
+    ],
+    [
+     "Wanneer",
+     "Op weekdagen of in het weekend"
+    ]
+   ],
+   "lead": "De preventieadviseur helpt de werkgever de wet op het welzijn op het werk toe te passen. Elk bedrijf moet er minstens één hebben. Niveau III is de basiscursus: ze geeft de kennis die nodig is om met deze functie te beginnen.",
+   "programme": {
+    "titre": "Wat aan bod komt tijdens de cursus",
+    "parties": [
+     [
+      "De risicoanalyse",
+      [
+       "Gevaren herkennen, risico's evalueren en preventiemaatregelen kiezen"
+      ]
+     ],
+     [
+      "De coördinatie",
+      [
+       "Samenwerken met de interne dienst, de externe dienst en ondernemingen van buitenaf"
+      ]
+     ],
+     [
+      "De hygiëne",
+      [
+       "De hygiënemaatregelen die op de werkplek nodig zijn en hun opvolging"
+      ]
+     ],
+     [
+      "De eerste hulp",
+      [
+       "De hulp organiseren bij een ongeval of als iemand onwel wordt, reageren op ernstig gevaar"
+      ]
+     ],
+     [
+      "De opdrachten van de adviseur",
+      [
+       "Zijn rol tegenover de werkgever, de ploegverantwoordelijken en de werknemers"
+      ]
+     ],
+     [
+      "De verslagen",
+      [
+       "De gevraagde verslagen, adviezen en documenten opstellen"
+      ]
+     ]
+    ],
+    "note": "Het programma volgt de zes domeinen van artikel II.1-20 van de Codex over het welzijn op het werk."
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "De aangewezen persoon in een bedrijf met minder dan 200 werknemers",
+      "De werkgever met minder dan 20 werknemers die de functie zelf vervult",
+      "De verantwoordelijke die de regels wil begrijpen"
+     ]
+    ],
+    [
+     "Na afloop",
+     [
+      "Een deelnameattest, te bewaren voor een eventuele controle."
+     ]
+    ],
+    [
+     "En daarna?",
+     [
+      "De adviseur schoolt zich elk jaar bij. Met vijf jaar nuttige ervaring kan hij toegang krijgen tot niveau II."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom deze cursus volgen?",
+    "textes": [
+     "De wet van 4 augustus 1996 vraagt elke werkgever om over een preventieadviseur te beschikken, hoe groot of klein het bedrijf ook is.",
+     "In de praktijk kreeg de aangewezen persoon vaak de titel zonder de middelen. Hij staat er alleen voor bij een inspectie, tegenover de externe dienst of na een ongeval. In deze cursus leert hij wat hij moet doen, zodat problemen gezien worden vóór het ongeval."
+    ]
+   },
+   "schema": {
+    "titre": "Welk niveau voor uw bedrijf?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Werknemers",
+       "Wie leidt de preventie?",
+       "Volstaat niveau III?"
+      ],
+      "lignes": [
+       [
+        "Minder dan 20",
+        "De werkgever mag het zelf doen",
+        "Ja"
+       ],
+       [
+        "Van 20 tot 199",
+        "Een personeelslid",
+        "Ja"
+       ],
+       [
+        "Van 200 tot 1 000",
+        "Een adviseur van niveau II",
+        "Alleen voor de andere adviseurs"
+       ],
+       [
+        "Meer dan 1 000",
+        "Een adviseur van niveau I",
+        "Nee"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Deze drempels liggen lager in risicosectoren. In de bouw bijvoorbeeld is niveau II al vanaf 50 werknemers vereist."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een centrum kiest",
+    "items": [
+     [
+      "Staat het centrum op de lijst van de FOD Werkgelegenheid?",
+      "Ja, voor niveau III.",
+      "Onder de naam “Wisy asbl”. Kijk het na op de site van de FOD, voor ons en voor elk ander centrum."
+     ],
+     [
+      "Volstaat niveau III voor ons?",
+      "We gaan het na voor de inschrijving.",
+      "Sommige sectoren, zoals de bouw, vragen sneller een hoger niveau."
+     ],
+     [
+      "Hoeveel personen per groep?",
+      "Maximaal tien.",
+      "Iedereen kan met de situatie van zijn eigen bedrijf werken."
+     ],
+     [
+      "Staan we er na de cursus alleen voor?",
+      "Nee.",
+      "We kunnen de adviseur op het terrein helpen: stand van zaken, actieplan en opvolging."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten in welke sector u werkt en hoeveel werknemers u hebt. U krijgt een prijs en voorstellen voor data.",
+   "sources": "FOD Werkgelegenheid, opleiding van preventieadviseurs en lijst van de basiscursussen. Codex over het welzijn op het werk, art. II.1-2, II.1-20 en II.4-24."
+  },
+  "vca-entreprise": {
+   "titre": "Voorbereiding op de VCA*- of VCA**-certificering",
+   "sous": "Van de eerste afspraak tot de audit",
+   "faits": [
+    [
+     "Voor",
+     "Bedrijven, met of zonder onderaannemers"
+    ],
+    [
+     "Eerste aanvraag",
+     "3 maanden toepassing vóór de eindaudit"
+    ],
+    [
+     "Certificaat",
+     "3 jaar geldig"
+    ],
+    [
+     "Controle",
+     "Elk jaar"
+    ],
+    [
+     "Plaats",
+     "In uw bedrijf"
+    ]
+   ],
+   "lead": "VCA Basis gaat over een persoon. Het VCA*- of VCA**-certificaat gaat over het hele bedrijf: het toont dat de veiligheid er georganiseerd en opgevolgd wordt. We bereiden het dossier en de ploegen samen met u voor. De audit gebeurt daarna door een onafhankelijke certificatie-instelling.",
+   "programme": {
+    "titre": "Wat we samen met u doen",
+    "parties": [
+     [
+      "Het niveau kiezen",
+      [
+       "We gaan na wat uw klanten vragen en of u met onderaannemers werkt"
+      ]
+     ],
+     [
+      "De situatie bekijken",
+      [
+       "We vertrekken van wat er bij u al bestaat en vergelijken dat met de vragen van de audit"
+      ]
+     ],
+     [
+      "Een actieplan opstellen",
+      [
+       "De documenten die nodig zijn, de personen die opleiding krijgen en de verantwoordelijke voor elk punt"
+      ]
+     ],
+     [
+      "De ploegen opleiden",
+      [
+       "VCA Basis voor de arbeiders, VOL-VCA voor de ploegbazen"
+      ]
+     ],
+     [
+      "Toepassen op het terrein",
+      [
+       "Veiligheidsvergaderingen, inspecties en analyses: het systeem moet leven vóór de audit"
+      ]
+     ],
+     [
+      "De audit voorbereiden",
+      [
+       "U gaat naar de audit met een volledig dossier en goed ingelichte ploegen"
+      ]
+     ],
+     [
+      "Het certificaat behouden",
+      [
+       "De opvolging voor de jaarlijkse audit, en de diploma's die geldig moeten blijven"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Onderaannemers",
+      "Bouw-, onderhouds- en technische bedrijven",
+      "Aannemers die met onderaannemers werken"
+     ]
+    ],
+    [
+     "Waar de audit naar kijkt",
+     [
+      "De opvolging van de wetgeving",
+      "De risicoanalyse",
+      "De diploma's van het personeel",
+      "De veiligheidsvergaderingen",
+      "De inspecties",
+      "De analyse van ongevallen"
+     ]
+    ],
+    [
+     "Goed om te weten",
+     [
+      "Niemand kan het certificaat garanderen: de certificatie-instelling beslist."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom uw klanten het vragen",
+    "textes": [
+     "De Belgische wet verplicht een opdrachtgever om een bedrijf te weren als hij weet dat het de regels over welzijn op het werk niet naleeft. De FOD Werkgelegenheid noemt het VCA-certificaat als een van de elementen die helpen om dat na te gaan.",
+     "Zonder dit certificaat kan een ernstig bedrijf een opdracht mislopen nog voor het een prijs heeft ingediend. Het dossier vraagt tijd en methode: daar zorgen we samen met u voor."
+    ]
+   },
+   "schema": {
+    "titre": "VCA* of VCA**?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "VCA*",
+       "VCA**"
+      ],
+      "lignes": [
+       [
+        "Voor wie?",
+        "Het bedrijf dat zonder onderaannemers werkt",
+        "Het bedrijf dat met onderaannemers werkt"
+       ],
+       [
+        "Wat gecontroleerd wordt",
+        "De veiligheid op de werkplek",
+        "Hetzelfde, plus de organisatie, de veiligheidsplannen per project en de opvolging van de onderaannemers"
+       ],
+       [
+        "Vragen van de audit",
+        "24 verplichte",
+        "28 verplichte, en minstens 4 van de 8 aanvullende"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "VCA-checklist 2026/6.1, van kracht sinds 1 juli 2026. Uw klanten kunnen een bepaald niveau vragen: laten we dat samen nakijken."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een begeleiding kiest",
+    "items": [
+     [
+      "Wie leidt mijn ploegen op?",
+      "Wij ook.",
+      "Voorbereiding van het dossier, VCA Basis en VOL-VCA: één contactpersoon voor alles."
+     ],
+     [
+      "En als mijn arbeiders verschillende talen spreken?",
+      "Acht talen naar keuze.",
+      "VCA Basis wordt gegeven in het Frans, Nederlands, Engels, Duits, Italiaans, Roemeens, Bulgaars of Arabisch."
+     ],
+     [
+      "Hoelang duurt het?",
+      "Minstens drie maanden toepassing.",
+      "Dat is de regel voor een eerste aanvraag. De totale duur hangt af van wat er bij u al bestaat."
+     ],
+     [
+      "Moeten de werven stilliggen?",
+      "Nee.",
+      "De opleidingen vinden plaats op weekdagen, in het weekend of in uw bedrijf."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten of u al een VCA-certificaat hebt en wanneer het vervalt. U krijgt een schriftelijk voorstel met een prijs.",
+   "sources": "BeSaCC-VCA, VCA-checklist 2026/6.1. FOD Werkgelegenheid, werken met derden (wet van 4 augustus 1996, art. 9)."
+  },
+  "etat-des-lieux": {
+   "titre": "Stand van zaken van de veiligheid",
+   "sous": "Een bezoek, een schriftelijk verslag en een actieplan",
+   "faits": [
+    [
+     "Uitgevoerd door",
+     "Een preventieadviseur"
+    ],
+    [
+     "Waar",
+     "In uw lokalen of op uw werf"
+    ],
+    [
+     "U krijgt",
+     "Een verslag en een actieplan"
+    ],
+    [
+     "Opvolging",
+     "Als u dat wenst"
+    ],
+    [
+     "Eerste gesprek",
+     "Vrijblijvend"
+    ]
+   ],
+   "lead": "Een stand van zaken toont hoe het met de veiligheid in uw bedrijf gesteld is: wat in orde is, wat ontbreekt en wat eerst aangepakt moet worden. U weet waar u moet beginnen, vóór een ongeval, een inspectiebezoek of een vraag van een klant.",
+   "programme": {
+    "titre": "Hoe het verloopt",
+    "parties": [
+     [
+      "Een eerste gesprek",
+      [
+       "U vertelt ons over uw activiteit, uw ploeg en wat u bezighoudt"
+      ]
+     ],
+     [
+      "Het bezoek",
+      [
+       "Een preventieadviseur bekijkt de situatie ter plaatse, in uw lokalen of op uw werf"
+      ]
+     ],
+     [
+      "De documenten",
+      [
+       "We bekijken wat u al hebt: risicoanalyse, globaal preventieplan, jaarlijks actieplan"
+      ]
+     ],
+     [
+      "Het schriftelijk verslag",
+      [
+       "De vaststellingen, duidelijk uitgelegd"
+      ]
+     ],
+     [
+      "Het actieplan",
+      [
+       "De maatregelen, van meest naar minst dringend, met de nuttige opleidingen"
+      ]
+     ],
+     [
+      "De opvolging",
+      [
+       "Als u dat wenst, gaan we samen verder en beantwoorden we uw vragen"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Kleine en middelgrote ondernemingen",
+      "Bedrijven waar niemand tijd heeft voor preventie",
+      "Beginnende preventieadviseurs"
+     ]
+    ],
+    [
+     "Wat de wet vraagt",
+     [
+      "Een risicoanalyse",
+      "Een schriftelijk globaal preventieplan, over vijf jaar",
+      "Elk jaar een actieplan"
+     ]
+    ],
+    [
+     "Goed om te weten",
+     [
+      "Deze begeleiding vervangt noch uw interne dienst, noch uw externe dienst voor preventie."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom een stand van zaken vragen?",
+    "textes": [
+     "Elke werkgever moet de risico's van zijn bedrijf analyseren, een globaal preventieplan opstellen en elk jaar een actieplan voorzien. Dat geldt ook voor een kleine structuur.",
+     "Veel bedrijfsleiders weten dat, maar hebben noch de tijd, noch iemand om zich ermee bezig te houden. Het onderwerp komt dan terug op het slechtste moment."
+    ]
+   },
+   "schema": {
+    "titre": "Hoe ziet een actieplan eruit",
+    "blocs": [
+     {
+      "type": "plan",
+      "tete": [
+       "Vaststelling",
+       "Maatregel",
+       "Termijn"
+      ],
+      "lignes": [
+       [
+        "Kartonnen dozen blokkeren de nooduitgang",
+        "De uitgang vrijmaken en de zone op de vloer markeren",
+        "Onmiddellijk"
+       ],
+       [
+        "De rand van de mezzanine heeft geen leuning",
+        "De toegang verbieden, daarna een leuning plaatsen",
+        "Onmiddellijk"
+       ],
+       [
+        "Bij de machine hangt geen veiligheidsinstructie",
+        "De instructie opstellen en de gebruikers opleiden",
+        "Deze maand"
+       ],
+       [
+        "Het blustoestel is niet gesignaleerd",
+        "Het pictogram aanbrengen",
+        "Dit kwartaal"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Voorbeeld bedacht voor deze fiche. De nummers verwijzen naar de tekening bovenaan de fiche."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een adviseur kiest",
+    "items": [
+     [
+      "Is dit een controle?",
+      "Nee.",
+      "Het is onze taak om u te helpen. Het verslag is voor u."
+     ],
+     [
+      "Wat krijgen we op het einde?",
+      "Een document dat u kunt gebruiken.",
+      "Een schriftelijk verslag en een actieplan, volgens prioriteit."
+     ],
+     [
+      "En als er personeel opgeleid moet worden?",
+      "Dat kunnen wij verzorgen.",
+      "VCA, hoogwerkers, BA4 en BA5, eerste hulp: op weekdagen, in het weekend of in uw bedrijf."
+     ],
+     [
+      "Waartoe verbinden we ons bij het begin?",
+      "Tot niets.",
+      "Het eerste gesprek duurt een tiental minuten, per telefoon."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten wat uw activiteit is, hoeveel werknemers u hebt en wat uw vraag is. U krijgt een schriftelijk voorstel met een prijs.",
+   "sources": "Codex over het welzijn op het werk, boek I, titel 2 (art. I.2-8 en I.2-9)."
+  },
+  "coordination": {
+   "titre": "Veiligheids- en gezondheidscoördinatie op de werf",
+   "sous": "Eén contactpersoon, van ontwerp tot oplevering",
+   "faits": [
+    [
+     "Wanneer",
+     "Vanaf 2 aannemers op een werf"
+    ],
+    [
+     "Fasen",
+     "Ontwerp en verwezenlijking"
+    ],
+    [
+     "Documenten",
+     "VGP en PID"
+    ],
+    [
+     "Bezoeken",
+     "Regelmatig, met verslag"
+    ],
+    [
+     "Contact",
+     "Eén persoon"
+    ]
+   ],
+   "lead": "Als verschillende aannemers op dezelfde werf werken, worden de risico's van de ene ook die van de andere. De veiligheids- en gezondheidscoördinator voorziet die situaties vóór de werken, volgt de werf op en verzamelt de documenten die later nodig zijn.",
+   "programme": {
+    "titre": "Wat we voor u doen",
+    "parties": [
+     [
+      "Het project analyseren",
+      [
+       "U beschrijft de werf, wij bepalen welke verplichtingen gelden"
+      ]
+     ],
+     [
+      "De rollen verdelen",
+      [
+       "Bouwheer, architect, aannemers: iedereen weet wat hij moet doen"
+      ]
+     ],
+     [
+      "Het veiligheidsplan opstellen",
+      [
+       "Het veiligheids- en gezondheidsplan (VGP) is klaar voor de werf opengaat"
+      ]
+     ],
+     [
+      "De werf opvolgen",
+      [
+       "Regelmatige bezoeken en opvolging van de preventiemaatregelen"
+      ]
+     ],
+     [
+      "Verslag uitbrengen",
+      [
+       "Na elk bezoek weet u wat rechtgezet moet worden"
+      ]
+     ],
+     [
+      "Het einddossier overhandigen",
+      [
+       "Het postinterventiedossier (PID), nuttig voor de oplevering, latere werken of een verkoop"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Voor wie?",
+     [
+      "Architecten",
+      "Bouwheren",
+      "Bouwbedrijven"
+     ]
+    ],
+    [
+     "Welke werven?",
+     [
+      "Woningbouw",
+      "Renovatie en verbouwing",
+      "Burgerlijke bouwkunde en infrastructuur",
+      "Industriële omgeving"
+     ]
+    ],
+    [
+     "Niveau A of B",
+     [
+      "Het vereiste niveau van de coördinator hangt af van de omvang van de werf en de risico's. We gaan het samen met u na."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Waarom een coördinator?",
+    "textes": [
+     "Het gevaar ontstaat vaak waar twee aannemers elkaar tegenkomen: de ene haalt een beveiliging weg die de andere nodig heeft, twee ploegen werken boven elkaar, niemand weet wie een vloeropening moet beveiligen.",
+     "Daarom is een coördinator verplicht zodra minstens twee aannemers op dezelfde werf werken, gelijktijdig of na elkaar."
+    ]
+   },
+   "schema": {
+    "titre": "Wie stelt de coördinator aan?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Oppervlakte van het bouwwerk",
+       "Wie stelt aan?"
+      ],
+      "lignes": [
+       [
+        "Minder dan 500 m²",
+        "In principe de architect of, als die er niet is, de hoofdaannemer"
+       ],
+       [
+        "500 m² of meer",
+        "De bouwheer"
+       ]
+      ]
+     },
+     {
+      "type": "etapes",
+      "items": [
+       [
+        "Vóór de werken",
+        "Het veiligheids- en gezondheidsplan (VGP)"
+       ],
+       [
+        "Tijdens de werken",
+        "De bezoeken en de verslagen"
+       ],
+       [
+        "Na afloop",
+        "Het postinterventiedossier (PID)"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Stel deze vragen voor u een coördinator kiest",
+    "items": [
+     [
+      "Hebben we altijd dezelfde persoon?",
+      "Ja.",
+      "Eén contactpersoon volgt de werf, van ontwerp tot oplevering."
+     ],
+     [
+      "Komt de coördinator ter plaatse?",
+      "Ja, regelmatig.",
+      "Na elk bezoek volgt een verslag, met wat rechtgezet moet worden."
+     ],
+     [
+      "En als een ploeg niet opgeleid is?",
+      "Wij kunnen ze opleiden.",
+      "VCA Basis, hoogwerkers, BA4 en BA5: op weekdagen, in het weekend of in uw bedrijf."
+     ],
+     [
+      "Wat blijft er op het einde over?",
+      "Een volledig dossier.",
+      "Het PID dient ook bij latere werken of bij de verkoop van het gebouw."
+     ]
+    ]
+   },
+   "offre": "Laat ons weten wat het adres, de oppervlakte en de voorziene datum van de werf zijn. U krijgt een schriftelijk voorstel met een prijs.",
+   "sources": "Koninklijk besluit van 25 januari 2001 betreffende de tijdelijke of mobiele bouwplaatsen. Wet van 4 augustus 1996."
+  }
+ }
+}

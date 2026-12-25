@@ -28,7 +28,7 @@ const mainOf = (h) => h.slice(h.indexOf("<main"), h.indexOf("</main>") + 7);
 const visible = (h) => h.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<style\b[\s\S]*?<\/style>/gi, " ").replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
   .replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#0?39;/g, "'").replace(/\s+/g, " ");
 const TEXT = Object.fromEntries(NEW.map((f) => [f, visible(mainOf(html[f]))]));
-const I18N = (() => { const ctx = { window: {} }; ["common", "search", "formations", "vca", "articles", "art-cost", "art-exam"].forEach((n) => vm.runInNewContext(read("js/i18n-data-" + n + ".js"), ctx)); return ctx.window.I18N; })();
+const I18N = (() => { const ctx = { window: {} }; ["common", "search", "formations", "vca", "articles", "art-cost", "art-exam", "fiches"].forEach((n) => vm.runInNewContext(read("js/i18n-data-" + n + ".js"), ctx)); return ctx.window.I18N; })();
 const LANGS = ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"];
 
 /* ------------------------------------------------------------------ registre */

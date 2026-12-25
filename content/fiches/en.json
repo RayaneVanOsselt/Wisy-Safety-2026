@@ -1,0 +1,1896 @@
+{
+ "commun": {
+  "formation": "Course sheet",
+  "service": "Service sheet",
+  "reponses": "Here are our answers.",
+  "dates": "See the dates",
+  "offre": "Request a quote",
+  "offreTitre": "Request a quote for your team",
+  "offreTitreService": "Let's talk about your project",
+  "horaires": "Monday to Thursday, 10 am to 4 pm",
+  "edition": "December 2026 edition.",
+  "sources": "Sources:"
+ },
+ "fiches": {
+  "vca-base": {
+   "titre": "VCA Basic",
+   "sous": "The safety course for workers and technicians, exam included",
+   "faits": [
+    [
+     "Duration",
+     "1 day"
+    ],
+    [
+     "Exam",
+     "Included"
+    ],
+    [
+     "Languages",
+     "Choice of 8"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "VCA Basic is a personal safety diploma. It shows that a worker knows the risks of the job and how to protect themselves. It is obtained by passing an official exam and is valid for ten years.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "Preparing the work",
+      [
+       "Safety rules, everyone's rights and duties, the work permit",
+       "Consultation before and during the work",
+       "Spotting hazards and doing a last risk analysis before starting (LMRA)"
+      ]
+     ],
+     [
+      "Working safely",
+      [
+       "The workplace: noise, lighting, loads, signs and markings",
+       "Choosing the right protection: helmet, gloves, goggles, harness",
+       "Machines, hand tools, lifting equipment and forklift trucks",
+       "High-risk work: heights, excavations, confined spaces, welding, demolition"
+      ]
+     ],
+     [
+      "Knowing the hazards",
+      [
+       "Hazardous products: pictograms, labels, asbestos, gas cylinders",
+       "Electricity and radiation",
+       "Fire and explosion: which extinguisher to choose, how to react"
+      ]
+     ],
+     [
+      "Reacting in time",
+      [
+       "The right reaction in the event of an accident",
+       "Alarm and evacuation"
+      ]
+     ]
+    ],
+    "note": "This programme follows the 12 subjects of the official exam."
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Workers",
+      "Technicians and maintenance staff",
+      "Temporary agency workers",
+      "Subcontractors and self-employed people"
+     ]
+    ],
+    [
+     "Languages",
+     [
+      "French, Dutch, English, German, Italian, Romanian, Bulgarian or Arabic."
+     ]
+    ],
+    [
+     "At the end",
+     [
+      "The VCA Basic diploma, issued by the exam centre after a pass and entered in the Central Diploma Register."
+     ]
+    ],
+    [
+     "What you need",
+     [
+      "A valid identity document. The candidate must have a good understanding of the chosen language: interpreters are not allowed at the exam."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "On a temporary or mobile construction site, basic safety training has in principle been compulsory since 15 April 2023. The Belgian labour ministry (FPS Employment) accepts VCA as proof, if the course was taken and the exam passed.",
+     "Many clients also ask for this diploma before letting a subcontractor onto their site.",
+     "In 2024, Belgian construction still recorded 7 166 accidents at work with at least one day off. The aim of this day is for workers to see the danger before the accident."
+    ]
+   },
+   "schema": {
+    "titre": "The exam in brief",
+    "blocs": [
+     {
+      "type": "examen",
+      "groupes": [
+       [
+        "Preparing the work",
+        "6 questions"
+       ],
+       [
+        "Working safely",
+        "21 questions"
+       ],
+       [
+        "Knowing the hazards",
+        "11 questions"
+       ],
+       [
+        "Reacting in time",
+        "2 questions"
+       ]
+      ],
+      "faits": [
+       [
+        "40 questions",
+        "multiple choice or other"
+       ],
+       [
+        "60 minutes",
+        "to answer"
+       ],
+       [
+        "64.5%",
+        "to pass"
+       ],
+       [
+        "10 years",
+        "diploma validity"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Each square is one question. Passing depends on each person's own result: no serious centre can guarantee it."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Is the exam included?",
+      "Yes.",
+      "It takes place on our premises, with Centre CFS, an exam centre recognised by BeSaCC-VCA."
+     ],
+     [
+      "Will my workers understand the course?",
+      "Choice of eight languages.",
+      "The course and the exam are in the same language, the one the team speaks."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Everyone has time to ask questions."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, the open dates are in the calendar."
+     ],
+     [
+      "What happens next?",
+      "You keep the same contact.",
+      "We also train your team leaders and prepare your company for VCA* or VCA** certification."
+     ]
+    ]
+   },
+   "offre": "Tell us how many people need training and which languages they speak. You will receive a price and suggested dates.",
+   "sources": "FPS Employment, basic safety training. BeSaCC-VCA, B-VCA assessment matrix and exam rules. Embuild, based on Fedris (2024 accidents)."
+  },
+  "vca-ligne-hierarchique": {
+   "titre": "VCA for Supervisors",
+   "sous": "The safety course for team leaders (VOL-VCA), exam included",
+   "faits": [
+    [
+     "Duration",
+     "2 days"
+    ],
+    [
+     "Exam",
+     "Included"
+    ],
+    [
+     "Languages",
+     "FR, NL, EN or DE"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "VCA for Supervisors, or VOL-VCA, is the safety diploma for people who lead a team. It covers the VCA basics and adds what a supervisor must know: preparing the work, giving clear instructions, checking and reacting.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "The supervisor's role",
+      [
+       "Legislation and the responsibilities of a team leader",
+       "Tasks, rights, duties and consultation with the team"
+      ]
+     ],
+     [
+      "Instructions and behaviour",
+      [
+       "Procedures, instructions and signage",
+       "Safety behaviour"
+      ]
+     ],
+     [
+      "Risks and accidents",
+      [
+       "Hazards, risks and preventive measures",
+       "The causes of an accident and how to stop it happening again"
+      ]
+     ],
+     [
+      "Emergencies",
+      [
+       "Preparing for emergencies",
+       "Fire and explosion"
+      ]
+     ],
+     [
+      "Site hazards",
+      [
+       "Hazardous substances, electricity and radiation",
+       "Specific types of work and their conditions"
+      ]
+     ],
+     [
+      "Equipment and protection",
+      [
+       "Work equipment and personal protective equipment",
+       "Workstation ergonomics"
+      ]
+     ]
+    ],
+    "note": "This programme covers the 14 official topics of the exam."
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Team leaders",
+      "Site managers",
+      "Supervisors",
+      "Anyone responsible for operational staff"
+     ]
+    ],
+    [
+     "At the end",
+     [
+      "The VOL-VCA diploma, issued by the exam centre after a pass. It is valid for ten years and entered in the Central Diploma Register."
+     ]
+    ],
+    [
+     "What you need",
+     [
+      "A valid identity document and a good understanding of the chosen language."
+     ]
+    ],
+    [
+     "Do you not lead a team?",
+     [
+      "VCA Basic is then the right course."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "On a site, it is the team leader who gives instructions, corrects a wrong move and stops dangerous work. If they are not prepared for this role, the whole team is exposed.",
+     "The Code on well-being at work gives them specific duties: enforcing instructions, checking equipment, examining accidents and welcoming newcomers.",
+     "In a VCA-certified company, everyone who leads a team must hold this diploma. If it is missing, the audit will show it."
+    ]
+   },
+   "schema": {
+    "titre": "VCA Basic or for Supervisors?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "VCA Basic",
+       "VCA for Supervisors"
+      ],
+      "lignes": [
+       [
+        "Who is it for?",
+        "People who do the work",
+        "People who lead the team"
+       ],
+       [
+        "Duration",
+        "1 day",
+        "2 days"
+       ],
+       [
+        "Content",
+        "Recognising risks and protecting yourself",
+        "The same basics, plus work preparation, instructions and accident analysis"
+       ],
+       [
+        "Languages",
+        "FR, NL, EN, DE, Italian, Romanian, Bulgarian, Arabic",
+        "FR, NL, EN, DE"
+       ],
+       [
+        "Diploma",
+        "Valid for 10 years",
+        "Valid for 10 years"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Is the exam included?",
+      "Yes.",
+      "It takes place on our premises, with Centre CFS, an exam centre recognised by BeSaCC-VCA."
+     ],
+     [
+      "Can the workers be trained as well?",
+      "Yes, we organise both.",
+      "VCA Basic for the team, VOL-VCA for its supervisors, with a single contact."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Each supervisor can discuss situations from their own site."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, we will send you the next dates."
+     ]
+    ]
+   },
+   "offre": "Tell us how many supervisors need training and in which language. You will receive a price and suggested dates.",
+   "sources": "BeSaCC-VCA, VOL-VCA diploma and exam learning outcomes. Code on well-being at work, book I, title 2. VCA checklist 2026/6.1, question 3.3."
+  },
+  "nacelles": {
+   "titre": "Aerial work platforms",
+   "sous": "Learning to check, position and operate a platform safely",
+   "faits": [
+    [
+     "Duration",
+     "1 day"
+    ],
+    [
+     "Format",
+     "Theory and practice"
+    ],
+    [
+     "Languages",
+     "FR, NL or EN"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "An aerial work platform allows work at height from a platform with a guardrail. The course teaches how to check the machine before going up, position it correctly, operate it and react if something goes wrong at height.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "The basics and the rules",
+      [
+       "Platform vocabulary and the regulatory framework"
+      ]
+     ],
+     [
+      "Types of platform",
+      [
+       "Recognising the seven types and knowing what each is for"
+      ]
+     ],
+     [
+      "The risks",
+      [
+       "The hazards of the machine and of work at height, and the preventive measures"
+      ]
+     ],
+     [
+      "The checks",
+      [
+       "What to check before putting the platform into service"
+      ]
+     ],
+     [
+      "Handling the machine",
+      [
+       "The controls and manoeuvres, in line with the rules"
+      ]
+     ],
+     [
+      "Working at height",
+      [
+       "Positioning the platform correctly and working from it"
+      ]
+     ],
+     [
+      "Emergencies",
+      [
+       "The right reflexes and procedures in the event of an incident"
+      ]
+     ],
+     [
+      "The assessment",
+      [
+       "Theory questions, then a practical exercise"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Operators",
+      "Maintenance technicians",
+      "Maintenance staff",
+      "Anyone who uses a platform at work"
+     ]
+    ],
+    [
+     "Method",
+     [
+      "The trainer explains and demonstrates. Participants then practise and are assessed."
+     ]
+    ],
+    [
+     "Please tell us",
+     [
+      "Which type of platform you use. The course is organised by type of machine."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "At height, a small mistake can quickly have serious consequences: ground that was not checked, a badly placed machine, a forgotten harness. In 2021, falls accounted for more than a quarter of accidents at work causing permanent incapacity in Belgium.",
+     "Under the Code on well-being at work, self-propelled work equipment may only be driven by people who have received appropriate training. In the event of an inspection or accident, the employer must be able to show this."
+    ]
+   },
+   "schema": {
+    "titre": "The seven types of platform",
+    "blocs": [
+     {
+      "type": "nacelles",
+      "items": [
+       [
+        "Scissor",
+        "Large platform, flat ground"
+       ],
+       [
+        "Vertical",
+        "Compact, for indoor use"
+       ],
+       [
+        "Telescopic",
+        "Great height, long reach"
+       ],
+       [
+        "Articulated",
+        "Reaches around obstacles"
+       ],
+       [
+        "Spider",
+        "Uneven ground, narrow access"
+       ],
+       [
+        "Truck-mounted",
+        "For moving from site to site"
+       ],
+       [
+        "Self-propelled",
+        "Moves with the platform raised"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Does the course include practice?",
+      "Yes.",
+      "Every participant operates the machine, and the day ends with a practical exercise."
+     ],
+     [
+      "Do we work on my machine?",
+      "On the type you use.",
+      "Tell us which one: we adapt the course to your work."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Everyone has time at the controls."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, the open dates are in the calendar."
+     ]
+    ]
+   },
+   "offre": "Tell us the type of platform and how many people use it. You will receive a price and suggested dates.",
+   "sources": "Fedris, press release of 22 November 2022 (falls, 2021 figures). Code on well-being at work, art. IV.3-7 and I.2-21."
+  },
+  "ba4-ba5": {
+   "titre": "BA4 and BA5",
+   "sous": "Working safely near or on an electrical installation",
+   "faits": [
+    [
+     "Duration",
+     "BA4: 1 day"
+    ],
+    [
+     "Document",
+     "Certificate of attendance"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "BA4 and BA5 are two levels of competence for electrical risk. A BA4 person has been warned of the dangers. A BA5 person is qualified and assesses the risks themselves. The employer grants this level in writing, and the course gives them a sound basis for the decision.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "The dangers",
+      [
+       "Shock, burns, electric arc: what can happen, and why"
+      ]
+     ],
+     [
+      "Belgian rules",
+      [
+       "The AREI/RGIE regulations, the Code on well-being at work, the BA4 and BA5 roles"
+      ]
+     ],
+     [
+      "The installation",
+      [
+       "Spotting live parts and areas that must not be entered"
+      ]
+     ],
+     [
+      "Work procedures",
+      [
+       "Preparing the job, working with the power off, following instructions"
+      ]
+     ],
+     [
+      "Protection",
+      [
+       "Reading signs, choosing and checking protective equipment"
+      ]
+     ],
+     [
+      "Electrical accidents",
+      [
+       "Protecting yourself, cutting the power, calling for help and giving first aid"
+      ]
+     ]
+    ],
+    "note": "The content is adapted to the target level, BA4 or BA5. The length of the BA5 course is given in the quote."
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "BA4: painter, cleaner, warehouse worker or technician who enters an electrical room",
+      "BA5: electrician, electrical maintenance technician"
+     ]
+    ],
+    [
+     "At the end",
+     [
+      "A certificate of attendance, which the employer adds to their file."
+     ]
+    ],
+    [
+     "Not sure?",
+     [
+      "Describe the work of your teams. We will tell you which level to consider."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "Electrical danger is invisible, and it does not only concern electricians. A painter or a warehouse worker may open a cabinet without realising the risk.",
+     "The regulations require employers to train their workers on these risks and to restrict access to dangerous installations to competent people. The course makes sure everyone knows what they may do, and where they must stop."
+    ]
+   },
+   "schema": {
+    "titre": "BA4 or BA5: the difference",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "BA4, instructed person",
+       "BA5, qualified person"
+      ],
+      "lignes": [
+       [
+        "Competence",
+        "Is informed of the risks of the work entrusted to them",
+        "Assesses the risks themselves, through training or experience"
+       ],
+       [
+        "Work",
+        "Non-electrical tasks nearby, and small modifications under the permanent supervision of a qualified person",
+        "Work on or near the installation, with measures that limit the risks"
+       ]
+      ]
+     },
+     {
+      "type": "etapes",
+      "items": [
+       [
+        "The employer analyses",
+        "They decide who must be BA4 or BA5, and for which work."
+       ],
+       [
+        "Wisy Safety trains",
+        "Your workers take the course and receive a certificate of attendance."
+       ],
+       [
+        "The employer grants",
+        "They issue a written document stating the level and the authorised work."
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Can the centre issue BA4 or BA5?",
+      "No, no centre can.",
+      "It is the employer who grants it, in writing. Be wary of any promise to the contrary."
+     ],
+     [
+      "What do we receive, then?",
+      "A certificate of attendance and a clear explanation.",
+      "We tell you what your authorisation document must state."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Everyone can ask questions about their own job."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, the open dates are in the calendar."
+     ]
+    ]
+   },
+   "offre": "Tell us the jobs of the people to be trained and the type of installation. You will receive a price and suggested dates.",
+   "sources": "FPS Employment, electrical installations and RGIE. Volta, BA4 / BA5 guide. Prevent, instructed and qualified persons."
+  },
+  "fibre-optique": {
+   "titre": "Optical fibre",
+   "sous": "Connecting, splicing, measuring and designing a fibre network",
+   "faits": [
+    [
+     "Content",
+     "3 levels, 6 modules"
+    ],
+    [
+     "Duration",
+     "Depends on the modules"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht, on site or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "Optical fibre carries data as light through a very thin glass strand. The course teaches how to prepare it, connect it, splice it, measure it and find a fault. You choose the modules that are useful for your work.",
+   "programme": {
+    "titre": "What each module covers",
+    "parties": [
+     [
+      "Fibre basics",
+      [
+       "Principles, types of fibre, connectors, tools and safety"
+      ]
+     ],
+     [
+      "Connectors and connections",
+      [
+       "Preparing and cleaning the fibre, splice-on and mechanical connectors"
+      ]
+     ],
+     [
+      "Fusion splicing",
+      [
+       "The splicer, alignment, splicing and quality checks"
+      ]
+     ],
+     [
+      "Measurement and diagnosis",
+      [
+       "The reflectometer (OTDR), power measurements, locating a fault"
+      ]
+     ],
+     [
+      "On-site installation",
+      [
+       "Laying cables, connecting subscribers, complying with standards"
+      ]
+     ],
+     [
+      "Designing a network",
+      [
+       "FTTH and FTTx topologies, the optical budget, planning"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Beginner: tradespeople and electricians",
+      "Intermediate: technicians and installers",
+      "Advanced: engineers and project managers"
+     ]
+    ],
+    [
+     "Four formats",
+     [
+      "Intensive, on consecutive days",
+      "Modular, as you choose",
+      "Mixed, over several periods",
+      "On site, in real conditions"
+     ]
+    ],
+    [
+     "Please tell us",
+     [
+      "What your technicians can already do. We will suggest the level and the modules."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "The Belgian network is changing fast: 25% of households had access to fibre in January 2024, and almost 36% in January 2026. The work is there, but it needs technicians who can splice, measure and find a fault.",
+     "A poor connection means coming back, delays the site and annoys the customer. Training your electricians also lets them progress, instead of spending a long time looking for technicians who are already trained."
+    ]
+   },
+   "schema": {
+    "titre": "Which level for your technicians?",
+    "blocs": [
+     {
+      "type": "niveaux",
+      "items": [
+       [
+        "Beginner",
+        "Tradespeople and electricians",
+        "Fibre basics: principles, cables, connectors, tools and safety."
+       ],
+       [
+        "Intermediate",
+        "Technicians and installers",
+        "Connectors and connections, fusion splicing, on-site installation."
+       ],
+       [
+        "Advanced",
+        "Engineers and project managers",
+        "Measurement and diagnosis with the OTDR, network design and planning."
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Each level builds on the previous one. Your technicians start at the level that matches their experience."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Do we have to take the whole programme?",
+      "No.",
+      "You choose the useful modules and combine them."
+     ],
+     [
+      "Can we train on a real site?",
+      "Yes.",
+      "One format takes place on site, from cable laying to acceptance tests."
+     ],
+     [
+      "And the safety of these teams?",
+      "We teach that too.",
+      "VCA Basic and aerial platforms for the same technicians, with a single contact."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, we will send you the next dates."
+     ]
+    ]
+   },
+   "offre": "Tell us the number of technicians and what they can already do. You will receive a price and suggested dates.",
+   "sources": "BIPT, press release of 16 July 2026 (access to fibre)."
+  },
+  "premiers-secours": {
+   "titre": "First aid",
+   "sous": "What to do while waiting for the ambulance",
+   "faits": [
+    [
+     "Duration",
+     "15 hours"
+    ],
+    [
+     "Format",
+     "Mostly practical"
+    ],
+    [
+     "Languages",
+     "FR, NL or EN"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "When someone collapses, their colleagues are there before the ambulance. The course teaches how to protect, call 112 and help a casualty. No medical knowledge is needed.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "Protect",
+      [
+       "Spotting the danger, securing the area and not exposing yourself"
+      ]
+     ],
+     [
+      "Alert",
+      [
+       "Calling 112 and giving the right information"
+      ]
+     ],
+     [
+      "Cardiac arrest",
+      [
+       "Recognising it, giving chest compressions and using a defibrillator"
+      ]
+     ],
+     [
+      "Unconscious casualty",
+      [
+       "Checking breathing and placing the person on their side"
+      ]
+     ],
+     [
+      "Choking",
+      [
+       "Back blows and abdominal thrusts"
+      ]
+     ],
+     [
+      "Bleeding and wounds",
+      [
+       "Stopping a haemorrhage and protecting the wound"
+      ]
+     ],
+     [
+      "Illness and burns",
+      [
+       "Recognising a heart attack or a stroke, cooling a burn, reacting to poisoning"
+      ]
+     ],
+     [
+      "Practical scenarios",
+      [
+       "Realistic scenarios, practised in small groups"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "All staff, in every sector. No prior knowledge required."
+     ]
+    ],
+    [
+     "Equipment",
+     [
+      "CPR manikin and training defibrillator."
+     ]
+    ],
+    [
+     "At the end",
+     [
+      "A certificate of attendance for people who have completed the whole programme."
+     ]
+    ],
+    [
+     "Good to know",
+     [
+      "This course does not replace the workplace first-aider training required by the regulations. It complements it."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "What is done in the first few minutes matters a great deal. Yet often only one person in the company knows what to do, and they are not always there.",
+     "The law also requires employers to organise first aid, for their workers and for other people on the premises: customers, visitors or subcontractors."
+    ]
+   },
+   "schema": {
+    "titre": "Three steps, always in this order",
+    "blocs": [
+     {
+      "type": "niveaux",
+      "items": [
+       [
+        "Protect",
+        "",
+        "Remove the danger for the casualty, for others and for yourself. You help no one by becoming the second casualty."
+       ],
+       [
+        "Alert",
+        "",
+        "Call 112. Say where you are, what happened and what condition the casualty is in. Stay on the line."
+       ],
+       [
+        "Help",
+        "",
+        "Do the right thing and watch over the casualty until the professionals arrive."
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Do we really practise?",
+      "Yes, most of the time.",
+      "The trainer demonstrates each technique, then everyone repeats it and is corrected."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Everyone practises on the manikin and with the defibrillator."
+     ],
+     [
+      "Is this the legally required first-aider training?",
+      "No, it complements it.",
+      "It comes on top of the workplace first-aider training, so that more people know how to act."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, we will send you the next dates."
+     ]
+    ]
+   },
+   "offre": "Tell us how many people you would like to train and in which language. You will receive a price and suggested dates.",
+   "sources": "FPS Employment, first aid (Code on well-being at work, book I, title 5)."
+  },
+  "diisocyanates": {
+   "titre": "Diisocyanates and hazardous substances",
+   "sous": "The compulsory course for polyurethane foams, adhesives, sealants, varnishes and paints",
+   "faits": [
+    [
+     "Duration",
+     "½ day"
+    ],
+    [
+     "Compulsory",
+     "Since August 2023"
+    ],
+    [
+     "To be renewed",
+     "Every 5 years"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "Diisocyanates are chemical substances found in many polyurethane-based products. They can cause asthma and skin allergies. The course teaches how to recognise these products and use them with protection.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "The products",
+      [
+       "What diisocyanates are, where they are found, how to read the label"
+      ]
+     ],
+     [
+      "Health effects",
+      [
+       "Asthma, skin allergies and how a person becomes allergic"
+      ]
+     ],
+     [
+      "Exposure",
+      [
+       "Through the lungs and the skin, and the limit values to comply with"
+      ]
+     ],
+     [
+      "Protection",
+      [
+       "Choosing and using personal protective equipment"
+      ]
+     ],
+     [
+      "The workstation",
+      [
+       "Ventilation and personal hygiene"
+      ]
+     ],
+     [
+      "Incidents",
+      [
+       "What to do in case of contact, cleaning and leaks"
+      ]
+     ],
+     [
+      "Waste",
+      [
+       "Disposing of empty packaging"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Painters and car body repairers",
+      "Waterproofing and facade workers",
+      "Window fitters and joiners",
+      "Industrial operators",
+      "People who supervise this work"
+     ]
+    ],
+    [
+     "At the end",
+     [
+      "The regulation requires the employer to document that the training was successfully completed, and to renew it at least every five years."
+     ]
+    ],
+    [
+     "Not sure?",
+     [
+      "Send us a photo of the label. We will tell you whether the course is needed."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "A person who becomes allergic often stays allergic, and may have to change jobs. Good working habits reduce this risk.",
+     "Since 24 August 2023, anyone who uses a product containing 0.1% or more diisocyanates at work must have passed this training. This also applies to people who supervise this work."
+    ]
+   },
+   "schema": {
+    "titre": "Three levels, depending on your use",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Level",
+       "When is this level needed?"
+      ],
+      "lignes": [
+       [
+        "General",
+        "For all professional uses"
+       ],
+       [
+        "Intermediate",
+        "Application by roller or brush, spraying in a ventilated booth, open mixing at room temperature"
+       ],
+       [
+        "Advanced",
+        "Spraying outdoors or with limited ventilation, products heated above 45 °C"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Look for this on the packaging: “As from 24 August 2023 adequate training is required before industrial or professional use”."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Does this apply to us?",
+      "We check this with you.",
+      "A photo of the label and the number of users are enough to start."
+     ],
+     [
+      "Which level is needed?",
+      "It depends on your use.",
+      "We confirm the level covered before you register."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Everyone can talk about the products they use."
+     ],
+     [
+      "When and where does the course take place?",
+      "On weekdays or at the weekend, in Anderlecht or at your company.",
+      "For a group, we set the date with you. For an individual registration, we will send you the next dates."
+     ]
+    ]
+   },
+   "offre": "Send us a photo of the label and the number of users. You will receive a price and suggested dates.",
+   "sources": "Regulation (EU) 2020/1149, REACH, Annex XVII, entry 74."
+  },
+  "conseiller-prevention": {
+   "titre": "Prevention adviser level III",
+   "sous": "The basic course (CP3) for carrying out the role in your company",
+   "faits": [
+    [
+     "Duration",
+     "7 days (at least 40 hours)"
+    ],
+    [
+     "Language",
+     "French"
+    ],
+    [
+     "Document",
+     "Certificate of attendance"
+    ],
+    [
+     "Group",
+     "10 people at most"
+    ],
+    [
+     "Place",
+     "In Anderlecht or at your company"
+    ],
+    [
+     "When",
+     "On weekdays or at the weekend"
+    ]
+   ],
+   "lead": "The prevention adviser helps the employer apply the law on well-being at work. Every company must have at least one. Level III is the basic course: it provides the knowledge required to start in this role.",
+   "programme": {
+    "titre": "What the course covers",
+    "parties": [
+     [
+      "Risk analysis",
+      [
+       "Spotting hazards, assessing risks and choosing preventive measures"
+      ]
+     ],
+     [
+      "Coordination",
+      [
+       "Working with the internal service, the external service and outside companies"
+      ]
+     ],
+     [
+      "Hygiene",
+      [
+       "Hygiene measures to put in place and follow up in the workplace"
+      ]
+     ],
+     [
+      "First aid",
+      [
+       "Organising help in case of an accident or illness, reacting to serious danger"
+      ]
+     ],
+     [
+      "The adviser's duties",
+      [
+       "Their role towards the employer, team leaders and workers"
+      ]
+     ],
+     [
+      "Reports",
+      [
+       "Writing the reports, opinions and documents required"
+      ]
+     ]
+    ],
+    "note": "The programme follows the six areas of article II.1-20 of the Code on well-being at work."
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "The person appointed in a company with fewer than 200 workers",
+      "An employer with fewer than 20 workers who carries out the role themselves",
+      "Managers who want to understand the rules"
+     ]
+    ],
+    [
+     "At the end",
+     [
+      "A certificate of attendance, to be kept in case of an inspection."
+     ]
+    ],
+    [
+     "And afterwards?",
+     [
+      "Advisers take refresher training every year. With five years of relevant experience, they can move on to level II."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why take this course?",
+    "textes": [
+     "The law of 4 August 1996 requires every employer to have a prevention adviser, whatever the size of the company.",
+     "In practice, the person appointed has often been given the title without the tools. They face the inspectorate, the external service or an accident alone. This course teaches them what to do, so that problems are seen before the accident."
+    ]
+   },
+   "schema": {
+    "titre": "Which level for your company?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Workers",
+       "Who is in charge of prevention?",
+       "Is level III enough?"
+      ],
+      "lignes": [
+       [
+        "Fewer than 20",
+        "The employer may do it themselves",
+        "Yes"
+       ],
+       [
+        "From 20 to 199",
+        "A member of staff",
+        "Yes"
+       ],
+       [
+        "From 200 to 1 000",
+        "A level II adviser",
+        "Only for the other advisers"
+       ],
+       [
+        "More than 1 000",
+        "A level I adviser",
+        "No"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "These thresholds are lower in high-risk sectors. In construction, for example, level II is required from 50 workers."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a centre, ask these questions",
+    "items": [
+     [
+      "Is the centre on the FPS Employment list?",
+      "Yes, for level III.",
+      "Under the name “Wisy asbl”. Check it on the FPS website, for us as for any other centre."
+     ],
+     [
+      "Is level III enough for us?",
+      "We check before you register.",
+      "Some sectors, including construction, require a higher level sooner."
+     ],
+     [
+      "How many people per group?",
+      "Ten at most.",
+      "Everyone can work on cases from their own company."
+     ],
+     [
+      "Are we on our own after the course?",
+      "No.",
+      "We can help the adviser in the field: safety review, action plan and follow-up."
+     ]
+    ]
+   },
+   "offre": "Tell us your sector and number of workers. You will receive a price and suggested dates.",
+   "sources": "FPS Employment, training of prevention advisers and list of basic courses. Code on well-being at work, art. II.1-2, II.1-20 and II.4-24."
+  },
+  "vca-entreprise": {
+   "titre": "Preparing for VCA* or VCA** certification",
+   "sous": "From the first meeting to the audit",
+   "faits": [
+    [
+     "For",
+     "Companies, with or without subcontractors"
+    ],
+    [
+     "First application",
+     "3 months in use before the final audit"
+    ],
+    [
+     "Certificate",
+     "Valid for 3 years"
+    ],
+    [
+     "Check",
+     "Every year"
+    ],
+    [
+     "Place",
+     "At your company"
+    ]
+   ],
+   "lead": "VCA Basic concerns a person. The VCA* or VCA** certificate concerns the whole company: it shows that safety is organised and followed up. We prepare the file and the teams with you. The audit is then carried out by an independent certification body.",
+   "programme": {
+    "titre": "What we do with you",
+    "parties": [
+     [
+      "Choosing the level",
+      [
+       "We check what your clients ask for and whether you work with subcontractors"
+      ]
+     ],
+     [
+      "Taking stock",
+      [
+       "We start from what you already have and compare it with the audit questions"
+      ]
+     ],
+     [
+      "Drawing up an action plan",
+      [
+       "The documents to create, the people to train and the person responsible for each point"
+      ]
+     ],
+     [
+      "Training the teams",
+      [
+       "VCA Basic for the workers, VOL-VCA for the team leaders"
+      ]
+     ],
+     [
+      "Putting it into practice",
+      [
+       "Safety meetings, inspections and analyses: the system must be in use before the audit"
+      ]
+     ],
+     [
+      "Preparing the audit",
+      [
+       "You go into the audit with a complete file and well-informed teams"
+      ]
+     ],
+     [
+      "Keeping the certificate",
+      [
+       "Follow-up before the annual audit, and keeping diplomas up to date"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Subcontractors",
+      "Construction, maintenance and technical companies",
+      "Contractors who use subcontractors"
+     ]
+    ],
+    [
+     "What the audit looks at",
+     [
+      "Keeping up with legislation",
+      "Risk analysis",
+      "Staff diplomas",
+      "Safety meetings",
+      "Inspections",
+      "Accident analysis"
+     ]
+    ],
+    [
+     "Good to know",
+     [
+      "No one can guarantee the certificate: the decision lies with the certification body."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why your clients ask for it",
+    "textes": [
+     "Belgian law requires a client to exclude a company that they know does not comply with the rules on well-being at work. FPS Employment mentions the VCA certificate among the elements that help them check.",
+     "Without this certificate, a serious company can lose a contract before it has even submitted a price. The file takes time and method: that is what we take care of with you."
+    ]
+   },
+   "schema": {
+    "titre": "VCA* or VCA**?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "",
+       "VCA*",
+       "VCA**"
+      ],
+      "lignes": [
+       [
+        "Who is it for?",
+        "Companies working without subcontractors",
+        "Companies that use subcontractors"
+       ],
+       [
+        "What is checked",
+        "Safety in the workplace",
+        "The same, plus organisation, project safety plans and the follow-up of subcontractors"
+       ],
+       [
+        "Audit questions",
+        "24 compulsory",
+        "28 compulsory, and at least 4 of the 8 additional ones"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "VCA checklist 2026/6.1, in force since 1 July 2026. Your clients may ask for a specific level: let's check together."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a support service, ask these questions",
+    "items": [
+     [
+      "Who trains my teams?",
+      "We do that too.",
+      "File preparation, VCA Basic and VOL-VCA: a single contact for everything."
+     ],
+     [
+      "What if my workers speak several languages?",
+      "Choice of eight languages.",
+      "VCA Basic is available in French, Dutch, English, German, Italian, Romanian, Bulgarian or Arabic."
+     ],
+     [
+      "How long does it take?",
+      "At least three months in use.",
+      "That is the rule for a first application. The total time depends on what you already have in place."
+     ],
+     [
+      "Do we have to stop our sites?",
+      "No.",
+      "Courses take place on weekdays, at the weekend or at your company."
+     ]
+    ]
+   },
+   "offre": "Tell us whether you already have a VCA certificate and when it expires. You will receive a written proposal with a price.",
+   "sources": "BeSaCC-VCA, VCA checklist 2026/6.1. FPS Employment, work with third parties (law of 4 August 1996, art. 9)."
+  },
+  "etat-des-lieux": {
+   "titre": "Safety review",
+   "sous": "A visit, a written report and an action plan",
+   "faits": [
+    [
+     "Carried out by",
+     "A prevention adviser"
+    ],
+    [
+     "Where",
+     "Your premises or your site"
+    ],
+    [
+     "You receive",
+     "A report and an action plan"
+    ],
+    [
+     "Follow-up",
+     "If you wish"
+    ],
+    [
+     "First contact",
+     "No obligation"
+    ]
+   ],
+   "lead": "A safety review shows where your company stands: what is in order, what is missing and what must be dealt with first. You know where to start, before an accident, an inspection or a request from a client.",
+   "programme": {
+    "titre": "How it works",
+    "parties": [
+     [
+      "A first contact",
+      [
+       "You tell us about your business, your team and your concerns"
+      ]
+     ],
+     [
+      "The visit",
+      [
+       "A prevention adviser looks at the situation on the spot, on your premises or your site"
+      ]
+     ],
+     [
+      "The documents",
+      [
+       "We examine what you already have: risk analysis, global prevention plan, annual action plan"
+      ]
+     ],
+     [
+      "The written report",
+      [
+       "The findings, clearly explained"
+      ]
+     ],
+     [
+      "The action plan",
+      [
+       "The measures to take, from most to least urgent, with useful training"
+      ]
+     ],
+     [
+      "Follow-up",
+      [
+       "If you wish, we continue with you and answer your questions"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Small and medium-sized companies",
+      "Companies with no one available for prevention",
+      "New prevention advisers"
+     ]
+    ],
+    [
+     "What the law requires",
+     [
+      "A risk analysis",
+      "A written global prevention plan, over five years",
+      "An action plan every year"
+     ]
+    ],
+    [
+     "Good to know",
+     [
+      "This support does not replace your internal or external prevention service."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why ask for one?",
+    "textes": [
+     "Every employer must analyse the risks in the company, draw up a global prevention plan and prepare an action plan every year. These obligations also apply to small organisations.",
+     "Many managers know this, but have neither the time nor the person to deal with it. The subject then comes back at the worst possible moment."
+    ]
+   },
+   "schema": {
+    "titre": "What an action plan looks like",
+    "blocs": [
+     {
+      "type": "plan",
+      "tete": [
+       "Finding",
+       "Measure",
+       "Deadline"
+      ],
+      "lignes": [
+       [
+        "Cardboard boxes block the emergency exit",
+        "Clear the exit and mark the area on the floor",
+        "Immediately"
+       ],
+       [
+        "The edge of the mezzanine has no guardrail",
+        "Close off access, then fit a guardrail",
+        "Immediately"
+       ],
+       [
+        "The machine has no safety instructions on display",
+        "Write the instructions and train the users",
+        "This month"
+       ],
+       [
+        "The extinguisher has no sign",
+        "Put up the pictogram",
+        "This quarter"
+       ]
+      ]
+     },
+     {
+      "type": "legende",
+      "texte": "Example made up for this sheet. The numbers refer to the drawing at the top of the sheet."
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing an adviser, ask these questions",
+    "items": [
+     [
+      "Is this an inspection?",
+      "No.",
+      "Our role is to help you. The report is for you."
+     ],
+     [
+      "What do we receive at the end?",
+      "A document you can use.",
+      "A written report and an action plan, in order of priority."
+     ],
+     [
+      "What if staff need training?",
+      "We can take care of it.",
+      "VCA, aerial platforms, BA4 and BA5, first aid: on weekdays, at the weekend or at your company."
+     ],
+     [
+      "What do we commit to at the start?",
+      "Nothing.",
+      "The first contact takes about ten minutes, by phone."
+     ]
+    ]
+   },
+   "offre": "Tell us about your business, the number of workers and your question. You will receive a written proposal with a price.",
+   "sources": "Code on well-being at work, book I, title 2 (art. I.2-8 and I.2-9)."
+  },
+  "coordination": {
+   "titre": "Safety and health coordination on construction sites",
+   "sous": "One contact, from design to acceptance",
+   "faits": [
+    [
+     "When",
+     "From 2 contractors on a site"
+    ],
+    [
+     "Phases",
+     "Design and construction"
+    ],
+    [
+     "Documents",
+     "PSS and DIU"
+    ],
+    [
+     "Visits",
+     "Regular, with a report"
+    ],
+    [
+     "Contact",
+     "One person"
+    ]
+   ],
+   "lead": "When several companies work on the same site, the risks of one become the risks of the other. The safety and health coordinator plans for these situations before the work, follows the site and gathers the documents needed later.",
+   "programme": {
+    "titre": "What we do for you",
+    "parties": [
+     [
+      "Analysing the project",
+      [
+       "You describe the site, we identify the obligations that apply"
+      ]
+     ],
+     [
+      "Assigning the roles",
+      [
+       "Client, architect, contractors: everyone knows what they must do"
+      ]
+     ],
+     [
+      "Writing the safety plan",
+      [
+       "The safety and health plan (PSS) is ready before the site opens"
+      ]
+     ],
+     [
+      "Following the site",
+      [
+       "Regular visits and follow-up of preventive measures"
+      ]
+     ],
+     [
+      "Reporting",
+      [
+       "After each visit, you know what must be corrected"
+      ]
+     ],
+     [
+      "Handing over the final file",
+      [
+       "The post-intervention file (DIU), useful for acceptance, future work or a sale"
+      ]
+     ]
+    ],
+    "note": ""
+   },
+   "cote": [
+    [
+     "Who is it for?",
+     [
+      "Architects",
+      "Building owners",
+      "Construction companies"
+     ]
+    ],
+    [
+     "Which sites?",
+     [
+      "Residential buildings",
+      "Renovation and conversion",
+      "Civil engineering and infrastructure",
+      "Industrial environments"
+     ]
+    ],
+    [
+     "Level A or B",
+     [
+      "The level required of the coordinator depends on the size of the site and its risks. We check this with you."
+     ]
+    ]
+   ],
+   "pourquoi": {
+    "titre": "Why have a coordinator?",
+    "textes": [
+     "Danger often arises where two companies meet: one removes a protection the other needs, two teams work one above the other, no one knows who must secure a floor opening.",
+     "That is why the regulations require a coordinator as soon as at least two companies work on the same site, at the same time or one after the other."
+    ]
+   },
+   "schema": {
+    "titre": "Who appoints the coordinator?",
+    "blocs": [
+     {
+      "type": "table",
+      "tete": [
+       "Floor area of the building",
+       "Who appoints?"
+      ],
+      "lignes": [
+       [
+        "Less than 500 m²",
+        "In principle the architect or, failing that, the main contractor"
+       ],
+       [
+        "500 m² or more",
+        "The building owner"
+       ]
+      ]
+     },
+     {
+      "type": "etapes",
+      "items": [
+       [
+        "Before the work",
+        "The safety and health plan (PSS)"
+       ],
+       [
+        "During the work",
+        "Visits and reports"
+       ],
+       [
+        "At the end",
+        "The post-intervention file (DIU)"
+       ]
+      ]
+     }
+    ]
+   },
+   "questions": {
+    "titre": "Before choosing a coordinator, ask these questions",
+    "items": [
+     [
+      "Will we always have the same person?",
+      "Yes.",
+      "A single contact follows the site, from design to acceptance."
+     ],
+     [
+      "Will we see the coordinator on site?",
+      "Yes, regularly.",
+      "Each visit is followed by a report stating what must be corrected."
+     ],
+     [
+      "What if a team is not trained?",
+      "We can train them.",
+      "VCA Basic, aerial platforms, BA4 and BA5: on weekdays, at the weekend or at your company."
+     ],
+     [
+      "What is left at the end?",
+      "A complete file.",
+      "The DIU is also used for future work or when the property is sold."
+     ]
+    ]
+   },
+   "offre": "Tell us the address, floor area and planned date of the site. You will receive a written proposal with a price.",
+   "sources": "Royal decree of 25 January 2001 on temporary or mobile construction sites. Law of 4 August 1996."
+  }
+ }
+}

@@ -35,7 +35,8 @@ test("chaque page à en-tête porte les deux menus, leur style et leur script, u
 test("menu des pages françaises = rendu de scripts/build-menu.js (sinon : node scripts/build-seo.js)", () => {
   PAGES.filter((f) => /<html lang="fr"/.test(read(f))).forEach((f) => {
     /* le montant est posé ensuite par scripts/build-prices.js */
-    const strip = (h) => h.replace(/(data-price-of="[^"]+">)[^<]*/g, "$1");
+    /* …et les liens du sélecteur de langue par scripts/lang-pages.js (page qui a une version linguistique) */
+    const strip = (h) => h.replace(/(data-price-of="[^"]+">)[^<]*/g, "$1").replace(/href="[^"]*"( data-lang-option=)/g, 'href=""$1');
     assert.equal(strip(Menu.inject(f, read(f), (k) => I18N.fr[k])), strip(read(f)), f);
   });
 });

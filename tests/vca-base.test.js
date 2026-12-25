@@ -39,8 +39,8 @@ test("registre : la VCA Base est une formation à page dédiée, construite depu
      publié à tort comme prix TVA comprise). Seule définition du montant sur le site. */
   assert.deepEqual(V.price, { amountCents: 30000, currency: "EUR", vatIncluded: true }, "300 € TVAC dans le registre"); assert.ok(!V.pricePending); assert.equal(V.priceUnit, "participant");
   assert.equal(V.durationDays, 1); assert.equal(V.exam.included, true); assert.equal(V.formatLabel, "Présentiel"); assert.equal(V.venue, "centre");
-  assert.equal(V.languages, null, "langues NON confirmées (l'ancienne page citait FR/EN/NL sans preuve)");
-  assert.equal(f.priceLabel, "300 € TVAC", "libellé = registre"); assert.ok(!f.pricePending); assert.equal(f.languages, undefined);
+  assert.deepEqual(V.languages, ["fr", "nl", "en", "de", "it", "ro", "bg", "ar"], "8 langues confirmées par Wisy Safety le 25/12/2026"); assert.equal(V.languageLabels.length, V.languages.length);
+  assert.equal(f.priceLabel, "300 € TVAC", "libellé = registre"); assert.ok(!f.pricePending); assert.deepEqual(f.languages, V.languageLabels);
   assert.equal(V.certification, "Certification VCA après réussite de l'examen");
   ["agréé", "agrément", "accrédité", "reconnu internationalement", "taux de réussite"].forEach((c) => assert.ok(V.unconfirmedClaims.includes(c), "affirmation non confirmée déclarée : " + c));
 });
@@ -189,7 +189,8 @@ test("la réussite n'est JAMAIS promise ; le diplôme n'est délivré qu'après 
   A.match(TEXT[PAGE], /aucune réussite n'est garantie/i);
   A.match(TEXT[PAGE], /Certification VCA après réussite de l'examen/);
   A.match(TEXT[ART2], /Aucune réussite n'est garantie/);
-  A.match(TEXT[PAGE], /Langue\s+Indiquée pour chaque session/, "langue : indiquée par session, jamais devinée");
+  A.match(TEXT[PAGE], /Langue\s+8 langues au choix/, "langues confirmées par Wisy Safety le 25/12/2026");
+  V.languageLabels.forEach((l) => assert.ok(TEXT[PAGE].includes(l.toLowerCase()), "langue du registre affichée : " + l));
   NEW.forEach((f) => A.doesNotMatch(TEXT[f], /Wisy Safety est (un )?(centre d'examen )?(agréé|accrédité|reconnu)/i, f));
 });
 

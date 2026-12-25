@@ -96,6 +96,7 @@ test("retour au français APRÈS une autre langue : le DOM (devenu étranger) es
 /* ------------------------------------------------------------------ versions linguistiques indexables (2026-12-03) */
 /* La copie servie dans une autre langue (ex. vca-basis-opleiding.html) = dictionnaire de CETTE langue, binding par binding. */
 const Alternates = require("../js/site-content.js").alternates();
+const LangPages = require("../scripts/lang-pages.js");
 Alternates.forEach((alt) => {
   test("[" + alt.url + "] HTML statique = dictionnaire « " + alt.lang + " » (texte, HTML, attributs) ; même structure que " + alt.of, () => {
     const html = read(alt.url).replace(/<!--[\s\S]*?-->/g, ""), src = read(alt.of).replace(/<!--[\s\S]*?-->/g, "");
@@ -103,7 +104,7 @@ Alternates.forEach((alt) => {
     [...html.matchAll(/<script[^>]*\bsrc="\/?(js\/i18n-data-[^"]+)"/g)].forEach((m) => vm.runInContext(read(m[1]), ctx, { filename: m[1] }));
     const D = ctx.window.I18N[alt.lang], bad = [];
     for (const m of html.matchAll(/<([a-z0-9]+)\b[^>]*?\sdata-i18n="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi)) if (text(String(D[m[2]])) !== text(m[3])) bad.push("[texte] " + m[2]);
-    for (const m of html.matchAll(/<([a-z0-9]+)\b[^>]*?\sdata-i18n-html="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi)) if (norm(String(D[m[2]])) !== norm(m[3])) bad.push("[html] " + m[2]);
+    for (const m of html.matchAll(/<([a-z0-9]+)\b[^>]*?\sdata-i18n-html="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/gi)) if (norm(LangPages.localLinks(String(D[m[2]]), alt.lang)) !== norm(m[3])) bad.push("[html] " + m[2]);
     for (const m of html.matchAll(/<[a-z0-9]+\b[^>]*\sdata-i18n-attr="([^"]+)"[^>]*>/gi)) for (const pair of m[1].split(",")) {
       const [attr, ...k] = pair.split(":"), got = m[0].match(new RegExp("\\s" + attr.trim() + '="([^"]*)"'));
       if (!got || decode(got[1]) !== String(D[k.join(":").trim()])) bad.push("[attr] " + pair);
@@ -114,7 +115,7 @@ Alternates.forEach((alt) => {
     assert.equal(keys(html), keys(src), "mêmes textes liés, dans le même ordre");
     assert.equal((html.match(/<script\b/g) || []).length, (src.match(/<script\b/g) || []).length, "mêmes scripts");
     assert.match(html, new RegExp('<html lang="' + alt.lang + '">'));
-    assert.match(html, /<span class="lang-btn__name" data-lang-current>Nederlands<\/span>/, "sélecteur : langue servie affichée sans JavaScript");
+    assert.ok(html.includes('<span class="lang-btn__name" data-lang-current>' + ctx.window.I18N.__names__[alt.lang] + "</span>"), "sélecteur : langue servie affichée sans JavaScript");
     assert.match(html, new RegExp('href="' + alt.of.replace(".", "\\.") + '" data-lang-option="fr"'), "sans JavaScript, « FR » mène à la page française");
     assert.doesNotMatch(html, /placeholder="Rechercher|aria-label="Rechercher sur le site"/, "bandeau de recherche servi dans la langue");
   });

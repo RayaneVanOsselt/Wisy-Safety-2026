@@ -86,27 +86,32 @@ const OG_ART_FIB2 = { file: "assets/images/partage/article-fibre-expert-1200x630
 /* Coordination : pas de carte de partage dédiée (aucun visuel de chantier fourni pour l'instant) —
    repli volontaire sur OG_DEFAULT, comme agenda.html / contact.html / avis.html / faq.html. */
 
+/* Fil d'Ariane d'une version linguistique : libellés AFFICHÉS sur la copie (clés du dictionnaire), adresses de la même
+   langue quand elles existent (le catalogue néerlandais pour une fiche néerlandaise). */
+const crumbs = (file, keys) => {
+  const p = LangPages.PAGES.find((x) => x.file === file);
+  const list = LangPages.PAGES.find((x) => x.source === "formations.html" && x.lang === p.lang);
+  const files = ["index.html", list ? list.file : "formations.html", file];
+  return keys.map((k, i) => [LangPages.text(p.source, p.lang, k), files[i]]);
+};
+
 /* Pages indexables. `graph` = nœuds JSON-LD ; `breadcrumb` = fil d'Ariane AFFICHÉ sur la page (les
    données structurées ne décrivent que ce que le visiteur voit). */
 const DOCS = [
   { file: "index.html", lastmod: "2026-12-08", graph: ["organization", "website"] },
-  { file: "formations.html", lastmod: "2026-12-08", graph: ["organization", "courseList"] },
-  { file: "formation-vca-base.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+  { file: "formations.html", lastmod: "2026-12-25", graph: ["organization", "courseList"] },
+  { file: "formation-vca-base.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["VCA Base", "formation-vca-base.html"]] },
-  /* Version NÉERLANDAISE indexable de la page VCA Base (rendue depuis la page française : scripts/lang-pages.js).
-     `lang` → <html lang>, og:locale, inLanguage ; fil d'Ariane = libellés néerlandais AFFICHÉS (dictionnaire). */
-  { file: "vca-basis-opleiding.html", lang: "nl", source: "formation-vca-base.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
-    breadcrumb: ["vca.bc_home", "vca.bc_formations", "vca.bc_current"].map((k, i) => [LangPages.text("formation-vca-base.html", "nl", k), ["index.html", "formations.html", "vca-basis-opleiding.html"][i]]) },
   /* VCA Entreprise : SERVICE d'accompagnement (nœud `service`, jamais `course`) — le tarif du registre y figure parce qu'il est affiché sur la page. */
-  { file: "vca-entreprise.html", graph: ["organization", "breadcrumb", "service"], image: OG_VCAE,
+  { file: "vca-entreprise.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "service"], image: OG_VCAE,
     breadcrumb: [["Accueil", "index.html"], ["VCA Entreprise", "vca-entreprise.html"]] },
   /* Fiches formation : `course` sans prix ni durée (non confirmés), `articles` = articles lus en modale sur la page. */
-  { file: "formation-vca-ligne-hierarchique.html", graph: ["organization", "breadcrumb", "course", "articles"], image: OG_VLH, lastmod: "2026-10-01",
+  { file: "formation-vca-ligne-hierarchique.html", graph: ["organization", "breadcrumb", "course", "articles"], image: OG_VLH, lastmod: "2026-12-25",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["VCA ligne hiérarchique", "formation-vca-ligne-hierarchique.html"]] },
-  { file: "formation-diisocyanates.html", graph: ["organization", "breadcrumb", "course", "articles"], image: OG_DII, lastmod: "2026-10-01",
+  { file: "formation-diisocyanates.html", graph: ["organization", "breadcrumb", "course", "articles"], image: OG_DII, lastmod: "2026-12-25",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Diisocyanates & substances dangereuses", "formation-diisocyanates.html"]] },
   /* Conseiller en prévention niveau III (2026-11-19) : `course` sans prix ni durée exacte (non confirmés). */
-  { file: "formation-conseiller-prevention-niveau-3.html", graph: ["organization", "breadcrumb", "course"], image: OG_CP3, lastmod: "2026-11-19",
+  { file: "formation-conseiller-prevention-niveau-3.html", graph: ["organization", "breadcrumb", "course"], image: OG_CP3, lastmod: "2026-12-25",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Conseiller en prévention niveau III", "formation-conseiller-prevention-niveau-3.html"]] },
   /* BA4 et BA5 : page commune, `course` sans prix ni durée (la BA5 n'a pas de durée confirmée). */
   { file: "formation-ba4-ba5.html", graph: ["organization", "breadcrumb", "course"], image: OG_BA, lastmod: "2026-12-25",
@@ -114,11 +119,11 @@ const DOCS = [
   /* CP1 / CP2 / CP3 : page d'orientation. Aucun nœud `course` : le CP3 a sa page, CP2 et CP1 ne sont pas des cours agréés de Wisy Safety. */
   { file: "formations-conseiller-prevention.html", graph: ["organization", "breadcrumb"], image: OG_CP3, lastmod: "2026-12-25",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Conseiller en prévention CP1, CP2, CP3", "formations-conseiller-prevention.html"]] },
-  { file: "formation-fibre-optique.html", graph: ["organization", "breadcrumb", "course"], image: OG_FIB, lastmod: "2026-10-01",
+  { file: "formation-fibre-optique.html", graph: ["organization", "breadcrumb", "course"], image: OG_FIB, lastmod: "2026-12-25",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"]] },
-  { file: "formation-nacelles-elevatrices.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
+  { file: "formation-nacelles-elevatrices.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Nacelles élévatrices", "formation-nacelles-elevatrices.html"]] },
-  { file: "formation-beps-premiers-secours.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_BEPS,
+  { file: "formation-beps-premiers-secours.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_BEPS,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["BEPS — Premier secours", "formation-beps-premiers-secours.html"]] },
   /* Formulaire d'inscription : on y arrive DEPUIS une session de l'agenda (décision du 07/12/2026). `noindex` :
      Google ne l'affiche plus en résultat (le visiteur passerait à côté des dates) et elle sort du sitemap ;
@@ -128,7 +133,7 @@ const DOCS = [
   { file: "avis.html", graph: ["organization"] },
   { file: "faq.html", graph: ["organization"] },   /* FAQPage : injecté par js/faq-page.js depuis les questions affichées */
   { file: "agenda.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb"], breadcrumb: [["Accueil", "index.html"], ["Agenda", "agenda.html"]] },
-  { file: "peb-wallonie-bruxelles.html", graph: ["organization", "breadcrumb", "pebCourses"],
+  { file: "peb-wallonie-bruxelles.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "pebCourses"],
     breadcrumb: [["Accueil", "index.html"], ["Certificateur PEB", "peb-wallonie-bruxelles.html"]] },
   /* Accompagnement en sécurité : SERVICE pour les entreprises (nœud dédié `supportService`), zone et public affichés sur la page. */
   { file: "accompagnement-securite.html", graph: ["organization", "breadcrumb", "supportService"], image: OG_VLH, lastmod: "2026-12-25",
@@ -136,7 +141,7 @@ const DOCS = [
   /* WiSy Coordination : SERVICE de coordination sécurité-santé de chantier (nœud dédié `coordinationService`,
      pas le `service` générique ci-dessus qui reste propre à VCA Entreprise). Aucun tarif, aucune zone
      géographique : rien n'est affiché sur la page à ce sujet, donc rien dans les données structurées. */
-  { file: "coordination.html", graph: ["organization", "breadcrumb", "coordinationService"],
+  { file: "coordination.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "coordinationService"],
     breadcrumb: [["Accueil", "index.html"], ["WiSy Coordination", "coordination.html"]] },
   /* Vérification des certificats : outil en ligne (aucune donnée de personne dans le <head>, rien d'indexable au-delà du formulaire). */
   { file: "certificats.html", graph: ["organization", "breadcrumb"],
@@ -158,7 +163,22 @@ const DOCS = [
   { file: "article-fibre-parcours-professionnels.html", graph: ["organization", "breadcrumb", "article"], image: OG_ART_FIB1, ogType: "article", lastmod: "2026-10-01",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"], ["Parcours professionnels", "article-fibre-parcours-professionnels.html"]] },
   { file: "article-fibre-devenir-expert.html", graph: ["organization", "breadcrumb", "article"], image: OG_ART_FIB2, ogType: "article", lastmod: "2026-10-01",
-    breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"], ["Devenir expert", "article-fibre-devenir-expert.html"]] }
+    breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"], ["Devenir expert", "article-fibre-devenir-expert.html"]] },
+  /* Versions linguistiques INDEXABLES (registre ALTERNATES), rendues depuis la page française déjà régénérée ci-dessus
+     (scripts/lang-pages.js). `lang` → <html lang>, og:locale, inLanguage. Les articles lus en modale ne sont décrits que sur la page française. */
+  { file: "veiligheidsopleidingen.html", lang: "nl", source: "formations.html", lastmod: "2026-12-25", graph: ["organization", "courseList"] },
+  { file: "vca-basis-opleiding.html", lang: "nl", source: "formation-vca-base.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+    breadcrumb: crumbs("vca-basis-opleiding.html", ["vca.bc_home", "vca.bc_formations", "vca.bc_current"]) },
+  { file: "vca-training-brussels.html", lang: "en", source: "formation-vca-base.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+    breadcrumb: crumbs("vca-training-brussels.html", ["vca.bc_home", "vca.bc_formations", "vca.bc_current"]) },
+  { file: "vol-vca-opleiding.html", lang: "nl", source: "formation-vca-ligne-hierarchique.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VLH,
+    breadcrumb: crumbs("vol-vca-opleiding.html", ["fx.bc_home", "fx.bc_formations", "dd.vca_hier"]) },
+  { file: "hoogwerker-opleiding.html", lang: "nl", source: "formation-nacelles-elevatrices.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
+    breadcrumb: crumbs("hoogwerker-opleiding.html", ["search.page_home_t", "nav.formations", "dd.nacelle"]) },
+  { file: "ba4-ba5-opleiding.html", lang: "nl", source: "formation-ba4-ba5.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_BA,
+    breadcrumb: crumbs("ba4-ba5-opleiding.html", ["fx.bc_home", "fx.bc_formations", "dd.ba45"]) },
+  { file: "diisocyanaten-opleiding.html", lang: "nl", source: "formation-diisocyanates.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_DII,
+    breadcrumb: crumbs("diisocyanaten-opleiding.html", ["fx.bc_home", "fx.bc_formations", "dd.diiso"]) }
 ];
 /* Pages techniques : jamais indexées, jamais dans le sitemap. */
 const TECHNICAL = ["404.html", "docs/maquettes/wisy-safety-header.html", "docs/maquettes/wisy-safety-footer.html"];
@@ -295,7 +315,8 @@ const NODES = {
       node.hasCourseInstance = [instance];
     }
     /* Ce que la formation prépare / délivre, tel qu'AFFICHÉ (« Certification VCA après réussite de l'examen »). */
-    if (t.exam && t.exam.included === true && t.certification) node.educationalCredentialAwarded = (L !== "fr" && t.id === "vca-base") ? T("vca.gl_cert_v") : t.certification;
+    /* (autre langue : seulement si le libellé affiché est traduit — VCA Base) */
+    if (t.exam && t.exam.included === true && t.certification && (L === "fr" || t.id === "vca-base")) node.educationalCredentialAwarded = L === "fr" ? t.certification : T("vca.gl_cert_v");
     /* Programme officiel (VCA Base : 4 chapitres, 12 sujets) — libellés FRANÇAIS affichés (clés vca.prog_*). */
     if (t.id === "vca-base" && t.programme) {
       node.syllabusSections = t.programme.map((ch) => ({
@@ -383,12 +404,12 @@ const NODES = {
         datePublished: p.published, dateModified: p.modified || p.published, author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID } }, citationOf(p.id))
     }))
   }),
-  courseList: () => ({
+  courseList: (doc) => ({
     "@type": "ItemList",
-    name: "Formations Wisy Safety",
+    name: doc.lang ? trl(doc.lang, "nav.formations") + " Wisy Safety" : "Formations Wisy Safety",
     itemListElement: Site.formations().map((f, i) => ({
       "@type": "ListItem", position: i + 1,
-      item: { "@type": "Course", name: fr(f.titleKey), description: fr(f.descKey), url: Site.absoluteUrl(f.url), provider: providerOf() }
+      item: { "@type": "Course", name: trl(doc.lang, f.titleKey), description: trl(doc.lang, f.descKey), url: Site.absoluteUrl(LangPages.localPath(f.url, doc.lang)), provider: providerOf() }
     }))
   }),
   contactPage: (doc, meta) => ({ "@type": "ContactPage", url: Site.absoluteUrl(doc.file), name: meta.title }),
@@ -536,7 +557,7 @@ function generate() {
     /* Section « Nos tarifs » (formations.html#tarifs) : régénérée depuis le registre des prix (scripts/build-tarifs.js). */
     if (doc.file === "formations.html") html = Tarifs.inject(html, fr);
     /* Fiches d'information lues en ligne : encart de la page, depuis scripts/build-fiches.js (la version linguistique vient de sa source). */
-    if (!doc.source) html = Fiches.inject(doc.file, html, fr);
+    if (!doc.source) html = LangPages.langLinks(Fiches.inject(doc.file, html, fr), doc.file);
     /* Texte des prix de la page (TVA comprise), dans la langue de la page : registre → scripts/build-prices.js. */
     html = PriceText.inject(html);
     out[doc.file] = withBlock(html, headBlock(doc, metaOf(html)));

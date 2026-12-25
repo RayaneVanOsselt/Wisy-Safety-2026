@@ -75,7 +75,10 @@ blocage du navigateur (TBT) 20 ms → 10–30 ms. En conditions réelles, le con
 1. **Publier** : valider (commit) puis fusionner la branche sur `main` → le site en ligne est mis à jour.
 2. **Google Search Console** (gratuit, indispensable) : https://search.google.com/search-console
    (demandez aussi l'indexation de `https://wisysafety.be/vca-basis-opleiding.html`)
-   - Ajouter la propriété **Domaine** `wisysafety.be` (vérification par un enregistrement TXT chez votre hébergeur DNS).
+   - Contrôle du 25/12/2026 : ni balise de validation Google dans le site, ni enregistrement TXT Google dans le DNS.
+     Cette étape reste donc à faire, et c'est la plus utile de toutes.
+   - Le plus simple : ajouter la propriété **Préfixe de l'URL** `https://wisysafety.be/`, choisir la méthode « Balise HTML »
+     et transmettre la balise à Claude, qui la place sur l'accueil. (Autre voie : propriété **Domaine** et enregistrement TXT.)
    - Menu « Sitemaps » : soumettre `https://wisysafety.be/sitemap.xml`.
    - « Inspection de l'URL » : coller `https://wisysafety.be/formation-vca-base.html` → **Demander l'indexation**
      (puis l'accueil et `formations.html`).
@@ -103,8 +106,9 @@ blocage du navigateur (TBT) 20 ms → 10–30 ms. En conditions réelles, le con
   seront déclarées à Google (`sameAs`).
 
 ### 3.3 Dans 1 à 3 mois : prendre de l'avance
-- ✅ **Page en néerlandais** : faite (voir partie 2). Même principe possible ensuite pour l'anglais ou pour d'autres pages
-  (catalogue, nacelles…) : une ligne dans `js/site-content.js` (ALTERNATES) + une description dans `scripts/lang-pages.js`.
+- ✅ **Pages en néerlandais et en anglais** : la VCA de base existe en néerlandais (03/12) et en anglais (25/12) ; le catalogue,
+  la VOL-VCA, les nacelles, la BA4/BA5 et les diisocyanates existent en néerlandais (25/12). Liste et méthode :
+  « Versions linguistiques indexables » dans `docs/README-SEO.md`. Textes à faire relire par une personne de chaque langue.
 - **Articles** autour du VCA (un par mois) : déroulement de l'examen, validité et renouvellement, VCA Base ou VOL-VCA,
   questions types (à partir de l'examen blanc officiel). Chacun renvoie vers la page VCA Base.
 - **Vitesse mobile** : regrouper les 7 feuilles de style chargées en tête de page (gain estimé 0,5 s en simulation mobile).
@@ -117,7 +121,8 @@ Premiers effets attendus après indexation : 2 à 4 semaines ; positions stables
 
 ## 5. Points à confirmer par Wisy Safety (rien n'a été inventé)
 - ✅ **Tarif** VCA Base : 300 € TVAC (250 € HTVA, précisé le 08/12/2026).
-- **Langue(s)** des sessions (colonne « Langue » de la feuille : elle s'affiche alors sur la page et dans les données Google).
+- ✅ **Langues** de la VCA de base : huit (français, néerlandais, anglais, allemand, italien, roumain, bulgare, arabe), confirmées
+  le 25/12/2026 et affichées sur la page. La colonne « Langue » de la feuille reste utile pour préciser celle d'une session.
 - **Centre d'examen reconnu** par BeSaCC-VCA / CSM ? (si oui : argument fort, à afficher avec la preuve).
 - **Planning après le 31/03/2027** : la pastille « Prochaine session » et les données Google suivent la feuille ; sans
   nouvelles dates, elles disparaissent d'elles-mêmes.

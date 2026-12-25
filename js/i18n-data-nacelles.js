@@ -449,7 +449,7 @@
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
     /* — Titre de l'onglet & accessibilité — */
-    "meta.title": "Opleiding hoogwerkers in Brussel | Wisy Safety",
+    "meta.title": "Opleiding hoogwerker in Brussel: theorie en praktijk | Wisy Safety",
     "nac.skip": "Ga naar de inhoud",
     "nac.bc_label": "Kruimelpad",
     /* — Hero — */

@@ -71,7 +71,7 @@
   });
 
   m("nl", {
-    "meta.title": "Veiligheidsopleidingen in Brussel: VCA, hoogwerkers, BEPS | Wisy Safety",
+    "meta.title": "Veiligheidsopleidingen in Brussel: VCA, hoogwerker | Wisy Safety",
     "fo.hero_pill": "Opleidingscentrum voor veiligheid · Anderlecht",
     "fo.hero_title": "Onze <span class=\"mark\">opleidingen</span>",
     "fo.hero_desc": "Acht opleidingen, van VCA tot eerste hulp. Elke pagina vermeldt wat gecontroleerd is en waar de informatie vandaan komt.",

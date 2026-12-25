@@ -342,7 +342,15 @@
   function service(id) { return SERVICES.filter(function (x) { return x.id === id; }).map(clone)[0] || null; }
   /* Versions linguistiques INDEXABLES (HTML servi dans une autre langue : scripts/lang-pages.js) — sitemap et hreflang,
      jamais dans la recherche ni l'assistant (ils traduisent déjà la page source). */
-  var ALTERNATES = [{ url: "vca-basis-opleiding.html", lang: "nl", of: "formation-vca-base.html" }];
+  var ALTERNATES = [
+    ["veiligheidsopleidingen.html", "nl", "formations.html"],
+    ["vca-basis-opleiding.html", "nl", "formation-vca-base.html"],
+    ["vca-training-brussels.html", "en", "formation-vca-base.html"],
+    ["vol-vca-opleiding.html", "nl", "formation-vca-ligne-hierarchique.html"],
+    ["hoogwerker-opleiding.html", "nl", "formation-nacelles-elevatrices.html"],
+    ["ba4-ba5-opleiding.html", "nl", "formation-ba4-ba5.html"],
+    ["diisocyanaten-opleiding.html", "nl", "formation-diisocyanates.html"]
+  ].map(function (a) { return { url: a[0], lang: a[1], of: a[2] }; });
   function alternates() { return ALTERNATES.map(clone); }
   function pages() { return PAGES.map(clone); }
   function page(id) { return PAGES.filter(function (p) { return p.id === id; }).map(clone)[0] || null; }

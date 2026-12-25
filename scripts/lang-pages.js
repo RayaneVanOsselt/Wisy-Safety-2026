@@ -24,11 +24,22 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 /* Versions linguistiques : adresse, langue et page source = registre js/site-content.js (ALTERNATES) ; ici seulement ce
    qui est propre au rendu. `description` = meta description de la copie (écrite ici, une fois : pas de clé i18n). */
 const Site = require("../js/site-content.js");
+const NL = { hreflang: "nl-BE", ogLocale: "nl_BE" }, EN = { hreflang: "en", ogLocale: "en_GB" };
 const EXTRA = {
-  "vca-basis-opleiding.html": {
-    hreflang: "nl-BE", ogLocale: "nl_BE",
-    description: "Opleiding VCA Basis (B-VCA) in Brussel: 1 dag op locatie in Anderlecht, € 300 incl. btw, examen inbegrepen. Beperkte plaatsen, online inschrijven, betalen op de examendag."
-  }
+  "veiligheidsopleidingen.html": { ...NL,
+    description: "Veiligheidsopleidingen in Anderlecht (Brussel): VCA Basis, VOL-VCA, BA4 en BA5, hoogwerker, eerste hulp, preventieadviseur en glasvezel. Prijzen, data en offerte." },
+  "vca-basis-opleiding.html": { ...NL,
+    description: "Opleiding VCA Basis (B-VCA) in Brussel: 1 dag in Anderlecht, € 300 incl. btw, examen inbegrepen, in 8 talen. Beperkte plaatsen, online inschrijven, betalen op de examendag." },
+  "vca-training-brussels.html": { ...EN,
+    description: "VCA Basic (B-VCA) course in Brussels: 1 day in Anderlecht, €300 incl. VAT, exam included, in 8 languages. Limited seats, online booking, pay on the day of the exam." },
+  "vol-vca-opleiding.html": { ...NL,
+    description: "VOL-VCA opleiding in Anderlecht (Brussel) voor ploegbazen en leidinggevenden: 2 dagen, examen inbegrepen, de 14 officiële thema's. Prijs op offerte." },
+  "hoogwerker-opleiding.html": { ...NL,
+    description: "Opleiding hoogwerker in Brussel: 1 dag theorie en praktijk, € 329 incl. btw per type hoogwerker. In het Nederlands, Frans of Engels. Data en online inschrijving." },
+  "ba4-ba5-opleiding.html": { ...NL,
+    description: "Opleiding BA4 (gewaarschuwde persoon) en BA5 (vakbekwame persoon) in Anderlecht: het verschil, het programma, het attest van de werkgever en de data." },
+  "diisocyanaten-opleiding.html": { ...NL,
+    description: "Opleiding diisocyanaten in Brussel: vereist sinds 24 augustus 2023 voor beroepsmatig gebruik van producten met 0,1 % of meer (Verordening (EU) 2020/1149)." }
 };
 const PAGES = Site.alternates().map((a) => {
   if (!EXTRA[a.url]) throw new Error("scripts/lang-pages.js : rendu non décrit pour " + a.url);
@@ -96,6 +107,26 @@ function applyAll(html, reps) {
   return s + html.slice(at);
 }
 
+/* Liens internes d'une version linguistique : une page qui existe aussi dans la langue `lang` est liée à CETTE version
+   (ancre et paramètres gardés). Un visiteur, et Google, passent ainsi d'une page néerlandaise à l'autre. */
+function localLinks(html, lang) {
+  return PAGES.filter((p) => p.lang === lang)
+    .reduce((s, p) => s.replace(new RegExp('(\\shref=")' + p.source.replace(/\./g, "\\.") + '(?=["#?])', "g"), (all, a) => a + p.file), html);
+}
+/* Même règle pour une adresse seule (données structurées). */
+function localPath(url, lang) {
+  const p = PAGES.find((x) => x.lang === lang && x.source === url);
+  return p ? p.file : url;
+}
+/* Sélecteur de langue : une langue qui a sa propre adresse y mène par un vrai lien (suivi par Google, et sans JavaScript). */
+function langLinks(html, file) {
+  (alternatesOf(file) || []).forEach((g) => {
+    const L = g.lang;
+    html = html.replace(new RegExp('href="[^"]*" data-lang-option="' + L + '"', "g"), 'href="' + g.file + '" data-lang-option="' + L + '"');
+  });
+  return html;
+}
+
 /* Rendu complet de la copie `page` à partir du HTML français `srcHtml`. */
 function render(page, srcHtml) {
   const I = dictOf(srcHtml), L = page.lang;
@@ -113,8 +144,7 @@ function render(page, srcHtml) {
   const names = I.__names__ || {};
   must(/(data-lang-current>)[^<]*(<)/, (all, a, b) => a + escText(names[L] || L) + b, "langue affichée");
   must(/(data-lang-current-code>)[^<]*(<)/, (all, a, b) => a + L.toUpperCase() + b, "code de langue affiché");
-  html = html.replace(/href="\?lang=fr" data-lang-option="fr"/g, 'href="' + page.source + '" data-lang-option="fr"')
-    .replace(new RegExp('href="\\?lang=' + L + '" data-lang-option="' + L + '"', "g"), 'href="' + page.file + '" data-lang-option="' + L + '"');
+  html = langLinks(localLinks(html, L), page.file);
   /* Recherche (dépliée sous l'en-tête par la loupe) : libellés posés à l'exécution par js/search.js (refreshStatic) —
      servis ici dans la langue. */
   const S = (k) => escAttr(get(k));
@@ -140,4 +170,4 @@ function text(file, lang, key) {
   return v;
 }
 
-module.exports = { PAGES, render, alternatesOf, dictOf, replacementsFor, text };
+module.exports = { PAGES, render, alternatesOf, dictOf, replacementsFor, text, localLinks, localPath, langLinks };

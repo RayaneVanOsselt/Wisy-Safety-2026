@@ -24,7 +24,7 @@
 
   /* ---------------- FRANÇAIS (langue source — miroir du HTML) ---------------- */
   m("fr", {
-    "meta.title": "Formation Certificateur PEB 2026 | Bruxelles & Wallonie | Wisy Safety",
+    "meta.title": "Formation Certificateur PEB | Bruxelles & Wallonie | Wisy Safety",
     "peb.page_a1": "Aller au contenu",
     "peb.hero_nav1": "Fil d'Ariane",
     "peb.bc_a1": "Accueil",
@@ -280,7 +280,7 @@
 
   /* ---------------- ENGLISH ---------------- */
   m("en", {
-    "meta.title": "PEB Certifier Training 2026 | Brussels & Wallonia | Wisy Safety",
+    "meta.title": "PEB Certifier Training | Brussels & Wallonia | Wisy Safety",
     "peb.page_a1": "Skip to content",
     "peb.hero_nav1": "Breadcrumb",
     "peb.bc_a1": "Home",
@@ -536,7 +536,7 @@
 
   /* ---------------- NEDERLANDS ---------------- */
   m("nl", {
-    "meta.title": "Opleiding PEB-certificeerder 2026 | Brussel & Wallonië | Wisy Safety",
+    "meta.title": "Opleiding PEB-certificeerder | Brussel & Wallonië | Wisy Safety",
     "peb.page_a1": "Ga naar de inhoud",
     "peb.hero_nav1": "Kruimelpad",
     "peb.bc_a1": "Home",
@@ -792,7 +792,7 @@
 
   /* ---------------- AFRIKAANS ---------------- */
   m("af", {
-    "meta.title": "Opleiding PEB-sertifiseerder 2026 | Brussel & Wallonië | Wisy Safety",
+    "meta.title": "Opleiding PEB-sertifiseerder | Brussel & Wallonië | Wisy Safety",
     "peb.page_a1": "Gaan na die inhoud",
     "peb.hero_nav1": "Broodkrummelpad",
     "peb.bc_a1": "Tuis",
@@ -1048,7 +1048,7 @@
 
   /* ---------------- العربية ---------------- */
   m("ar", {
-    "meta.title": "دورة مُصدِر شهادات PEB 2026 | بروكسل ووالونيا | Wisy Safety",
+    "meta.title": "دورة مُصدِر شهادات PEB | بروكسل ووالونيا | Wisy Safety",
     "peb.page_a1": "انتقل إلى المحتوى",
     "peb.hero_nav1": "مسار التنقل",
     "peb.bc_a1": "الرئيسية",
@@ -1308,7 +1308,7 @@
 
   /* ---------------- БЪЛГАРСКИ ---------------- */
   m("bg", {
-    "meta.title": "Обучение за PEB сертификатор 2026 | Брюксел и Валония | Wisy Safety",
+    "meta.title": "Обучение за PEB сертификатор | Брюксел и Валония | Wisy Safety",
     "peb.page_a1": "Към съдържанието",
     "peb.hero_nav1": "Навигационна пътека",
     "peb.bc_a1": "Начало",
@@ -1564,7 +1564,7 @@
 
   /* ---------------- DEUTSCH ---------------- */
   m("de", {
-    "meta.title": "Schulung zum PEB-Zertifizierer 2026 | Brüssel & Wallonien | Wisy Safety",
+    "meta.title": "Schulung zum PEB-Zertifizierer | Brüssel & Wallonien | Wisy Safety",
     "peb.page_a1": "Zum Inhalt springen",
     "peb.hero_nav1": "Brotkrumennavigation",
     "peb.bc_a1": "Startseite",
@@ -1820,7 +1820,7 @@
 
   /* ---------------- ROMÂNĂ ---------------- */
   m("ro", {
-    "meta.title": "Formare certificator PEB 2026 | Bruxelles & Valonia | Wisy Safety",
+    "meta.title": "Formare certificator PEB | Bruxelles & Valonia | Wisy Safety",
     "peb.page_a1": "Treceți la conținut",
     "peb.hero_nav1": "Traseu de navigare",
     "peb.bc_a1": "Acasă",
@@ -2077,7 +2077,7 @@
 
   /* ---------------- ITALIANO ---------------- */
   m("it", {
-    "meta.title": "Formazione certificatore PEB 2026 | Bruxelles e Vallonia | Wisy Safety",
+    "meta.title": "Formazione certificatore PEB | Bruxelles e Vallonia | Wisy Safety",
     "peb.page_a1": "Vai al contenuto",
     "peb.hero_nav1": "Percorso di navigazione",
     "peb.bc_a1": "Home",
@@ -2333,7 +2333,7 @@
 
   /* ---------------- SLOVENŠČINA ---------------- */
   m("sl", {
-    "meta.title": "Usposabljanje za certifikatorja PEB 2026 | Bruselj in Valonija | Wisy Safety",
+    "meta.title": "Usposabljanje za certifikatorja PEB | Bruselj in Valonija | Wisy Safety",
     "peb.page_a1": "Preskoči na vsebino",
     "peb.hero_nav1": "Drobtinice",
     "peb.bc_a1": "Domov",

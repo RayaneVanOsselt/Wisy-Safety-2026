@@ -142,7 +142,7 @@ test("JSON-LD : valide, types autorisés, une Organisation dont les faits = coor
     assert.equal(g["@graph"].filter((n) => n["@type"] === "WebSite").length, f === "index.html" ? 1 : 0, f + " : WebSite sur l'accueil uniquement");
     /* Zone desservie : celle de la source unique, AFFICHÉE dans la barre du haut de la page. */
     assert.deepEqual(org[0].areaServed.map((a) => a.name), C.areaServed, f + " : areaServed = js/faq-data.js");
-    assert.match(read(f), /data-i18n="util\.badge">[^<]*(Bruxelles &amp; Wallonie|Brussel &amp; Wallonië)/, f + " : zone desservie visible (fr / nl)");
+    assert.match(read(f), /data-i18n="util\.badge">[^<]*(Bruxelles &amp; Wallonie|Brussel &amp; Wallonië|Brussels &amp; Wallonia)/, f + " : zone desservie visible (fr / nl / en)");
     assert.equal(org[0].contactPoint.email, C.email);
     /* identité légale : celle AFFICHÉE (pied de page « TVA BE 1027.725.391 », mentions légales « Wisy Safety ASBL ») */
     assert.equal(org[0].legalName, SEO.LEGAL.legalName); assert.equal(org[0].vatID, SEO.LEGAL.vatID);
@@ -181,7 +181,7 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   /* fils d'Ariane : mêmes libellés que ceux affichés */
   SEO.DOCS.filter((d) => d.breadcrumb).forEach((d) => {
     const html = read(d.file);
-    const at = html.search(/aria-label="(?:Fil d|Kruimelpad)/);   /* fil d'Ariane : libellé français, ou néerlandais sur la version nl */
+    const at = html.search(/aria-label="(?:Fil d|Kruimelpad|Breadcrumb)/);   /* fil d'Ariane : libellé français, néerlandais ou anglais */
     const nav = html.slice(at, html.indexOf("</nav>", at));
     const visible = [...nav.matchAll(/<(?:a|span|li)\b[^>]*>([^<]+)</g)].map((m) => decode(m[1]).trim()).filter(Boolean);
     const ld = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement.map((i) => i.name);
@@ -213,7 +213,7 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   });
 });
 
-test("VCA Base : la fiche Course reprend le registre (durée, prix TVAC) ; langues NON confirmées → aucune `inLanguage`", () => {
+test("VCA Base : la fiche Course reprend le registre (durée, prix TVAC)  et les 8 langues confirmées le 25/12/2026", () => {
   const V = Trainings.vcaBase, html = read(V.url), course = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "Course");
   assert.equal(course.name, V.fullTitle); assert.equal(course.timeRequired, "P1D");
   /* tarif publié (07/12/2026) : offre « Paid » avec le montant, la devise et la mention TVA du registre — rien d'autre */
@@ -223,7 +223,7 @@ test("VCA Base : la fiche Course reprend le registre (durée, prix TVAC) ; langu
   assert.equal(course.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise (TVAC)");
   assert.match(strip(html), /Paiement sur place, le jour de l'examen/, "paiement sur place, le jour de l'examen (17/12/2026)");
   assert.doesNotMatch(strip(html), /virement|IBAN|communication structurée|numéro de compte/i, "plus aucun virement ni numéro de compte (17/12/2026)");
-  assert.ok(!("inLanguage" in course), "langues non confirmées : aucune langue déclarée");
+  assert.deepEqual(course.inLanguage, V.languages, "langues de la formation et de l'examen = registre");
   /* mode et lieu (présentiel au centre, 1 jour) — AUCUNE date : les sessions sont décrites à l'exécution depuis la feuille */
   assert.equal(course.hasCourseInstance.length, 1);
   const inst = course.hasCourseInstance[0];
@@ -371,4 +371,19 @@ test("version néerlandaise de la page VCA Base : indexable, servie en néerland
   assert.equal(c.offers.priceSpecification.valueAddedTaxIncluded, true, "TVA comprise");
   assert.match(text, /€ 300 incl\. btw/, "prix affiché en néerlandais");
   assert.ok(!c.hasCourseInstance.some((i) => "startDate" in i), "aucune date inventée");
+});
+
+test("versions linguistiques : langue, titre et description propres ; liens entre pages de la même langue ; la page française y mène par un vrai lien", () => {
+  const all = Site.alternates();
+  assert.ok(all.length >= 7, "versions linguistiques : " + all.length);
+  all.forEach((a) => {
+    const html = read(a.url), src = read(a.of), meta = SEO.metaOf(html), s = SEO.metaOf(src), g = ldBlocks(html)[0]["@graph"];
+    const body = html.slice(html.indexOf("<body")).replace(/<a\b[^>]*data-lang-option=[^>]*>/g, "");
+    assert.equal(g.find((n) => n["@type"] === "WebPage").inLanguage, a.lang, a.url);
+    assert.notEqual(meta.title, s.title, a.url + " : titre propre"); assert.notEqual(meta.description, s.description, a.url + " : description propre");
+    assert.notEqual(meta.h1, s.h1, a.url + " : H1 traduit");
+    all.filter((b) => b.lang === a.lang).forEach((b) => assert.ok(!new RegExp('href="' + b.of.replace(/\./g, "\\.") + '["#?]').test(body), a.url + " : lien vers " + b.of + " au lieu de " + b.url));
+    assert.ok(src.includes('href="' + a.url + '" data-lang-option="' + a.lang + '"'), a.of + " → " + a.url + " (sélecteur de langue, sans JavaScript)");
+    assert.doesNotMatch(JSON.stringify(g.filter((n) => /Course|ItemList|BreadcrumbList/.test(n["@type"]))), /Accueil|Formation |après réussite/, a.url + " : données structurées dans la langue de la page");
+  });
 });

@@ -16,7 +16,8 @@ const HTML = read("index.html");
 const MAIN = HTML.slice(HTML.indexOf('<main class="home"'), HTML.indexOf("</main>"));
 const TEXT = MAIN.replace(/<script\b[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
 const part = (s, a, b) => { const i = s.indexOf(a); return s.slice(i, s.indexOf(b, i) + b.length); };
-const noCurrent = (s) => s.replace(/\s*aria-current="page"/g, "");
+/* (seule différence permise : le sélecteur mène à la version linguistique de la page quand elle existe — scripts/lang-pages.js) */
+const noCurrent = (s) => s.replace(/\s*aria-current="page"/g, "").replace(/href="[^"]*"( data-lang-option=)/g, 'href=""$1');
 const I18N = (() => { const ctx = { window: {} }; ctx.window.I18N = {}; require("node:vm").runInNewContext(read("js/i18n-data-common.js") + read("js/i18n-data-search.js") + read("js/i18n-data-home.js"), ctx); return ctx.window.I18N; })();
 
 /* ------------------------------------------------------------------ en-tête / pied de page */

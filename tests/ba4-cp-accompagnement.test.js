@@ -20,6 +20,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const Trainings = require("../js/trainings-data.js");
 const Sources = require("../js/sources-data.js");
 const Site = require("../js/site-content.js");
+const LangPages = require("../scripts/lang-pages.js");
 
 const BA = "formation-ba4-ba5.html", CPN = "formations-conseiller-prevention.html", ACC = "accompagnement-securite.html";
 const PAGES = { [BA]: "ba", [CPN]: "cpn", [ACC]: "acc" };
@@ -109,8 +110,10 @@ test("on s'y retrouve : menu, accueil, catalogue, tarifs et pied de page mènent
     const withMenu = fs.readdirSync(ROOT).filter((x) => x.endsWith(".html") && read(x).includes("<!-- menu:start"));
     assert.ok(withMenu.length >= 25, "pages avec menu : " + withMenu.length);
     withMenu.forEach((x) => ["menu", "mmenu"].forEach((m) => {
+      /* une page néerlandaise mène à la version néerlandaise quand elle existe */
+      const to = LangPages.localPath(f, (read(x).match(/<html lang="([a-z]{2})"/) || [])[1]);
       const h = read(x), nav = h.slice(h.indexOf("<!-- " + m + ":start"), h.indexOf("<!-- " + m + ":end"));
-      assert.ok(nav.includes('href="' + f + '"'), x + " · " + m + " → " + f);
+      assert.ok(nav.includes('href="' + to + '"'), x + " · " + m + " → " + to);
     }));
     assert.ok(index.slice(index.indexOf("<main")).includes('href="' + f + '"'), "accueil → " + f);
     assert.ok(formations.slice(formations.indexOf("<main")).includes('href="' + f + '"'), "catalogue → " + f);

@@ -40,7 +40,7 @@ const PAGES = ["index", "formations", "contact", "avis", "inscription", "faq", "
   "politique-de-confidentialite", "conditions-generales-utilisation", "404",
   "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert",
   "certificats",
-  /* version linguistique indexable (néerlandais, rendue par scripts/build-seo.js) */ "vca-basis-opleiding"].map((n) => n + ".html");
+  /* versions linguistiques indexables (rendues par scripts/build-seo.js) */ ...Object.values(require("../js/site-content.js").alternates()).map((a) => a.url.replace(/\.html$/, ""))].map((n) => n + ".html");
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 

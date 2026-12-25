@@ -48,6 +48,16 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "level": "Base",
     "priceLabel": "300 € TVAC",
     "format": "Présentiel",
+    "languages": [
+      "Français",
+      "Néerlandais",
+      "Anglais",
+      "Allemand",
+      "Italien",
+      "Roumain",
+      "Bulgare",
+      "Arabe"
+    ],
     "audience": [
       "ouvriers et personnel opérationnel",
       "techniciens de maintenance",
@@ -1004,5 +1014,11 @@ export const SITE_PATHS: string[] = [
   "formation-fibre-optique.html",
   "formation-beps-premiers-secours.html",
   "vca-entreprise.html",
-  "vca-basis-opleiding.html"
+  "veiligheidsopleidingen.html",
+  "vca-basis-opleiding.html",
+  "vca-training-brussels.html",
+  "vol-vca-opleiding.html",
+  "hoogwerker-opleiding.html",
+  "ba4-ba5-opleiding.html",
+  "diisocyanaten-opleiding.html"
 ];

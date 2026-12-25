@@ -74,7 +74,7 @@
 .fi-doc p, .fi-doc li, .fi-doc dd, .fi-doc td { text-wrap: pretty; }
 .fi-def { position: absolute; }
 
-.fi-top { display: grid; background: #E4F0ED; padding: 1.75rem var(--fi-x) 0; gap: 1.25rem; }
+.fi-top { display: grid; grid-template-columns: minmax(0, 1fr); background: #E4F0ED; padding: 1.75rem var(--fi-x) 0; gap: 1.25rem; }
 .fi-genre { font-family: var(--font-titre); font-weight: 500; font-size: .95rem; color: #1F6F64; }
 .fi-doc .fi-titre { margin: .5rem 0 .7rem; font-weight: 700; font-size: clamp(1.75rem, 7.6cqi, 3rem); line-height: 1.08; letter-spacing: -.022em; text-wrap: balance; hyphens: manual; overflow-wrap: break-word; }
 .fi-titre:focus { outline: none; }

@@ -38,7 +38,7 @@
  * =========================================================================
  */
 
-var VERSION = "1.9.0";
+var VERSION = "1.9.1";
 
 var CONFIG = {
   FILE_NAME: "Réservations - Wisy Safety",
@@ -220,7 +220,7 @@ COLS[TAB.BOOKINGS] = [
   ["email", "E-mail", "", 210, false],
   ["phone", "Téléphone", "", 130, false],
   ["company", "Entreprise", "", 180, false],
-  ["participants", "Participants", "Noms transmis (détail : onglet « Participants »).", 260, false],
+  ["participants", "Participants", "Un nom par ligne (détail : onglet « Participants »).", 260, false],
   ["lang", "Langue du site", "", 80, false],
   ["expires", "Expire le", "Mode « validation manuelle » : sans validation, les places sont libérées à cette date.", 135, true],
   ["cancelled", "Annulée le", "", 135, false],
@@ -283,6 +283,9 @@ function clean_(v, max) {
 
 /** Texte saisi par un visiteur, écrit tel quel : l'apostrophe initiale empêche Google Sheets d'y voir une formule. */
 function asText_(s) { return s === "" || s == null ? "" : "'" + s; }
+
+/** Noms d'une case « Participants » de l'onglet Réservations : un par ligne (séparés par « · » avant la version 1.9.1). */
+function namesIn_(v) { return String(v == null ? "" : v).split(/\s+·\s+|[\r\n]+/).map(function (n) { return clean_(n); }).filter(Boolean); }
 
 function isDate_(v) { return Object.prototype.toString.call(v) === "[object Date]" && !isNaN(v.getTime()); }
 
@@ -578,7 +581,7 @@ function readBookings_() {
       email: clean_(get_(t, row, "email"), 160),
       company: clean_(get_(t, row, "company"), 160),
       phone: clean_(get_(t, row, "phone"), 60),
-      participants: clean_(get_(t, row, "participants"), 2000),
+      participants: namesIn_(get_(t, row, "participants")),
       lang: clean_(get_(t, row, "lang"), 5),
       expires: isDate_(exp) ? exp : cellDateTime_(exp) || null,
       request: clean_(get_(t, row, "request"), 80)
@@ -881,7 +884,7 @@ function submitBooking_(body) {
       var s = it.sessionId ? sessions.byId[it.sessionId] : null;
       var status = s ? (manual ? B_PENDING : B_CONFIRMED) : B_REQUEST;
       var names = it.participants === null ? "À communiquer" :
-        it.participants.map(function (p) { return [p.firstName, p.lastName].join(" ").trim(); }).join(" · ") || "À communiquer";
+        it.participants.map(function (p) { return [p.firstName, p.lastName].join(" ").trim(); }).join("\n") || "À communiquer";
       bookingRows.push(rowFor_(bookings.t, {
         received: now, ref: ref, session: s ? s.id : "", training: it.trainingName, when: s ? whenText_(s) : "À convenir",
         seats: it.quantity, status: status,
@@ -1915,6 +1918,7 @@ function tick() {
     }
     refreshAll_();
     fillPeopleDates_();
+    splitNames_();
     SpreadsheetApp.flush();
   } finally {
     lock.releaseLock();
@@ -1960,6 +1964,7 @@ function onOpen() {
     .addToUi();
   /* À l'ouverture : chiffres à jour, sessions passées ou annulées masquées (feuille rangée seulement). */
   try { if (refreshHome_()) hideOldSessions_(); } catch (e) { /* la page d'accueil sera renouvelée par la tâche automatique */ }
+  try { splitNames_(); } catch (e) { /* repris par la tâche automatique */ }
 }
 
 /** Modification à la main : identifiants complétés, compteurs recalculés, liste publique renouvelée. */
@@ -2333,7 +2338,7 @@ function listeDesParticipants() {
     ["Référence", "Statut", "Demandeur", "Entreprise", "E-mail", "Téléphone", "Places / participants"]];
   b.rows.forEach(function (r) {
     if (r.session !== s.id || !concerned_(r, now)) return;
-    rows.push([r.ref, r.statusRaw, r.name, r.company, r.email, r.phone, r.seats + " — " + r.participants]);
+    rows.push([r.ref, r.statusRaw, r.name, r.company, r.email, r.phone, r.seats + " — " + r.participants.join(", ")]);
   });
   rows.push(["", "", "", "", "", "", ""]);
   rows.push(["Participants nommés", "", "", "", "", "", ""]);
@@ -2800,7 +2805,7 @@ function realignBookings_() {
   var names = {}, key = function (tab, row) { return ["ref", "session", "training"].map(function (f) { return clean_(get_(tab, row, f)); }).join("|"); };
   for (var i = 1; i < p.values.length; i++) {
     var n = clean_(clean_(get_(p, p.values[i], "first")) + " " + clean_(get_(p, p.values[i], "last"))), k = key(p, p.values[i]);
-    if (n && clean_(get_(p, p.values[i], "ref"))) names[k] = names[k] ? names[k] + " · " + n : n;
+    if (n && clean_(get_(p, p.values[i], "ref"))) names[k] = names[k] ? names[k] + "\n" + n : n;
   }
   /* Le décalage s'arrête à la dernière ligne fantôme : les réservations arrivées ensuite sont bien rangées. */
   var ghosts = ghostLines_(t, BOOKING_LEFT), last = ghosts.length ? ghosts[ghosts.length - 1] : 0;
@@ -2812,7 +2817,7 @@ function realignBookings_() {
     for (var l = 2; l <= last; l++) {
       var expected = names[key(t, t.values[l - 1])];
       if (!expected) continue;
-      if (clean_(right(l + shift)[0]) !== expected) return false;
+      if (namesIn_(right(l + shift)[0]).join("\n") !== expected) return false;
       checked++;
     }
     return checked >= 2;
@@ -2829,6 +2834,19 @@ function realignBookings_() {
     return shift;
   }
   return 0;
+}
+
+/** Réservations écrites par une version précédente : un participant par ligne dans la case. Renvoie le nombre de cases modifiées. */
+function splitNames_() {
+  var t = table_(TAB.BOOKINGS), done = 0;
+  if (!t || t.col.participants === undefined) return 0;
+  for (var i = 1; i < t.values.length; i++) {
+    var names = get_(t, t.values[i], "participants");
+    if (typeof names !== "string" || names.indexOf(" · ") < 0) continue;
+    setCell_(t, i + 1, "participants", asText_(namesIn_(names).join("\n")));
+    done++;
+  }
+  return done;
 }
 
 /** Retire des colonnes d'après leur en-tête. `onlyIfEmpty` : une colonne qui contient quelque chose est gardée. */
@@ -2932,6 +2950,7 @@ function tidy_(limit) {
   /* Réservations et Participants : d'abord le décalage, puis les lignes fantômes, puis les colonnes. */
   res.shift = realignBookings_();
   [[TAB.BOOKINGS, BOOKING_LEFT], [TAB.PEOPLE, ["ref", "training", "first", "last", "email"]]].forEach(function (x) { res.ghosts += deleteLines_(x[0], ghostLines_(table_(x[0]), x[1])); });
+  splitNames_();
   keepDetails_();
   res.columns = dropColumns_(TAB.BOOKINGS, RETIRED_BOOKING_COLUMNS, false).concat(dropColumns_(TAB.BOOKINGS, RETIRED_IF_EMPTY, true), dropColumns_(TAB.REQUESTS, RETIRED_REQUEST_COLUMNS, false));
 

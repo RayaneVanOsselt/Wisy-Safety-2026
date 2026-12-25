@@ -83,8 +83,8 @@ par e-mail, comme avant.
 | Onglet | Ce qu'on y trouve |
 |---|---|
 | **Accueil** | Le tableau de bord : un bouton et un chiffre par page, la liste *À faire*, les prochaines sessions avec leurs participants. Renouvelé à l'ouverture, puis toutes les 10 minutes. Page entièrement écrite par le script : ne rien y noter. |
-| **Réservations** | Qui s'est inscrit, à quelle formation et à quelle date |
-| **Participants** | Les noms des personnes à former, avec la date de leur session |
+| **Réservations** | Une ligne par inscription : qui a réservé, pour quelle formation et quelle date. Un client peut inscrire plusieurs personnes : leurs noms sont l'un sous l'autre dans la colonne *Participants* |
+| **Participants** | Une ligne par personne à former, avec la date de sa session |
 | **Sessions** | Les dates de l'agenda du site (à chaque ouverture, les sessions passées ou annulées sont masquées) |
 | **Demandes** | Les messages des formulaires du site. **Réponse envoyée ? Supprimez la ligne** : il ne reste que ce qui est à traiter, et l'e-mail reste dans info@ |
 | **Formations** | Les formations et services du site. « Réservable en ligne » dit si le script accepte une inscription ; c'est la page du site qui affiche, ou non, le bouton |
@@ -234,6 +234,11 @@ par jour avec Gmail, 1 500 avec Google Workspace) et rien n'est envoyé à Outlo
 
 ## 5. Mettre à jour le script
 
+> **Version 1.9.1 (25/12/2026)** : un participant par ligne dans la colonne *Participants* de *Réservations* (avant : noms à la suite, séparés
+> par « · »). Les inscriptions déjà enregistrées sont remises en forme à l'ouverture de la feuille ou par la tâche automatique. Rien d'autre
+> ne change. **Mise en place** : coller › Enregistrer › recharger la feuille. Le déploiement n'est pas nécessaire : avec l'application web
+> 1.9.0, une nouvelle inscription est remise en forme dans les 10 minutes.
+>
 > **Version 1.9.0 (25/12/2026)** : page d'accueil en tableau de bord, même présentation dans tous les onglets, *File d'envoi* masqué,
 > colonnes de *Demandes* et *Notes* retirées, suppression de ce qui est avant le 25/12/2026 (section 3). Places, réservations, e-mails aux
 > clients et réponses au site inchangés, aucune nouvelle autorisation Google. **Mise en place** : copie de la feuille › coller ›

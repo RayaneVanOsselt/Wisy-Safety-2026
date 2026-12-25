@@ -1,5 +1,5 @@
 "use strict";
-/* Feuille Google simple (demande de Wisy Safety du 25/12/2026, scripts 1.8.0 et 1.9.0) : menu « 🧹 Ranger la feuille ».
+/* Feuille Google simple (demande de Wisy Safety du 25/12/2026, scripts 1.8.0 à 1.9.1) : menu « 🧹 Ranger la feuille ».
    Une FAUSSE feuille (tests/helpers/gas-fake.js) reproduit l'état de la feuille réelle ce jour-là, avec des noms inventés :
    onglets « Écarts Outlook » et « Journal », colonnes du virement, et participants décalés de 5 lignes parce que des CELLULES
    (pas des lignes entières) avaient été supprimées dans les colonnes de gauche.
@@ -162,11 +162,36 @@ test("ranger : chaque participant est remis en face de SON inscription, aucune i
   assert.equal(G.ctx.tidy_().shift, 2);
   const rows = G.sheet("Réservations").records();
   assert.deepEqual(plain(rows.map((r) => [r["Référence"], r["Demandeur"], r["Participants"], r["Langue du site"], r["Clé de requête (technique)"]])), [
-    ["WSR-2026-AAAAA", "Alma", "Alma Un", "nl", "cle-a"], ["WSR-2026-BBBBB", "Bruno", "Bruno Un · Bruno Deux", "en", "cle-b"],
+    ["WSR-2026-AAAAA", "Alma", "Alma Un", "nl", "cle-a"], ["WSR-2026-BBBBB", "Bruno", "Bruno Un\nBruno Deux", "en", "cle-b"],
     ["WSR-2026-CCCCC", "Chloe", "Chloe Un", "fr", "cle-c"], ["WSR-2026-DDDDD", "Denis", "Denis Un", "fr", "cle-d"]]);
   assert.equal(G.sheet("Réservations").getLastRow(), 5); assert.equal(G.sheet("Participants").getLastRow(), 6);
   assert.deepEqual([...G.sheet("File d'envoi").hiddenRows], [2], "file d'envoi : ligne vide masquée, jamais supprimée");
   assert.equal(G.sheet("File d'envoi").getLastRow(), 3);
+});
+
+test("un participant par ligne : nouvelles inscriptions, puis anciennes à l'ouverture et par la tâche automatique", () => {
+  const names = (G) => plain(G.sheet("Réservations").records().map((r) => r["Participants"]));
+  ["onOpen", "tick"].forEach((run) => {
+    const G = oldSheet();
+    G.ctx.tidy_();
+    const sheet = G.sheet("Réservations"), column = sheet.grid[0].indexOf("Participants");
+    sheet.grid[2][column] = "Bruno Un · Bruno Deux";            // écrit par la version 1.9.0
+    const others = () => JSON.stringify(sheet.grid.map((r) => r.filter((v, c) => c !== column)));
+    const before = others();
+    G.ctx[run]();
+    assert.deepEqual(names(G), ["Alma Un", "Bruno Un\nBruno Deux", "Chloe Un", "Denis Un"], run);
+    assert.equal(others(), before, run + " : rien d'autre ne change");
+    assert.equal(G.ctx.splitNames_(), 0, "relançable sans effet");
+  });
+  const G = oldSheet();
+  G.ctx.tidy_();
+  assert.equal(G.post({ action: "book", requestId: "r-participants-ligne-1", lang: "fr",
+    customer: { firstName: "Farid", lastName: "Essai", email: "farid@exemple.be", phone: "0470 00 00 01" }, billing: {},
+    items: [{ training: "vca-base", sessionId: "2027-01-13-vca-base", quantity: 3,
+      participants: [["Farid", "Essai"], ["Ines", "Jean-Marie"], ["=Hugo", "D'Essai"]].map((n) => ({ firstName: n[0], lastName: n[1], email: "" })) }] }).status, "ok");
+  assert.equal(names(G).pop(), "Farid Essai\nInes Jean-Marie\n=Hugo D'Essai");
+  assert.deepEqual(plain(G.ctx.readBookings_().rows.pop().participants), ["Farid Essai", "Ines Jean-Marie", "=Hugo D'Essai"]);
+  assert.equal(G.ctx.realignBookings_(), 0, "les noms sur plusieurs lignes restent comparés à l'onglet Participants");
 });
 
 test("ranger : au moindre doute sur le décalage, les participants ne bougent pas ; une feuille bien alignée non plus", () => {

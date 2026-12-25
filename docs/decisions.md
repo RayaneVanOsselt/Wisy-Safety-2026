@@ -269,6 +269,17 @@ ne supprime aucune inscription. Il répare aussi un décalage constaté ce jour-
 suppression de cellules), seulement si l'onglet *Participants* le prouve. BA5, CP2, CP1 et accompagnement sont dans *Formations* sans
 réservation en ligne, comme sur le site. Mode d'emploi : `docs/README-RESERVATIONS.md`, section 3.
 
+**55 quinquies. Tableau de bord et grand nettoyage, script 1.9.0** (demande de Wisy Safety du 25/12/2026, le soir : « supprime […] tout ce
+qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supprime la page d'envoi », « quelque chose de pro »).
+- **Avant le 25/12/2026** : lecture par date de **session**, pas par date d'inscription. Les demandes sans date et les messages, qui n'ont
+  pas de session, sont jugés sur leur date de réception. Suppression définitive, annoncée ligne par ligne avant de confirmer ; une copie
+  complète de la feuille a été faite avant dans le Drive de Wisy Safety.
+- **File d'envoi masqué, pas supprimé** : c'est par lui que partent toutes les confirmations et leurs nouveaux essais. Les échecs, qu'on
+  ne verrait plus, remontent dans *À faire* sur la page d'accueil. Ses anciennes lignes sont vidées sur place, jamais supprimées, pour
+  ne pas décaler un envoi en cours.
+- **Demandes sans colonne Statut** : une ligne présente = un message à traiter ; on la supprime une fois la réponse partie.
+- **Noms des participants sur l'accueil** : la feuille est privée (partage limité à son propriétaire, vérifié le 25/12/2026).
+
 ## Seules la VCA Base et les Nacelles gardent un prix affiché (17/12/2026)
 
 56. **Prix affichés : VCA Base (300 € TVAC, examen inclus, payée le jour de l'examen) et Nacelles élévatrices (329 € TVAC

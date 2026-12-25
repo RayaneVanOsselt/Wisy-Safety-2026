@@ -1,5 +1,5 @@
 "use strict";
-/* Feuille Google simple (demande de Wisy Safety du 25/12/2026, script 1.8.0) : menu « 🧹 Ranger la feuille ».
+/* Feuille Google simple (demande de Wisy Safety du 25/12/2026, scripts 1.8.0 et 1.9.0) : menu « 🧹 Ranger la feuille ».
    Une FAUSSE feuille (tests/helpers/gas-fake.js) reproduit l'état de la feuille réelle ce jour-là, avec des noms inventés :
    onglets « Écarts Outlook » et « Journal », colonnes du virement, et participants décalés de 5 lignes parce que des CELLULES
    (pas des lignes entières) avaient été supprimées dans les colonnes de gauche.
@@ -56,26 +56,105 @@ function oldSheet(change) {
 const site = (G) => { G.cache.clear(); return plain(G.get().sessions); };
 const say = (G, answer) => vm.runInContext("ui_ = (function (o) { return function () { var u = o(); return { ButtonSet: u.ButtonSet, Button: u.Button, alert: function () { u.alert.apply(u, arguments); return '" + answer + "'; } }; }; })(ui_);", G.ctx);
 
-test("ranger : onglets et colonnes inutiles retirés, ordre et liens de l'accueil ; le site affiche exactement la même chose", () => {
+const home = (G) => G.sheet("Accueil").grid.map((r) => r.slice(1, 6));
+const homeRow = (G, first) => plain(home(G).find((r) => r[0] === first) || null);
+
+test("ranger : onglets et colonnes inutiles retirés, page d'envoi masquée, liens de l'accueil ; le site affiche exactement la même chose", () => {
   const G = oldSheet(), before = site(G);
   assert.equal(before.length, 3);
   say(G, "YES");
   const res = plain(G.ctx.rangerLaFeuille());
   assert.deepEqual(G.sheets.map((s) => s.getName()), ["Accueil", "Réservations", "Participants", "Sessions", "Demandes", "Formations", "File d'envoi"]);
+  assert.deepEqual(G.sheets.filter((s) => s.isSheetHidden()).map((s) => s.getName()), ["File d'envoi"], "masquée, pas supprimée : les confirmations passent par elle");
   assert.deepEqual(res.tabs, ["Journal", "Écarts Outlook"]);
-  assert.deepEqual(res.columns, ["Montant à payer", "Communication structurée", "Paiement reçu le", "N° de TVA", "Adresse de facturation"]);
-  assert.deepEqual(plain(G.sheet("Réservations").grid[0]).filter(Boolean), OLD_BOOKINGS.filter((h) => !res.columns.includes(h)));
+  assert.deepEqual(res.columns, ["Montant à payer", "Communication structurée", "Paiement reçu le", "Notes", "N° de TVA", "Adresse de facturation", "Statut"]);
+  assert.deepEqual(plain(G.sheet("Réservations").grid[0]).filter(Boolean), OLD_BOOKINGS.filter((h) => !res.columns.includes(h) || h === "Statut"));
+  assert.deepEqual(plain(G.sheet("Demandes").grid[0]).filter(Boolean).sort(), ["Clé de requête (technique)", "E-mail", "Formulaire", "Message", "Nom", "Reçue le", "Référence", "Société", "Sujet", "Téléphone"]);
   assert.deepEqual(site(G), before, "aucun changement pour les visiteurs");
-  const home = G.sheet("Accueil");
-  assert.deepEqual(home.grid.slice(4, 10).map((r) => r[0]), ["Réservations", "Participants", "Sessions", "Demandes", "Formations", "File d'envoi"]);
-  home.grid.slice(4, 10).forEach((r, i) => assert.equal(home.links[(5 + i) + ":1"], "#gid=" + G.sheet(r[0]).getSheetId(), "lien vers " + r[0]));
-  assert.equal(home.grid[4][2], "4 inscrits aux prochaines sessions, 1 demande sans date à rappeler");
-  assert.deepEqual(plain(home.grid.slice(14, 18).map((r) => r.slice(0, 4))), [
-    ["mercredi 30 décembre 2026", "VCA Base", "1 sur 5", "09:00 à 17:00"],
-    ["mercredi 13 janvier 2027", "VCA Base", "1 sur 5", "À compléter (onglet Sessions, colonnes Début et Fin)"],
-    ["dimanche 24 janvier 2027", "VCA Base", "2 sur 5", "À compléter (onglet Sessions, colonnes Début et Fin)"], ["", "", "", ""]]);
-  assert.doesNotMatch(JSON.stringify(home.grid), /Alma|Bruno|Chloe|Denis|exemple\.be/, "aucun nom sur l'accueil");
+  assert.deepEqual(plain(home(G)[6]), ["Réservations", "Participants", "Sessions", "Demandes", "Formations"]);
+  home(G)[6].forEach((n, i) => assert.equal(G.sheet("Accueil").links["7:" + (2 + i)], "#gid=" + G.sheet(n).getSheetId(), "lien vers " + n));
+  assert.deepEqual(plain(home(G)[7]), [4, 4, 3, 0, 13]);
+  assert.deepEqual(homeRow(G, "Fixer l'horaire"), ["Fixer l'horaire", "13/01 VCA Base  ·  24/01 VCA Base", "", "", "Sessions"]);
+  assert.deepEqual(homeRow(G, "mercredi 30 décembre 2026\ndans 5 jours"), ["mercredi 30 décembre 2026\ndans 5 jours", "VCA Base", "●○○○○  1 sur 5", "Denis Un", "09:00 à 17:00"]);
+  assert.deepEqual(homeRow(G, "dimanche 24 janvier 2027\ndans 30 jours"), ["dimanche 24 janvier 2027\ndans 30 jours", "VCA Base", "●●○○○  2 sur 5", "Bruno Un\nBruno Deux", "À compléter"]);
+  assert.match(G.alerts[0], /AVANT|avant le 25\/12\/2026/); assert.match(G.alerts[0], /1 demande sans date/); assert.match(G.alerts[0], /GARDÉ : 3 inscriptions/); assert.match(G.alerts[0], /Créer une copie/);
   assert.match(G.alerts.pop(), /Feuille rangée/);
+});
+
+test("ranger : supprime ce qui est avant le 25/12/2026 selon la date de SESSION ; une inscription prise avant pour une session d'après reste", () => {
+  const G = oldSheet((d) => {
+    d.Formations.push(["conseiller-prevention", "Conseiller en prévention niveau III", "Formation", "Sur devis", "7 jours", "", true]);
+    d["Réservations"].push(left("WSR-2026-EEEEE", "2026-12-13-vca-base", "VCA Base", 1, "Emma").concat(right("Emma Un", "fr", "cle-e")),
+      left("WSR-2026-FFFFF", "", "Fibre optique", 1, "Farid").concat(right("Farid Un", "fr", "cle-f")),
+      left("WSR-2026-GGGGG", "2026-12-21-conseiller-prevention", "Conseiller en prévention niveau III", 1, "Gina").concat(right("Gina Un", "fr", "cle-g")));
+    d["Réservations"][9][0] = day("2026-12-26");   // Farid : demande sans date reçue APRÈS
+    d.Sessions.splice(1, 0, ["2026-12-21-conseiller-prevention", "Conseiller en prévention niveau III", day("2026-12-21"), "", "", 5, 1, 4, "Ouverte", "", "", "", true, "", "", "21/12/2026, 28/12/2026"],
+      ["2026-12-24-ba4", "BA4 — Personne avertie", day("2026-12-24"), "", "", 5, 0, 5, "Annulée", "", "", "", true, "", "", ""], ["2026-12-25-ba4", "BA4 — Personne avertie", day("2026-12-25"), "", "", 5, 0, 5, "Ouverte", "", "", "", true, "", "", ""]);
+    d.Participants.push(["WSR-2026-EEEEE", "2026-12-13-vca-base", "VCA Base", "Emma", "Un", ""], ["WSR-2026-ZZZZZ", "2026-12-13-vca-base", "VCA Base", "Essai", "Orphelin", ""],
+      ["WSR-2026-FFFFF", "", "Fibre optique", "Farid", "Un", ""], ["WSR-2026-GGGGG", "2026-12-21-conseiller-prevention", "Conseiller en prévention niveau III", "Gina", "Un", ""]);
+    d.Demandes.push([day("2026-12-26"), "WSC-2026-BBBBB", "Contact", "Demande de devis", "Hugo", "hugo@exemple.be", "Nouvelle"], ["illisible", "WSC-2026-CCCCC", "Contact", "Autre", "Ines", "ines@exemple.be", "Nouvelle"]);
+    d["File d'envoi"].push([day("2026-12-08"), "Avis", "info@wisysafety.be", "En attente", "À envoyer", 1, day("2027-01-01"), "", "WSR-2026-BBBBB", "<p>c</p>", "", ""],
+      [day("2026-12-26"), "Confirmation client", "farid@exemple.be", "Objet", "Envoyé", 1, "", "", "WSR-2026-FFFFF", "<p>d</p>", "", ""]);
+  });
+  const before = site(G), res = plain(G.ctx.tidy_("2026-12-25"));
+  assert.deepEqual(res.removed, { sessions: 2, dated: 1, undated: 1, people: 3, requests: 1, emails: 1 });
+  assert.deepEqual(plain(G.sheet("Réservations").records().map((r) => r["Demandeur"])), ["Bruno", "Chloe", "Denis", "Farid", "Gina"], "le cycle de Gina finit le 28/12 : gardé");
+  assert.deepEqual(plain(G.sheet("Participants").records().map((r) => r["Prénom"])), ["Bruno", "Bruno", "Chloe", "Denis", "Farid", "Gina"]);
+  assert.deepEqual(plain(G.sheet("Sessions").records().map((r) => r["Identifiant"]).filter(Boolean)),
+    ["2026-12-21-conseiller-prevention", "2026-12-25-ba4", "2026-12-30-vca-base", "2027-01-05-ba4", "2027-01-13-vca-base", "2027-01-24-vca-base"], "le 25/12 lui-même et les sessions annulées à venir restent");
+  assert.deepEqual(plain(G.sheet("Demandes").records().map((r) => r["Nom"])), ["Hugo", "Ines"], "date illisible : jamais supprimée");
+  const out = G.sheet("File d'envoi").grid;
+  assert.ok(out[2].every((v) => v === ""), "ancien e-mail : ligne vidée, à sa place"); assert.equal(out[3][3], "En attente", "un e-mail pas encore parti n'est jamais effacé"); assert.equal(out[4][2], "farid@exemple.be");
+  assert.deepEqual(site(G), before);
+  /* Relancé : plus rien à supprimer. Sans date (installer) : rien n'est supprimé. */
+  assert.deepEqual(plain(G.ctx.tidy_("2026-12-25")).removed, { sessions: 0, dated: 0, undated: 0, people: 0, requests: 0, emails: 0 });
+  assert.deepEqual(plain(oldSheet().ctx.tidy_()).removed, { sessions: 0, dated: 0, undated: 0, people: 0, requests: 0, emails: 0 });
+});
+
+test("ranger : « Détails » d'une demande repris sous le message ; date de la session ajoutée dans « Participants »", () => {
+  const G = oldSheet((d) => {
+    d.Demandes = [["Reçue le", "Référence", "Nom", "Message", "Détails", "Page", "Langue du site", "Statut", "Notes", "E-mail à l'équipe"],
+      [day("2026-12-26"), "WSC-2026-AAAAA", "Eva", "Bonjour", "Région : Bruxelles", "/peb.html", "fr", "Nouvelle", "", "Envoyé"], [day("2026-12-26"), "WSC-2026-BBBBB", "Hugo", "", "Phase du projet : Conception", "", "fr", "Nouvelle", "", "Envoyé"]];
+  });
+  G.ctx.tidy_();
+  assert.deepEqual(plain(G.sheet("Demandes").records().map((r) => r["Message"])), ["Bonjour\n\nRégion : Bruxelles", "Phase du projet : Conception"]);
+  assert.ok(!["Détails", "Page", "Langue du site", "Statut", "Notes", "E-mail à l'équipe"].some((h) => G.sheet("Demandes").grid[0].includes(h)));
+  const P = G.sheet("Participants");
+  assert.deepEqual(plain(P.grid[0].slice(0, 4)), ["Référence", "Session", "Date de la session", "Formation"]);
+  assert.ok(P.hiddenCols.has(2) && !P.hiddenCols.has(3), "identifiant technique masqué, date visible");
+  assert.equal(P.records()[1]["Date de la session"], "2027-01-24"); assert.equal(P.records()[0]["Date de la session"], "À convenir");
+});
+
+test("page d'envoi masquée : la confirmation part toujours ; un échec est signalé sur l'accueil, puis renvoyé par le menu", () => {
+  const G = oldSheet();
+  G.ctx.tidy_("2026-12-25");
+  const book = (id, email) => G.post({ action: "book", requestId: id, lang: "fr", customer: { firstName: "Eva", lastName: "Zes", email, phone: "0470" }, items: [{ training: "vca-base", sessionId: "2027-01-13-vca-base", quantity: 2, participants: null }] });
+  assert.equal(book("masquee-000001", "eva@exemple.be").status, "ok");
+  assert.deepEqual(G.mails.map((m) => m.to), ["eva@exemple.be", "info@wisysafety.be"]);
+  assert.ok(G.sheet("File d'envoi").isSheetHidden(), "elle ne réapparaît pas");
+  G.ctx.tick();
+  assert.match(home(G)[3][0], /E-mails de confirmation : tous partis/);
+  assert.deepEqual(homeRow(G, "Demander les noms"), ["Demander les noms", "Eva Zes (13/01)", "", "", "Réservations"]);
+  const q = G.sheet("File d'envoi"), last = q.getLastRow();
+  q.grid[last - 1][4] = "Échec"; q.grid[last - 1][5] = 6;
+  G.ctx.tick();
+  assert.match(home(G)[3][0], /⚠ 1 e-mail non parti/); assert.match(homeRow(G, "E-mail non parti")[1], /^info@wisysafety\.be/);
+  G.ctx.synchroniserMaintenant();
+  assert.equal(G.mails.length, 3); assert.match(home(G)[3][0], /tous partis/); assert.equal(homeRow(G, "E-mail non parti"), null);
+});
+
+test("accueil : demandes sans date et messages à traiter en tête ; « Rien à faire » quand tout est en ordre ; ancienne page (1.8.0) laissée telle quelle", () => {
+  const G = oldSheet();
+  G.ctx.tidy_();
+  assert.deepEqual(homeRow(G, "Proposer une date"), ["Proposer une date", "Alma  ·  0470 00 00 00  ·  Fibre optique", "", "", "Réservations"]);
+  assert.deepEqual(homeRow(G, "Répondre"), ["Répondre", "Eva  ·  Question  ·  reçu le 16/12", "", "", "Demandes"]);
+  G.sheet("Réservations").deleteRows(2, 1); G.sheet("Demandes").deleteRows(2, 1);
+  const S = G.sheet("Sessions"); [5, 6].forEach((l) => { S.grid[l - 1][3] = "09:00"; });
+  G.ctx.tick();
+  assert.ok(homeRow(G, "✔ Rien à faire")); assert.equal(home(G)[7][3], 0);
+  const O = oldSheet((d) => { d.Accueil = [["Wisy Safety : réservations des formations"], ["Cliquez sur un nom pour ouvrir la page."]]; }), old = JSON.stringify(O.sheet("Accueil").grid);
+  assert.equal(O.ctx.refreshHome_(), false);
+  assert.equal(JSON.stringify(O.sheet("Accueil").grid), old);
 });
 
 test("ranger : chaque participant est remis en face de SON inscription, aucune inscription perdue, lignes vides retirées", () => {
@@ -133,17 +212,19 @@ test("ranger : sessions passées ou annulées masquées (jamais supprimées), no
   const G = oldSheet();
   assert.equal(G.ctx.tidy_().hidden, 2);
   const S = G.sheet("Sessions");
-  assert.deepEqual([...S.hiddenRows], [2, 4]); assert.ok(S.hiddenCols.has(14) && S.hiddenCols.has(15), "colonnes Outlook masquées");
+  assert.deepEqual([...S.hiddenRows], [2, 4]); assert.ok(S.hiddenCols.has(1) && S.hiddenCols.has(14) && S.hiddenCols.has(15), "identifiant et colonnes Outlook masqués");
   assert.equal(S.records().filter((r) => r["Identifiant"]).length, 5);
   G.ctx.nouvelleSession();
   assert.equal(S.grid[6][8], "Ouverte", "ligne 7, sous la dernière session");
   G.ctx.afficherToutesLesSessions();
   assert.equal(S.hiddenRows.size, 0);
+  G.ctx.onOpen();
+  assert.deepEqual([...S.hiddenRows], [2, 4], "masquées à nouveau à la prochaine ouverture");
   const ok = G.post({ action: "book", requestId: "simple-apres-rangement", lang: "nl", customer: { firstName: "Eva", lastName: "Zes", email: "eva@exemple.be", phone: "0470" }, items: [{ training: "vca-base", sessionId: "2027-01-13-vca-base", quantity: 1, participants: [{ firstName: "Eva", lastName: "Zes" }] }] });
   assert.equal(ok.status, "ok");
   const last = G.sheet("Réservations").records().pop();
   assert.equal(last["Demandeur"], "Eva Zes"); assert.equal(last["Participants"], "Eva Zes"); assert.equal(last["Langue du site"], "nl");
   assert.equal(G.mails.length, 2);
   G.ctx.tick();
-  assert.equal(G.sheet("Accueil").grid[15][2], "2 sur 5", "l'accueil suit les inscriptions");
+  assert.equal(homeRow(G, "mercredi 13 janvier 2027\ndans 19 jours")[2], "●●○○○  2 sur 5", "l'accueil suit les inscriptions");
 });

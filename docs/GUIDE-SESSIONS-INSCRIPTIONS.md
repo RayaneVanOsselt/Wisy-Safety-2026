@@ -114,7 +114,7 @@ fausse, corrigez-la (ou annulez-la) dans la feuille : l'agenda se met à jour to
 | **Créer une formation sur plusieurs jours** (ex. un nouveau cycle CP3) | *➕ Nouvelle session* (ou une ligne vide), colonne **Date** = le 1er jour, colonne **Jours de la formation** = toutes les dates séparées par des virgules, ex. `05/04/2027, 09/04/2027, 12/04/2027`. Une seule ligne = une seule inscription pour tous les jours. Pour les cycles suivants du planning, ils peuvent aussi être ajoutés dans `PLANNING.CYCLES`. |
 | Passer de l'ancien découpage CP3 aux cycles | *🔁 Regrouper le CP3 en cycles de 7 jours…* (une seule fois) : annule les sessions CP3 d'un jour sans réservation, transforme la session du 1er jour de chaque cycle en cycle. Une fenêtre montre ce qui va changer avant de le faire. |
 | Permettre de réserver plus tard | Les inscriptions en ligne se ferment **48 h avant** le début (sans horaire : 2 jours avant, à minuit). Pour une session : colonne *Fin des inscriptions* (ex. `30/11/2026 18:00`). |
-| Vérifier que tout va bien | Page *Accueil* ; *⚙ Réglages et outils › 🔎 Vérifier la cohérence* ; onglet *File d'envoi* (statut « Échec »). |
+| Vérifier que tout va bien | Page *Accueil* (*À faire*) ; *⚙ Réglages et outils › 🔎 Vérifier la cohérence*. |
 
 Jours à regarder tout de suite (le planning ne connaît pas les jours fériés) :
 - **vendredi 25/12/2026** (Noël) et **vendredi 01/01/2027** (Nouvel An) : Diisocyanates + CP3 ;

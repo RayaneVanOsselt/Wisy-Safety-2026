@@ -49,9 +49,9 @@ test("demande de devis : enregistrée (WSC-AAAA-XXXXX), e-mail à info@ avec « 
   const rows = requests(G);
   assert.equal(rows.length, 1);
   assert.equal(rows[0]["Référence"], r.reference); assert.equal(rows[0]["Formulaire"], "Contact"); assert.equal(rows[0]["Sujet"], "Demande de devis");
-  assert.equal(rows[0]["Nom"], "Marie Dupont"); assert.equal(rows[0]["E-mail"], d.email); assert.equal(rows[0]["Statut"], "Nouvelle");
+  assert.equal(rows[0]["Nom"], "Marie Dupont"); assert.equal(rows[0]["E-mail"], d.email);
   assert.equal(rows[0]["Message"], "Bonjour,\nNous souhaitons former 8 personnes au VCA.\nMerci", "retours à la ligne gardés");
-  assert.equal(rows[0]["E-mail à l'équipe"], "Envoyé");
+  assert.deepEqual(Object.keys(rows[0]), ["Reçue le", "Référence", "Formulaire", "Sujet", "Nom", "E-mail", "Téléphone", "Société", "Message", "Clé de requête (technique)"], "colonnes retirées le 25/12/2026");
   assert.ok(rows[0]["Reçue le"] instanceof Date || typeof rows[0]["Reçue le"] === "object");
 
   assert.equal(G.mails.length, 2);
@@ -76,10 +76,13 @@ test("coordination et test PEB : sujet fixé par le serveur, détails structuré
   assert.equal(r.status, "ok");
   const rows = requests(G);
   assert.equal(rows[0]["Formulaire"], "Coordination"); assert.equal(rows[0]["Sujet"], "Coordination sécurité-santé (WiSy Coordination)");
-  assert.equal(rows[0]["Détails"], "Services souhaités : Coordination Sécurité-Santé, Audit\nPhase du projet : Conception", "détail vide ignoré");
+  assert.equal(rows[0]["Message"], "Services souhaités : Coordination Sécurité-Santé, Audit\nPhase du projet : Conception", "détails repris dans le message, détail vide ignoré");
   assert.equal(rows[1]["Formulaire"], "Test PEB"); assert.equal(rows[1]["Sujet"], "Certification PEB — test d'éligibilité");
+  assert.match(G.mails.find((m) => /Coordination/.test(m.subject)).htmlBody, /Services souhaités[\s\S]*Audit[\s\S]*Langue du site[\s\S]*Français/, "tout reste dans l'e-mail reçu par l'équipe");
   const ackNl = G.mails.filter((m) => m.to !== "info@wisysafety.be").pop();
   assert.match(ackNl.subject, /aanvraag ontvangen/); assert.match(ackNl.htmlBody, /Beste Marie Dupont/);
+  assert.equal(G.post(demand({ message: "Bonjour", details: [["Région", "Bruxelles"]] })).status, "ok");
+  assert.equal(requests(G)[2]["Message"], "Bonjour\n\nRégion : Bruxelles");
 });
 
 /* ------------------------------------------------------------------ serveur : validation */
@@ -102,7 +105,7 @@ test("validation serveur : e-mail, nom, sujet hors liste, consentement, longueur
   ["李雷", "Ольга Петрова", "José Núñez", "محمد"].forEach((name) => assert.equal(G.post(demand({ name })).status, "ok", "nom accepté : " + name));
 });
 
-test("anti-robots : champ piège ou envoi en moins de 2,5 s → réponse normale, rien d'enregistré, aucun e-mail ; message à liens → « Indésirable » sans e-mail", () => {
+test("anti-robots : champ piège ou envoi en moins de 2,5 s → réponse normale, rien d'enregistré, aucun e-mail ; message à liens → « Indésirable ? » dans le sujet, sans e-mail", () => {
   const G = sheetGas();
   let r = G.post(demand({ website: "https://spam.example" }));
   assert.equal(r.status, "ok"); assert.match(r.reference, /^WSC-/);
@@ -111,7 +114,7 @@ test("anti-robots : champ piège ou envoi en moins de 2,5 s → réponse normale
   assert.equal(requests(G).length, 0); assert.equal(G.mails.length, 0);
   r = G.post(demand({ message: "Promo http://a.example http://b.example www.c.example https://d.example" }));
   assert.equal(r.status, "ok");
-  assert.equal(requests(G)[0]["Statut"], "Indésirable"); assert.equal(G.mails.length, 0, "l'équipe n'est pas dérangée, la ligne reste vérifiable");
+  assert.equal(requests(G)[0]["Sujet"], "Indésirable ? Demande de devis"); assert.equal(G.mails.length, 0, "l'équipe n'est pas dérangée, la ligne reste vérifiable");
 });
 
 test("injections : HTML échappé dans l'e-mail, formule de tableur écrite comme texte, saut de ligne impossible dans l'objet", () => {
@@ -158,7 +161,7 @@ test("e-mail en panne : la demande est QUAND MÊME enregistrée (ok, notified:fa
   const d = demand();
   const r = G.post(d);
   assert.equal(r.status, "ok"); assert.equal(r.notified, false);
-  assert.equal(requests(G)[0]["E-mail à l'équipe"], "En file (réessai automatique)");
+  assert.equal(requests(G).length, 1);
   const q = outbox(G).filter((x) => x["Destinataire"] === "info@wisysafety.be");
   assert.equal(q.length, 1); assert.equal(q[0]["Statut"], "À envoyer"); assert.equal(q[0]["Répondre à"], d.email);
   /* Le service revient : la tâche automatique renvoie l'e-mail, avec le bon « Répondre à ». */
@@ -187,7 +190,7 @@ test("santé (?action=health) : demandes et file d'envoi en COMPTES seulement ; 
   G.ctx.installer();
   G.post(demand()); G.post(demand());
   const h = G.get({ action: "health" });
-  assert.deepEqual(plain(h.requests), { total: 2, open: 2 });
+  assert.deepEqual(plain(h.requests), { total: 2 });
   assert.equal(h.mail.outbox.sent, 4); assert.equal(h.mail.notify, true);
   assert.doesNotMatch(JSON.stringify(h), /Dupont|exemple\.be|470|WSC-/, "aucune donnée personnelle ni référence");
   now = new Date("2029-12-01T08:00:00Z");
@@ -195,7 +198,7 @@ test("santé (?action=health) : demandes et file d'envoi en COMPTES seulement ; 
   G.ctx.CONFIG.REQUEST_RETENTION_MONTHS = 36;
   assert.equal(G.ctx.purgeOldRequests_(), 2);
   const rows = requests(G);
-  assert.ok(rows.every((x) => x["Statut"] === "Effacée" && !x["Nom"] && !x["E-mail"] && !x["Message"] && x["Référence"].startsWith("WSC-")));
+  assert.ok(rows.every((x) => !x["Nom"] && !x["E-mail"] && !x["Message"] && x["Référence"].startsWith("WSC-")));
   assert.equal(G.ctx.purgeOldRequests_(), 0, "déjà anonymisées");
 });
 

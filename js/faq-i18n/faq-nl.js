@@ -106,7 +106,7 @@ WisyFAQ.register("nl", {
   },
   "faq-choisir-catalogue": {
    "question": "Welke opleidingen bieden jullie aan?",
-   "answer": "Vandaag bieden wij zeven opleidingen aan:\n- VCA Basis\n- VCA voor Leidinggevenden\n- Hoogwerker\n- Glasvezel\n- BEPS — Eerste hulp\n- Di-isocyanaten & gevaarlijke stoffen\n- Preventieadviseur niveau III\n\nDe details van elk programma vindt u op de pagina Opleidingen.",
+   "answer": "Vandaag bieden wij acht opleidingen aan:\n- VCA Basis\n- VCA voor Leidinggevenden\n- Hoogwerker\n- Glasvezel\n- BEPS — Eerste hulp\n- Di-isocyanaten & gevaarlijke stoffen\n- BA4 en BA5 (elektrische veiligheid)\n- Preventieadviseur niveau III (CP3)\n\nDe niveaus CP2 en CP1 voor preventieadviseurs vraagt u aan bij ons team.\n\nDe details van elk programma vindt u op de pagina Opleidingen.",
    "keywords": [
     "opleidingen",
     "aanbod",
@@ -354,7 +354,7 @@ WisyFAQ.register("nl", {
   },
   "faq-tarifs-prix": {
    "question": "Wat zijn de tarieven van de opleidingen?",
-   "answer": "Alle prijzen zijn inclusief btw, per persoon:\n\n- VCA Basis: € 300 incl. btw, examen inbegrepen\n- Hoogwerkers: € 329 incl. btw, per type hoogwerker\n- VCA voor Leidinggevenden (VOL-VCA), BA4 — gewaarschuwde persoon, BEPS — eerste hulp, Di-isocyanaten, Preventieadviseur niveau III, Glasvezel, PEB-certificeerder, VCA Bedrijven, WiSy Coordination, groepen van 6 personen of meer of opleiding in uw lokalen: op offerte",
+   "answer": "Alle prijzen zijn inclusief btw, per persoon:\n\n- VCA Basis: € 300 incl. btw, examen inbegrepen\n- Hoogwerkers: € 329 incl. btw, per type hoogwerker\n- VCA voor Leidinggevenden (VOL-VCA), BA4 en BA5, BEPS — eerste hulp, Di-isocyanaten, Preventieadviseur, Glasvezel, PEB-certificeerder, VCA Bedrijven, WiSy Coordination, groepen van 6 personen of meer of opleiding in uw lokalen: op offerte",
    "keywords": [
     "tarief",
     "tarieven",

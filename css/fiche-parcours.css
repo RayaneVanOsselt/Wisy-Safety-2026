@@ -1,0 +1,166 @@
+/* =========================================================================
+   FICHES « PARCOURS » — formation-ba4-ba5.html · formations-conseiller-prevention.html · accompagnement-securite.html
+   Même ossature que les autres fiches (css/formation-fiche.css). Une identité par page, une même grille :
+     --ba   en-tête sombre et l'attestation de l'employeur, montrée comme un document
+     --cpn  en-tête clair et les trois niveaux en escalier (CP3 → CP2 → CP1)
+     --acc  en-tête clair et photo de terrain
+   Préfixe `pc-`. Propriétés logiques uniquement (arabe RTL).
+   ========================================================================= */
+.fx-theme--pro { --pc-radius: 10px; }
+
+/* ---------- En-têtes ---------- */
+.fxt-hero--pro { padding-top: clamp(1rem, 2.5vw, 1.75rem); background: linear-gradient(180deg, var(--creme) 0%, #fff 100%); border-bottom: 1px solid var(--fx-rule); }
+.fxt-hero--pro .fx-bc { padding-bottom: clamp(1.25rem, 3.5vw, 2.5rem); }
+.fxt-hero--pro .fxt-hero__grid { display: grid; gap: clamp(2rem, 4vw, 4.5rem); align-items: center; padding-bottom: clamp(2.25rem, 5vw, 4.25rem); }
+@media (min-width: 1024px) { .fxt-hero--pro .fxt-hero__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.fxt-hero--pro .fx-h1 { font-size: clamp(2.05rem, 4.5vw, 3.6rem); line-height: 1.06; letter-spacing: -.03em; max-width: 17ch; }
+.fxt-hero--pro .fx-lead { color: var(--noir-jais); max-width: 56ch; }
+.fxt-hero--pro .fx-verified + .fx-verified { margin-top: .5rem; }
+
+/* BA4 / BA5 : fond sombre, trait de circuit discret */
+.fxt-hero--ba { position: relative; overflow: hidden; border-bottom: 0; background: radial-gradient(70% 90% at 88% 0%, rgba(47, 125, 140, .38) 0%, transparent 65%), var(--noir-jais); color: var(--creme); }
+.fxt-hero--ba .container { position: relative; }
+.fxt-hero--ba .fx-h1, .fxt-hero--ba .fx-lead { color: var(--creme); }
+.fxt-hero--ba .fx-h1 .fx-mark { color: var(--turquoise); }
+.fxt-hero--ba .fx-kicker { color: var(--turquoise); }
+.fxt-hero--ba .fx-kicker::before { background: var(--turquoise); }
+.fxt-hero--ba .fx-bc, .fxt-hero--ba .fx-verified { color: rgba(244, 250, 249, .78); }
+.fxt-hero--ba .fx-bc a { text-decoration-color: rgba(244, 250, 249, .35); }
+.fxt-hero--ba .fx-bc a:hover { color: var(--creme); }
+.fxt-hero--ba .fx-bc [aria-current="page"] { color: var(--creme); }
+.fxt-hero--ba .fx-bc li + li::before { color: rgba(244, 250, 249, .5); }
+.fxt-hero--ba .fx-verified .fx-ic { color: var(--turquoise); }
+.fxt-hero--ba .wp-price { border: 1px solid rgba(244, 250, 249, .2); }
+
+/* L'attestation remise par l'employeur : un vrai document, posé légèrement de biais sur grand écran */
+.pc-doc { max-width: 34rem; margin-inline: auto; background: #fff; color: var(--noir-jais); border-radius: var(--pc-radius); box-shadow: 0 24px 60px rgba(0, 0, 0, .35); overflow: hidden; }
+@media (min-width: 1024px) { .pc-doc { transform: rotate(1.2deg); } [dir="rtl"] .pc-doc { transform: rotate(-1.2deg); } }
+.pc-doc__head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 1.35rem; border-bottom: 2px solid var(--noir-jais); }
+.pc-doc__head p { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: clamp(1.02rem, 1.6vw, 1.2rem); line-height: 1.25; }
+.pc-doc__head small { display: block; margin-top: .2rem; font-family: var(--font-texte); font-weight: 500; font-size: var(--fs-small); color: var(--granit); }
+.pc-doc__bolt { flex: none; width: 46px; height: 42px; color: var(--epinette); }
+.pc-doc dl { margin: 0; padding: .3rem 1.35rem; }
+.pc-doc dl > div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding-block: .78rem; border-bottom: 1px dashed var(--granit-20); }
+.pc-doc dl > div:last-child { border-bottom: 0; }
+.pc-doc dt { font-size: var(--fs-small); font-weight: 600; color: var(--granit); }
+.pc-doc dd { margin: 0; font-weight: 600; font-size: .98rem; line-height: 1.4; }
+.pc-doc__src { margin: 0; padding: .8rem 1.35rem; background: var(--brume-08); font-size: var(--fs-micro); color: var(--granit); }
+.pc-doc__src a { color: var(--epinette); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 479px) { .pc-doc dl > div { grid-template-columns: 1fr; gap: .15rem; } }
+
+/* Conseiller en prévention : trois marches, du cours de base au niveau I */
+.pc-stairs { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
+.pc-stairs a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .1rem 1.1rem; align-items: center; min-height: 76px; padding: .95rem 1.2rem; border-radius: var(--pc-radius); border: 1px solid var(--granit-20); background: #fff; transition: transform var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease); }
+.pc-stairs a:hover { transform: translateY(-2px); border-color: var(--epinette); box-shadow: var(--shadow-md); }
+.pc-stairs b { grid-row: 1 / span 2; font-family: var(--font-titre); font-weight: 700; font-size: clamp(1.6rem, 2.8vw, 2.15rem); line-height: 1; letter-spacing: -.02em; color: var(--epinette); }
+.pc-stairs span { font-family: var(--font-titre); font-weight: 600; line-height: 1.3; }
+.pc-stairs small { grid-column: 2; font-size: var(--fs-small); color: var(--granit); }
+.pc-stairs .fx-ic { grid-column: 3; grid-row: 1 / span 2; color: var(--epinette); }
+[dir="rtl"] .pc-stairs .fx-ic { transform: scaleX(-1); }
+.pc-stairs .is-open a { background: var(--epinette); border-color: var(--epinette); color: #fff; }
+.pc-stairs .is-open b, .pc-stairs .is-open small, .pc-stairs .is-open .fx-ic { color: #fff; }
+@media (min-width: 600px) {
+  .pc-stairs li:nth-child(1) { margin-inline-start: 22%; }
+  .pc-stairs li:nth-child(2) { margin-inline-start: 11%; }
+}
+
+/* Accompagnement : photo de terrain */
+.pc-photo { margin: 0; }
+.pc-photo img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: var(--radius-lg); }
+.pc-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1.4rem 0 0; padding: 0; list-style: none; font-size: var(--fs-small); color: var(--granit); }
+.pc-facts li { display: inline-flex; align-items: center; gap: .45rem; }
+.pc-facts .fx-ic { color: var(--epinette); }
+
+/* ---------- Sections : titres numérotés, sources en marge sur grand écran ---------- */
+.fx-theme--pro .fx-sec { border-top: 0; padding-block: clamp(2.25rem, 5vw, 3.75rem); }
+.fx-theme--pro .fx-sec__head { padding-top: .9rem; border-top: 2px solid var(--epinette); margin-bottom: 1.5rem; }
+.fx-theme--pro .fx-num { color: var(--epinette); font-size: .95rem; letter-spacing: .02em; }
+.fx-theme--pro .fx-sec__head h2 { font-size: clamp(1.5rem, 2.7vw, 2.15rem); letter-spacing: -.02em; line-height: 1.15; }
+.fx-theme--pro .fx-sec__head p { max-width: 70ch; }
+.fx-theme--pro .fx-steps > li::before { color: var(--epinette); }
+@media (min-width: 1200px) {
+  .fx-theme--pro .fx-sec--src { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: clamp(2.5rem, 4vw, 4.5rem); align-items: start; }
+  .fx-theme--pro .fx-sec--src > * { grid-column: 1; }
+  .fx-theme--pro .fx-sec--src > .fx-sec__head { grid-column: 1 / -1; }
+  .fx-theme--pro .fx-sec--src > .fx-src { grid-column: 2; grid-row: 2 / span 12; margin-top: 0; padding-top: .75rem; border-top: 2px solid var(--epinette); }
+}
+.fx-theme--pro .fxt-dark { --fxt-bleed: var(--noir-jais); }
+.fx-theme--pro .fxt-dark .fx-sec__head { border-top-color: rgba(244, 250, 249, .55); }
+.fx-theme--pro .fxt-dark .fx-num { color: var(--turquoise); }
+.fx-theme--pro .fxt-dark + .fx-sec .fx-sec__head { border-top-color: transparent; }
+.fx-theme--pro .fxt-dark > .fx-src { border-top-color: rgba(244, 250, 249, .55); }
+
+/* Comparatif BA4 | BA5 et groupes A à D */
+.fx-theme--pro .fx-table thead th { font-size: 1rem; }
+.pc-compare thead th b { display: block; font-size: clamp(1.35rem, 2.2vw, 1.7rem); font-weight: 700; line-height: 1.1; color: var(--epinette); }
+.pc-compare .btn { min-height: 44px; padding: .65rem 1.1rem; white-space: normal; text-align: center; }
+@media (min-width: 720px) { .pc-compare .fx-table { table-layout: fixed; } .pc-compare thead td { width: 20%; } }
+.pc-groups tbody th { font-family: var(--font-titre); font-size: 1rem; color: var(--noir-jais); }
+.pc-groups .is-base { font-weight: 600; color: var(--epinette); }
+.pc-after { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.25rem; }
+.pc-after p { flex: 1 1 24rem; margin: 0; max-width: var(--fx-col); font-size: var(--fs-small); color: var(--granit); }
+
+/* Étapes sur fond sombre */
+.pc-path { counter-reset: pc; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem clamp(1.5rem, 3vw, 2.75rem); }
+@media (min-width: 760px) { .pc-path { grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr)); } }
+.pc-path li { counter-increment: pc; padding-top: 1.1rem; border-top: 2px solid rgba(244, 250, 249, .3); }
+.pc-path li::before { content: counter(pc); display: block; margin-bottom: .7rem; font-family: var(--font-titre); font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--turquoise); }
+.pc-path h3 { margin-bottom: .2rem; font-size: 1.18rem; }
+.pc-path small { display: block; margin-bottom: .55rem; font-size: var(--fs-small); font-weight: 600; color: rgba(244, 250, 249, .78); }
+.pc-path p { margin: 0; font-size: .97rem; color: rgba(244, 250, 249, .9); }
+.pc-tip { max-width: 60rem; margin: 2rem 0 0; padding: 1.1rem 1.3rem; border-radius: var(--pc-radius); background: rgba(72, 214, 194, .13); color: var(--creme); }
+
+/* Les trois niveaux : fiches alignées, le cours ouvert à l'inscription en premier */
+.pc-levels { display: grid; gap: 1.1rem; }
+@media (min-width: 960px) { .pc-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.pc-level { display: flex; flex-direction: column; padding: 1.4rem 1.35rem 1.35rem; border: 1px solid var(--granit-20); border-radius: var(--radius); background: #fff; scroll-margin-top: calc(var(--header-offset, 96px) + 1rem); }
+.pc-level--open { border: 2px solid var(--epinette); }
+.pc-level h3 { display: flex; align-items: baseline; gap: .6rem; margin: 0 0 .15rem; font-size: 1.95rem; letter-spacing: -.02em; color: var(--epinette); }
+.pc-level h3 small { font-family: var(--font-texte); font-weight: 600; font-size: .95rem; letter-spacing: 0; color: var(--noir-jais); }
+.pc-level__state { margin: 0 0 .9rem; font-size: var(--fs-small); font-weight: 600; color: var(--granit); }
+.pc-level--open .pc-level__state { color: var(--epinette); }
+.pc-level dl { margin: 0 0 1.25rem; }
+.pc-level dl > div { padding-block: .7rem; border-top: 1px solid var(--fx-rule); }
+.pc-level dt { font-size: var(--fs-small); font-weight: 600; color: var(--granit); }
+.pc-level dd { margin: .1rem 0 0; font-size: .98rem; line-height: 1.5; }
+.pc-level .btn { margin-top: auto; white-space: normal; text-align: center; }
+
+/* Encadrés « cours reconnu » et rappel légal */
+.pc-duo { display: grid; gap: 1.1rem; }
+@media (min-width: 860px) { .pc-duo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pc-box { padding: 1.3rem 1.4rem; border: 1px solid var(--granit-20); border-radius: var(--pc-radius); background: #fff; }
+.pc-box h3 { font-size: 1.12rem; margin-bottom: .5rem; }
+.pc-box p:last-child { margin-bottom: 0; }
+.pc-box a:not(.btn) { color: var(--epinette); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Ce que nous faisons : liste à icônes, une ligne par service */
+.pc-services { list-style: none; margin: 0; padding: 0; display: grid; }
+@media (min-width: 860px) { .pc-services { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(2rem, 4vw, 4rem); } }
+.pc-services li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1.1rem; padding-block: 1.4rem; border-bottom: 1px solid var(--fx-rule); }
+.pc-services__ic { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 12px; background: var(--brume-14); color: var(--epinette); }
+.pc-services__ic .fx-ic { width: 1.5rem; height: 1.5rem; }
+.pc-services h3 { font-size: 1.15rem; line-height: 1.25; margin-bottom: .35rem; }
+.pc-services p { margin: 0; }
+.pc-services .fx-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+.fx-theme--pro .fx-related a { border-radius: var(--pc-radius); }
+.fx-theme--pro .fx-faq { border-top: 2px solid var(--epinette); }
+.fx-theme--pro .fx-faq a { color: var(--epinette); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fx-theme--pro .fx-sources-all { border-radius: var(--pc-radius); }
+.fx-theme--pro .fx-final { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+/* Focus clavier : épinette sur fond clair, turquoise sur fond sombre (contraste ≥ 3:1) */
+.fx-theme--pro :focus-visible { outline-color: var(--epinette); }
+.fx-theme--pro .fxt-dark :focus-visible, .fx-theme--pro .fx-final :focus-visible, .fxt-hero--ba :focus-visible { outline-color: var(--turquoise); }
+.fxt-hero--ba .pc-doc :focus-visible { outline-color: var(--epinette); }
+@media (prefers-reduced-motion: reduce) { .pc-stairs a { transition: none; } .pc-stairs a:hover { transform: none; } }
+
+/* Image et liste côte à côte (programme BA4 / BA5) */
+.pc-media { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.pc-media .fx-steps { margin: 0; }
+@media (min-width: 1024px) { .pc-media { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+
+/* Titre d'un ou deux mots : toute la largeur de la colonne (« Sicherheitsbegleitung » tient sur une ligne) */
+.fx-theme--acc .fx-h1 { max-width: none; }
+/* Très petits écrans : le mot « Accompagnement » du titre tient dans la largeur */
+@media (max-width: 360px) { .fx-theme--acc .fx-h1 { font-size: 1.85rem; } }

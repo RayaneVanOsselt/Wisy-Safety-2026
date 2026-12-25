@@ -8,8 +8,6 @@
  "fx.verified": "Informationen geprüft am <time datetime=\"2026-10-01\">01/10/2026</time> — offizielle Quellen unten auf der Seite.",
  "fx.photo_illustration": "Illustrationsfoto.",
  "fx.essentials": "Wichtige Informationen",
- "fx.f_practical_t": "Dauer, Preis und Termine",
- "fx.f_practical_d": "auf Anfrage — <a href=\"contact.html\">kontaktieren Sie das Team</a>",
  "fx.card_note": "Das offizielle Diplom stellt das Prüfungszentrum aus; Wisy Safety übernimmt die Schulung.",
  "fx.rel_vca_base": "Schulung VCA Grundlagen",
  "fx.sources": "Quellen",
@@ -33,5 +31,12 @@
  "fx.no": "Nein",
  "fx.unknown": "Ich weiß es nicht",
  "fx.reset": "Neu beginnen",
- "fx.open_page": "Artikelseite öffnen"
+ "fx.open_page": "Artikelseite öffnen",
+ "fx.f_fee_t": "Preis",
+ "fx.f_dur_t": "Dauer",
+ "fx.dur_vlh": "2 Tage",
+ "fx.f_dates_t": "Termine",
+ "fx.f_dates_d": "auf Anfrage — <a href=\"contact.html\">kontaktieren Sie das Team</a>",
+ "fx.dur_dii": "½ Tag",
+ "fx.dur_cp3": "7 Tage (mindestens 40 Stunden)"
 }

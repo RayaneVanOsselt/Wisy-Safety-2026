@@ -617,7 +617,49 @@
       "« techniciens certifiés avec plus de 10 ans d'expérience »", "rencontres avec des employeurs", "tout montant (fibre sur devis depuis le 17/12/2026 ; l'ancien bordereau n'est plus une source)"]
   };
 
-  /* BA4 — personne avertie (inscription seulement, sans page : js/site-content.js INSCRIPTION_ONLY) et Certificateur PEB
+  /* BA4 et BA5 — sécurité électrique, page formation-ba4-ba5.html (2026-12-25). La BA4 (1 jour) a ses sessions dans l'agenda (« ba4 »,
+     objet BA4 ci-dessous : prix, paiement, durée) ; la BA5 se demande par le formulaire de contact (contact.html?subject=ba5) : sa durée
+     et ses dates ne sont pas confirmées. Faits OFFICIELS : SPF Emploi « Installations électriques et RGIE », Volta et Prevent (sources
+     SRC-BA-…). C'est l'EMPLOYEUR qui reconnaît la qualité BA4 / BA5 : jamais « certification », « habilitation » ou « agréé ». */
+  var BA45 = {
+    id: "ba4-ba5",
+    /* Pas d'inscription propre : la feuille de réservation ne connaît que « ba4 » (js/registration-data.js), dont les sessions sont listées ici. */
+    registrationId: null,
+    sessionIds: ["ba4"],
+    slug: "ba4-ba5",
+    category: "securite",
+    url: "formation-ba4-ba5.html",
+    signupUrl: "agenda.html?formation=ba4#sessions-a-venir",
+    catalogueUrl: "formations.html#ba4-ba5",
+    title: "BA4 et BA5",
+    fullTitle: "Formations BA4 et BA5 (risque électrique)",
+    summary: "Pour travailler près d'une installation électrique (BA4, personne avertie) ou intervenir dessus (BA5, personne qualifiée). L'employeur délivre ensuite l'attestation.",
+    objective: "Donner aux travailleurs avertis (BA4) et qualifiés (BA5) les connaissances sur lesquelles l'employeur s'appuie pour les reconnaître par écrit.",
+    titleKey: "dd.ba45", fullTitleKey: "dd.ba45_full", summaryKey: "dd.ba45_summary", taglineKey: "dd.ba45_desc",
+    factKeys: ["dd.ba45_f1", "dd.ba45_f2"],
+    durationDays: null, durationNote: "la BA4 dure 1 jour ; pour la BA5, l’équipe Wisy Safety vous la communique avec l’offre.", price: null, priceUnit: "participant", payment: "on-site", level: "Base",
+    audience: ["travailleurs qui entrent dans un local électrique ou travaillent près d'une installation (BA4)", "électriciens et techniciens de maintenance électrique (BA5)",
+      "employeurs qui doivent reconnaître la qualité BA4 ou BA5 de leurs travailleurs"],
+    features: ["BA4 : 1 jour, dates dans l'agenda", "BA5 : session sur demande", "Cadre belge : RGIE, section 2.10.11"],
+    official: {
+      verifiedAt: "2026-12-25",
+      legalBasis: "Règlement général sur les installations électriques (RGIE), section 2.10.11 et chapitre 9.2 ; Code du bien-être au travail, livre III, titre 2",
+      recognisedBy: "l'employeur",
+      sources: { spf: "https://emploi.belgique.be/fr/themes/bien-etre-au-travail/lieux-de-travail/installations-electriques-et-rgie",
+        volta: "https://volta-org.be/media/q02gejqk/guide-ba4-ba5.pdf", prevent: "https://www.prevent.be/fr/print/pdf/node/4586" }
+    },
+    keywords: ["ba4", "ba 4", "ba5", "ba 5", "ba4 ba5", "personne avertie", "personne qualifiee", "risque electrique", "securite electrique",
+      "electricite", "electrique", "electricien", "rgie", "habilitation electrique", "attestation ba4", "attestation ba5"],
+    searchExtra: ["formation ba4", "formation ba5", "formation electricite", "installation electrique", "elektriciteit", "elektrische veiligheid", "gewaarschuwd persoon",
+      "electrical safety", "arei", "prix", "tarif"],
+    images: { hero: "assets/images/formations/ba4-ba5.webp", card: "assets/images/formations/ba4-ba5.webp",
+      thumb: "assets/images/ba4-ba5/ba4-ba5-thumb-192.webp", og: "assets/images/partage/formation-ba4-ba5-1200x630.jpg" },
+    imageAlt: "Illustration : tableau électrique ouvert, interrupteur général verrouillé par un cadenas rouge et panneau jaune de danger électrique",
+    unconfirmed: ["agréé", "agrément", "certification ba4", "certification ba5", "habilitation délivrée"],
+    unconfirmedClaims: ["durée et dates de la BA5", "langue(s) des sessions", "programme horaire détaillé"]
+  };
+
+  /* BA4 — personne avertie (sessions de l'agenda ; page commune BA4 / BA5 : BA45 ci-dessus) et Certificateur PEB
      (page peb-wallonie-bruxelles.html ; faits réglementaires : js/peb-data.js, qui lit ses prix ICI). grille validée par Wisy Safety le 09/12/2026.
      PEB : prix de la formation seule, frais administratifs régionaux EN PLUS, durées « environ » (aucun nombre d'heures). */
   /* décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché : BA4 et Certificateur PEB passent « Sur devis » (price: null ; montants de la grille du 09/12/2026 retirés). */
@@ -652,7 +694,7 @@
   }
 
   /* Toutes les formations à page dédiée (extensible : ajouter une entrée). */
-  var TRAININGS = { "vca-base": VCA_BASE, "vca-hierarchique": VCA_LH, diisocyanates: DIISO, "conseiller-prevention": CP3, nacelle: NACELLES, "fibre-optique": FIBRE, beps: BEPS };
+  var TRAININGS = { "vca-base": VCA_BASE, "vca-hierarchique": VCA_LH, "ba4-ba5": BA45, diisocyanates: DIISO, "conseiller-prevention": CP3, nacelle: NACELLES, "fibre-optique": FIBRE, beps: BEPS };
 
   /* ---------------------------------------------------------------------
      Formatage (FR) — l'i18n de l'interface passe par les clés `dd.*`.
@@ -717,6 +759,7 @@
     vcaLigneHierarchique: VCA_LH,
     diisocyanates: DIISO,
     conseillerPrevention: CP3,
+    ba45: BA45,
     fibreOptique: FIBRE,
     vcaEntreprise: VCA_ENTREPRISE,
     vcaLevelFor: vcaLevelFor,

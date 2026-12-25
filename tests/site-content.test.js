@@ -31,9 +31,9 @@ const Reg = (() => {
   return win.WisyRegistrationData;
 })();
 
-test("registre : 7 formations, ids uniques, catégories déclarées, comptes cohérents", () => {
+test("registre : 8 formations, ids uniques, catégories déclarées, comptes cohérents", () => {
   const f = Site.formations(), cats = Site.categories().map((c) => c.id);
-  assert.equal(f.length, 7);   /* + conseiller en prévention niveau III (2026-11-19) */
+  assert.equal(f.length, 8);   /* + conseiller en prévention niveau III (2026-11-19), + BA4 et BA5 (2026-12-25) */
   assert.equal(new Set(f.map((x) => x.id)).size, f.length, "ids uniques");
   f.forEach((x) => assert.ok(cats.includes(x.category), "catégorie inconnue : " + x.category));
   cats.forEach((c) => assert.ok(f.some((x) => x.category === c), "catégorie vide : " + c));
@@ -47,18 +47,22 @@ test("registre ⇄ catalogue d'inscription : chaque formation a son registration
   assert.deepEqual(Site.formations().concat(Site.services(), Site.inscriptionOnly()).map((f) => f.registrationId).filter(Boolean).sort(), catalogue);
 });
 
-test("formation ouverte à l'inscription sans page (BA4) : nommée pour ses sessions, absente du catalogue, de la recherche et du sitemap", () => {
+test("BA4 : sessions nommées « BA4 », page commune « BA4 et BA5 » au catalogue, dans la recherche et le sitemap", () => {
   const ba4 = Site.formation("ba4");
   assert.ok(ba4 && ba4.inscriptionOnly, "formation(\"ba4\") la trouve");
   assert.equal(ba4.title, "BA4 — Personne avertie");
-  assert.equal(ba4.url, undefined, "aucune page inventée");
-  assert.ok(!Site.formations().some((f) => f.id === "ba4"), "pas dans le catalogue public (pas de page)");
-  assert.ok(!Site.publicPaths().some((p) => /ba4/.test(p)), "pas dans le sitemap");
+  assert.ok(!Site.formations().some((f) => f.id === "ba4"), "pas de fiche propre : une seule page pour BA4 et BA5");
+  const page = Site.formation("ba4-ba5");
+  assert.equal(page.url, "formation-ba4-ba5.html");
+  assert.equal(ba4.url, page.url, "« Voir la formation » d'une session BA4 (agenda) mène à la page commune");
+  assert.deepEqual(page.sessionIds, ["ba4"], "la page porte les sessions BA4 de l'agenda");
+  assert.equal(page.registrationId, null, "la feuille de réservation ne connaît que « ba4 » : la page n'a pas d'inscription propre");
+  assert.ok(Site.publicPaths().some((p) => /formation-ba4-ba5/.test(p)), "dans le sitemap");
   assert.equal(Reg.resolveTrainingId("ba4"), "ba4", "?formation=ba4 présélectionne la formation");
 });
 
 test("lien profond ?formation= : identifiants du site OU du catalogue ; inconnu → null", () => {
-  Site.formations().forEach((f) => {
+  Site.formations().filter((f) => f.registrationId).forEach((f) => {
     assert.equal(Reg.resolveTrainingId(f.id), f.registrationId, "id du site : " + f.id);
     assert.equal(Reg.resolveTrainingId(f.registrationId), f.registrationId, "id du catalogue : " + f.registrationId);
   });

@@ -12,6 +12,7 @@ assets/
 │   ├── assistant/    Mascotte de l'assistant virtuel
 │   ├── beps/         Photo + illustrations d'accent de la page Formation BEPS
 │   ├── contact/      Photo de la page Contact
+│   ├── ba4-ba5/      Illustration de la page BA4 et BA5 (petite taille) + miniature de recherche
 │   ├── coordination/ Photo hero de la page WiSy Coordination
 │   ├── diisocyanates/ Visuels des 3 articles de la page Formation Diisocyanates + miniature de recherche
 │   ├── faq/          Décor du Centre d'aide
@@ -70,6 +71,7 @@ s'ils échouent, ils indiquent le fichier en cause.
 | `images/partage/` | aperçu des liens partagés (balises générées par `scripts/build-seo.js`) |
 | `images/logo/`, `icons/` | en-tête, pied de page, onglet du navigateur, données envoyées à Google |
 | `images/conseiller-prevention/`, `images/formations/conseiller-prevention.webp` | page `formation-conseiller-prevention-niveau-3.html` (catalogue, recherche) — dérivés de l'illustration IA `originaux/vca-ligne-hierarchique/vca-lh-briefing-equipe.webp` (`scripts/optimize-images.py`, `cp3()`) : à remplacer par une vraie photo de session |
+| `images/ba4-ba5/`, `images/formations/ba4-ba5.webp` | `formation-ba4-ba5.html`, carte du catalogue, aperçu dans la recherche : illustration 3D créée pour le site, remplaçable par une vraie photo (voir [docs/image-sources.md](../docs/image-sources.md)) |
 | `images/vca-ligne-hierarchique/`, `images/diisocyanates/`, `images/fibre-optique/` | pages `formation-vca-ligne-hierarchique.html`, `formation-diisocyanates.html`, `formation-fibre-optique.html` (cartes et modale des articles), pages `article-fibre-*.html`, aperçu dans la recherche — visuels générés par IA, à remplacer : voir [docs/images-manifest.md](../docs/images-manifest.md) |
 | `videos/accueil/` | `index.html` : animation du logo (hero + intro) — voir [docs/README-ACCUEIL.md](../docs/README-ACCUEIL.md) |
 | `videos/vca-entreprise/`, `images/vca-entreprise/` | `vca-entreprise.html` : film (avec son), affiche et mascotte — voir [docs/README-VCA-ENTREPRISE.md](../docs/README-VCA-ENTREPRISE.md) |

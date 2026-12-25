@@ -3,7 +3,7 @@
 /* =========================================================================
    WISY SAFETY — Dictionnaires des pages « fiche formation » et de leurs articles (aucune dépendance)
 
-       node scripts/build-i18n-fiches.js           → (ré)écrit js/i18n-data-{fiche,vlh,diiso,fibre,cp3,fibre-art,art-fib1,art-fib2}.js
+       node scripts/build-i18n-fiches.js           → (ré)écrit js/i18n-data-{fiche,vlh,diiso,fibre,cp3,ba,cpn,acc,fibre-art,art-fib1,art-fib2}.js
        node scripts/build-i18n-fiches.js --check   → échoue si un dictionnaire n'est plus à jour ou si une traduction manque
        node scripts/build-i18n-fiches.js --missing → écrit content/i18n/_missing/<dict>.<langue>.json (clés à traduire, texte FR)
 
@@ -22,6 +22,7 @@ const path = require("node:path");
 const ROOT = path.join(__dirname, "..");
 const LANGS = ["fr", "en", "nl", "af", "ar", "bg", "de", "ro", "it", "sl"];
 const PAGES = ["formation-vca-ligne-hierarchique.html", "formation-diisocyanates.html", "formation-fibre-optique.html", "formation-conseiller-prevention-niveau-3.html",
+  "formation-ba4-ba5.html", "formations-conseiller-prevention.html", "accompagnement-securite.html",
   "article-fibre-parcours-professionnels.html", "article-fibre-devenir-expert.html"];
 /* dictionnaire → préfixes de clés qu'il porte ; `meta` : page dont le <title> devient sa clé meta.title */
 const DICTS = {
@@ -32,6 +33,9 @@ const DICTS = {
   /* `langs` : langues dont la traduction est EXIGÉE. Les autres retombent sur le français (repli de js/i18n.js) tant que
      content/i18n/cp3/<langue>.json n'existe pas — ajouter le fichier suffit, il devient alors contrôlé comme les autres. */
   "cp3":       { prefixes: ["cp3."], meta: "formation-conseiller-prevention-niveau-3.html", langs: ["en", "nl"], label: "page Formation Conseiller en prévention niveau III" },
+  "ba":        { prefixes: ["ba."], meta: "formation-ba4-ba5.html", label: "page Formations BA4 et BA5" },
+  "cpn":       { prefixes: ["cpn."], meta: "formations-conseiller-prevention.html", label: "page Conseiller en prévention CP1, CP2, CP3" },
+  "acc":       { prefixes: ["acc."], meta: "accompagnement-securite.html", label: "page Accompagnement en sécurité" },
   "fibre-art": { prefixes: ["fiba."], label: "les 2 articles fibre optique (modale de la page fibre + pages d'articles)" },
   "art-fib1":  { prefixes: [], meta: "article-fibre-parcours-professionnels.html", label: "titre d'onglet de la page article-fibre-parcours-professionnels.html" },
   "art-fib2":  { prefixes: [], meta: "article-fibre-devenir-expert.html", label: "titre d'onglet de la page article-fibre-devenir-expert.html" }

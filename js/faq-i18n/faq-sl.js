@@ -106,7 +106,7 @@ WisyFAQ.register("sl", {
   },
   "faq-choisir-catalogue": {
    "question": "Katera usposabljanja ponujate?",
-   "answer": "Trenutno ponujamo sedem usposabljanj:\n- VCA osnovni\n- VCA za vodstvo\n- Dvižna ploščad\n- Optična vlakna\n- BEPS — Prva pomoč\n- Diizocianati in nevarne snovi\n- Svetovalec za preventivo, raven III\n\nPodrobnosti o posameznem programu so predstavljene na strani Usposabljanja.",
+   "answer": "Trenutno ponujamo osem usposabljanj:\n- VCA osnovni\n- VCA za vodstvo\n- Dvižna ploščad\n- Optična vlakna\n- BEPS — Prva pomoč\n- Diizocianati in nevarne snovi\n- BA4 in BA5 (električna varnost)\n- Svetovalec za preventivo, raven III (CP3)\n\nRavni CP2 in CP1 za svetovalca za preventivo lahko naročite pri naši ekipi.\n\nPodrobnosti o posameznem programu so predstavljene na strani Usposabljanja.",
    "keywords": [
     "usposabljanja",
     "katalog",
@@ -354,7 +354,7 @@ WisyFAQ.register("sl", {
   },
   "faq-tarifs-prix": {
    "question": "Kakšne so cene usposabljanj?",
-   "answer": "Vse cene so z DDV, na osebo:\n\n- VCA osnovni: 300 € z DDV, izpit vključen\n- Dvižne ploščadi: 329 € z DDV, za vsako vrsto dvižne ploščadi\n- VCA za vodstvo (VOL-VCA), BA4 — poučena oseba, BEPS — prva pomoč, Diizocianati, Svetovalec za preventivo (raven III), Optična vlakna, Certifikator PEB, VCA za podjetja, WiSy Coordination, skupine 6 ali več oseb ali usposabljanje v vaših prostorih: po ponudbi",
+   "answer": "Vse cene so z DDV, na osebo:\n\n- VCA osnovni: 300 € z DDV, izpit vključen\n- Dvižne ploščadi: 329 € z DDV, za vsako vrsto dvižne ploščadi\n- VCA za vodstvo (VOL-VCA), BA4 in BA5, BEPS — prva pomoč, Diizocianati, Svetovalec za preventivo, Optična vlakna, Certifikator PEB, VCA za podjetja, WiSy Coordination, skupine 6 ali več oseb ali usposabljanje v vaših prostorih: po ponudbi",
    "keywords": [
     "cena",
     "cene",

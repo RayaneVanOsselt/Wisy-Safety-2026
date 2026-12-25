@@ -52,12 +52,13 @@ test("installer : 8 onglets (dont « Demandes » des formulaires), TOUTES les fo
   assert.deepEqual(G.sheets.map((s) => s.getName()), ["Formations", "Sessions", "Réservations", "Participants", "Écarts Outlook", "File d'envoi", "Journal", "Demandes"]);
   const ctx = { window: {} }; ctx.self = ctx.window;
   vm.runInNewContext(read("js/trainings-data.js"), ctx); vm.runInNewContext(read("js/site-content.js"), ctx);
-  const site = ctx.window.WisySite.formations().concat(ctx.window.WisySite.services(), ctx.window.WisySite.inscriptionOnly());
+  /* Une page sans registrationId propre (« BA4 et BA5 », 25/12/2026) n'a pas de ligne : ses sessions portent « ba4 ». */
+  const site = ctx.window.WisySite.formations().filter((f) => f.registrationId).concat(ctx.window.WisySite.services(), ctx.window.WisySite.inscriptionOnly());
   const rows = G.sheet("Formations").records();
-  assert.deepEqual(plain(rows.map((r) => r["Identifiant"])), plain(site.map((f) => f.id)), "mêmes formations, même ordre que le registre du site (+ BA4, sans page)");
+  assert.deepEqual(plain(rows.map((r) => r["Identifiant"])), plain(site.map((f) => f.id)), "mêmes formations, même ordre que le registre du site (+ BA4)");
   rows.forEach((r, i) => {
     assert.equal(r["Formation"], site[i].title, "nom = titre du site : " + r["Identifiant"]);
-    assert.equal(r["Page du site"], "https://wisysafety.be/" + (site[i].url || site[i].signupUrl), "domaine officiel (plus l'adresse github.io)");
+    assert.equal(r["Page du site"], "https://wisysafety.be/" + (site[i].inscriptionOnly ? site[i].signupUrl : site[i].url), "domaine officiel (plus l'adresse github.io)");
     /* Colonne « Tarif » (information pour l'équipe) : le libellé du site (VCA Base, payée le jour de l'examen) ou « Paiement le
        jour de la formation » (la feuille ne recopie pas leur montant ; le site, l'inscription et l'assistant l'affichent depuis le
        registre). Jamais un autre montant, jamais hors TVA. La feuille réelle n'est pas modifiée par ce test. */

@@ -166,16 +166,18 @@
       id: "faq-choisir-catalogue",
       category: "choisir",
       question: "Quelles formations proposez-vous ?",
-      answer: "Nous proposons aujourd'hui sept formations :\n" +
+      answer: "Nous proposons aujourd'hui huit formations :\n" +
         "- VCA Base\n" +
         "- VCA Ligne hiérarchique\n" +
         "- Nacelles élévatrices\n" +
         "- Fibre optique\n" +
         "- BEPS – Premier secours\n" +
         "- Diisocyanates & substances dangereuses\n" +
-        "- Conseiller en prévention niveau III\n\n" +
+        "- BA4 et BA5 (sécurité électrique)\n" +
+        "- Conseiller en prévention niveau III (CP3)\n\n" +
+        "Les niveaux CP2 et CP1 de conseiller en prévention se demandent à notre équipe.\n\n" +
         "Le détail de chaque programme est présenté sur la page Formations.",
-      keywords: ["formations", "catalogue", "liste", "offre", "programme", "sept formations", "six formations", "vca", "nacelle", "fibre", "beps", "diisocyanates", "conseiller en prevention", "cp3"],
+      keywords: ["formations", "catalogue", "liste", "offre", "programme", "huit formations", "vca", "ba4", "ba5", "nacelle", "fibre", "beps", "diisocyanates", "conseiller en prevention", "cp1", "cp2", "cp3"],
       synonyms: ["cours", "que proposez-vous", "quelles formations", "domaines", "thèmes", "sujets", "toutes les formations"],
       relatedQuestions: ["faq-choisir-adaptee", "faq-deroulement-duree", "faq-inscription-comment"],
       action: "formations"
@@ -309,7 +311,7 @@
         "\n" +
         "- VCA Base : 300 € TVAC, examen inclus\n" +
         "- Nacelles élévatrices : 329 € TVAC, par type de nacelle\n" +
-        "- VCA Ligne hiérarchique (VOL-VCA), BA4 — personne avertie, BEPS — premiers secours, Diisocyanates, Conseiller en prévention niveau III, Fibre optique, Certificateur PEB, VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
+        "- VCA Ligne hiérarchique (VOL-VCA), BA4 et BA5, BEPS — premiers secours, Diisocyanates, Conseiller en prévention, Fibre optique, Certificateur PEB, VCA Entreprise, WiSy Coordination, groupe de 6 personnes ou plus ou formation dans vos locaux : sur devis",
       keywords: ["tarif", "tarifs", "prix", "coût", "combien", "devis"],
       synonyms: ["combien ça coûte", "budget", "montant", "euros", "cher", "prix de la formation", "grille tarifaire", "coût par participant", "gratuit"],
       relatedQuestions: ["faq-tarifs-tva", "faq-tarifs-paiement", "faq-entreprises-devis"],

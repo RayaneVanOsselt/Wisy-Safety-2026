@@ -64,7 +64,7 @@ test("FORMATION INEXISTANTE : n'invente aucune formation", () => {
   const training = (r.cards || []).filter((c) => c.type === "training");
   training.forEach((c) => {
     // toute carte training doit correspondre à une formation réelle connue
-    assert.ok(["vca-base", "vca-hierarchique", "diisocyanates", "nacelle", "fibre-optique", "beps"].includes(c.id));
+    assert.ok(["vca-base", "vca-hierarchique", "ba4-ba5", "diisocyanates", "conseiller-prevention", "nacelle", "fibre-optique", "beps"].includes(c.id));
   });
   assert.ok(!/licorne|cosmique/i.test(r.message), "ne reprend pas l'invention");
 });
@@ -165,6 +165,26 @@ test("« Je travaille dans la maintenance, est-ce pour moi ? » → public visé
   assert.match(r.message, /techniciens de maintenance/);
   const ids = r.cards.map((c) => c.id);
   assert.ok(ids.includes("nacelle") && ids.includes("vca-base"), "la VCA Base ET les nacelles s'adressent aux techniciens de maintenance : " + ids);
+});
+
+test("CP1 / CP2 : page des trois niveaux, sur demande, cours agréé par le ministre — jamais un agrément de Wisy Safety, jamais un montant", () => {
+  ["Proposez-vous le CP1 ou le CP2 ?", "Prix du CP2 ?", "conseiller en prévention niveau II", "Je cherche une formation conseiller en prévention niveau 1"].forEach((q) => {
+    const r = Responder.respond(q);
+    assert.equal(r.meta.intent, "adviser_levels", q);
+    assert.equal(r.cards[0].url, "formations-conseiller-prevention.html", q);
+    assert.match(r.message, /sur demande et sur devis/);
+    assert.match(r.message, /agréé par le ministre de l’Emploi/);
+    assert.doesNotMatch(r.message, /€|Wisy Safety est agréé/);
+  });
+  assert.equal(Responder.respond("conseiller en prévention niveau 3").cards[0].id, "conseiller-prevention", "CP3 : sa propre fiche");
+});
+
+test("BA4 / BA5 : durée de chaque niveau, sessions de l'agenda rattachées, attestation remise par l'employeur", () => {
+  const dur = Responder.respond("Combien de temps dure la BA4 ?");
+  assert.match(dur.message, /la BA4 dure 1 jour/);
+  assert.match(dur.message, /pour la BA5, l’équipe Wisy Safety vous la communique/);
+  assert.match(Responder.respond("Qui délivre l'attestation BA5 ?").message, /L'employeur délivre ensuite l'attestation/);
+  assert.equal(Responder.respond("La formation BA5 est-elle agréée ?").meta.intent, "certification_unconfirmed");
 });
 
 test("« Où puis-je trouver la formation nacelle ? » → page dédiée + catalogue", () => {

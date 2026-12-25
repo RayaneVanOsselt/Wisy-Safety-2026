@@ -8,8 +8,6 @@
  "fx.verified": "Information checked on <time datetime=\"2026-10-01\">01/10/2026</time> — official sources at the bottom of the page.",
  "fx.photo_illustration": "Illustrative photo.",
  "fx.essentials": "Key information",
- "fx.f_practical_t": "Duration, fee and dates",
- "fx.f_practical_d": "provided on request — <a href=\"contact.html\">contact the team</a>",
  "fx.card_note": "The official diploma is issued by the exam centre; Wisy Safety provides the training.",
  "fx.rel_vca_base": "VCA Basic course",
  "fx.sources": "Sources",
@@ -33,5 +31,12 @@
  "fx.no": "No",
  "fx.unknown": "I don't know",
  "fx.reset": "Start again",
- "fx.open_page": "Open the article page"
+ "fx.open_page": "Open the article page",
+ "fx.f_fee_t": "Fee",
+ "fx.f_dur_t": "Duration",
+ "fx.dur_vlh": "2 days",
+ "fx.f_dates_t": "Dates",
+ "fx.f_dates_d": "provided on request — <a href=\"contact.html\">contact the team</a>",
+ "fx.dur_dii": "½ day",
+ "fx.dur_cp3": "7 days (40 hours minimum)"
 }

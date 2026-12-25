@@ -13,6 +13,9 @@ encore relues. Pour les textes réglementaires, une relecture humaine est **reco
 | `diiso` | 208 | page Diisocyanates + 3 articles | `content/i18n/diiso/<langue>.json` |
 | `fibre` | 93 | page Fibre optique | `content/i18n/fibre/<langue>.json` |
 | `fibre-art` | 97 | 2 articles fibre (modale et pages autonomes) | `content/i18n/fibre-art/<langue>.json` |
+| `ba` | 91 | page BA4 et BA5 (25/12/2026) | `content/i18n/ba/<langue>.json` |
+| `cpn` | 87 | page CP1 / CP2 / CP3 (25/12/2026) | `content/i18n/cpn/<langue>.json` |
+| `acc` | 57 | page Accompagnement en sécurité (25/12/2026) | `content/i18n/acc/<langue>.json` |
 | `art-fib1`, `art-fib2` | 1 + 1 | titres d'onglet des 2 pages d'articles | `content/i18n/art-fib1|2/<langue>.json` |
 
 Plus les clés partagées ajoutées dans `js/i18n-data-common.js` (`dd.*` des 3 formations), `js/i18n-data-search.js`

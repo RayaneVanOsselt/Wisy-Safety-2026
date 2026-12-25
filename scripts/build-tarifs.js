@@ -27,14 +27,18 @@ const ROWS = [
   { id: "vca-base", name: "dd.vca_base", href: "formation-vca-base.html", dur: "fo.tar_d_vca" },
   { id: "nacelle", name: "dd.nacelle", href: "formation-nacelles-elevatrices.html", dur: "fo.tar_d_nac" },
   { id: "vca-hierarchique", name: "dd.vca_hier", href: "formation-vca-ligne-hierarchique.html", dur: "fo.tar_d_vlh" },
-  { id: "ba4", name: "dd.ba4", href: "agenda.html?formation=ba4#sessions-a-venir", dur: "fo.tar_d_ba4" },
+  { id: "ba4", name: "dd.ba4", href: "formation-ba4-ba5.html", dur: "fo.tar_d_ba4" },
+  /* BA5, CP1 / CP2 et accompagnement : sans entrée de prix au registre → « Sur devis · Devis sur demande » (25/12/2026). */
+  { id: "ba5", name: "fo.tar_ba5", href: "formation-ba4-ba5.html", dur: "fo.tar_d_req" },
   { id: "beps", name: "dd.beps", href: "formation-beps-premiers-secours.html", dur: "fo.tar_d_beps" },
   { id: "diisocyanates", name: "dd.diiso", href: "formation-diisocyanates.html", dur: "fo.tar_d_dii" },
   { id: "conseiller-prevention", name: "dd.cp3", href: "formation-conseiller-prevention-niveau-3.html", dur: "fo.tar_d_cp3" },
+  { id: "cp1-cp2", name: "fo.tar_cp12", href: "formations-conseiller-prevention.html", dur: "fo.tar_d_cp12" },
   { id: "fibre-optique", name: "dd.fibre", href: "formation-fibre-optique.html", dur: "fo.tar_d_fib" },
   { id: "peb-brussels", name: "fo.tar_peb_bxl", href: "peb-wallonie-bruxelles.html#tarifs", dur: "fo.tar_d_peb_bxl" },
   { id: "peb-wallonia", name: "fo.tar_peb_wal", href: "peb-wallonie-bruxelles.html#tarifs", dur: "fo.tar_d_peb_wal" },
   /* Sur devis depuis toujours (décision du 09/12/2026) */
+  { id: "accompagnement-securite", name: "dd.acc", href: "accompagnement-securite.html", dur: "fo.tar_d_acc" },
   { id: "vca-entreprise", name: "nav.vca_entreprise", href: "vca-entreprise.html", dur: "fo.tar_d_vcae" },
   { id: "coordination", name: "fo.tar_coord", href: "coordination.html", dur: "fo.tar_d_coord" }
 ];

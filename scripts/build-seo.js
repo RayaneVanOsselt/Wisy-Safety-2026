@@ -77,6 +77,8 @@ const OG_DII = { file: DI.images.og, width: 1200, height: 630, alt: DI.imageAlt 
 const OG_FIB = { file: FI.images.og, width: 1200, height: 630, alt: FI.imageAlt };
 const CP = Trainings.conseillerPrevention;
 const OG_CP3 = { file: CP.images.og, width: 1200, height: 630, alt: CP.imageAlt };
+const B4 = Trainings.ba45;
+const OG_BA = { file: B4.images.og, width: 1200, height: 630, alt: B4.imageAlt };
 const OG_ART_FIB1 = { file: "assets/images/partage/article-fibre-parcours-1200x630.jpg", width: 1200, height: 630, alt: "Illustration : un technicien casqué en veste orange, devant un décor de câbles lumineux" };
 const OG_ART_FIB2 = { file: "assets/images/partage/article-fibre-expert-1200x630.jpg", width: 1200, height: 630, alt: "Illustration : une technicienne casquée en gilet haute visibilité travaille sur un coffret de câbles en extérieur" };
 /* Coordination : pas de carte de partage dédiée (aucun visuel de chantier fourni pour l'instant) —
@@ -104,6 +106,12 @@ const DOCS = [
   /* Conseiller en prévention niveau III (2026-11-19) : `course` sans prix ni durée exacte (non confirmés). */
   { file: "formation-conseiller-prevention-niveau-3.html", graph: ["organization", "breadcrumb", "course"], image: OG_CP3, lastmod: "2026-11-19",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Conseiller en prévention niveau III", "formation-conseiller-prevention-niveau-3.html"]] },
+  /* BA4 et BA5 : page commune, `course` sans prix ni durée (la BA5 n'a pas de durée confirmée). */
+  { file: "formation-ba4-ba5.html", graph: ["organization", "breadcrumb", "course"], image: OG_BA, lastmod: "2026-12-25",
+    breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["BA4 et BA5", "formation-ba4-ba5.html"]] },
+  /* CP1 / CP2 / CP3 : page d'orientation. Aucun nœud `course` : le CP3 a sa page, CP2 et CP1 ne sont pas des cours agréés de Wisy Safety. */
+  { file: "formations-conseiller-prevention.html", graph: ["organization", "breadcrumb"], image: OG_CP3, lastmod: "2026-12-25",
+    breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Conseiller en prévention CP1, CP2, CP3", "formations-conseiller-prevention.html"]] },
   { file: "formation-fibre-optique.html", graph: ["organization", "breadcrumb", "course"], image: OG_FIB, lastmod: "2026-10-01",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"]] },
   { file: "formation-nacelles-elevatrices.html", lastmod: "2026-12-03", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
@@ -120,6 +128,9 @@ const DOCS = [
   { file: "agenda.html", lastmod: "2026-12-08", graph: ["organization", "breadcrumb"], breadcrumb: [["Accueil", "index.html"], ["Agenda", "agenda.html"]] },
   { file: "peb-wallonie-bruxelles.html", graph: ["organization", "breadcrumb", "pebCourses"],
     breadcrumb: [["Accueil", "index.html"], ["Certificateur PEB", "peb-wallonie-bruxelles.html"]] },
+  /* Accompagnement en sécurité : SERVICE pour les entreprises (nœud dédié `supportService`), zone et public affichés sur la page. */
+  { file: "accompagnement-securite.html", graph: ["organization", "breadcrumb", "supportService"], image: OG_VLH, lastmod: "2026-12-25",
+    breadcrumb: [["Accueil", "index.html"], ["Accompagnement en sécurité", "accompagnement-securite.html"]] },
   /* WiSy Coordination : SERVICE de coordination sécurité-santé de chantier (nœud dédié `coordinationService`,
      pas le `service` générique ci-dessus qui reste propre à VCA Entreprise). Aucun tarif, aucune zone
      géographique : rien n'est affiché sur la page à ce sujet, donc rien dans les données structurées. */
@@ -328,6 +339,18 @@ const NODES = {
     description: meta.description,
     url: Site.absoluteUrl(doc.file),
     provider: { "@id": ORG_ID }
+  }),
+  /* Accompagnement en sécurité (2026-12-25) — faits affichés sur la page : zone d'intervention et public ; sur devis → aucune offre. */
+  supportService: (doc, meta) => ({
+    "@type": "Service",
+    "@id": Site.absoluteUrl(doc.file) + "#service",
+    name: "Accompagnement en sécurité",
+    serviceType: "Accompagnement en prévention et sécurité au travail",
+    description: meta.description,
+    url: Site.absoluteUrl(doc.file),
+    provider: { "@id": ORG_ID },
+    areaServed: ["Bruxelles", "Wallonie"],
+    audience: { "@type": "BusinessAudience", audienceType: "Entreprises" }
   }),
   /* Article : titre = H1 affiché, dates = celles du registre ET affichées sur la page, auteur/éditeur =
      l'organisation Wisy (aucune personne inventée). */

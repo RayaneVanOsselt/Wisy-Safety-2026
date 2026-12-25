@@ -21,6 +21,9 @@ const ICONS = {
   lift: '<path d="M5 3.5v4h14v-4"/><path d="M7 7.5l10 4.7-10 4.7M17 7.5L7 12.2l10 4.7"/><path d="M4 16.9h16"/><circle cx="7.5" cy="19.3" r="1.5"/><circle cx="16.5" cy="19.3" r="1.5"/>',
   fibre: '<path d="M2.5 12H9M9 12c4.5 0 4-6 8.5-6M9 12h8.5M9 12c4.5 0 4 6 8.5 6"/><circle cx="19.3" cy="6" r="1.7"/><circle cx="19.3" cy="12" r="1.7"/><circle cx="19.3" cy="18" r="1.7"/>',
   home: '<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12.7 10.5l-2.7 4h4l-2.7 3.5"/>',
+  bolt: '<path d="M12 3.5l9 16H3z"/><path d="M12.8 8.5l-2.6 4.4h3.6l-2.4 4"/>',
+  stairs: '<path d="M3 20.5h18M4.5 20.5v-5h5v-5h5v-5h5v15"/><path d="M4.5 9.5l5-5M6.5 4.2h3.3v3.3"/>',
+  support: '<path d="M4 18.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H8.5z"/><path d="M8.7 10.4l2.3 2.3 4.3-4.6"/>',
   heart: '<path d="M12 20.3C7.5 17.3 4 13.9 4 9.8A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 8 2.2c0 4.1-3.5 7.5-8 10.5z"/><path d="M12 10.5v5M9.5 13h5"/>',
   clipboard: '<path d="M15.5 5H17a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1.5"/><rect x="8.5" y="3" width="7" height="4" rx="1.2"/><path d="M9 14l2.2 2.2L15.2 12"/>',
   flask: '<path d="M9 3.5h6M10 3.5v5.7L4.9 17.6A2 2 0 0 0 6.6 20.5h10.8a2 2 0 0 0 1.7-2.9L14 9.2V3.5"/><path d="M7.5 14.5h9"/>',
@@ -44,17 +47,20 @@ const TRAININGS = [
     ["compare", "formation-vca-base.html#vca-ou-vol", "menu.compare", "menu.compare_desc"]
   ] },
   { title: "menu.g_field", items: [
+    ["bolt", "formation-ba4-ba5.html", "dd.ba45", "dd.ba45_desc"],
     ["lift", "formation-nacelles-elevatrices.html", "dd.nacelle", "dd.nacelle_desc"],
     ["fibre", "formation-fibre-optique.html", "dd.fibre", "dd.fibre_desc"],
     ["home", "peb-wallonie-bruxelles.html", "nav.peb", "menu.peb_desc"]
   ] },
   { title: "menu.g_prev", items: [
-    ["heart", "formation-beps-premiers-secours.html", "dd.beps", "dd.beps_desc"],
     ["clipboard", "formation-conseiller-prevention-niveau-3.html", "dd.cp3", "dd.cp3_desc"],
+    ["stairs", "formations-conseiller-prevention.html", "menu.cp_levels", "dd.cpn_desc"],
+    ["heart", "formation-beps-premiers-secours.html", "dd.beps", "dd.beps_desc"],
     ["flask", "formation-diisocyanates.html", "dd.diiso", "dd.diiso_desc"]
   ] }
 ];
 const COMPANIES = [
+  ["support", "accompagnement-securite.html", "dd.acc", "dd.acc_desc"],
   ["building", "vca-entreprise.html", "nav.vca_entreprise", "dd.vca_entreprise_desc"],
   ["helmet", "coordination.html", "nav.coordination", "menu.coord_desc"],
   ["award", "certificats.html", "menu.check_cert", "menu.check_cert_desc"]
@@ -64,7 +70,7 @@ const LINKS = [["agenda.html", "nav.agenda"], ["certificats.html", "nav.certific
 /* Rubrique active (soulignée dans la barre) des pages qui ne sont pas elles-mêmes une entrée de premier niveau. */
 const TRAINING_PAGES = TRAININGS.flatMap((g) => g.items.map((i) => i[1])).filter((u) => !u.includes("#"))
   .concat("article-fibre-devenir-expert.html", "article-fibre-parcours-professionnels.html");
-const COMPANY_PAGES = ["vca-entreprise.html", "coordination.html"];
+const COMPANY_PAGES = ["accompagnement-securite.html", "vca-entreprise.html", "coordination.html"];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const ic = (id, cls) => '<svg class="' + (cls || "nm-ic") + '" aria-hidden="true"><use href="#nm-' + id + '"/></svg>';

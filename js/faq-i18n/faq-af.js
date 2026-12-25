@@ -106,7 +106,7 @@ WisyFAQ.register("af", {
   },
   "faq-choisir-catalogue": {
    "question": "Watter opleidings bied julle aan?",
-   "answer": "Ons bied tans sewe opleidings aan:\n- VCA Basis\n- VCA vir Toesighouers\n- Hoogwerker\n- Optiese vesel\n- BEPS — Noodhulp\n- Di-isosianate & gevaarlike stowwe\n- Voorkomingsadviseur vlak III\n\nDie besonderhede van elke program word op die opleidingsbladsy aangebied.",
+   "answer": "Ons bied tans agt opleidings aan:\n- VCA Basis\n- VCA vir Toesighouers\n- Hoogwerker\n- Optiese vesel\n- BEPS — Noodhulp\n- Di-isosianate & gevaarlike stowwe\n- BA4 en BA5 (elektriese veiligheid)\n- Voorkomingsadviseur vlak III (CP3)\n\nDie vlakke CP2 en CP1 vir voorkomingsadviseurs kan by ons span aangevra word.\n\nDie besonderhede van elke program word op die opleidingsbladsy aangebied.",
    "keywords": [
     "opleidings",
     "katalogus",
@@ -353,7 +353,7 @@ WisyFAQ.register("af", {
   },
   "faq-tarifs-prix": {
    "question": "Wat is die tariewe van die opleidings?",
-   "answer": "Alle pryse sluit BTW in en is per persoon:\n\n- VCA Basis: €300 insl. BTW, eksamen ingesluit\n- Hoogwerkers: €329 insl. BTW, per tipe hoogwerker\n- VCA vir Toesighouers (VOL-VCA), BA4 — gewaarskude persoon, BEPS — noodhulp, Di-isosianate, Voorkomingsadviseur vlak III, Optiese vesel, PEB-sertifiseerder, VCA vir Maatskappye, WiSy Coordination, groepe van 6 of meer persone of opleiding by u perseel: op kwotasie",
+   "answer": "Alle pryse sluit BTW in en is per persoon:\n\n- VCA Basis: €300 insl. BTW, eksamen ingesluit\n- Hoogwerkers: €329 insl. BTW, per tipe hoogwerker\n- VCA vir Toesighouers (VOL-VCA), BA4 en BA5, BEPS — noodhulp, Di-isosianate, Voorkomingsadviseur, Optiese vesel, PEB-sertifiseerder, VCA vir Maatskappye, WiSy Coordination, groepe van 6 of meer persone of opleiding by u perseel: op kwotasie",
    "keywords": [
     "tarief",
     "tariewe",

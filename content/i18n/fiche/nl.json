@@ -8,8 +8,6 @@
  "fx.verified": "Informatie gecontroleerd op <time datetime=\"2026-10-01\">01/10/2026</time> — officiële bronnen onderaan de pagina.",
  "fx.photo_illustration": "Illustratiefoto.",
  "fx.essentials": "Essentiële informatie",
- "fx.f_practical_t": "Duur, prijs en data",
- "fx.f_practical_d": "op aanvraag — <a href=\"contact.html\">neem contact op met het team</a>",
  "fx.card_note": "Het officiële diploma wordt uitgereikt door het examencentrum; Wisy Safety verzorgt de opleiding.",
  "fx.rel_vca_base": "Opleiding VCA Basis",
  "fx.sources": "Bronnen",
@@ -33,5 +31,12 @@
  "fx.no": "Nee",
  "fx.unknown": "Ik weet het niet",
  "fx.reset": "Opnieuw beginnen",
- "fx.open_page": "Open de pagina van het artikel"
+ "fx.open_page": "Open de pagina van het artikel",
+ "fx.f_fee_t": "Prijs",
+ "fx.f_dur_t": "Duur",
+ "fx.dur_vlh": "2 dagen",
+ "fx.f_dates_t": "Data",
+ "fx.f_dates_d": "op aanvraag — <a href=\"contact.html\">neem contact op met het team</a>",
+ "fx.dur_dii": "½ dag",
+ "fx.dur_cp3": "7 dagen (minimaal 40 uur)"
 }

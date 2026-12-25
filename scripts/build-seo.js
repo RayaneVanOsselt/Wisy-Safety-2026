@@ -17,6 +17,7 @@
      • une page publique marquée `noindex: true` dans DOCS (formulaire d'inscription) garde son bloc complet,
        reçoit `noindex,follow` et sort du sitemap
      • dans formations.html, la section « Nos tarifs » (#tarifs), générée depuis js/trainings-data.js (scripts/build-tarifs.js)
+     • dans toutes les pages, le menu (ordinateur et mobile), généré depuis scripts/build-menu.js
      • dans toutes les pages, le texte des prix (repères data-price-of / data-price-tpl), réécrit depuis le registre dans la
        langue de la page (scripts/build-prices.js) : tous TVA comprise, jamais un montant hors TVA
 
@@ -32,6 +33,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const Tarifs = require("./build-tarifs.js");
 const PriceText = require("./build-prices.js");
+const Menu = require("./build-menu.js");
 
 const ROOT = path.join(__dirname, "..");
 const Site = require("../js/site-content.js");
@@ -505,7 +507,7 @@ function generate() {
   const out = {};
   DOCS.forEach((doc) => {
     /* Version linguistique : TOUJOURS rendue depuis sa page source (déjà régénérée plus haut dans DOCS). */
-    let html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : read(doc.file);
+    let html = doc.source ? LangPages.render(LangPages.PAGES.find((p) => p.file === doc.file), out[doc.source] || read(doc.source)) : Menu.inject(doc.file, read(doc.file), fr);
     /* Section « Nos tarifs » (formations.html#tarifs) : régénérée depuis le registre des prix (scripts/build-tarifs.js). */
     if (doc.file === "formations.html") html = Tarifs.inject(html, fr);
     /* Texte des prix de la page (TVA comprise), dans la langue de la page : registre → scripts/build-prices.js. */

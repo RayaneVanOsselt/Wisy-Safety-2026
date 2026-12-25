@@ -5,7 +5,7 @@
    nouvelles pages (VCA Base et ses articles) partagent CE fichier au lieu d'en ajouter une quatrième copie.
    Le comportement est identique à celui des autres pages :
 
-     initHeader()        en-tête collant (état « scrollé »), sous-menu Formations, menu mobile, --header-offset
+     initHeader()        en-tête collant (état « scrollé »), menu mobile, --header-offset (menu d'ordinateur : js/site-menu.js)
      initFooterStatus()  jour courant, statut d'ouverture traduit, année
      initScrollReveal()  entrées au scroll (IntersectionObserver), cascade 70 ms — désactivée en mouvement réduit
 
@@ -44,21 +44,6 @@
     setOffset();
     window.addEventListener("resize", setOffset);
     if ("ResizeObserver" in window) new ResizeObserver(setOffset).observe(header);
-
-    const wrap = $(".has-dropdown");
-    if (wrap) {
-      const trigger = $(".nav-link", wrap);
-      let timer = null;
-      const open = () => { clearTimeout(timer); wrap.classList.add("is-open"); trigger.setAttribute("aria-expanded", "true"); };
-      const close = () => { wrap.classList.remove("is-open"); trigger.setAttribute("aria-expanded", "false"); };
-      wrap.addEventListener("mouseenter", open);
-      wrap.addEventListener("mouseleave", () => { clearTimeout(timer); timer = setTimeout(close, 250); });
-      wrap.addEventListener("mousemove", () => { if (wrap.classList.contains("is-open")) clearTimeout(timer); });
-      trigger.addEventListener("click", (e) => { e.preventDefault(); open(); });
-      wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); trigger.focus(); } });
-      wrap.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget)) close(); });
-      document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) close(); });
-    }
 
     const toggle = $(".nav-toggle"), panel = $(".m-panel"), scrim = $(".m-scrim"), closeBtn = $(".m-close");
     if (toggle && panel && scrim) {

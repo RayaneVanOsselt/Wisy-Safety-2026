@@ -47,7 +47,7 @@ body.peb-page { background: var(--creme); }
 .peb-lead { font-size: var(--fs-lead); color: var(--granit); max-width: 62ch; margin: 0; }
 .peb-body { color: var(--granit); max-width: 58ch; }
 
-.peb-section { padding: clamp(3.5rem, 7vw, 6.5rem) 0; }
+.peb-section { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
 .peb-section--tint { background: var(--brume-08); }
 .peb-section__head { max-width: 74ch; margin: 0 0 clamp(2rem, 4vw, 3rem); }
 .peb-section__head--center { margin-inline: auto; text-align: center; }
@@ -70,7 +70,7 @@ body.peb-page { background: var(--creme); }
 /* ==================== 00. FIL D'ARIANE ==================== */
 .peb-bc { padding-top: clamp(1.5rem, 3vw, 2.25rem); }
 .peb-bc ol { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); color: rgba(244,250,249,.62); }
-.peb-bc a { color: rgba(244,250,249,.8); transition: color var(--t-fast) var(--ease); }
+.peb-bc a { display: inline-flex; align-items: center; min-height: 24px; color: rgba(244,250,249,.8); transition: color var(--t-fast) var(--ease); }
 .peb-bc a:hover, .peb-bc a:focus-visible { color: var(--turquoise); }
 .peb-bc li:not(:last-child)::after { content: "/"; margin-inline-start: .5rem; color: rgba(244,250,249,.35); }
 .peb-bc li[aria-current] span { color: var(--creme); }
@@ -128,7 +128,7 @@ body.peb-page { background: var(--creme); }
 .peb-gauge { position: absolute; left: -8%; bottom: -8%; width: min(230px, 60%); background: var(--creme); color: var(--noir-jais); border-radius: var(--radius); box-shadow: var(--shadow-drop); padding: 1rem 1.1rem 1.1rem; }
 .peb-gauge__head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
 .peb-gauge__title { font-family: var(--font-titre); font-weight: 700; font-size: .78rem; letter-spacing: .04em; }
-.peb-gauge__example { font-size: .64rem; letter-spacing: .06em; text-transform: uppercase; color: var(--granit); }
+.peb-gauge__example { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--granit); }
 .peb-gauge__scale { display: flex; flex-direction: column; gap: 3px; }
 .peb-gauge__row { display: grid; grid-template-columns: 1.1em 1fr; align-items: center; gap: .5rem; height: 15px; }
 .peb-gauge__row b { font-size: .72rem; font-family: var(--font-titre); }
@@ -158,8 +158,8 @@ body.peb-page { background: var(--creme); }
 /* ==================== 02. TRUST BAR ==================== */
 .peb-trust { border-bottom: 1px solid var(--granit-20); background: var(--creme); }
 .peb-trust__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.4rem, 3vw, 2rem) 0; }
-.peb-trust__item { display: flex; align-items: center; gap: .65rem; font-size: .92rem; color: var(--granit); white-space: nowrap; }
-.peb-trust__item .ic { width: 20px; height: 20px; color: var(--epinette); flex-shrink: 0; }
+.peb-trust__item { font-size: .92rem; color: var(--granit); white-space: nowrap; }   /* texte continu : pas d'écart avant « , Bruxelles » */
+.peb-trust__item .ic { width: 20px; height: 20px; margin-inline-end: .6rem; vertical-align: -.3em; color: var(--epinette); }
 .peb-trust__item strong { color: var(--noir-jais); font-family: var(--font-titre); }
 
 /* ==================== RÉGION : contenu bascule ==================== */
@@ -199,8 +199,9 @@ html[data-peb-region] [data-region-panel] { opacity: 1; }
 .peb-acc__item:first-child { border-top: 1px solid var(--granit-20); }
 .peb-acc__h { margin: 0; }
 .peb-acc__btn { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; width: 100%; padding: 1.1rem .25rem; text-align: start; }
+.peb-acc__btn > .peb-acc__t:first-child { grid-column: span 2; }   /* sans numéro (FAQ) : la question prend sa place, le « + » reste au bord */
 .peb-acc__no { font-family: var(--font-titre); font-weight: 700; color: var(--granit); font-variant-numeric: tabular-nums; font-size: .95rem; }
-.peb-acc__no small { display: block; font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--granit); }
+.peb-acc__no small { display: block; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: var(--granit); }
 .peb-acc__t { font-family: var(--font-titre); font-weight: 600; font-size: 1.02rem; color: var(--noir-jais); }
 .peb-acc__ic { position: relative; width: 20px; height: 20px; flex-shrink: 0; }
 .peb-acc__ic::before, .peb-acc__ic::after { content: ""; position: absolute; top: 50%; left: 50%; background: var(--epinette); transition: transform var(--t-fast) var(--ease-premium); }
@@ -362,7 +363,7 @@ html[data-peb-region] [data-region-panel] { opacity: 1; }
 .peb-sources__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
 .peb-sources__col h3 { font-size: .95rem; margin-bottom: .75rem; }
 .peb-sources__col ul { display: flex; flex-direction: column; gap: .55rem; }
-.peb-sources__col a { display: inline-flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--epinette); }
+.peb-sources__col a { display: inline-flex; align-items: center; gap: .5rem; min-height: 24px; font-size: .88rem; color: var(--epinette); }
 .peb-sources__col a:hover, .peb-sources__col a:focus-visible { text-decoration: underline; }
 .peb-sources__col a .ic { width: 14px; height: 14px; flex-shrink: 0; }
 .peb-sources__foot { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px dashed var(--granit-20); font-size: .82rem; color: var(--granit); }
@@ -401,7 +402,15 @@ html[data-peb-region] [data-region-panel] { opacity: 1; }
   .peb-hero__grid { padding-top: 1.5rem; }
   .peb-tl__step { grid-template-columns: 2.6rem 1fr; gap: 1rem; }
   .peb-tl__no { width: 2.6rem; height: 2.6rem; font-size: .92rem; }
-  .peb-compare th, .peb-compare td { padding: .85rem 1rem; font-size: .85rem; }
+  /* Comparatif : le critère passe en intertitre pleine largeur, les deux Régions restent côte à côte (rien n'est coupé) */
+  .peb-compare-wrap { overflow: hidden; }
+  .peb-compare { display: block; min-width: 0; }
+  .peb-compare thead, .peb-compare tbody { display: block; }
+  .peb-compare tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .peb-compare th, .peb-compare td { padding: .8rem 1rem; font-size: .88rem; hyphens: auto; overflow-wrap: break-word; }
+  .peb-compare thead th:first-child { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); }
+  .peb-compare tbody th { grid-column: 1 / -1; padding-block: .6rem; border-bottom: 0; font-size: .82rem; white-space: normal; }
+  .peb-compare td + td { border-inline-start: 1px solid var(--granit-20); }
 }
 @media (max-width: 640px) {
   .peb-why__grid { grid-template-columns: 1fr; }

@@ -82,13 +82,13 @@ a.wp-from:hover, a.wp-from:focus-visible { transform: translateY(-2px); border-c
 .wp-group a:hover, .wp-group a:focus-visible { color: #fff; }
 
 /* Mobile et tablette étroite : chaque ligne devient une carte (aucun défilement horizontal). */
-@media (max-width: 760px) {
+@media (max-width: 860px) {   /* 760 → 860 : en allemand, la colonne « Paiement » sortait de l'écran sur tablette */
   .wp-table, .wp-table tbody { display: block; }
   .wp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .wp-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; margin-bottom: .8rem; padding: 1.05rem 1.1rem 1.1rem; border-radius: 18px; border-inline-start: 4px solid var(--turquoise, #48D6C2); }
   .wp-table tr.is-quote { border-inline-start-color: var(--granit-clair, #9AA8A4); }
-  .wp-table tbody tr > * { padding: 0; border: 0 !important; border-radius: 0 !important; }
-  .wp-table th[scope="row"] { grid-column: 1; }
+  .wp-table tbody tr > :is(th, td) { padding: 0; border: 0 !important; border-radius: 0 !important; }
+  .wp-table tbody th[scope="row"] { grid-column: 1; padding: 0; }
   .wp-table .wp-amount { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
   .wp-table .wp-dur { grid-column: 1; }
   .wp-table .wp-paycell { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .35rem; padding-top: .7rem !important; border-top: 1px solid rgba(94, 109, 106, .14) !important; }

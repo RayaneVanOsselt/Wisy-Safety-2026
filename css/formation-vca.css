@@ -424,7 +424,7 @@
 .vca-cmp__table td { color: var(--noir-jais); }
 .vca-cmp__table .vca-cmp__hl { position: relative; background: rgba(31, 111, 100, .07); font-weight: 600; }
 .vca-cmp__table thead .vca-cmp__hl { background: var(--epinette); color: var(--creme); }
-.vca-cmp__tag { display: block; width: max-content; margin-bottom: .45rem; padding: .2rem .6rem; border-radius: var(--radius-pill); background: var(--turquoise); color: var(--noir-jais); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+.vca-cmp__tag { display: block; width: max-content; margin-bottom: .45rem; padding: .2rem .6rem; border-radius: var(--radius-pill); background: var(--turquoise); color: var(--noir-jais); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
 .vca-cmp__table tbody tr { transition: background-color var(--motion-fast) var(--ease); }
 .vca-cmp__table tbody tr:hover { background: rgba(255, 255, 255, .7); }
 .vca-cmp__table .vca-link { font-size: .95rem; }

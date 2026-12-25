@@ -61,7 +61,8 @@ test("page : les faits affichés (tarif TVA comprise, durée, langues, format) =
   const html = read(N.url);
   assert.ok(html.includes('data-price-of="nacelle" data-price="full"><b>' + Trainings.formatAmount(N.price) + "</b> TVAC<"), "tarif du registre (rendu de js/prices.js)");
   assert.ok(html.includes('data-i18n="price.vat_included">TVA comprise<'), "« TVA comprise » sous le montant");
-  const amounts = [...html.replace(/<script[\s\S]*?<\/script>/g, " ").matchAll(/\d[\d.,]*\s*(?:€|&euro;)/g)].map((m) => m[0]);
+  /* le menu, commun à toutes les pages, met la VCA de base en avant : son prix n'est pas un fait de cette fiche */
+  const amounts = [...html.replace(/<script[\s\S]*?<\/script>|<!-- menu:start[\s\S]*?<!-- menu:end -->/g, " ").matchAll(/\d[\d.,]*\s*(?:€|&euro;)/g)].map((m) => m[0]);
   assert.ok(amounts.length && amounts.every((a) => a === Trainings.formatAmount(N.price)), "seul montant de la page : le registre — " + amounts.join(" | "));
   assert.doesNotMatch(html, /HTVA|hors TVA|En cours de préparation/i);
   assert.ok(html.includes('data-i18n="dd.nacelle_dur">' + Trainings.formatDuration(N.durationDays) + "<"), "durée");

@@ -117,8 +117,8 @@ Cause du bug mobile : l'icône « ? » était **dans** `.header-actions`, masqu�
 (`display:none`) sous le breakpoint mobile — et le menu mobile n'avait pas le lien.
 Maintenant : icône **autonome** (44 × 44, contour, info-bulle, `aria-current`), lien
 libellé dans la barre utilitaire (desktop), rangée dédiée dans le menu mobile, en-tête
-compact à 320 px sans collision. Navigation sur une ligne dès **1360 px** (mesuré dans
-les 10 langues), hamburger en dessous. Sticky : fond plus opaque + ombre très discrète.
+compact à 320 px sans collision. Navigation sur une ligne dès **1200 px** (mesuré dans
+les 10 langues, depuis le menu à panneaux du 25/12/2026), hamburger en dessous. Sticky : fond plus opaque + ombre très discrète.
 
 ---
 

@@ -34,7 +34,7 @@ test("noms propres : minuscules, chiffres, tirets — sans espace, sans accent, 
 
 test("dossiers connus : chaque image est rangée dans un dossier prévu (voir assets/README.md)", () => {
   const TOP = ["fonts", "icons", "images", "videos", "originaux"];
-  const IMAGES = ["assistant", "ba4-ba5", "beps", "conseiller-prevention", "contact", "coordination", "diisocyanates", "faq", "fibre-optique", "fiches", "formations", "logo", "nacelles", "partage", "partenaires", "peb", "vca-base", "vca-entreprise", "vca-ligne-hierarchique"];
+  const IMAGES = ["assistant", "ba4-ba5", "beps", "conseiller-prevention", "contact", "coordination", "diisocyanates", "emails", "faq", "fibre-optique", "fiches", "formations", "logo", "nacelles", "partage", "partenaires", "peb", "vca-base", "vca-entreprise", "vca-ligne-hierarchique"];
   const bad = [];
   FILES.forEach((f) => {
     const [, a, b] = f.split("/");
@@ -55,12 +55,12 @@ test("aucun doublon : deux fichiers identiques dans assets/ se règlent en n'en 
   assert.deepEqual(dup, []);
 });
 
-test("aucun fichier orphelin : tout fichier hors « originaux » est utilisé par une page, un style ou un script", () => {
+test("aucun fichier orphelin : tout fichier hors « originaux » est utilisé par une page, un style, un script ou un e-mail", () => {
   /* Le code qui peut nommer un fichier : pages, styles, scripts du site et outils de génération. */
   const code = [];
   const collect = (dir, exts) => fs.readdirSync(path.join(ROOT, dir)).filter((n) => exts.some((e) => n.endsWith(e))).forEach((n) => code.push(read(dir + "/" + n)));
   collect(".", [".html"]); collect("css", [".css"]); collect("js", [".js"]); collect("js/assistant", [".js"]);
-  collect("scripts", [".js", ".py"]); collect("supabase/functions/chat", [".ts"]);
+  collect("scripts", [".js", ".py"]); collect("google-sheets", [".gs"]); collect("supabase/functions/chat", [".ts"]);
   const corpus = code.join("\n");
   /* Réserve volontaire : conservés pour un usage hors site (profil de réseau social, fiche Google). */
   const RESERVE = new Set(["assets/images/logo/logo-carre-500.png", "assets/README.md"]);

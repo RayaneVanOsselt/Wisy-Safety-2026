@@ -255,6 +255,12 @@ ligne, même pour dire qu'il n'y en a pas, et la ligne « Détail dans la feuill
 confirmation du client est vraiment partie. Les textes du site (« le jour de l'examen » pour la VCA Base) n'ont pas été modifiés.
 Détails : `docs/README-RESERVATIONS.md`, section 3 ter.
 
+**55 ter. Confirmation du client enrichie, script 1.7.0** (demande de Wisy Safety du 25/12/2026 : se distinguer des principaux centres
+de formation belges). Ce qui fait la différence est vérifiable, sans superlatif ni comparaison : dessin original et programme propres à
+chaque formation, déroulement, examen en chiffres, rendez-vous pour l'agenda, e-mail dans la langue du client (fr, nl, en). Tous les
+faits viennent des fiches du site, un test le contrôle. Un rappel automatique avant la formation n'est **pas** inclus : ce
+serait un nouvel envoi aux clients, à décider par Wisy Safety, et les sessions n'ont pas encore d'horaire.
+
 ## Seules la VCA Base et les Nacelles gardent un prix affiché (17/12/2026)
 
 56. **Prix affichés : VCA Base (300 € TVAC, examen inclus, payée le jour de l'examen) et Nacelles élévatrices (329 € TVAC

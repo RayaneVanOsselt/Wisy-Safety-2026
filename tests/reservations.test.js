@@ -357,6 +357,94 @@ test("e-mails 1.6.0 : lieu de la feuille, sinon adresse du centre ; « Prévenir
   assert.doesNotMatch(mail.htmlBody, /a changé/);
 });
 
+test("e-mails 1.7.0 : contenu par formation identique aux fiches du site, en français, néerlandais et anglais ; images et pages présentes", () => {
+  const G = loadGas("google-sheets/reservations.gs", { now: NOW });
+  const M = G.ctx.TRAINING_MAIL, T = G.ctx.CLIENT_TEXT, C = G.ctx.CONFIG;
+  const FICHE = { "vca-hierarchique": "vca-ligne-hierarchique", nacelle: "nacelles", ba4: "ba4-ba5", beps: "premiers-secours" };
+  assert.deepEqual(Object.keys(M).sort(), plain(G.ctx.FORMATIONS).map((f) => f[0]).sort(), "chaque formation de la feuille a son contenu");
+  ["nl", "en"].forEach((l) => assert.deepEqual(Object.keys(T[l]), Object.keys(T.fr), "mêmes textes en " + l));
+  const file = (f) => fs.existsSync(path.join(__dirname, "..", f));
+  ["fr", "nl", "en"].forEach((lang) => {
+    const fiches = JSON.parse(fs.readFileSync(path.join(__dirname, "../content/fiches/" + lang + ".json"), "utf8")).fiches;
+    Object.keys(M).forEach((id) => {
+      const f = fiches[FICHE[id] || id], own = plain(M[id][lang]), where = id + " (" + lang + ")";
+      assert.deepEqual(own.parts, f.programme.parties.map((p) => p[0]), "programme " + where);
+      if (own.end) assert.ok(f.cote.some((c) => c[1].join(" ") === own.end), "document remis " + where);
+      if (lang !== "fr" && id !== "ba4") assert.equal(own.name, f.titre, "nom " + where);
+      if (own.exam) {
+        const facts = f.schema.blocs.find((b) => b.type === "examen").faits.map((x) => x[0]).join(" · ");
+        assert.equal(own.exam.map((x, i) => (i < 2 ? x[0] + " " + x[1] : x[0])).join(" · "), facts, "examen " + where);
+      }
+      assert.ok(file("assets/images/emails/" + M[id].image) && file(M[id].page) && (!M[id].article || file(M[id].article)), "image et pages " + id);
+    });
+  });
+  const legal = fs.readFileSync(path.join(__dirname, "../mentions-legales.html"), "utf8");
+  [C.COMPANY, C.COMPANY_NUMBER].forEach((v) => assert.ok(legal.includes(v), "mentions légales : " + v));
+});
+
+test("e-mails 1.7.0 : le client est servi dans sa langue (fr, nl, en ; sinon français), l'équipe toujours en français", () => {
+  const G = sheetGas();
+  G.ctx.SpreadsheetApp.getUi().alert = () => "YES";
+  G.post(order(1, { lang: "nl" })); G.post(order(2, { lang: "en" })); G.post(order(1, { lang: "pt" }));
+  const [nl, teamNl, en, , pt] = G.mails;
+  assert.match(nl.subject, /^Inschrijving bevestigd: Hoogwerkers, 18\/10\/2026 \(WSR-/);
+  assert.match(nl.htmlBody, /zondag<br>/); assert.match(nl.htmlBody, /Van 10:00 tot 18:00/); assert.match(nl.htmlBody, /formation-nacelles-elevatrices\.html\?lang=nl/);
+  assert.doesNotMatch(nl.htmlBody, /formation\b(?!-)|paiement|Horaire|octobre|participant\b|\{\w+\}/i, "aucun mot français oublié, aucun repère non remplacé");
+  assert.match(teamNl.subject, /^Nouvelle inscription : /); assert.match(teamNl.htmlBody, /Envoyée à client\d+@exemple\.be, en néerlandais\./);
+  assert.match(en.subject, /^Registration confirmed: Aerial work platforms/); assert.match(en.htmlBody, /Your 2 places are reserved\./);
+  assert.match(pt.subject, /^Inscription confirmée : /);
+  /* Les e-mails suivants (horaire, annulation) gardent la langue de l'inscription. */
+  const before = G.mails.length;
+  G.sheet("Sessions").select(2, 1);
+  G.ctx.prevenirLesInscrits();
+  assert.deepEqual(G.mails.slice(before).map((m) => m.subject.split(":")[0].trim()), ["Tijdstip van uw opleiding", "Time of your course", "Horaire de votre formation"]);
+  const later = G.mails.length;
+  G.ctx.annulerLaSession();
+  assert.deepEqual(G.mails.slice(later).map((m) => m.subject.split(":")[0].trim()), ["Sessie geannuleerd", "Session cancelled", "Session annulée"]);
+  G.mails.forEach((m) => assert.doesNotMatch(m.subject + m.htmlBody, /\{\w+\}|undefined|NaN/));
+});
+
+test("e-mails 1.7.0 : rendez-vous joint (.ics) aux heures de la session, journée entière sans horaire, un par jour pour un cycle ; jamais pour une demande sans date", () => {
+  const G = sheetGas(), ics = (m) => m.attachments[0].getDataAsString();
+  G.post(order(1));
+  const first = ics(G.mails[0]), name = G.mails[0].attachments[0];
+  assert.equal(name.getName(), "formation-wisy-safety.ics"); assert.equal(name.getContentType(), "text/calendar");
+  assert.match(first, /^BEGIN:VCALENDAR\r\nVERSION:2\.0\r\n/); assert.match(first, /END:VCALENDAR\r\n$/);
+  assert.match(first, /DTSTART:20261018T080000Z\r\nDTEND:20261018T160000Z/, "10:00–18:00 à Bruxelles (heure d'été)");
+  assert.ok(first.split("\r\n").every((l) => Buffer.byteLength(l) <= 75), "lignes de 75 octets au plus");
+  assert.doesNotMatch(first.replace(/\r\n /g, ""), /Dupont|Peeters|exemple\.be|0470/, "aucune donnée personnelle");
+  assert.equal(G.mails[1].attachments, undefined, "l'avis à l'équipe n'a pas de pièce jointe");
+  /* Horaire retiré : journée entière, même identifiant. */
+  const uid = (t) => /UID:(\S+)/.exec(t.replace(/\r\n /g, ""))[1].replace(/^WSR-\d{4}-\w{5}/, "");
+  const t = G.ctx.table_("Sessions");
+  G.ctx.setCell_(t, 2, "start", ""); G.ctx.setCell_(t, 2, "end", "");
+  G.post(order(1));
+  const allDay = ics(G.mails[2]);
+  assert.match(allDay, /DTSTART;VALUE=DATE:20261018\r\nDTEND;VALUE=DATE:20261019/); assert.equal(uid(allDay), uid(first));
+  /* Demande sans date : pas de rendez-vous. */
+  G.post(order(1, { items: [{ training: "fibre-optique", sessionId: null, quantity: 1, participants: null }] }));
+  assert.equal(G.mails[4].attachments, undefined); assert.doesNotMatch(G.mails[4].htmlBody, /agenda/);
+  /* Cycle de plusieurs jours. */
+  const item = { training: "conseiller-prevention", name: "CP3", status: "confirmed", seats: 1, when: "", session: { id: "cycle", date: "2027-01-04", lastDate: "2027-01-08", days: ["2027-01-04", "2027-01-08"], start: "", end: "" } };
+  assert.equal(G.ctx.calendarFile_("WSR-2027-TEST1", [item], "fr").match(/BEGIN:VEVENT/g).length, 2);
+});
+
+test("e-mails 1.7.0 : feuille d'une version précédente (sans la colonne « Rendez-vous ») → colonne ajoutée, aucune donnée déplacée ; envoi par Microsoft 365", () => {
+  const G = sheetGas(), sheet = G.sheet("File d'envoi"), head = () => sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].filter(Boolean);
+  const cols = head(), at = cols.indexOf("Rendez-vous (technique)");
+  assert.equal(at, cols.length - 1, "ajoutée à droite");
+  sheet.getRange(1, at + 1).setValue("");
+  assert.equal(G.post(order(1)).status, "ok");
+  assert.deepEqual(plain(head()), plain(cols));
+  assert.equal(G.mails[0].attachments.length, 1);
+  const M = graphMock(), O = sheetGas({ http: M.http, props: MS });
+  O.post(order(1));
+  const sent = M.calls.filter((c) => /\/sendMail$/.test(c.url)).map((c) => c.body.message);
+  assert.equal(sent[0].attachments[0].name, "formation-wisy-safety.ics");
+  assert.match(Buffer.from(sent[0].attachments[0].contentBytes, "base64").toString("utf8"), /^BEGIN:VCALENDAR\r\n/);
+  assert.equal(sent[1].attachments.length, 0);
+});
+
 /* ------------------------------------------------------------------ Outlook (Microsoft Graph simulé) */
 function graphMock() {
   const events = new Map(), calls = [];
@@ -642,7 +730,7 @@ test("heure gardée avec son apostrophe par Google (« '10:00 ») : la session r
 test("diagnostic à distance (?action=health) : onglets, tâche automatique, nombre de sessions et raisons — sans aucune donnée personnelle", () => {
   const fresh = loadGas("google-sheets/reservations.gs", { now: NOW });
   let h = fresh.get({ action: "health" });
-  assert.equal(h.version, "1.6.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
+  assert.equal(h.version, "1.7.0"); assert.equal(h.tabs.Sessions, false, "feuille pas encore installée");
   assert.deepEqual(plain(h.features), ["sessions", "book", "contact", "planning", "cycles"], "le site peut vérifier que le script sait recevoir les formulaires (et ouvrir le planning, avec les cycles) — plus de virement (17/12/2026)");
   assert.equal(h.sessions.rows, 0); assert.equal(h.automaticTask, false);
   const G = sheetGas();

@@ -171,6 +171,8 @@ function loadGas(file, opts) {
     ContentService: { MimeType: { JSON: "json" }, createTextOutput: (text) => ({ text, setMimeType() { return this; } }) },
     Utilities: {
       formatDate, parseDate,
+      newBlob: (data, type, name) => ({ data: String(data), type, name, getDataAsString: () => String(data), getContentType: () => type, getName: () => name }),
+      base64Encode: (v) => Buffer.from(String(v), "utf8").toString("base64"),
       computeDigest: (alg, v) => Array.from(crypto.createHash("sha256").update(String(v)).digest()).map((b) => (b > 127 ? b - 256 : b)),
       DigestAlgorithm: { SHA_256: "sha256" }, Charset: { UTF_8: "utf8" }
     },

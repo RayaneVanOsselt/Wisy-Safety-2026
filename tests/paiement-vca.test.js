@@ -3,7 +3,7 @@
    SUPPRIMÉS. La VCA Base coûte 300 € TVAC par participant (examen inclus) et se paie SUR PLACE, LE JOUR DE L'EXAMEN ; les
    autres formations se règlent sur place, le jour de la formation. Aucun paiement en ligne.
    Vérifie : le registre du site, l'absence de tout module de virement et de tout numéro de compte dans le dépôt, et le script
-   de la feuille Google 1.6.0 (sur une FAUSSE feuille — tests/helpers/gas-fake.js), y compris les anciennes lignes
+   de la feuille Google 1.7.0 (sur une FAUSSE feuille — tests/helpers/gas-fake.js), y compris les anciennes lignes
    « En attente de paiement » écrites par la version 1.4.0.
    `node --test tests/*.test.js` — aucune dépendance. */
 const { test } = require("node:test");
@@ -93,7 +93,7 @@ test("pages servies : la VCA Base affiche 300 € TVAC et le paiement le jour de
   assert.match(visible(read("formations.html")), /Sur place, le jour de l'examen/, "tableau des tarifs");
 });
 
-/* ------------------------------------------------------------------ script de la feuille Google 1.6.0 */
+/* ------------------------------------------------------------------ script de la feuille Google 1.7.0 */
 const NOW = "2026-10-15T08:00:00Z";                    // jeudi 15/10/2026, 10 h à Bruxelles
 const VCA = "2026-10-21-vca-base";
 
@@ -118,9 +118,9 @@ function order(q) {
 const sessionOf = (G) => G.get().sessions.find((s) => s.id === VCA);
 const rows = (G) => G.sheet("Réservations").records();
 
-test("script 1.6.0 : plus de virement ni de compte ; « Paiement reçu » retiré du menu", () => {
+test("script 1.7.0 : plus de virement ni de compte ; « Paiement reçu » retiré du menu", () => {
   const src = read("google-sheets/reservations.gs");
-  assert.match(src, /var VERSION = "1\.6\.0";/);
+  assert.match(src, /var VERSION = "1\.7\.0";/);
   assert.doesNotMatch(src, /TRANSFER|IBAN|BENEFICIARY|paiementRecu|transferBoxHtml_|newOgm_|paymentOut_/);
   const G = sheetGas();
   assert.ok(!("TRANSFER" in G.ctx.CONFIG));
@@ -129,7 +129,7 @@ test("script 1.6.0 : plus de virement ni de compte ; « Paiement reçu » retir�
   ["Montant à payer", "Communication structurée", "Paiement reçu le"].forEach((h) => assert.ok(!headers.includes(h), "colonne retirée : " + h));
 });
 
-test("script 1.6.0 : réservation VCA Base confirmée tout de suite (place prise), e-mails « sur place, le jour de la formation »", () => {
+test("script 1.7.0 : réservation VCA Base confirmée tout de suite (place prise), e-mails « sur place, le jour de la formation »", () => {
   const G = sheetGas();
   assert.equal(sessionOf(G).seatsLeft, 2);
   const r = G.post(order(1));

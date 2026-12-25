@@ -23,8 +23,8 @@ de serveur à louer, pas de mot de passe supplémentaire.
 > 💶 **Plus de virement (17/12/2026, version 1.5.0)** : la VCA Base (300 € TVAC, examen inclus) se paie **sur place, le
 > jour de l'examen**, comme les autres formations (sur place, le jour de la formation). Voir section 3 bis.
 >
-> ✉️ **Nouveaux e-mails d'inscription (25/12/2026, version 1.6.0)** : présentation refaite, « Le paiement se fait sur place,
-> le jour de la formation » pour toutes les formations. Voir section 3 ter.
+> ✉️ **Nouveaux e-mails d'inscription (25/12/2026, version 1.7.0)** : la confirmation du client a son dessin, son déroulement,
+> son programme et un rendez-vous pour l'agenda, en français, néerlandais ou anglais. Voir section 3 ter.
 
 ## 1. Ce qui est garanti
 
@@ -109,14 +109,26 @@ date).
 - Les colonnes *Montant à payer*, *Communication structurée* et *Paiement reçu le*, si elles existent dans votre
   feuille, ne sont plus lues ni remplies : vous pouvez les masquer (ne lancez pas *Installer / réparer* pour ça).
 
-## 3 ter. Les e-mails d'inscription (version 1.6.0, demande du 25/12/2026)
+## 3 ter. Les e-mails d'inscription (versions 1.6.0 et 1.7.0, demandes du 25/12/2026)
 
 | E-mail | Destinataire | Contenu |
 |---|---|---|
-| « Inscription confirmée : … » ou « Demande bien reçue : … » (sans date) | La personne inscrite | Date, horaire, lieu et itinéraire, nombre de participants, paiement, pièce d'identité (VCA Base), comment demander un changement |
+| « Inscription confirmée : … » ou « Demande bien reçue : … » (sans date) | La personne inscrite | Billet avec le dessin de la formation, date, horaire, lieu et itinéraire ; déroulement (avant, le jour même, à la fin) ; paiement ; pièce d'identité (VCA Base, VCA Ligne hiérarchique) ; examen en chiffres (VCA Base) ; programme ; lien vers la page de la formation ; rendez-vous joint |
 | « Nouvelle inscription : … » ou « Nouvelle demande : … » | info@wisysafety.be | Nom, boutons *Appeler* et *Écrire*, session, places restantes, participants, et la ligne **Confirmation** |
-| « Horaire de votre formation : … » | Les inscrits d'une session | Envoyé par *📣 Prévenir les inscrits…* : annonce l'horaire, qu'il soit nouveau ou modifié |
+| « Horaire de votre formation : … » | Les inscrits d'une session | Envoyé par *📣 Prévenir les inscrits…* : annonce l'horaire, qu'il soit nouveau ou modifié, avec le rendez-vous à jour |
 
+- **Langue** : le client est servi dans la langue du site au moment de son inscription (français, néerlandais, anglais ; toute
+  autre langue : français). Horaire et annulation gardent cette langue. L'avis à l'équipe est toujours en français et dit
+  dans quelle langue la confirmation est partie. ⚠ Textes néerlandais et anglais non relus par une personne de ces langues.
+- **Où changer un texte** : `CLIENT_TEXT` (phrases communes, 3 langues) et `TRAINING_MAIL` (programme, examen, document remis,
+  question à poser au client, par formation). `TRAINING_MAIL` reprend mot pour mot `content/fiches/*.json` : un test échoue
+  si la fiche du site et l'e-mail ne disent plus la même chose. « Document remis » est vide pour les formations où il
+  n'est pas confirmé (nacelles, fibre optique, diisocyanates).
+- **Dessins** : `assets/images/emails/` (1092 × 380, moins de 20 Ko), affichés depuis wisysafety.be. Si la messagerie bloque les
+  images, l'e-mail reste complet. Ce sont les dessins des fiches PDF (originaux, ni photo ni image générée).
+- **Rendez-vous joint** (`formation-wisy-safety.ics`) : lu par Outlook, Google Agenda et l'iPhone. Horaire connu : aux heures de la
+  session ; horaire vide : journée entière. Un rendez-vous par jour pour un cycle (CP3). Il n'est joint qu'aux inscriptions confirmées
+  et ne contient aucun nom. La colonne masquée *Rendez-vous (technique)* s'ajoute seule dans *File d'envoi*.
 - **Paiement** : une seule phrase, « Le paiement se fait sur place, le jour de la formation. » Les e-mails ne parlent ni de
   virement ni de paiement en ligne, même pour dire qu'il n'y en a pas (`tests/paiement-vca.test.js` le vérifie).
 - **Ligne « Confirmation »** : la confirmation du client part en premier ; l'avis à l'équipe dit ensuite « Envoyée à … » ou
@@ -125,6 +137,8 @@ date).
 - **Lieu** : la colonne *Lieu* de la session, sinon l'adresse du centre (`CONFIG.ADDRESS`).
 - **Horaire** : si *Début* est vide, l'e-mail promet l'horaire « avant la formation ». Remplissez *Début* et *Fin*, puis
   *📣 Prévenir les inscrits…*.
+- **Langue de l'examen, type de nacelle, niveau en fibre** : l'e-mail pose la question au client (le site ne la pose pas à
+  l'inscription). La réponse arrive à info@. Une session VCA dont la colonne *Langue* est remplie ne pose plus la question.
 - Le client ne reçoit jamais les noms saisis dans le formulaire, à part son prénom (protection contre les envois abusifs).
 
 ## 4. Outlook (Microsoft 365) — à brancher ensuite
@@ -174,6 +188,11 @@ par jour avec Gmail, 1 500 avec Google Workspace) et rien n'est envoyé à Outlo
 
 ## 5. Mettre à jour le script
 
+> **Version 1.7.0 (25/12/2026)** : confirmation du client enrichie, en trois langues, avec un rendez-vous joint (section 3 ter). Une
+> colonne masquée s'ajoute seule dans *File d'envoi* ; places, réservations et réponses au site inchangées, aucune nouvelle
+> autorisation Google. **Mise en ligne** : fusionner d'abord la PR (les dessins sont servis par le site), puis coller ›
+> Enregistrer › **Déployer › Gérer les déploiements › ✏ › Nouvelle version**, **sans** *Installer / réparer*.
+>
 > **Version 1.6.0 (25/12/2026)** : e-mails refaits (section 3 ter) ; aucun changement dans les onglets, les colonnes, les places
 > ou les réponses au site. **Mise en ligne** : coller › Enregistrer › **Déployer › Gérer les déploiements › ✏ › Nouvelle
 > version**, **sans** *Installer / réparer*. L'ordre avec le site n'a pas d'importance.

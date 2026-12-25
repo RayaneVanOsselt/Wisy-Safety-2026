@@ -279,6 +279,8 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
   ne pas décaler un envoi en cours.
 - **Demandes sans colonne Statut** : une ligne présente = un message à traiter ; on la supprime une fois la réponse partie.
 - **Noms des participants sur l'accueil** : la feuille est privée (partage limité à son propriétaire, vérifié le 25/12/2026).
+- **Une ligne = une inscription, un nom par ligne dans la case** (1.9.1, même soir) : les noms à la suite faisaient croire à une erreur. La
+  ligne n'est pas coupée en plusieurs : les places, l'annulation et la confirmation se comptent par inscription.
 
 ## Seules la VCA Base et les Nacelles gardent un prix affiché (17/12/2026)
 

@@ -99,6 +99,19 @@
     });
   }
 
+  /* Typographie : l'espace placée devant « ? », « ! », « : », « ; », « » », « € » ou « % » (et après « « ») devient insécable.
+     Sans cela, sur téléphone, la ponctuation se retrouve seule au début de la ligne suivante. Affichage uniquement :
+     les textes du HTML et des dictionnaires gardent une espace simple. */
+  var LOOSE = / [?!:;»€%]|« /;
+  function bindSpaces() {
+    if (!document.createTreeWalker) return;
+    var walk = document.createTreeWalker(document.body, 4), node;   // 4 = NodeFilter.SHOW_TEXT
+    while ((node = walk.nextNode())) {
+      if (!LOOSE.test(node.nodeValue) || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(node.parentNode.nodeName)) continue;
+      node.nodeValue = node.nodeValue.replace(/ (?=[?!:;»€%])/g, "\u00a0").replace(/« /g, "«\u00a0");
+    }
+  }
+
   /* Premier affichage : le HTML servi est DÉJÀ le français du dictionnaire (tests/i18n-static.test.js
      le garantit pour chaque texte, fragment et attribut). En français on ne réécrit donc pas ~1 000 nœuds
      au chargement : moins de travail, pas de repeint, et le texte déjà affiché n'est pas « re-créé »
@@ -121,6 +134,7 @@
     try { localStorage.setItem(STORE, lang); } catch (e) {}
     reflect(lang);
     document.dispatchEvent(new CustomEvent("i18n:changed", { detail: { lang: lang } }));
+    bindSpaces();   // après les scripts de page, qui réécrivent leurs textes sur cet événement
   }
 
   // Met à jour l'affichage du sélecteur de langue
@@ -211,6 +225,7 @@
     });
 
     apply(detect());
+    document.addEventListener("readystatechange", bindSpaces);   // textes ajoutés pendant le chargement (FAQ, tarifs…)
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

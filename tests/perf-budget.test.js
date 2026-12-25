@@ -141,7 +141,9 @@ test("JS et CSS partagés : budgets non minifiés (chemin critique de chaque pag
   /* Recherche simplifiée + bouton « Réserver une place » à toutes les tailles (20/12/2026) : search.js 62 → 51 Ko et search.css
      29 → 11 Ko (barre animée, filtres et aperçu retirés : la loupe déplie un champ unique) ; site-header.css 12 → 17 Ko (loupe,
      bouton de réservation dans les 10 langues de 320 à 1536 px, en-tête resserré sur les écrans peu hauts). Bilan : −26 Ko. */
-  const budget = { "js/site-content.js": 33, "js/search.js": 51, "js/i18n.js": 9, "js/trainings-data.js": 49, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
+  /* Nouveau menu (25/12/2026) : css/site-menu.css + js/site-menu.js (panneaux et menu mobile) remplacent ~28 règles et ~25 lignes de script
+     recopiées dans chaque page ; i18n.js 9 → 10 Ko (espaces insécables devant la ponctuation : plus de « ? » seul en début de ligne). */
+  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 33, "js/search.js": 51, "js/i18n.js": 10, "js/trainings-data.js": 49, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
   Object.keys(budget).forEach((f) => assert.ok(size(f) <= budget[f] * KB, f + " : " + Math.round(size(f) / KB) + " Ko > " + budget[f] + " Ko"));
   /* le FAQ (37 Ko) n'est JAMAIS sur le chemin critique : il ne se charge qu'à la première utilisation de la recherche */
   PAGES.filter((f) => f !== "faq.html").forEach((f) => assert.doesNotMatch(read(f), /<script[^>]+js\/faq-data\.js/, f + " : faq-data.js chargé d'emblée"));

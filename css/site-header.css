@@ -25,7 +25,6 @@
 .site-header .main-inner .header-search,
 .site-header .main-inner .header-help {
   position: relative;
-  order: 1;                       /* juste avant Contact / S'inscrire (desktop) */
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -35,8 +34,8 @@
   padding: 0;
   border-radius: 50%;
   color: var(--epinette);
-  background: var(--brume-08);
-  border: 1.5px solid rgba(31, 111, 100, .75);   /* ≥ 3:1 sur crème : le contour identifie le contrôle */
+  background: transparent;
+  border: 1.5px solid transparent;   /* le pictogramme épinette (5,9:1 sur crème) identifie seul le contrôle */
   transition:
     background-color .32s var(--ease),
     color .32s var(--ease),
@@ -54,7 +53,6 @@
 .site-header .header-search:hover,
 .site-header .header-help:hover {
   background: rgba(31, 111, 100, .14);
-  border-color: var(--epinette);
 }
 /* Focus visible : épinette (≥ 3:1 sur le fond crème), jamais la seule couleur brume */
 .site-header .header-search:focus-visible,
@@ -71,7 +69,7 @@
 }
 
 /* Info-bulle (desktop) : le libellé est visible au survol ET au focus clavier */
-@media (min-width: 1081px) {
+@media (min-width: 1200px) {
   .site-header .header-search::after,
   .site-header .header-help::after {
     content: attr(data-tip);
@@ -138,52 +136,45 @@
   .site-header .util-contacts .util-help { display: none; }
 }
 
-/* ---------- 3. Densité : une seule ligne propre, sinon menu hamburger ----------
-   Avant : la navigation (7 entrées + langue + 2 boutons) ne tenait pas sous ~1540 px et
-   se cassait sur 3–4 lignes (« PEB / Wallonie / & / Bruxelles »), en-tête de plus de 260 px.
-   Mesuré dans les 10 langues : elle tient sur UNE ligne dès 1360 px (l'allemand, le plus
-   long, est le facteur limitant). Au-dessus : tailles fluides, jamais de retour à la ligne.
-   En dessous : menu hamburger (le lien « Centre d'aide » reste visible dans l'en-tête). */
-@media (min-width: 1360px) {
-  .site-header .main-inner { gap: clamp(.55rem, 1vw, 1.25rem); }
-  .site-header .nav-list { gap: clamp(.05rem, .35vw, .75rem); }
+/* ---------- 3. Densité : une seule ligne propre, sinon menu plein écran ----------
+   Depuis le 25/12/2026 la barre ne porte plus que 5 entrées (Formations et Entreprises ouvrent un panneau, css/site-menu.css) :
+   elle tient sur UNE ligne dès 1200 px dans les 10 langues (mesuré), au lieu de 1360. Les portables de 1280 et 1366 px ont donc
+   enfin la vraie navigation. En dessous : menu mobile ; « Réserver » et le Centre d'aide restent dans l'en-tête. */
+.site-header .main-inner .lang-switch,
+.site-header .main-inner .header-search,
+.site-header .main-inner .header-help,
+.site-header .main-inner .header-actions,
+.site-header .main-inner .nav-toggle { order: 0; }   /* ordre visuel = ordre du DOM (et du clavier) */
+@media (min-width: 1200px) {
+  .site-header .main-inner { gap: clamp(.3rem, .5vw, .6rem); }
+  .site-header .main-nav { margin-inline: clamp(1rem, 2.4vw, 3rem) auto; }
+  .site-header .nav-list { gap: clamp(0rem, .4vw, .5rem); }
   .site-header .nav-link {
     white-space: nowrap;
-    font-size: clamp(.8rem, .5rem + .4vw, .98rem);
-    padding-inline: clamp(.3rem, .45vw, .55rem);
+    font-size: clamp(.93rem, .62rem + .4vw, 1.02rem);
+    padding-inline: clamp(.5rem, .75vw, .8rem);
   }
-  .site-header .nav-link::after { left: clamp(.3rem, .45vw, .55rem); right: clamp(.3rem, .45vw, .55rem); }
-  .site-header .header-actions { gap: clamp(.4rem, .6vw, .8rem); }
-  .site-header .header-actions .btn {
-    padding: .7rem clamp(.8rem, 1vw, 1.4rem);
-    font-size: clamp(.84rem, .55rem + .3vw, .96rem);
-    min-height: 44px;
-  }
+  .site-header .nav-link::after { left: clamp(.5rem, .75vw, .8rem); right: clamp(.5rem, .75vw, .8rem); }
+  .site-header .lang-btn { min-height: 44px; border-color: transparent; }
+  .site-header .lang-btn .lang-caret { width: .85rem; height: .85rem; opacity: 1; }
+  .site-header .header-actions { gap: .6rem; margin-inline-start: .5rem; }
+  .site-header .header-actions .btn { padding: .7rem clamp(.85rem, 1.1vw, 1.3rem); font-size: .93rem; min-height: 46px; }
 }
-/* Langues aux libellés longs, entre 1360 et 1459 px (mesuré dans les 10 langues le 20/12/2026 : l'allemand demande
-   1450 px, le néerlandais 1390, l'afrikaans et le bulgare 1370) : bouton « Réserver » court et sans pictogramme,
-   navigation un peu resserrée — la ligne unique tient dès 1360 px dans toutes les langues. */
-@media (min-width: 1360px) and (max-width: 1459px) {
-  html:is([lang="de"], [lang="nl"], [lang="af"], [lang="bg"]) .site-header .header-book__long,
-  html:is([lang="de"], [lang="nl"], [lang="af"], [lang="bg"]) .site-header .header-book__ic { display: none; }
-  html:is([lang="de"], [lang="nl"], [lang="af"], [lang="bg"]) .site-header .header-book__short { display: inline; }
-  html[lang="de"] .site-header .nav-link { font-size: .8rem; padding-inline: .28rem; }
-  html[lang="de"] .site-header .nav-link::after { left: .28rem; right: .28rem; }
-  html[lang="de"] .site-header .main-inner { gap: .5rem; }
+/* Portables (1200–1439 px) : bouton « Réserver » court ; l'espace va à la navigation */
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .site-header .header-book__long { display: none; }
+  .site-header .header-book__short { display: inline; }
 }
-@media (max-width: 1359px) {
+@media (max-width: 1199px) {
   .site-header .main-nav { display: none; }
   /* Seul « Contact » passe dans le menu : « Réserver » reste dans l'en-tête */
   .site-header .header-actions .btn--outline { display: none; }
   .site-header .nav-toggle { display: inline-flex; }
   .site-header .main-inner { justify-content: space-between; gap: .5rem; }
-  /* ordre visuel = ordre du DOM (et du clavier) : langue · recherche · aide · réserver · menu */
-  .site-header .main-inner .lang-switch { order: 2; margin-inline-start: auto; margin-inline-end: .25rem; }
-  .site-header .main-inner .header-search,
-  .site-header .main-inner .header-help { order: 3; }
-  .site-header .main-inner .header-actions { display: flex; order: 4; }
-  .site-header .main-inner .nav-toggle  { order: 5; }
+  .site-header .main-inner .lang-switch { margin-inline-start: auto; margin-inline-end: .25rem; }
+  .site-header .main-inner .header-actions { display: flex; }
   .site-header .lang-btn { min-height: 44px; }
+  .site-header .lang-btn .lang-caret { width: .85rem; height: .85rem; opacity: 1; }
   .site-header .header-actions .header-book { min-height: 44px; padding: .6rem 1.05rem; font-size: .92rem; }
 }
 /* Téléphone : libellé court « Réserver », sélecteur de langue sans chevron ; l'icône d'aide RESTE visible
@@ -211,6 +202,11 @@
   .site-header .main-inner { gap: .25rem; padding-inline: 1rem; }
   .site-header .header-actions .header-book { padding: .5rem .7rem; font-size: .85rem; }
 }
+/* Petits téléphones (≤ 374 px) : « Reserveren », « Reservieren » et « Rezervirajte » tiennent aussi */
+@media (max-width: 374px) {
+  .site-header .main-inner { gap: .12rem; padding-inline: .75rem; }
+  .site-header .header-actions .header-book { padding-inline: .55rem; }
+}
 /* Très petits écrans (< 360 px) : la langue se choisit dans le menu (liste complète en bas du panneau) */
 @media (max-width: 359px) {
   .site-header .main-inner .lang-switch { display: none; }
@@ -225,7 +221,7 @@
 /* Rubrique en cours (aria-current="true" sur les fiches formation) et survol : le brume sur fond crème ne fait que 2,8:1 ;
    l'épinette atteint 5,9:1 (WCAG 1.4.3). Le filet garde le brume. */
 .site-header .nav-link[aria-current], .site-header .nav-link:hover, .site-header .nav-link:focus-visible, .site-header .nav-link[aria-expanded="true"] { color: var(--epinette); }
-.m-panel .m-nav > li > a[aria-current="page"] { color: var(--epinette); font-weight: 600; background: var(--brume-08); }
+.m-panel .m-nav > li > a[aria-current="page"] { color: var(--epinette); font-weight: 600; }
 .site-footer .f-links a[aria-current="page"] { color: var(--turquoise); font-weight: 600; }
 
 /* ---------- 4. Téléphone : en-tête compact, aucune collision (320 px et plus) ---------- */

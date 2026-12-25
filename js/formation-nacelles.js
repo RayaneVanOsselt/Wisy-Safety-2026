@@ -128,22 +128,6 @@
     window.addEventListener("resize", setOffset);
     if ("ResizeObserver" in window) new ResizeObserver(setOffset).observe(header);
 
-    // sous-menu Formations (desktop)
-    const wrap = $(".has-dropdown");
-    if (wrap) {
-      const trigger = $(".nav-link", wrap);
-      let timer = null;
-      const open = () => { clearTimeout(timer); wrap.classList.add("is-open"); trigger.setAttribute("aria-expanded", "true"); };
-      const close = () => { wrap.classList.remove("is-open"); trigger.setAttribute("aria-expanded", "false"); };
-      wrap.addEventListener("mouseenter", open);
-      wrap.addEventListener("mouseleave", () => { clearTimeout(timer); timer = setTimeout(close, 250); });
-      wrap.addEventListener("mousemove", () => { if (wrap.classList.contains("is-open")) clearTimeout(timer); });
-      trigger.addEventListener("click", (e) => { e.preventDefault(); open(); });
-      wrap.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); trigger.focus(); } });
-      wrap.addEventListener("focusout", (e) => { if (!wrap.contains(e.relatedTarget)) close(); });
-      document.addEventListener("click", (e) => { if (!wrap.contains(e.target)) close(); });
-    }
-
     // menu mobile
     const toggle = $(".nav-toggle"), panel = $(".m-panel"), scrim = $(".m-scrim"), closeBtn = $(".m-close");
     if (toggle && panel && scrim) {

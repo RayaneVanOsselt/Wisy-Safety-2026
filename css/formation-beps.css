@@ -146,7 +146,7 @@ body { background: var(--color-surface); }
 .beps-bc { padding-top: clamp(1.25rem, 3vw, 2.25rem); }
 .beps-bc ol { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; font-size: .82rem; color: var(--color-muted); }
 .beps-bc li:not(:last-child)::after { content: "/"; margin-left: .45rem; opacity: .5; }
-.beps-bc a { transition: color var(--motion-fast) var(--ease); }
+.beps-bc a { display: inline-flex; align-items: center; min-height: 24px; transition: color var(--motion-fast) var(--ease); }
 .beps-bc a:hover, .beps-bc a:focus-visible { color: var(--color-primary); }
 .beps-bc [aria-current] { color: var(--color-ink); font-weight: 600; }
 
@@ -216,8 +216,11 @@ body { background: var(--color-surface); }
 .beps-hero__float-ic { width: 34px; height: 34px; border-radius: 50%; background: var(--turquoise-soft); color: var(--color-primary); display: grid; place-items: center; }
 .beps-hero__float-ic .ic { width: 18px; height: 18px; }
 .beps-hero__float dl { margin: 0; line-height: 1.15; }
-.beps-hero__float dt { font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
+.beps-hero__float dt { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-muted); }
 .beps-hero__float dd { margin: 0; font-family: var(--font-titre); font-weight: 700; font-size: .86rem; color: var(--color-ink); }
+
+/* Tablette : la photo touche le bord de la page, la pastille reste à l'intérieur */
+@media (max-width: 1240px) { .beps-hero__float { left: 1rem; } }
 
 /* Indicateur de scroll (brief §4 : « indicateur de scroll ») */
 .beps-scrollcue { display: none; }
@@ -296,7 +299,7 @@ body { background: var(--color-surface); }
 .beps-acc__h { margin: 0; }
 .beps-acc__btn { display: flex; align-items: center; width: 100%; gap: 1.25rem; padding: 1.5rem .5rem; text-align: left; font-family: var(--font-titre); }
 .beps-acc__no { display: flex; align-items: baseline; gap: .35rem; font-weight: 800; font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.15rem); color: var(--color-line); min-width: 4.25rem; letter-spacing: -.02em; transition: color 420ms var(--ease); }
-.beps-acc__no small { font-size: .34em; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; display: block; color: var(--color-muted); }
+.beps-acc__no small { font-size: .7rem; font-weight: 600; letter-spacing: .04em; -webkit-text-stroke: 0; text-transform: uppercase; display: block; color: var(--color-muted); }
 .beps-acc__ic-wrap { flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--color-tint); color: var(--color-primary); transition: background-color 420ms var(--ease), color 420ms var(--ease), transform 420ms var(--ease-premium); }
 .beps-acc__ic-wrap .ic { width: 21px; height: 21px; }
 .beps-acc__t { flex: 1; font-weight: 600; font-size: 1.05rem; color: var(--color-ink); }
@@ -431,7 +434,7 @@ body { background: var(--color-surface); }
   .beps-stats { flex-wrap: wrap; gap: 1.5rem 1.75rem; }
   .beps-why__grid { grid-template-columns: 1fr; }
   .beps-info__bar { grid-template-columns: repeat(2, 1fr); }
-  .beps-registry { font-size: .66rem; }
+  .beps-registry { font-size: .72rem; }
   .beps-registry__sep { display: none; }
   .beps-tabs__list { gap: .5rem; }
   /* Onglets inactifs : icône seule visuellement, mais le libellé reste lu par les lecteurs

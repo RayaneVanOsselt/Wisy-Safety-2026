@@ -21,7 +21,7 @@ PAGES.forEach((name) => {
     assert.ok(i > 0 && j > i, "css/site-header.css chargé après css/i18n.css");
     assert.equal((html.match(/css\/site-header\.css/g) || []).length, 1);
 
-    /* 2) l'icône n'est PAS dans .header-actions (masqué ≤ 1359 px) : elle est un enfant direct de .main-inner */
+    /* 2) l'icône n'est PAS dans .header-actions (masqué ≤ 1199 px) : elle est un enfant direct de .main-inner */
     const actions = html.match(/<div class="header-actions">[\s\S]*?<\/div>/)[0];
     assert.doesNotMatch(actions, /header-help/, "l'icône n'est plus dans .header-actions");
     assert.match(html, /<a class="header-help" href="faq\.html"[^>]*aria-label="Centre d'aide"[^>]*data-tip="Centre d'aide"/, "lien d'en-tête nommé");
@@ -63,8 +63,8 @@ test("css/site-header.css : l'icône n'est jamais masquée, cibles tactiles ≥ 
   assert.match(css, /\.lang-btn\s*\{\s*min-height:\s*44px/, "sélecteur de langue ≥ 44 px sur mobile");
   assert.match(css, /\.header-help:focus-visible/, "focus visible");
   assert.match(css, /\.header-help\[aria-current="page"\]/, "état actif (forme + remplissage)");
-  /* mode hamburger (≤ 1359 px) : seul « Contact » passe dans le menu ; « Réserver une place » reste dans l'en-tête (20/12/2026) */
-  const burger = css.slice(css.indexOf("@media (max-width: 1359px)"));
+  /* mode hamburger (≤ 1199 px depuis le 25/12/2026) : seul « Contact » passe dans le menu ; « Réserver une place » reste dans l'en-tête (20/12/2026) */
+  const burger = css.slice(css.indexOf("@media (max-width: 1199px)"));
   assert.match(burger, /\.header-actions \.btn--outline\s*\{\s*display:\s*none/, "Contact masqué en mode hamburger");
   assert.match(burger, /\.main-inner \.header-actions\s*\{\s*display:\s*flex/, "« Réserver » visible en mode hamburger");
   assert.match(css, /\.header-search,\s*\.site-header \.main-inner \.header-help\s*\{[^}]*width:\s*44px;[^}]*height:\s*44px/s, "loupe 44 × 44 px, même gabarit que l'aide");
@@ -86,7 +86,7 @@ test("« Réserver une place » dans l'en-tête de chaque page, à toutes les ta
   assert.match(css, /@media \(max-width: 600px\)[\s\S]*?\.header-book__long \{ display: none; \}[\s\S]*?\.header-book__short \{ display: inline; \}/, "libellé court sur téléphone");
 });
 
-test("le breakpoint du hamburger (≤ 1359 px) remplace la nav cassée : nav sur une seule ligne au-dessus", () => {
+test("le breakpoint du hamburger (≤ 1199 px) remplace la nav cassée : nav sur une seule ligne au-dessus", () => {
   const css = read("css/site-header.css");
-  assert.match(css, /@media \(min-width: 1360px\)[\s\S]*white-space:\s*nowrap/, "pas de retour à la ligne des entrées de nav ≥ 1360 px");
+  assert.match(css, /@media \(min-width: 1200px\)[\s\S]*white-space:\s*nowrap/, "pas de retour à la ligne des entrées de nav ≥ 1200 px");
 });

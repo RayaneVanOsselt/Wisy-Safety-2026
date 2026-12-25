@@ -121,7 +121,7 @@
 .reg-plan__list { position: relative; display: grid; gap: .1rem; }
 .reg-plan__node { position: relative; display: flex; align-items: center; gap: .9rem; padding: .55rem 0; }
 .reg-plan__node:not(:last-child)::before {
-  content: ""; position: absolute; left: 15px; top: 36px; bottom: -4px; width: 2px;
+  content: ""; position: absolute; inset-inline-start: 15px; top: calc(50% + 19px); bottom: calc(-50% + 18px); width: 2px;   /* d'une pastille à la suivante, sans passer sur les numéros */
   background: repeating-linear-gradient(var(--brume) 0 5px, transparent 5px 9px); opacity: .7;
 }
 .reg-plan__dot {
@@ -131,7 +131,7 @@
 }
 .reg-plan__node--end .reg-plan__dot { background: var(--turquoise); color: var(--noir-jais); }
 .reg-plan__label { font-family: var(--font-titre); font-weight: 600; font-size: .96rem; color: var(--noir-jais); }
-.reg-plan__sub { font-family: var(--reg-mono); font-size: .68rem; color: var(--granit); letter-spacing: .02em; }
+.reg-plan__sub { font-family: var(--reg-mono); font-size: .72rem; color: var(--granit); letter-spacing: .02em; }
 
 /* =========================================================================
    2. STEPPER — ligne de process
@@ -169,7 +169,7 @@
 }
 .reg-step-num svg { width: 18px; height: 18px; display: none; }
 .reg-step-meta { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
-.reg-step-k { font-family: var(--reg-mono); font-size: .64rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--granit); }   /* granit : 5,1:1 sur crème (granit-clair : 2,4:1) */
+.reg-step-k { font-family: var(--reg-mono); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--granit); }   /* granit : 5,1:1 sur crème (granit-clair : 2,4:1) */
 .reg-step-t { font-family: var(--font-titre); font-weight: 600; font-size: .92rem; color: inherit; }
 
 .reg-step-btn.is-active { color: var(--epinette); }
@@ -268,7 +268,7 @@
 /* Badge catégorie (overlay) */
 .reg-module__cat {
   position: absolute; z-index: 2; top: .8rem; left: .8rem;
-  font-family: var(--reg-mono); font-size: .64rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  font-family: var(--reg-mono); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
   color: var(--noir-jais); background: rgba(255,255,255,.92);
   -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
   padding: .34rem .62rem; border-radius: 5px;
@@ -276,7 +276,7 @@
 /* Stamp « AJOUTÉE » (overlay) */
 .reg-module__badge {
   position: absolute; z-index: 2; top: .8rem; right: .8rem; display: none; align-items: center; gap: .3rem;
-  font-family: var(--reg-mono); font-weight: 700; font-size: .64rem; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--reg-mono); font-weight: 700; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
   color: var(--noir-jais); background: var(--turquoise); padding: .34rem .55rem; border-radius: 5px; box-shadow: var(--shadow-sm);
 }
 .reg-module__badge svg { width: 13px; height: 13px; }
@@ -328,7 +328,7 @@
 .reg-qty__btn:disabled { opacity: .4; cursor: not-allowed; }
 .reg-qty__btn svg { width: 18px; height: 18px; }
 .reg-qty__val { min-width: 3.6rem; text-align: center; font-family: var(--reg-mono); font-weight: 700; font-size: 1.05rem; color: var(--noir-jais); font-variant-numeric: tabular-nums; }
-.reg-qty__val small { display: block; font-family: var(--reg-mono); font-weight: 500; font-size: .6rem; color: var(--granit); letter-spacing: .05em; text-transform: uppercase; }
+.reg-qty__val small { display: block; font-family: var(--reg-mono); font-weight: 500; font-size: .72rem; color: var(--granit); letter-spacing: .05em; text-transform: uppercase; }
 
 /* =========================================================================
    6. RÉSUMÉ — « plan assemblé » + cartouche de totaux
@@ -373,7 +373,7 @@
 #reg-pay-message[data-state="error"] { color: #8A2A1F !important; }
 .reg-book__line { display: inline-block; margin-top: .35rem; font-weight: 500; }
 .reg-book__fix { margin-top: .75rem; min-height: 44px; padding: .55rem 1rem; border: 1px solid currentColor; border-radius: 10px; background: #fff; color: var(--epinette); font-weight: 600; cursor: pointer; }
-.reg-line__ref { grid-column: 2; font-family: var(--reg-mono); font-size: .64rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--granit); }
+.reg-line__ref { grid-column: 2; font-family: var(--reg-mono); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--granit); }
 .reg-line__name { grid-column: 2; font-family: var(--font-titre); font-weight: 600; font-size: .96rem; color: var(--noir-jais); line-height: 1.25; }
 .reg-line__meta { grid-column: 2; display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; margin-top: .2rem; }
 .reg-line__calc { font-family: var(--reg-mono); font-size: .74rem; color: var(--granit); font-variant-numeric: tabular-nums; }
@@ -455,7 +455,7 @@
 .reg-field--wide { grid-column: 1 / -1; }
 .reg-label { font-family: var(--font-titre); font-weight: 600; font-size: .88rem; color: var(--noir-jais); }
 .reg-req { color: var(--brume); }
-.reg-optlabel { font-family: var(--reg-mono); font-weight: 500; font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; color: var(--granit); }
+.reg-optlabel { font-family: var(--reg-mono); font-weight: 500; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--granit); }
 .reg-input {
   width: 100%; height: 52px; padding: 0 1rem; font-family: var(--font-texte); font-size: 1rem; color: var(--noir-jais);
   background: var(--reg-surface); border: 1.5px solid var(--reg-hair); border-radius: 8px;
@@ -557,7 +557,7 @@ select.reg-input { appearance: none; -webkit-appearance: none; background-image:
   .reg-mobilebar__count { display: block; font-family: var(--reg-mono); font-weight: 600; font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; color: var(--granit); }
   .reg-mobilebar__total { display: block; font-family: var(--reg-mono); font-weight: 700; font-size: 1.3rem; color: var(--epinette); font-variant-numeric: tabular-nums; line-height: 1.1; }
   .reg-mobilebar__total.is-text { font-size: .82rem; line-height: 1.25; }
-  .reg-mobilebar__detail { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--reg-mono); font-size: .68rem; color: var(--brume); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .reg-mobilebar__detail { display: inline-flex; align-items: center; gap: .3rem; font-family: var(--reg-mono); font-size: .72rem; color: var(--brume); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   .reg-mobilebar__detail svg { width: 13px; height: 13px; }
   .reg-mobilebar__cta { flex-shrink: 0; min-height: var(--reg-tap); width: auto; }
 
@@ -596,6 +596,9 @@ select.reg-input { appearance: none; -webkit-appearance: none; background-image:
   .reg-chip { white-space: nowrap; }
 }
 @media (max-width: 380px) {
+  /* Référence et prix sur deux lignes si besoin : le prix n'est jamais coupé (« inkl. MwSt. / Teilnehmer ») */
+  .reg-module__top { flex-wrap: wrap; row-gap: .2rem; }
+  .reg-module__price { margin-inline-start: auto; }
   .reg-module { padding: 1.1rem; }
   .reg-mobilebar__total { font-size: 1.15rem; }
 }

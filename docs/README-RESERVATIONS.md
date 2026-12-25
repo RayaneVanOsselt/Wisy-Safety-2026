@@ -22,6 +22,9 @@ de serveur à louer, pas de mot de passe supplémentaire.
 >
 > 💶 **Plus de virement (17/12/2026, version 1.5.0)** : la VCA Base (300 € TVAC, examen inclus) se paie **sur place, le
 > jour de l'examen**, comme les autres formations (sur place, le jour de la formation). Voir section 3 bis.
+>
+> ✉️ **Nouveaux e-mails d'inscription (25/12/2026, version 1.6.0)** : présentation refaite, « Le paiement se fait sur place,
+> le jour de la formation » pour toutes les formations. Voir section 3 ter.
 
 ## 1. Ce qui est garanti
 
@@ -98,15 +101,31 @@ date).
 - **VCA Base : 300 € TVAC par participant, examen inclus, payée sur place le jour de l'examen.**
 - **Autres formations : payées sur place, le jour de la formation.**
 - Une inscription VCA Base est traitée comme les autres : **Confirmée** tout de suite (place prise), ou **En attente**
-  en mode « validation manuelle ». Les e-mails disent « Paiement : sur place, le jour de la formation (VCA Base : le
-  jour de l'examen). Aucun paiement en ligne n'est demandé. »
+  en mode « validation manuelle ». Les e-mails disent « Le paiement se fait sur place, le jour de la formation. » (1.6.0).
 - **Anciennes lignes « En attente de paiement »** (inscriptions VCA Base reçues avec la version 1.4.0, entre le 08 et le
   17/12/2026) : elles ne prennent aucune place. Sélectionnez-les › *✔ Confirmer la réservation sélectionnée* : la place
-  est prise s'il en reste et la personne reçoit « Votre réservation est confirmée » avec « paiement le jour de
-  l'examen ». S'il n'y a plus assez de place, le menu refuse et vous le dit. Prévenez ces personnes qu'elles ne doivent
+  est prise s'il en reste et la personne reçoit « Votre inscription est confirmée ». S'il n'y a plus assez de place, le menu refuse et vous le dit. Prévenez ces personnes qu'elles ne doivent
   **pas** faire de virement (et remboursez celles qui l'auraient déjà fait).
 - Les colonnes *Montant à payer*, *Communication structurée* et *Paiement reçu le*, si elles existent dans votre
   feuille, ne sont plus lues ni remplies : vous pouvez les masquer (ne lancez pas *Installer / réparer* pour ça).
+
+## 3 ter. Les e-mails d'inscription (version 1.6.0, demande du 25/12/2026)
+
+| E-mail | Destinataire | Contenu |
+|---|---|---|
+| « Inscription confirmée : … » ou « Demande bien reçue : … » (sans date) | La personne inscrite | Date, horaire, lieu et itinéraire, nombre de participants, paiement, pièce d'identité (VCA Base), comment demander un changement |
+| « Nouvelle inscription : … » ou « Nouvelle demande : … » | info@wisysafety.be | Nom, boutons *Appeler* et *Écrire*, session, places restantes, participants, et la ligne **Confirmation** |
+| « Horaire de votre formation : … » | Les inscrits d'une session | Envoyé par *📣 Prévenir les inscrits…* : annonce l'horaire, qu'il soit nouveau ou modifié |
+
+- **Paiement** : une seule phrase, « Le paiement se fait sur place, le jour de la formation. » Les e-mails ne parlent ni de
+  virement ni de paiement en ligne, même pour dire qu'il n'y en a pas (`tests/paiement-vca.test.js` le vérifie).
+- **Ligne « Confirmation »** : la confirmation du client part en premier ; l'avis à l'équipe dit ensuite « Envoyée à … » ou
+  « Pas encore envoyée à …, un nouvel essai est automatique ». « Envoyée » veut dire acceptée par la messagerie : une
+  adresse mal tapée revient en erreur dans la boîte de l'expéditeur.
+- **Lieu** : la colonne *Lieu* de la session, sinon l'adresse du centre (`CONFIG.ADDRESS`).
+- **Horaire** : si *Début* est vide, l'e-mail promet l'horaire « avant la formation ». Remplissez *Début* et *Fin*, puis
+  *📣 Prévenir les inscrits…*.
+- Le client ne reçoit jamais les noms saisis dans le formulaire, à part son prénom (protection contre les envois abusifs).
 
 ## 4. Outlook (Microsoft 365) — à brancher ensuite
 
@@ -155,6 +174,10 @@ par jour avec Gmail, 1 500 avec Google Workspace) et rien n'est envoyé à Outlo
 
 ## 5. Mettre à jour le script
 
+> **Version 1.6.0 (25/12/2026)** : e-mails refaits (section 3 ter) ; aucun changement dans les onglets, les colonnes, les places
+> ou les réponses au site. **Mise en ligne** : coller › Enregistrer › **Déployer › Gérer les déploiements › ✏ › Nouvelle
+> version**, **sans** *Installer / réparer*. L'ordre avec le site n'a pas d'importance.
+>
 > **Version 1.5.0 (17/12/2026)** : **virement supprimé** (section 3 bis) — plus de bloc `TRANSFER` (ni bénéficiaire, ni
 > numéro de compte), plus de menu *💶 Paiement reçu*, plus d'e-mail « virement à effectuer » ; la VCA Base est confirmée
 > comme les autres formations et les e-mails disent « VCA Base : le jour de l'examen » ; *✔ Confirmer la réservation
@@ -212,7 +235,8 @@ Relancez *🛠 Installer / réparer la feuille* si la nouvelle version ajoute de
 - Les e-mails aux clients sont en français.
 - **Pas de paiement en ligne** (décision du 27/11/2026) : le participant paie **sur place, le jour de la formation** ;
   le site et les e-mails le disent. Les moyens de paiement (Stripe / Mollie / PayPal) ont été retirés de l'inscription.
-  **VCA Base : sur place, le jour de l'examen** (17/12/2026 ; le virement du 08/12/2026 est supprimé, section 3 bis).
+  **VCA Base** : le site dit « le jour de l'examen » (17/12/2026), les e-mails « le jour de la formation » (25/12/2026) ; c'est
+  le même jour. Le virement du 08/12/2026 est supprimé (section 3 bis).
 - GitHub Pages n'est pas prévu pour le commerce en ligne : avant un paiement en ligne, déplacer l'hébergement (ex.
   Cloudflare Pages, gratuit, même dépôt).
 - **Politique de confidentialité** : à compléter par Wisy Safety (traitement « réservations » : données, finalité,

@@ -39,9 +39,8 @@ du mois, **5 places par cycle** ; une inscription couvre les 7 jours :
 Aucun cycle ne touche un jour férié. Sur le site, un cycle s'affiche « Lundi 30 novembre – lundi 21 décembre 2026 » avec
 « 7 jours : lun. 30 nov., ven. 4 déc., … », et apparaît à chacun de ses jours dans le calendrier.
 
-L'e-mail de confirmation envoyé au client dit désormais : « **Paiement : sur place, le jour de la formation. Aucun
-paiement en ligne n'est demandé.** » et, tant que l'heure n'est pas fixée, « L'horaire de la session vous sera
-confirmé par e-mail avant la formation. »
+L'e-mail de confirmation envoyé au client dit : « **Le paiement se fait sur place, le jour de la formation.** » et, tant
+que l'heure n'est pas fixée, « L'horaire vous sera confirmé par e-mail avant la formation. »
 
 ### Les inscriptions passent par l'agenda (décision du 07/12/2026)
 
@@ -127,7 +126,7 @@ Jours à regarder tout de suite (le planning ne connaît pas les jours fériés)
 
 | Ce qui arrive | Comment | Ce que vous recevez dans info@ |
 |---|---|---|
-| **Réservation** depuis le site | La feuille enregistre la réservation, puis envoie 2 e-mails | « Nouvelle réservation WSR-… — formation ×N » ; le bouton **Répondre** écrit directement au client. Le client reçoit sa confirmation. |
+| **Réservation** depuis le site | La feuille enregistre la réservation, puis envoie 2 e-mails | « Nouvelle inscription : nom, formation, date (WSR-…) » (depuis la version 1.6.0) ; le bouton **Répondre** écrit directement au client. Le client reçoit sa confirmation. |
 | **Contact / devis**, Coordination, test PEB | Même script (onglet *Demandes*) | « [Site] Demande de devis — Nom (WSC-…) », **Répondre** = le visiteur. |
 | Si la feuille ne répond pas | Secours **EmailJS** | Le même message, envoyé par EmailJS. |
 | Avis client | Feuille « Avis » | « Nouvel avis à valider ». |

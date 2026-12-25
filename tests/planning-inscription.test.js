@@ -143,7 +143,7 @@ test("feuille déjà utilisée : les sessions s'écrivent juste sous la dernièr
   assert.equal(grid[2][t.col.id], "2026-11-28-nacelle", "1re session du planning en ligne 3");
   assert.equal(grid[1][t.col.id], "2026-10-18-nacelle", "la session existante est intacte");
   const h = plain(G.get({ action: "health" }));
-  assert.equal(h.version, "1.5.0"); assert.ok(h.features.includes("planning")); assert.ok(h.features.includes("cycles"));
+  assert.equal(h.version, "1.6.0"); assert.ok(h.features.includes("planning")); assert.ok(h.features.includes("cycles"));
   assert.deepEqual(h.sessions.problems, {}, "les lignes de cases vides ne sont plus signalées comme sessions incomplètes");
 });
 
@@ -162,13 +162,13 @@ test("BA4 : formation réservable ; 5 places → la 6e personne est refusée ; e
   assert.equal(r.status, "ok", JSON.stringify(r));
   const client = G.mails.find((m) => m.to === "client1@exemple.be");
   assert.match(client.htmlBody, /BA4 — Personne avertie/);
-  assert.match(client.htmlBody, /mardi 1 décembre 2026, horaire à confirmer/);
-  assert.match(client.htmlBody, /Paiement :<\/b> sur place, le jour de la formation/);
-  assert.match(client.htmlBody, /horaire de la session vous sera confirmé/);
+  assert.match(client.htmlBody, /mardi<br><b[^>]*>1<\/b><br>décembre<br>2026/); assert.match(client.htmlBody, /Horaire à confirmer/);
+  assert.match(client.htmlBody, /Le paiement se fait sur place, le jour de la formation\./);
+  assert.match(client.htmlBody, /horaire vous sera confirmé par e-mail avant la formation/);
   assert.doesNotMatch(client.htmlBody, /facture/i, "plus de « l'équipe vous envoie la facture »");
   const team = G.mails.find((m) => m.to === "info@wisysafety.be");
   assert.ok(team, "chaque réservation arrive dans info@wisysafety.be");
-  assert.match(team.htmlBody, /2 place\(s\) restante\(s\) sur 5/);
+  assert.match(team.htmlBody, /2 places restantes sur 5/);
   r = book(3);
   assert.equal(r.status, "unavailable");
   assert.deepEqual(plain(r.problems), [{ sessionId: "2026-12-01-ba4", reason: "insufficient", remaining: 2 }]);

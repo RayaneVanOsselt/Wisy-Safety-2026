@@ -20,9 +20,9 @@
  *     période selon le jour de la semaine, voir PLANNING), fermer / annuler, annuler une réservation, liste des
  *     participants, vérifications, Outlook.
  *
- * Paiement : AUCUN paiement en ligne et AUCUN virement (décision de Wisy Safety du 17/12/2026 : le virement de la VCA Base
- * et son numéro de compte sont supprimés). Toutes les formations se règlent sur place : le jour de la formation, et pour la
- * VCA Base le jour de l'examen. Les anciennes lignes « En attente de paiement » (version 1.4.0) se confirment avec le menu
+ * Paiement : SUR PLACE, LE JOUR DE LA FORMATION, pour toutes les formations. Les e-mails le disent en une phrase et ne parlent
+ * ni de paiement en ligne ni de virement (demande de Wisy Safety du 25/12/2026 ; virement supprimé le 17/12/2026). Les
+ * anciennes lignes « En attente de paiement » (version 1.4.0) se confirment avec le menu
  * « ✔ Confirmer la réservation sélectionnée » (s'il reste de la place).
  *
  * Règle d'or : les places restantes ne sont JAMAIS saisies à la main. Elles sont recalculées à chaque demande à partir
@@ -35,7 +35,7 @@
  * =========================================================================
  */
 
-var VERSION = "1.5.0";
+var VERSION = "1.6.0";
 
 var CONFIG = {
   FILE_NAME: "Réservations - Wisy Safety",
@@ -44,6 +44,8 @@ var CONFIG = {
   NOTIFY_EMAIL: "info@wisysafety.be",       // reçoit chaque réservation et chaque demande du site ("" = aucune)
   SITE_URL: "https://wisysafety.be/",       // adresse officielle du site (liens des e-mails et de l'onglet Formations)
   PHONE: "+32 2 318 86 59",
+  ADDRESS: "Avenue d'Itterbeek 378, 1070 Anderlecht", // centre : lieu indiqué dans les e-mails quand la colonne « Lieu » est vide
+  LOGO_URL: "https://wisysafety.be/assets/images/logo/logo.png", // logo des e-mails (image du site, 289 × 319)
   CONFIRMATION: "immediate",                // "immediate" : places confirmées tout de suite · "manual" : « En attente » jusqu'à votre validation
   PENDING_HOURS: 72,                        // mode "manual" : une réservation non validée libère ses places après ce délai
   CLOSE_HOURS_BEFORE: 48,                   // fin des inscriptions en ligne par défaut (colonne « Fin des inscriptions » pour une autre date)
@@ -77,12 +79,12 @@ var TAB = {
 
 /* Formations du site (registre js/site-content.js — tests/reservations.test.js vérifie que la liste est identique).
    [identifiant du site, nom, type, tarif affiché, durée, page du site]. La colonne « Tarif » est une information pour
-   l'équipe (le site lit ses prix dans js/trainings-data.js). Aucun paiement en ligne, aucun virement : VCA Base 300 € TVAC,
-   payée sur place le jour de l'examen (17/12/2026) ; les autres formations sur place, le jour de la formation.
+   l'équipe (le site lit ses prix dans js/trainings-data.js). Toutes les formations se paient sur place, le
+   jour de la formation (la VCA Base dure un jour, examen compris).
    BA4 (ajoutée le 27/11/2026) n'a pas encore de page : son lien mène au parcours d'inscription. */
 var PAY_ON_SITE = "Paiement le jour de la formation";
 var FORMATIONS = [
-  ["vca-base", "VCA Base", "Formation", "300 € TVAC — paiement le jour de l'examen", "1 jour", "formation-vca-base.html"],
+  ["vca-base", "VCA Base", "Formation", "300 € TVAC — paiement le jour de la formation", "1 jour", "formation-vca-base.html"],
   ["vca-hierarchique", "VCA Ligne hiérarchique", "Formation", PAY_ON_SITE, "", "formation-vca-ligne-hierarchique.html"],
   ["diisocyanates", "Diisocyanates & substances dangereuses", "Formation", PAY_ON_SITE, "", "formation-diisocyanates.html"],
   ["conseiller-prevention", "Conseiller en prévention niveau III", "Formation", PAY_ON_SITE, "7 jours", "formation-conseiller-prevention-niveau-3.html"],
@@ -167,7 +169,7 @@ COLS[TAB.SESSIONS] = [
   ["status", "Statut", "Ouverte = réservable · Fermée = visible mais plus réservable · Annulée = retirée du site.", 105, false],
   ["closes", "Fin des inscriptions", "Facultatif (JJ/MM/AAAA HH:MM). Vide = 48 h avant le début.", 150, false],
   ["language", "Langue", "Facultatif.", 110, false],
-  ["location", "Lieu", "Facultatif. Vide = rien n'est affiché.", 190, false],
+  ["location", "Lieu", "Facultatif. Vide = rien n'est affiché sur le site, et les e-mails indiquent l'adresse du centre.", 190, false],
   ["days", "Jours de la formation", "Formation sur plusieurs jours (ex. CP3) : TOUTES les dates, séparées par des virgules (JJ/MM/AAAA, JJ/MM/AAAA…). La colonne Date = le 1er jour. Vide = un seul jour.", 300, false],
   ["published", "Publiée sur le site", "Cochée = visible sur le site.", 95, false],
   ["outlook", "Outlook", "État de la synchronisation avec le calendrier Outlook. Rempli automatiquement.", 210, false],
@@ -859,7 +861,7 @@ function submitBooking_(body) {
     var refs = {};
     bookings.rows.forEach(function (b) { if (b.ref) refs[b.ref] = true; });
     var ref = newReference_(refs);
-    /* Aucun paiement en ligne, aucun virement : règlement sur place (VCA Base : le jour de l'examen). */
+    /* Aucun paiement à enregistrer : règlement sur place, le jour de la formation. */
     var people = table_(TAB.PEOPLE);
     var manual = CONFIG.CONFIRMATION === "manual";
     var c = order.customer, bi = order.billing;
@@ -1167,66 +1169,183 @@ function queue_(kind, to, subject, html, ref, replyTo) {
   return t.values.length;
 }
 
-function emailFrame_(title, inner) {
-  return '<div style="font-family:Arial,Helvetica,sans-serif;color:#1B2D28;max-width:620px;line-height:1.5">' +
-    '<div style="background:#1F6F64;color:#fff;padding:18px 22px;border-radius:12px 12px 0 0"><b style="font-size:18px">Wisy Safety</b><br>' + esc_(title) + "</div>" +
-    '<div style="border:1px solid #d6e3e0;border-top:0;padding:18px 22px;border-radius:0 0 12px 12px">' + inner +
-    '<p style="color:#5E6D6A;font-size:13px;margin-top:22px">Wisy Safety · Avenue d\'Itterbeek 378, 1070 Anderlecht · ' + esc_(CONFIG.PHONE) + " · " + esc_(CONFIG.NOTIFY_EMAIL) + "</p></div></div>";
+/* ---- Présentation des e-mails (1.6.0, 25/12/2026)
+   Tableaux et styles en ligne : c'est ce que lisent Outlook, Gmail et Apple Mail. Le logo est une image du site ; s'il est
+   bloqué par la messagerie, le nom « Wisy Safety » s'affiche à sa place. Couleurs = charte du site (css/style.css). */
+var MAIL = { green: "#1F6F64", ink: "#1B2D28", grey: "#5E6D6A", line: "#D6E3E0", soft: "#F4FAF9", back: "#EAF1EF", font: "font-family:Arial,Helvetica,sans-serif;" };
+var PAY_TEXT = "Le paiement se fait sur place, le jour de la formation.";
+
+/**
+ * Cadre commun de tous les e-mails.
+ * @param {string} title  titre (texte)
+ * @param {string} inner  contenu (HTML déjà échappé)
+ * @param {{ref: string, preview: string}} [o]  référence en haut à droite ; aperçu affiché dans la liste des messages
+ */
+function emailFrame_(title, inner, o) {
+  o = o || {};
+  var cell = "padding-left:26px;padding-right:26px;" + MAIL.font;
+  return (o.preview ? '<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:' + MAIL.back + '">' + esc_(o.preview) + "</div>" : "") +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="' + MAIL.back + '" style="background:' + MAIL.back + '"><tr><td align="center" style="padding:20px 10px">' +
+    '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background:#FFFFFF;border-radius:14px;overflow:hidden;text-align:left">' +
+    '<tr><td style="padding-top:18px;padding-bottom:16px;' + cell + '"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' +
+      '<td valign="middle"><a href="' + esc_(CONFIG.SITE_URL) + '" style="text-decoration:none;color:' + MAIL.green + ";font-size:18px;font-weight:bold;" + MAIL.font + '">' +
+        '<img src="' + esc_(CONFIG.LOGO_URL) + '" width="58" height="64" alt="Wisy Safety" border="0" style="display:block;border:0"></a></td>' +
+      (o.ref ? '<td valign="middle" align="right" style="color:' + MAIL.grey + ";font-size:12px;line-height:18px;" + MAIL.font + '">Référence<br><b style="color:' + MAIL.ink + ';font-size:14px">' + esc_(o.ref) + "</b></td>" : "") +
+    "</tr></table></td></tr>" +
+    '<tr><td bgcolor="' + MAIL.green + '" style="background:' + MAIL.green + ";color:#FFFFFF;font-size:23px;line-height:30px;font-weight:bold;padding-top:20px;padding-bottom:20px;" + cell + '">' + esc_(title) + "</td></tr>" +
+    '<tr><td style="padding-top:12px;padding-bottom:12px;color:' + MAIL.ink + ";font-size:15px;line-height:23px;" + cell + '">' + inner + "</td></tr>" +
+    '<tr><td bgcolor="' + MAIL.soft + '" style="background:' + MAIL.soft + ";border-top:1px solid " + MAIL.line + ";color:" + MAIL.grey + ";font-size:12px;line-height:19px;padding-top:16px;padding-bottom:18px;" + cell + '">' +
+      '<b style="color:' + MAIL.ink + '">Wisy Safety</b><br>' + esc_(CONFIG.ADDRESS) + "<br>" + phoneLink_(CONFIG.PHONE) +
+      " &nbsp;·&nbsp; " + link_("mailto:" + CONFIG.NOTIFY_EMAIL, CONFIG.NOTIFY_EMAIL) + " &nbsp;·&nbsp; " + link_(CONFIG.SITE_URL, "wisysafety.be") + "</td></tr>" +
+    "</table></td></tr></table>";
 }
 
-function itemsHtml_(w) {
-  return "<ul>" + w.order.items.map(function (it, i) {
-    var s = it.sessionId ? w.sessions.byId[it.sessionId] : null;
-    var st = w.items[i].status;
-    var status = st === "confirmed" ? "places réservées" : st === "pending" ? "en attente de confirmation" : "date à convenir avec l'équipe";
-    return "<li><b>" + esc_(it.trainingName) + "</b> — " + it.quantity + (it.quantity > 1 ? " participants" : " participant") +
-      (s ? " — " + esc_(longWhen_(s)) + (s.start ? ", " + esc_(s.start) + (s.end ? "–" + esc_(s.end) : "") : ", horaire à confirmer") + (s.location ? ", " + esc_(s.location) : "") : "") +
-      " <i>(" + status + ")</i></li>";
-  }).join("") + "</ul>";
+function link_(href, text) { return '<a href="' + esc_(href) + '" style="color:' + MAIL.green + ';text-decoration:underline">' + esc_(text) + "</a>"; }
+function phoneLink_(phone) { return '<span style="white-space:nowrap">' + link_("tel:" + String(phone).replace(/[^0-9+]/g, ""), phone) + "</span>"; }
+function mapsLink_(place, text) { return link_("https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(place), text); }
+function people_(n) { return n + (n > 1 ? " participants" : " participant"); }
+function hours_(s) { return s.start ? s.start + (s.end ? "–" + s.end : "") : "horaire à confirmer"; }
+
+/** Lignes « libellé / valeur ». `rows` : [[libellé, valeur HTML déjà échappée], …] ; une valeur vide n'est pas affichée. */
+function detailRows_(rows) {
+  var td = "padding:9px 0;border-bottom:1px solid " + MAIL.line + ";font-size:14px;line-height:21px;" + MAIL.font;
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 14px">' + rows.filter(function (r) { return r[1]; }).map(function (r) {
+    return '<tr><td width="118" valign="top" style="color:' + MAIL.grey + ";" + td + '">' + esc_(r[0]) + '</td><td valign="top" style="color:' + MAIL.ink + ";word-break:break-word;overflow-wrap:anywhere;" + td + '">' + r[1] + "</td></tr>";
+  }).join("") + "</table>";
+}
+
+/**
+ * Une formation réservée, présentée comme un billet : la date à gauche, l'essentiel à droite.
+ * @param {{name: string, session: ?Object, when: string, seats: number, status: string, left: string}} it
+ *   session = null : date à convenir ; `when` : date en texte si la session n'existe plus ; `left` : places restantes (équipe)
+ */
+function sessionCard_(it) {
+  var s = it.session, date = "", lines = [];
+  if (s) {
+    var words = frLongDate_(s.date).split(" "), p = s.date.split("-");      // « mercredi 30 décembre 2026 »
+    date = words[0] + '<br><b style="font-size:34px;line-height:38px">' + (+p[2]) + "</b><br>" + words[2] + "<br>" + words[3];
+    /* Un seul jour : la date est déjà à gauche. Plusieurs jours : toutes les dates sont écrites. */
+    lines.push(isMultiDay_(s) ? esc_(longWhen_(s)) + ", " + esc_(hours_(s)) : s.start ? esc_(s.end ? "De " + s.start + " à " + s.end : "À partir de " + s.start) : "Horaire à confirmer");
+    var place = s.location || CONFIG.ADDRESS;
+    lines.push(esc_(place) + " (" + mapsLink_(place, "itinéraire") + ")");
+  } else {
+    lines.push(it.when ? esc_(it.when) : "Date à convenir avec notre équipe");
+  }
+  lines.push(people_(it.seats));
+  if (s && it.status === "pending") lines.push("<i>En attente de confirmation</i>");
+  if (it.left) lines.push('<span style="color:' + MAIL.grey + '">' + esc_(it.left) + "</span>");
+  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:14px 0;border:1px solid ' + MAIL.line + ';border-radius:12px;border-collapse:separate"><tr>' +
+    (date ? '<td width="96" align="center" valign="middle" bgcolor="' + MAIL.soft + '" style="width:96px;background:' + MAIL.soft + ";color:" + MAIL.green + ";padding:14px 6px;border-right:2px dashed " + MAIL.line + ";border-radius:12px 0 0 12px;font-size:12px;line-height:17px;" + MAIL.font + '">' + date + "</td>" : "") +
+    '<td valign="middle" style="padding:14px 18px;color:' + MAIL.ink + ";font-size:14px;line-height:21px;" + MAIL.font + '"><b style="font-size:18px;line-height:26px">' + esc_(it.name) + "</b><br>" + lines.join("<br>") + "</td></tr></table>";
+}
+
+/** « VCA Base, 30/12/2026 » (une formation) ou « 2 formations » : pour l'objet des e-mails. */
+function itemsTitle_(items) {
+  if (items.length > 1) return items.length + " formations";
+  var it = items[0], s = it.session;
+  var when = !s ? it.when : isMultiDay_(s) ? "du " + frDate_(s.date) + " au " + frDate_(s.lastDate) : frDate_(s.date);
+  return it.name + (when ? ", " + when : "");
 }
 
 /** Facturation dans l'avis à l'équipe : seulement si le client en a donné une (facultative depuis la 1.2.1). */
 function billingHtml_(b) {
-  var who = [b.company, b.vat ? "TVA " + b.vat : ""].filter(Boolean).join(" — ");
+  var who = [b.company, b.vat ? "TVA " + b.vat : ""].filter(Boolean).join(", ");
   var where = [b.address, [b.zip, b.city].join(" ").trim(), b.address || b.zip || b.city ? b.country : ""].filter(Boolean).join(", ");
-  return who || where ? "<p>" + esc_(who || "Particulier") + (where ? "<br>" + esc_(where) : "") + "</p>" : "";
+  return who || where ? esc_(who || "Particulier") + (where ? "<br>" + esc_(where) : "") : "";
+}
+
+/**
+ * E-mail envoyé à la personne inscrite. Les noms des participants n'y sont PAS repris (le formulaire ne doit pas servir à
+ * envoyer du texte libre à un tiers) ; le prénom ne l'est que s'il ressemble à un prénom.
+ * @param {string} ref
+ * @param {string} firstName  "" = « Bonjour, »
+ * @param {Array<{training: string, name: string, session: ?Object, when: string, seats: number, status: string}>} items
+ */
+function clientEmail_(ref, firstName, items) {
+  var has = function (st) { return items.some(function (it) { return it.status === st; }); };
+  var confirmed = has("confirmed"), seats = 0;
+  items.forEach(function (it) { if (it.status === "confirmed") seats += it.seats; });
+  var name = /^[^@:\/<>{}\[\]]{1,60}$/.test(firstName) && !/https?|www\./i.test(firstName) ? firstName : "";
+  var intro = confirmed ? (seats > 1 ? "Vos " + seats + " places sont réservées." : "Votre place est réservée.") + " Voici les informations utiles pour votre venue."
+    : has("pending") ? "Merci pour votre demande. Nous la vérifions, puis nous vous confirmons votre place par e-mail."
+    : "Merci pour votre demande. Notre équipe vous contacte pour fixer une date avec vous.";
+  if (confirmed && has("request")) intro += " Pour la formation sans date, notre équipe vous contacte.";
+  var noHours = items.some(function (it) { return it.session && !it.session.start; });
+  var idCard = items.some(function (it) { return it.training === "vca-base"; });   // formation-vca-base.html : « Que dois-je apporter ? »
+  var title = confirmed ? "Votre inscription est confirmée" : "Votre demande est bien reçue";
+  return {
+    subject: (confirmed ? "Inscription confirmée : " : "Demande bien reçue : ") + itemsTitle_(items) + " (" + ref + ")",
+    html: emailFrame_(title,
+      "<p>Bonjour" + (name ? " " + esc_(name) : "") + ",</p><p>" + intro + "</p>" +
+      items.map(sessionCard_).join("") +
+      detailRows_([
+        ["Paiement", "<b>" + PAY_TEXT + "</b>"],
+        ["Horaire", noHours ? "L'horaire vous sera confirmé par e-mail avant la formation." : ""],
+        ["À apporter", idCard ? "Une pièce d'identité valide, contrôlée avant l'examen VCA." : ""],
+        ["Un changement ?", "Répondez à cet e-mail ou appelez-nous au " + phoneLink_(CONFIG.PHONE) + ", avec votre référence."]
+      ]) +
+      "<p>" + (confirmed ? "Nous nous réjouissons de vous accueillir." : "À bientôt,") + "<br><b>L'équipe Wisy Safety</b></p>",
+      { ref: ref, preview: itemsTitle_(items) + ". " + PAY_TEXT })
+  };
+}
+
+/** Avis à l'équipe. `confirmation` : phrase sur l'e-mail envoyé au client (voir queueBookingEmails_). */
+function teamEmail_(w, items, confirmation) {
+  var c = w.order.customer, name = [c.firstName, c.lastName].join(" "), booked = items.some(function (it) { return it.session; });
+  var seats = 0, names = [];
+  items.forEach(function (it) { seats += it.seats; });
+  w.order.items.forEach(function (it) { (it.participants || []).forEach(function (p) { names.push([p.firstName, p.lastName].join(" ").trim()); }); });
+  names = names.filter(function (n, i) { return names.indexOf(n) === i; });
+  var button = function (href, text, solid) {
+    return '<td bgcolor="' + (solid ? MAIL.green : "#FFFFFF") + '" style="border:1px solid ' + MAIL.green + ';border-radius:8px"><a href="' + esc_(href) + '" style="display:inline-block;padding:10px 20px;font-size:14px;font-weight:bold;text-decoration:none;color:' +
+      (solid ? "#FFFFFF" : MAIL.green) + ";" + MAIL.font + '">' + text + "</a></td>";
+  };
+  return {
+    subject: (booked ? "Nouvelle inscription : " : "Nouvelle demande : ") + name + ", " + itemsTitle_(items) + (seats > 1 ? ", " + people_(seats) : "") + " (" + w.ref + ")",
+    html: emailFrame_(booked ? "Nouvelle inscription" : "Nouvelle demande d'inscription",
+      '<p style="font-size:20px;line-height:28px;margin:14px 0 10px"><b>' + esc_(name) + "</b></p>" +
+      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 6px"><tr>' + button("tel:" + c.phone.replace(/[^0-9+]/g, ""), "Appeler", true) +
+        '<td width="10">&nbsp;</td>' + button("mailto:" + c.email, "Écrire", false) + "</tr></table>" +
+      items.map(sessionCard_).join("") +
+      detailRows_([
+        ["Téléphone", phoneLink_(c.phone)],
+        ["E-mail", link_("mailto:" + c.email, c.email)],
+        ["Participants", esc_(names.join(", "))],
+        ["Facturation", billingHtml_(w.order.billing)],
+        ["Langue du site", w.order.lang === "fr" ? "" : esc_(langName_(w.order.lang) || w.order.lang)],
+        ["Paiement", "<b>Sur place, le jour de la formation.</b>"],
+        ["Confirmation", confirmation]
+      ]),
+      { ref: w.ref, preview: name + ", " + itemsTitle_(items) + ", " + people_(seats) + "." })
+  };
 }
 
 function queueBookingEmails_(w) {
   if (!w) return;
-  var c = w.order.customer, b = w.order.billing;
-  var anyConfirmed = w.items.some(function (i) { return i.status === "confirmed"; });
-  var vca = w.order.items.some(function (it) { return it.training === "vca-base"; });
-  var title = anyConfirmed ? "Votre réservation est confirmée" : "Votre demande est bien reçue";
-  var client = emailFrame_(title,
-    "<p>Bonjour " + esc_(c.firstName) + ",</p>" +
-    "<p>" + (anyConfirmed ? "Vos places sont réservées." : "Nous avons bien reçu votre demande.") +
-      " Votre référence : <b>" + esc_(w.ref) + "</b>.</p>" +
-    itemsHtml_(w) +
-    "<p><b>Paiement :</b> sur place, le jour de la formation" + (vca ? " (VCA Base : le jour de l'examen)" : "") +
-      ". Aucun paiement en ligne n'est demandé.</p>" +
-    (w.order.items.some(function (it) { var s = it.sessionId ? w.sessions.byId[it.sessionId] : null; return s && !s.start; })
-      ? "<p>L'horaire de la session vous sera confirmé par e-mail avant la formation.</p>" : "") +
-    "<p>Pour modifier ou annuler, répondez à cet e-mail en indiquant votre référence.</p>");
-  queue_("Confirmation client", c.email, "Wisy Safety — " + (anyConfirmed ? "réservation confirmée " : "demande reçue ") + w.ref, client, w.ref);
-  if (CONFIG.NOTIFY_EMAIL) {
-    var lines = w.order.items.map(function (it) {
-      var s = it.sessionId ? w.sessions.byId[it.sessionId] : null;
-      if (!s) return "";
-      var left = Math.max(0, s.capacity - (w.taken[s.id] || 0));
-      return "<li>" + esc_(it.trainingName) + " " + esc_(whenText_(s)) + " : " + left + " place(s) restante(s) sur " + s.capacity + "</li>";
-    }).join("");
-    var team = emailFrame_("Nouvelle réservation " + w.ref,
-      "<p><b>" + esc_([c.firstName, c.lastName].join(" ")) + "</b> — " + esc_(c.email) + " — " + esc_(c.phone) + "</p>" +
-      billingHtml_(b) +
-      itemsHtml_(w) +
-      "<p><b>Règlement :</b> sur place, le jour de la formation" + (vca ? " (VCA Base : le jour de l'examen)" : "") + ". Aucun paiement en ligne, aucun virement.</p>" +
-      (lines ? "<p>Places après cette réservation :</p><ul>" + lines + "</ul>" : "") +
-      "<p>Détail dans la feuille « " + esc_(CONFIG.FILE_NAME) + " », onglet Réservations.</p>");
-    var subjectSessions = w.order.items.map(function (it) { return it.trainingName + " ×" + it.quantity; }).join(", ");
-    /* « Répondre » depuis la messagerie de l'équipe écrit directement au client. */
-    queue_("Avis Wisy Safety", CONFIG.NOTIFY_EMAIL, "Nouvelle réservation " + w.ref + " — " + subjectSessions, team, w.ref, c.email);
+  var c = w.order.customer;
+  var items = w.order.items.map(function (it, i) {
+    return { training: it.training, name: it.trainingName, session: it.sessionId ? w.sessions.byId[it.sessionId] : null, when: "", seats: it.quantity, status: w.items[i].status };
+  });
+  var client = clientEmail_(w.ref, c.firstName, items);
+  var line = queue_("Confirmation client", c.email, client.subject, client.html, w.ref);
+  if (!CONFIG.NOTIFY_EMAIL) return;
+  /* La confirmation du client part d'abord : l'avis à l'équipe dit ainsi si elle a VRAIMENT été envoyée. */
+  var sent = false;
+  try {
+    processOutbox_(4);
+    var ob = table_(TAB.OUTBOX);
+    sent = !!(line && ob && clean_(get_(ob, ob.values[line - 1] || [], "status")) === Q_SENT);
+  } catch (err) {
+    log_("E-mail", w.ref, "Erreur", "Envoi différé : " + String(err && err.message || err).slice(0, 300));
   }
+  items.forEach(function (it) {
+    if (!it.session) return;
+    var left = Math.max(0, it.session.capacity - (w.taken[it.session.id] || 0));
+    it.left = left ? left + (left > 1 ? " places restantes" : " place restante") + " sur " + it.session.capacity : "Session complète (" + it.session.capacity + " places)";
+  });
+  var team = teamEmail_(w, items, sent ? "Envoyée à " + esc_(c.email) + "." : "Pas encore envoyée à " + esc_(c.email) + ". Un nouvel essai est automatique.");
+  /* « Répondre » depuis la messagerie de l'équipe écrit directement au client. */
+  queue_("Avis Wisy Safety", CONFIG.NOTIFY_EMAIL, team.subject, team.html, w.ref, c.email);
 }
 
 /** Envoie un e-mail : Microsoft 365 (boîte dédiée) si configuré, sinon Gmail (MailApp). Lève une erreur en cas d'échec.
@@ -1840,7 +1959,7 @@ function annulerLaSession() {
       setCell_(b.t, r.line, "notes", "Session annulée par Wisy Safety");
     });
     active.forEach(function (r) {
-      queue_("Session annulée", r.email, "Wisy Safety — session annulée (" + r.ref + ")", emailFrame_("Session annulée",
+      queue_("Session annulée", r.email, "Session annulée : " + s.trainingName + ", " + whenText_(s) + " (" + r.ref + ")", emailFrame_("Session annulée",
         "<p>Bonjour,</p><p>Nous sommes désolés : la session <b>" + esc_(s.trainingName) + "</b> (" + esc_(longWhen_(s)) + ") est annulée.</p>" +
         "<p>Votre réservation " + esc_(r.ref) + " est annulée. L'équipe Wisy Safety vous contacte pour vous proposer une autre date.</p>"), r.ref);
       notified++;
@@ -1864,10 +1983,13 @@ function prevenirLesInscrits() {
   var answer = ui.alert("Prévenir " + active.length + " client(s) ?", "Un e-mail annonce l'horaire actuel de la feuille : " + longWhen_(s) + (s.start ? ", " + s.start + (s.end ? "–" + s.end : "") : "") + ". Continuer ?", ui.ButtonSet.YES_NO);
   if (answer !== ui.Button.YES) return;
   active.forEach(function (r) {
-    queue_("Changement d'horaire", r.email, "Wisy Safety — changement d'horaire (" + r.ref + ")", emailFrame_("Changement d'horaire",
-      "<p>Bonjour,</p><p>L'horaire de votre session <b>" + esc_(s.trainingName) + "</b> a changé. Nouvel horaire : <b>" + esc_(longWhen_(s)) +
-      (s.start ? ", " + esc_(s.start) + (s.end ? "–" + esc_(s.end) : "") : "") + "</b>" + (s.location ? ", " + esc_(s.location) : "") + ".</p>" +
-      "<p>Votre réservation " + esc_(r.ref) + " est conservée. Si ce nouvel horaire ne vous convient pas, répondez à cet e-mail.</p>"), r.ref);
+    /* Sert aussi à annoncer l'horaire d'une session réservée quand il n'était pas encore connu : jamais « a changé ». */
+    queue_("Horaire de la session", r.email, "Horaire de votre formation : " + s.trainingName + ", " + frDate_(s.date) + ", " + hours_(s) + " (" + r.ref + ")",
+      emailFrame_("Horaire de votre formation",
+        "<p>Bonjour,</p><p>Voici l'horaire de votre formation. Votre inscription est conservée.</p>" +
+        sessionCard_({ name: s.trainingName, session: s, seats: r.seats, status: "confirmed" }) +
+        "<p>Si cet horaire ne vous convient pas, répondez à cet e-mail ou appelez-nous au " + phoneLink_(CONFIG.PHONE) + ".</p>",
+        { ref: r.ref, preview: s.trainingName + ", " + longWhen_(s) + ", " + hours_(s) + "." }), r.ref);
   });
   processOutbox_(20);
   ui.alert(active.length + " e-mail(s) préparé(s) (voir l'onglet « " + TAB.OUTBOX + " »).");
@@ -1953,7 +2075,7 @@ function annulerLaReservation() {
     targets.forEach(function (r) {
       if (done[r.ref + r.email]) return;
       done[r.ref + r.email] = true;
-      queue_("Réservation annulée", r.email, "Wisy Safety — réservation annulée (" + r.ref + ")", emailFrame_("Réservation annulée",
+      queue_("Réservation annulée", r.email, "Réservation annulée : " + r.training + " (" + r.ref + ")", emailFrame_("Réservation annulée",
         "<p>Bonjour,</p><p>Votre réservation <b>" + esc_(r.ref) + "</b> (" + esc_(r.training) + (r.when ? ", " + esc_(r.when) : "") + ") est annulée.</p>" +
         "<p>Pour toute question, répondez à cet e-mail.</p>"), r.ref);
     });
@@ -1991,9 +2113,9 @@ function confirmerLaReservation() {
       setCell_(fresh.t, r.line, "status", B_CONFIRMED);
       setCell_(fresh.t, r.line, "expires", "");
       targets.push(r);
-      queue_("Confirmation client", r.email, "Wisy Safety — réservation confirmée " + r.ref, emailFrame_("Votre réservation est confirmée",
-        "<p>Bonjour,</p><p>Votre réservation <b>" + esc_(r.ref) + "</b> est confirmée : " + esc_(r.training) + ", " + esc_(r.when) + ", " + r.seats + " place(s).</p>" +
-        "<p><b>Paiement :</b> sur place, le jour de la formation (VCA Base : le jour de l'examen). Aucun paiement en ligne, aucun virement.</p>"), r.ref);
+      var sess = sessions.byId[r.session] || null;
+      var mail = clientEmail_(r.ref, "", [{ training: sess ? sess.training : "", name: r.training, session: sess, when: r.when, seats: r.seats, status: "confirmed" }]);
+      queue_("Confirmation client", r.email, mail.subject, mail.html, r.ref);
     });
     refreshAll_();
     SpreadsheetApp.flush();
@@ -2255,7 +2377,7 @@ function installer() {
   refreshAll_();
   clearCache_();
   var done = "Feuille prête ✔ (version " + VERSION + ")\n\n• Formations : " + readFormations_().list.length + " formations du site.\n• Sessions : la liste des sessions (une ligne = une date).\n" +
-    "• Les places restantes sont calculées automatiquement.\n• Paiement : sur place (VCA Base : le jour de l'examen). Aucun paiement en ligne, aucun virement.\n\n" +
+    "• Les places restantes sont calculées automatiquement.\n• Paiement : sur place, le jour de la formation.\n\n" +
     "Pour créer les sessions du planning : menu Wisy Safety › 📅 Ouvrir les sessions du planning…\n" +
     "Après une mise à jour du script : Déployer › Gérer les déploiements › ✏ › Nouvelle version (voir docs/README-RESERVATIONS.md).";
   try { ui_().alert(done); } catch (e) { try { ss.toast("Feuille prête ✔ — voir docs/README-RESERVATIONS.md", "Wisy Safety", 10); } catch (e2) { /* lancé depuis l'éditeur */ } }

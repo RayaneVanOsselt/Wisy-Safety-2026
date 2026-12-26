@@ -162,7 +162,7 @@
       keywords: S.keywords.filter(function (k) { return !GENERIC_KEYWORD.test(k); }),
       thumb: S.images.thumb, image: S.images.poster, imageAlt: S.imageAlt,
       official: { verifiedAt: off.verifiedAt, certificateValidityYears: off.certificateValidityYears, followUpAudit: off.followUpAudit, issuedBy: off.issuedBy },
-      indicative: S.indicative ? { monthsMin: S.indicative.monthsMin, monthsMax: S.indicative.monthsMax } : null,
+      schedule: S.schedule ? { monthsAppliedBeforeAudit: S.schedule.monthsAppliedBeforeAudit, monthsToCorrect: S.schedule.monthsToCorrect } : null,
       unconfirmedClaims: S.unconfirmedClaims.slice(),
       dedicatedPage: true
     };
@@ -255,6 +255,24 @@
       title: "Devenir expert en fibre optique : compétences techniques et outils", titleKey: "search.art_fib2_t", descKey: "search.art_fib2_d",
       content: "Article sourcé : fibre monomode et multimode, recommandations UIT-T G.652 et G.657, OM3 et OM4, pertes typiques (connecteur, épissure), microscope, photomètre, VFL, OTDR.",
       keywords: ["otdr", "epissure", "soudure", "monomode", "multimode", "g.652", "g.657", "om3", "om4", "budget optique", "vfl", "expert fibre", "fibre optique"] },
+    /* Articles écrits en FRANÇAIS uniquement (2026-12-26, décision 86) : ils répondent aux recherches Google relevées dans la Search Console.
+       Titre et résumé traduits pour la recherche du site ; le corps reste en français (note affichée dans les autres langues). */
+    { id: "article-vca-definition", kind: "article", published: "2026-12-26", url: "article-cest-quoi-le-vca.html",
+      title: "C'est quoi le VCA ? Signification, diplôme et certificat", titleKey: "search.page_art_vca_t", descKey: "search.page_art_vca_d",
+      content: "Article : signification du sigle VCA (Veiligheid, Gezondheid en Milieu Checklist Aannemers), différence entre VCA de base (B-VCA), VCA ligne hiérarchique (VOL-VCA) et VCA entreprise, situations où il est demandé, comment obtenir le diplôme.",
+      keywords: ["vca signification", "vca definition", "b-vca", "sigle vca", "vca betekenis", "vca meaning"] },
+    { id: "article-beps-definition", kind: "article", published: "2026-12-26", url: "article-cest-quoi-le-beps.html",
+      title: "C'est quoi le BEPS ? Contenu, durée et valeur du brevet", titleKey: "search.page_art_beps_t", descKey: "search.page_art_beps_d",
+      content: "Article : le Brevet Européen des Premiers Secours de la Croix-Rouge de Belgique, sa durée, son contenu, sa validité, et la différence avec le secouriste en entreprise prévu par le Code du bien-être au travail.",
+      keywords: ["beps signification", "beps definition", "brevet europeen", "beps ou secouriste", "secouriste en entreprise"] },
+    { id: "article-harnais-nacelle", kind: "article", published: "2026-12-26", url: "article-harnais-nacelle-obligatoire.html",
+      title: "Harnais en nacelle : est-il obligatoire ?", titleKey: "search.page_art_har_t", descKey: "search.page_art_har_d",
+      content: "Article : harnais en nacelle à bras et en nacelle ciseaux, recommandation de la fédération IPAF, principes du Code belge du bien-être au travail, bonne façon de s'attacher.",
+      keywords: ["harnais nacelle", "harnais ciseaux", "longe", "point d'ancrage", "effet catapulte", "harnas hoogwerker"] },
+    { id: "article-devenir-cp3", kind: "article", published: "2026-12-26", url: "article-devenir-conseiller-prevention-niveau-3.html",
+      title: "Comment devenir conseiller en prévention niveau 3 ?", titleKey: "search.page_art_cp3_t", descKey: "search.page_art_cp3_d",
+      content: "Article : quand le niveau 3 suffit selon le groupe de l'entreprise (A, B, C ou D), étapes, cours de base d'au moins 40 heures, attestation de participation, recyclage annuel et accès au niveau 2.",
+      keywords: ["devenir conseiller en prevention", "devenir cp3", "conditions conseiller en prevention", "acces au niveau 2"] },
     {
       id: "peb", url: "peb-wallonie-bruxelles.html", title: "Devenez certificateur PEB", titleKey: "search.page_peb_t", descKey: "search.page_peb_d",
       content: "Devenir certificateur PEB (performance énergétique des bâtiments) en Wallonie ou à Bruxelles : conditions d'accès, formation réglementaire, examen, demande d'agrément et sessions. Les deux Régions ont des procédures et des autorités distinctes : un agrément wallon ou bruxellois ne permet d'exercer que dans sa propre Région. Tarif de la formation Wisy Safety communiqué sur demande.",
@@ -352,6 +370,7 @@
     ["vca-obuchenie-bryuksel.html", "bg", "formation-vca-base.html"],
     ["vca-dawra-bruxelles.html", "ar", "formation-vca-base.html"],
     ["vol-vca-opleiding.html", "nl", "formation-vca-ligne-hierarchique.html"],
+    ["vol-vca-training-brussels.html", "en", "formation-vca-ligne-hierarchique.html"],
     ["hoogwerker-opleiding.html", "nl", "formation-nacelles-elevatrices.html"],
     ["ba4-ba5-opleiding.html", "nl", "formation-ba4-ba5.html"],
     ["diisocyanaten-opleiding.html", "nl", "formation-diisocyanates.html"]

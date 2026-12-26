@@ -30,6 +30,30 @@
   .fi-card .fi-vue__dos { inset-inline-start: clamp(118px, 9.4vw, 176px); margin-top: 40px; }
 }
 
+/* ---------- « À lire aussi » : l'article lié à la formation (une seule ligne, photo à gauche) ---------- */
+.fi-read-band { padding-block: clamp(1.75rem, 3.5vw, 3rem); background: #fff; }
+.fi-read { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 1rem; margin-block: 1.75rem 0; padding-block: 1.1rem; border-block: 1px solid #D5E3E0; color: var(--noir-jais, #1B2D28); text-decoration: none; }
+.fi-read-band .fi-read { margin-block: 0; }
+.fi-read img { display: block; width: 100%; height: 84px; object-fit: cover; border-radius: 10px; background: #E4F0ED; }
+.fi-read--cut img { object-fit: contain; border: 1px solid #D5E3E0; background: #fff; }
+.fi-read__tx { display: grid; gap: .25rem; min-width: 0; }
+.fi-read__k { display: flex; flex-wrap: wrap; gap: .15rem .6rem; font-size: .84rem; color: #465652; }
+.fi-read__fr { display: none; }
+@media (max-width: 699.98px) { html:not([lang="fr"]) .fi-read__fr { display: inline; font-weight: 600; color: #1F7A72; } } /* plus large : le résumé traduit le dit déjà */
+.fi-read__t { font-family: var(--font-titre); font-weight: 700; font-size: clamp(1.02rem, 1.4vw, 1.22rem); line-height: 1.3; text-wrap: balance; }
+.fi-read__d { display: none; font-size: .96rem; line-height: 1.55; color: #465652; }
+.fi-read__go { display: none; }
+.fi-read:hover .fi-read__t, .fi-read:focus-visible .fi-read__t { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+@media (min-width: 700px) {
+  .fi-read { grid-template-columns: 190px minmax(0, 1fr) auto; gap: 1.75rem; }
+  .fi-read img { height: 122px; }
+  .fi-read__d { display: block; max-width: 68ch; }
+  .fi-read__go { display: block; width: 26px; height: 26px; margin-inline-end: .5rem; fill: none; stroke: #1F7A72; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--motion-base, 320ms) var(--ease-premium, ease); }
+  .fi-read:hover .fi-read__go { transform: translateX(5px); }
+  [dir="rtl"] .fi-read__go { transform: scaleX(-1); }
+  [dir="rtl"] .fi-read:hover .fi-read__go { transform: scaleX(-1) translateX(5px); }
+}
+
 /* ---------- Rangée des 11 fiches (catalogue) ---------- */
 .fi-liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
 @media (min-width: 640px) { .fi-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem 1.25rem; } }
@@ -58,7 +82,7 @@
 .fi-etat { padding: 3rem 1.5rem; text-align: center; color: #465652; }
 @media (max-width: 719px) { .fi-dialog { width: 100vw; height: 100dvh; margin: 0; border-radius: 0; } }
 @keyframes fi-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .fi-dialog[open] { animation: none; } .fi-mini .fi-vue img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fi-dialog[open] { animation: none; } .fi-mini .fi-vue img, .fi-read__go { transition: none; } }
 
 /* Lecture seule : ni sélection, ni menu d'appui long (le clic droit, la copie et l'enregistrement sont gérés par js/fiches.js) */
 .fi-doc { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }

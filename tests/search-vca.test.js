@@ -21,7 +21,7 @@ test("registre : les articles (VCA Base + fiches 2026-10-01) sont indexés comme
   ["article-vca-cout-financement.html", "article-vca-erreurs-examen.html", "article-fibre-parcours-professionnels.html", "article-fibre-devenir-expert.html",
     "formation-vca-ligne-hierarchique.html#article-communication-hierarchique", "formation-diisocyanates.html#article-diisocyanates-reglementation"]
     .forEach((u) => assert.ok(arts.some((a) => a.url === u), "article indexé : " + u));
-  assert.equal(arts.length, 10, "2 articles VCA Base + 3 VCA Ligne hiérarchique + 3 diisocyanates + 2 fibre optique");
+  assert.equal(arts.length, 14, "2 articles VCA Base + 3 VCA Ligne hiérarchique + 3 diisocyanates + 2 fibre optique + 4 en français (26/12/2026)");
   arts.forEach((a) => LANGS.forEach((l) => { assert.ok(I18N[l][a.titleKey], l + " " + a.titleKey); assert.ok(I18N[l][a.descKey], l + " " + a.descKey); }));
   assert.match(SRC, /\(p\.kind === "article" \? ARTICLES : PAGES\)\.push/, "les articles ne se mélangent pas aux pages");
   assert.match(SRC, /groupHTML\(t\("search\.group_articles"\)/);

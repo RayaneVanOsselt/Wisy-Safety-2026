@@ -383,3 +383,22 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
     quatre questions. Chaque fait a sa source (FOA, IBPT, Proximus) ; la règle VCA est celle de Proximus, pas de tout le secteur.
 85. **Rien d'inventé** : durées, dates, matériel et document remis restent « sur demande » tant que Wisy Safety ne les a pas confirmés.
     Les 9 traductions n'ont pas été relues par une personne de chaque langue.
+
+## Plan « Ce qui la fera monter » : articles, VCA Entreprise, dates (26/12/2026)
+
+86. **Quatre articles écrits en français uniquement** (`article-cest-quoi-le-vca`, `article-cest-quoi-le-beps`,
+    `article-harnais-nacelle-obligatoire`, `article-devenir-conseiller-prevention-niveau-3`) : ils répondent à des recherches françaises
+    relevées dans la Search Console. Le corps porte `lang="fr" dir="ltr" data-lang-only="fr"` ; dans les autres langues, une note dit que
+    l'article est en français. Titre et résumé sont traduits pour la recherche du site. Motif : 36 traductions non relues de textes
+    réglementaires seraient un risque sans gain, Google ne lit que la version servie.
+87. **VCA Entreprise : délais officiels au lieu de « 2 à 6 mois »**. La checklist 2026/6.1 (SSVV) demande un système appliqué au moins
+    3 mois avant l'audit (§ 7.4), 3 mois au maximum pour corriger (§ 7.6), un certificat de 3 ans avec un suivi au moins une fois par an
+    (§ 8.1 et 8.2). Sections ajoutées : l'audit, les sous-traitants (§ 10).
+88. **Diisocyanates : 1 jour, de 10 h à 16 h** au lieu de « ½ journée » : décision de Wisy Safety du 26/12/2026 pour toutes les
+    formations, et horaire des 12 sessions en ligne. Page, catalogue, fiche en ligne, PDF et assistant disent la même chose.
+89. **Diisocyanates et conseiller en prévention niveau III : lien vers les dates** de l'agenda au lieu de « communiquées sur demande »,
+    puisque des sessions sont ouvertes. Fibre optique et VOL-VCA gardent « sur demande » : aucune session en ligne.
+90. **Page anglaise de la VOL-VCA** à sa propre adresse (`vol-vca-training-brussels.html`) : ses variantes anglaises recevaient déjà
+    des affichages dans Google. Non relue par une personne de langue anglaise.
+91. **Pas ajouté, faute de réponse de Wisy Safety** : durée et dates de la fibre, durée et programme de la BA5, certificats PEB pour les
+    particuliers. L'article BEPS dit que le brevet vient de la Croix-Rouge et que Wisy Safety remet un certificat de participation.

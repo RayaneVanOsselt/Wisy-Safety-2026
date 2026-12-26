@@ -85,6 +85,10 @@ Bruxelles + Wallonie — affichée dans la barre du haut —, `ContactPoint`), `
   auteur et éditeur = l'organisation Wisy Safety — aucune personne inventée), image de partage propre à chaque article.
 - Ajouter un article : entrée `kind: "article"` (+ `published`) dans `PAGES` de `js/site-content.js`, entrée dans `DOCS` de
   `scripts/build-seo.js` (`ogType: "article"`, `image`), puis `node scripts/build-seo.js && node scripts/sync-edge.js`.
+- Article écrit en français uniquement (décision 86) : `<article class="art" lang="fr" dir="ltr" data-lang-only="fr">` et la note
+  `art.only_fr`. Titre et résumé se traduisent dans `js/i18n-data-search.js` (`search.page_art_*`). Le lien « À lire aussi » des pages de
+  formation est le bloc `.fi-read` de `css/fiches.css`. Mots-clés : pas de tournure générale (« c'est quoi », « comment ») dans
+  `js/site-content.js`, sinon l'assistant propose l'article à la place d'une réponse.
 
 ## Page Inscription hors de Google (2026-12-07)
 
@@ -113,8 +117,8 @@ Plan d'action et constat concurrentiel : [`docs/README-SEO-VCA.md`](README-SEO-V
 ### Versions linguistiques indexables (2026-12-03)
 
 Le site traduit ses pages en JavaScript sur la même adresse (Google n'en indexe que le français). Une page stratégique peut
-AUSSI exister servie dans une autre langue, à sa propre adresse. Douze versions existent (six ajoutées le 25/12/2026,
-cinq le 26/12/2026) :
+AUSSI exister servie dans une autre langue, à sa propre adresse. Treize versions existent (six ajoutées le 25/12/2026,
+six le 26/12/2026) :
 
 | Adresse | Langue | Page source |
 |---|---|---|
@@ -127,6 +131,7 @@ cinq le 26/12/2026) :
 | `vca-obuchenie-bryuksel.html` | bulgare | `formation-vca-base.html` |
 | `vca-dawra-bruxelles.html` | arabe (droite à gauche) | `formation-vca-base.html` |
 | `vol-vca-opleiding.html` | néerlandais | `formation-vca-ligne-hierarchique.html` |
+| `vol-vca-training-brussels.html` | anglais | `formation-vca-ligne-hierarchique.html` |
 | `hoogwerker-opleiding.html` | néerlandais | `formation-nacelles-elevatrices.html` |
 | `ba4-ba5-opleiding.html` | néerlandais | `formation-ba4-ba5.html` |
 | `diisocyanaten-opleiding.html` | néerlandais | `formation-diisocyanates.html` |

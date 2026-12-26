@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "inscription", "contact", "avis", "faq", "agenda", "peb-wallonie-bruxelles", "formation-beps-premiers-secours", "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding", "vca-training-brussels", "veiligheidsopleidingen", "vol-vca-opleiding", "hoogwerker-opleiding", "ba4-ba5-opleiding", "diisocyanaten-opleiding"].map((n) => n + ".html");
+const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "inscription", "contact", "avis", "faq", "agenda", "peb-wallonie-bruxelles", "formation-beps-premiers-secours", "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "article-cest-quoi-le-vca", "article-cest-quoi-le-beps", "article-harnais-nacelle-obligatoire", "article-devenir-conseiller-prevention-niveau-3", "certificats", "vca-basis-opleiding", "vca-training-brussels", "veiligheidsopleidingen", "vol-vca-opleiding", "vol-vca-training-brussels", "hoogwerker-opleiding", "ba4-ba5-opleiding", "diisocyanaten-opleiding"].map((n) => n + ".html");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 const size = (f) => fs.statSync(path.join(ROOT, f)).size;
 const noScripts = (html) => html.replace(/<!--[\s\S]*?-->/g, "").replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
@@ -148,7 +148,9 @@ test("JS et CSS partagés : budgets non minifiés (chemin critique de chaque pag
      une fois compressé, pour l'ensemble du site. */
   /* VCA Base à sa propre adresse dans les 8 langues confirmées, renvoi des liens ?lang= vers ces adresses (26/12/2026) : i18n.js 10 → 11 Ko,
      site-content 36 → 37 Ko (5 lignes du registre ALTERNATES). */
-  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 37, "js/search.js": 51, "js/i18n.js": 11, "js/trainings-data.js": 53, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
+  /* 4 articles de fond en français + page VOL-VCA en anglais (26/12/2026) : site-content 37 → 40 Ko (4 articles décrits pour la recherche
+     et l'assistant), moins de 1 Ko de plus une fois compressé. */
+  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 40, "js/search.js": 51, "js/i18n.js": 11, "js/trainings-data.js": 53, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
   Object.keys(budget).forEach((f) => assert.ok(size(f) <= budget[f] * KB, f + " : " + Math.round(size(f) / KB) + " Ko > " + budget[f] + " Ko"));
   /* le FAQ (37 Ko) n'est JAMAIS sur le chemin critique : il ne se charge qu'à la première utilisation de la recherche */
   PAGES.filter((f) => f !== "faq.html").forEach((f) => assert.doesNotMatch(read(f), /<script[^>]+js\/faq-data\.js/, f + " : faq-data.js chargé d'emblée"));

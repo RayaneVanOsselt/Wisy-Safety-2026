@@ -46,6 +46,8 @@ const EXTRA = {
     "دورة VCA الأساسي (B-VCA) في بروكسل: يوم واحد في أندرلخت، 300 يورو شاملة الضريبة، الامتحان مشمول، بثماني لغات. أماكن محدودة، والتسجيل عبر الإنترنت، والدفع يوم الامتحان."),
   "vol-vca-opleiding.html": { ...NL,
     description: "VOL-VCA opleiding in Anderlecht (Brussel) voor ploegbazen en leidinggevenden: 2 dagen, examen inbegrepen, de 14 officiële thema's. Prijs op offerte." },
+  "vol-vca-training-brussels.html": { ...EN,
+    description: "VOL-VCA course in Anderlecht (Brussels) for team leaders, foremen and supervisors: 2 days, exam included, the 14 official topics. Price on quotation." },
   "hoogwerker-opleiding.html": { ...NL,
     description: "Opleiding hoogwerker in Brussel: 1 dag theorie en praktijk, € 329 incl. btw per type hoogwerker. In het Nederlands, Frans of Engels. Data en online inschrijving." },
   "ba4-ba5-opleiding.html": { ...NL,

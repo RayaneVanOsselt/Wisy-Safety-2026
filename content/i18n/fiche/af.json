@@ -37,6 +37,7 @@
  "fx.dur_vlh": "2 dae",
  "fx.f_dates_t": "Datums",
  "fx.f_dates_d": "op versoek — <a href=\"contact.html\">kontak die span</a>",
- "fx.dur_dii": "½ dag",
+ "fx.dur_dii": "1 dag (10:00 tot 16:00)",
+ "fx.f_dates_link": "Sien die oop datums",
  "fx.dur_cp3": "7 dae (minstens 40 uur)"
 }

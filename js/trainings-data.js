@@ -329,8 +329,8 @@
           « Tarifs indicatifs par participant » ; le statut TVA n'y est pas précisé → `vatIncluded: null`.
        2. OFFICIELS (`official`) : niveaux, validité, audits de suivi, organisme certificateur — SSVV (propriétaire du
           schéma VCA), BeSaCC-VCA, Prévention et Intérim ; chacun avec sa source et sa date de vérification.
-       3. INDICATIFS (`indicative`) : repris de l'ancienne page wisysafety.be/wisy-vca/ (« 2 à 6 mois selon le niveau
-          visé et la préparation ») — affichés comme une INDICATION, à faire confirmer par Wisy Safety.
+       3. DÉLAIS (`schedule`) : checklist VCA 2026/6.1 de SSVV, lue le 2026-12-26. L'ancien « 2 à 6 mois » (page wisysafety.be/wisy-vca/)
+          a été retiré : le système doit être appliqué au moins 3 mois avant l'audit.
      Jamais affichés : « 1200+ certifiés », « 98 % de réussite » (ancienne page : aucune source vérifiable) — voir
      `unconfirmedClaims`.
      --------------------------------------------------------------------- */
@@ -395,9 +395,13 @@
       }
     },
 
-    /* INDICATIF — ancienne page wisysafety.be/wisy-vca/ : « 2 à 6 mois selon le niveau visé et la préparation de
-       l'entreprise ». À faire confirmer par Wisy Safety avant d'en faire un engagement. */
-    indicative: { monthsMin: 2, monthsMax: 6, source: "wisysafety.be/wisy-vca/ (2026-09-26)" },
+    /* DÉLAIS et EXIGENCES officiels — checklist VCA 2026/6.1 (SSVV, § 7.4, 7.6, 8.1 à 8.3 et chapitre 10), consultée le 2026-12-26.
+       Remplacent le « 2 à 6 mois » de l'ancienne page : deux mois sont impossibles pour une première certification. */
+    schedule: {
+      verifiedAt: "2026-12-26", source: "https://ssvv.nl/documenten/vca-checklist-2026-6-1-nl/", version: "2026/6.1", inForceSince: "2026-07-01",
+      monthsAppliedBeforeAudit: 3, monthsToCorrect: 3, monthsToFirstFollowUp: 12,
+      mandatoryQuestions: { star1: 24, star2: 28, petro: 34 }
+    },
 
     /* Recherche et assistant : titre, synonymes, niveaux, termes métier, dans les 10 langues (sans accents, minuscules).
        Le mot « vca » SEUL n'y figure pas : « vca » désigne d'abord la formation VCA Base. */
@@ -497,8 +501,8 @@
     objective: "Former à l'utilisation sûre des diisocyanates, comme l'exige le règlement (UE) 2020/1149 avant tout usage industriel ou professionnel.",
     titleKey: "dd.diiso", fullTitleKey: "dd.diiso_full", summaryKey: "dd.diiso_summary", taglineKey: "dd.diiso_desc",
     factKeys: ["dd.diiso_f1", "dd.diiso_f2"],
-    /* ½ journée, payé sur place (grille du 09/12/2026). Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché). */
-    durationDays: 0.5, price: null, priceUnit: "participant", payment: "on-site", level: "Spécialisée",
+    /* 1 jour, 10 h à 16 h (décision du 26/12/2026), payé sur place. Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché). */
+    durationDays: 1, price: null, priceUnit: "participant", payment: "on-site", level: "Spécialisée",
     audience: ["peintres", "façadiers", "étancheurs", "menuisiers", "opérateurs industriels", "toute personne qui utilise ou supervise l'utilisation de produits contenant des diisocyanates"],
     features: ["Règlement (UE) 2020/1149", "Exigée depuis le 24 août 2023", "Renouvellement au moins tous les 5 ans"],
     official: {

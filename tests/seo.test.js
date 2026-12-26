@@ -248,7 +248,7 @@ test("VCA Base : la fiche Course reprend le registre (durée, prix TVAC)  et les
 
 test("articles : og:type article, dates du registre AFFICHÉES, auteur = l'organisation, image de partage propre", () => {
   const arts = SEO.DOCS.filter((d) => d.ogType === "article");
-  assert.equal(arts.length, 4, "2 articles VCA Base + 2 articles fibre optique (pages autonomes)");
+  assert.equal(arts.length, 8, "2 articles VCA Base + 2 articles fibre optique + 4 articles en français (pages autonomes)");
   arts.forEach((d) => {
     const html = read(d.file), h = head(html), meta = SEO.metaOf(html);
     const page = Site.pages().find((p) => p.url === d.file), art = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "Article");

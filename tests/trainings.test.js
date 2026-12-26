@@ -99,7 +99,9 @@ test("page : SEO (title, description, canonical, Open Graph) et image OG existan
 test("VÉRACITÉ : le contenu de la page (main + modal) n'affirme aucune certification / CACES / agrément", () => {
   const html = read(N.url);
   const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
-  const visible = main.replace(/<[^>]+>/g, " ");
+  /* le lien « À lire aussi » porte le titre d'un article sous forme de question (« Harnais en nacelle : est-il obligatoire ? ») : ce n'est
+     pas une affirmation sur la formation */
+  const visible = main.replace(/<a class="fi-read[\s\S]*?<\/a>/g, " ").replace(/<[^>]+>/g, " ");
   assert.doesNotMatch(visible, BANNED, "texte de la page");
   const js = read("js/formation-nacelles.js");
   assert.doesNotMatch(js.slice(js.indexOf("const nacelles"), js.indexOf("HEADER — sticky")), BANNED, "contenu du modal");

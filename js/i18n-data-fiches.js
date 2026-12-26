@@ -24,7 +24,9 @@
     "fiche.loading": "Chargement de la fiche…",
     "fiche.error": "La fiche ne s'affiche pas. Vérifiez votre connexion, puis réessayez.",
     "fiche.blocked": "Cette fiche se lit uniquement en ligne, sur wisysafety.be.",
-    "fiche.only_fr": "Cette fiche est affichée en français."
+    "fiche.only_fr": "Cette fiche est affichée en français.",
+    "fiche.read": "À lire aussi",
+    "fiche.read_fr": "Article en français"
   });
 
   add("en", {
@@ -44,7 +46,9 @@
     "fiche.loading": "Loading the sheet…",
     "fiche.error": "The sheet cannot be displayed. Check your connection and try again.",
     "fiche.blocked": "This sheet can only be read online, on wisysafety.be.",
-    "fiche.only_fr": "This sheet is shown in French."
+    "fiche.only_fr": "This sheet is shown in French.",
+    "fiche.read": "Read also",
+    "fiche.read_fr": "Article in French"
   });
 
   add("nl", {
@@ -64,7 +68,9 @@
     "fiche.loading": "De fiche wordt geladen…",
     "fiche.error": "De fiche kan niet worden getoond. Controleer uw verbinding en probeer opnieuw.",
     "fiche.blocked": "Deze fiche kan alleen online worden gelezen, op wisysafety.be.",
-    "fiche.only_fr": "Deze fiche wordt in het Frans getoond."
+    "fiche.only_fr": "Deze fiche wordt in het Frans getoond.",
+    "fiche.read": "Lees ook",
+    "fiche.read_fr": "Artikel in het Frans"
   });
 
   add("af", {
@@ -84,7 +90,9 @@
     "fiche.loading": "Die inligtingsblad laai…",
     "fiche.error": "Die inligtingsblad kan nie vertoon word nie. Gaan u verbinding na en probeer weer.",
     "fiche.blocked": "Hierdie inligtingsblad kan slegs aanlyn gelees word, op wisysafety.be.",
-    "fiche.only_fr": "Hierdie inligtingsblad word in Frans vertoon."
+    "fiche.only_fr": "Hierdie inligtingsblad word in Frans vertoon.",
+    "fiche.read": "Lees ook",
+    "fiche.read_fr": "Artikel in Frans"
   });
 
   add("ar", {
@@ -104,7 +112,9 @@
     "fiche.loading": "جارٍ تحميل البطاقة…",
     "fiche.error": "تعذّر عرض البطاقة. تحقق من اتصالك ثم أعد المحاولة.",
     "fiche.blocked": "تُقرأ هذه البطاقة عبر الإنترنت فقط، على wisysafety.be.",
-    "fiche.only_fr": "هذه البطاقة معروضة بالفرنسية."
+    "fiche.only_fr": "هذه البطاقة معروضة بالفرنسية.",
+    "fiche.read": "اقرأ أيضًا",
+    "fiche.read_fr": "مقال بالفرنسية"
   });
 
   add("bg", {
@@ -124,7 +134,9 @@
     "fiche.loading": "Листът се зарежда…",
     "fiche.error": "Листът не може да се покаже. Проверете връзката си и опитайте отново.",
     "fiche.blocked": "Този лист може да се чете само онлайн, на wisysafety.be.",
-    "fiche.only_fr": "Този лист се показва на френски."
+    "fiche.only_fr": "Този лист се показва на френски.",
+    "fiche.read": "Прочетете също",
+    "fiche.read_fr": "Статия на френски"
   });
 
   add("de", {
@@ -144,7 +156,9 @@
     "fiche.loading": "Das Infoblatt wird geladen…",
     "fiche.error": "Das Infoblatt kann nicht angezeigt werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     "fiche.blocked": "Dieses Infoblatt kann nur online gelesen werden, auf wisysafety.be.",
-    "fiche.only_fr": "Dieses Infoblatt wird auf Französisch angezeigt."
+    "fiche.only_fr": "Dieses Infoblatt wird auf Französisch angezeigt.",
+    "fiche.read": "Lesen Sie auch",
+    "fiche.read_fr": "Artikel auf Französisch"
   });
 
   add("ro", {
@@ -164,7 +178,9 @@
     "fiche.loading": "Fișa se încarcă…",
     "fiche.error": "Fișa nu poate fi afișată. Verificați conexiunea și încercați din nou.",
     "fiche.blocked": "Această fișă poate fi citită doar online, pe wisysafety.be.",
-    "fiche.only_fr": "Această fișă este afișată în franceză."
+    "fiche.only_fr": "Această fișă este afișată în franceză.",
+    "fiche.read": "Citiți și",
+    "fiche.read_fr": "Articol în franceză"
   });
 
   add("it", {
@@ -184,7 +200,9 @@
     "fiche.loading": "Caricamento della scheda…",
     "fiche.error": "La scheda non può essere visualizzata. Controlla la connessione e riprova.",
     "fiche.blocked": "Questa scheda si legge solo online, su wisysafety.be.",
-    "fiche.only_fr": "Questa scheda è mostrata in francese."
+    "fiche.only_fr": "Questa scheda è mostrata in francese.",
+    "fiche.read": "Leggi anche",
+    "fiche.read_fr": "Articolo in francese"
   });
 
   add("sl", {
@@ -204,6 +222,8 @@
     "fiche.loading": "List se nalaga…",
     "fiche.error": "Lista ni mogoče prikazati. Preverite povezavo in poskusite znova.",
     "fiche.blocked": "Ta list je mogoče brati samo na spletu, na wisysafety.be.",
-    "fiche.only_fr": "Ta list je prikazan v francoščini."
+    "fiche.only_fr": "Ta list je prikazan v francoščini.",
+    "fiche.read": "Preberite tudi",
+    "fiche.read_fr": "Članek v francoščini"
   });
 })();

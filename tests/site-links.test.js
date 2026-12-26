@@ -11,7 +11,7 @@ const Site = require("../js/site-content.js");
 const FAQ = require("../js/faq-data.js");
 
 const ROOT = path.join(__dirname, "..");
-const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles", "formation-vca-base", "vca-entreprise", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "article-vca-cout-financement", "article-vca-erreurs-examen", "inscription", "contact", "avis", "faq", "agenda", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "certificats", "vca-basis-opleiding", "vca-training-brussels", "veiligheidsopleidingen", "vol-vca-opleiding", "hoogwerker-opleiding", "ba4-ba5-opleiding", "diisocyanaten-opleiding"].map((n) => n + ".html");
+const PAGES = ["index", "formations", "formation-nacelles-elevatrices", "formation-beps-premiers-secours", "peb-wallonie-bruxelles", "formation-vca-base", "vca-entreprise", "coordination", "mentions-legales", "politique-de-confidentialite", "conditions-generales-utilisation", "article-vca-cout-financement", "article-vca-erreurs-examen", "inscription", "contact", "avis", "faq", "agenda", "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert", "article-cest-quoi-le-vca", "article-cest-quoi-le-beps", "article-harnais-nacelle-obligatoire", "article-devenir-conseiller-prevention-niveau-3", "certificats", "vca-basis-opleiding", "vca-training-brussels", "veiligheidsopleidingen", "vol-vca-opleiding", "vol-vca-training-brussels", "hoogwerker-opleiding", "ba4-ba5-opleiding", "diisocyanaten-opleiding"].map((n) => n + ".html");
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 
 /* Existence sensible à la casse. Renvoie true, false, ou le vrai nom si seule la casse diffère. */
@@ -164,6 +164,9 @@ test("target=_blank : toujours rel=noopener ; liens sortants limités aux domain
     "eur-lex.europa.eu", "echa.europa.eu", "www.isopa.org", "www.alipa.org", "www.ap.be", "www.thefoa.org", "www.itu.int", "www.cisco.com",
     /* BA4 et BA5 (2026-12-25) : guide de Volta (secteur électrotechnique) et fiche de Prevent, tracés dans js/sources-data.js. */
     "volta-org.be", "www.prevent.be",
+    /* Articles en français (2026-12-26) : IPAF (fédération internationale des nacelles), Croix-Rouge de Belgique (fiches du BEPS),
+       SPF Emploi (textes du Code publiés sur ses autres adresses). */
+    "www.ipaf.org", "formations.croix-rouge.be", "www.werk.belgie.be", "employment.belgium.be",
     /* Fibre optique (2026-12-26) : IBPT (régulateur belge des télécoms) et plan de sécurité de Proximus, tracés dans js/sources-data.js. */
     "www.bipt.be", "proximus.com"]);
   PAGES.forEach((f) => {

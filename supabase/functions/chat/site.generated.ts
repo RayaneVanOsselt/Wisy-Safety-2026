@@ -166,7 +166,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "category": "securite",
     "url": "formation-diisocyanates.html",
     "signupUrl": "agenda.html?formation=diisocyanates#sessions-a-venir",
-    "duration": "½ journée",
+    "duration": "1 jour",
     "level": "Spécialisée",
     "audience": [
       "peintres",
@@ -761,6 +761,63 @@ export const SITE_PAGES: SiteEntry[] = [
     ]
   },
   {
+    "id": "page-article-vca-definition",
+    "type": "article",
+    "title": "C'est quoi le VCA ? Signification, diplôme et certificat",
+    "url": "article-cest-quoi-le-vca.html",
+    "content": "Article : signification du sigle VCA (Veiligheid, Gezondheid en Milieu Checklist Aannemers), différence entre VCA de base (B-VCA), VCA ligne hiérarchique (VOL-VCA) et VCA entreprise, situations où il est demandé, comment obtenir le diplôme.",
+    "keywords": [
+      "vca signification",
+      "vca definition",
+      "b-vca",
+      "sigle vca",
+      "vca betekenis",
+      "vca meaning"
+    ]
+  },
+  {
+    "id": "page-article-beps-definition",
+    "type": "article",
+    "title": "C'est quoi le BEPS ? Contenu, durée et valeur du brevet",
+    "url": "article-cest-quoi-le-beps.html",
+    "content": "Article : le Brevet Européen des Premiers Secours de la Croix-Rouge de Belgique, sa durée, son contenu, sa validité, et la différence avec le secouriste en entreprise prévu par le Code du bien-être au travail.",
+    "keywords": [
+      "beps signification",
+      "beps definition",
+      "brevet europeen",
+      "beps ou secouriste",
+      "secouriste en entreprise"
+    ]
+  },
+  {
+    "id": "page-article-harnais-nacelle",
+    "type": "article",
+    "title": "Harnais en nacelle : est-il obligatoire ?",
+    "url": "article-harnais-nacelle-obligatoire.html",
+    "content": "Article : harnais en nacelle à bras et en nacelle ciseaux, recommandation de la fédération IPAF, principes du Code belge du bien-être au travail, bonne façon de s'attacher.",
+    "keywords": [
+      "harnais nacelle",
+      "harnais ciseaux",
+      "longe",
+      "point d'ancrage",
+      "effet catapulte",
+      "harnas hoogwerker"
+    ]
+  },
+  {
+    "id": "page-article-devenir-cp3",
+    "type": "article",
+    "title": "Comment devenir conseiller en prévention niveau 3 ?",
+    "url": "article-devenir-conseiller-prevention-niveau-3.html",
+    "content": "Article : quand le niveau 3 suffit selon le groupe de l'entreprise (A, B, C ou D), étapes, cours de base d'au moins 40 heures, attestation de participation, recyclage annuel et accès au niveau 2.",
+    "keywords": [
+      "devenir conseiller en prevention",
+      "devenir cp3",
+      "conditions conseiller en prevention",
+      "acces au niveau 2"
+    ]
+  },
+  {
     "id": "page-peb",
     "type": "page",
     "title": "Devenez certificateur PEB",
@@ -999,6 +1056,10 @@ export const SITE_PATHS: string[] = [
   "formation-diisocyanates.html",
   "article-fibre-parcours-professionnels.html",
   "article-fibre-devenir-expert.html",
+  "article-cest-quoi-le-vca.html",
+  "article-cest-quoi-le-beps.html",
+  "article-harnais-nacelle-obligatoire.html",
+  "article-devenir-conseiller-prevention-niveau-3.html",
   "peb-wallonie-bruxelles.html",
   "formations-conseiller-prevention.html",
   "accompagnement-securite.html",
@@ -1023,6 +1084,7 @@ export const SITE_PATHS: string[] = [
   "vca-obuchenie-bryuksel.html",
   "vca-dawra-bruxelles.html",
   "vol-vca-opleiding.html",
+  "vol-vca-training-brussels.html",
   "hoogwerker-opleiding.html",
   "ba4-ba5-opleiding.html",
   "diisocyanaten-opleiding.html"

@@ -27,8 +27,8 @@ const FICHES = [
   { id: "ba4-ba5", page: "formation-ba4-ba5.html", nom: "dd.ba45", agenda: "ba4" },
   { id: "fibre-optique", page: "formation-fibre-optique.html", nom: "dd.fibre" },
   { id: "premiers-secours", page: "formation-beps-premiers-secours.html", nom: "dd.beps" },
-  { id: "diisocyanates", page: "formation-diisocyanates.html", nom: "dd.diiso" },
-  { id: "conseiller-prevention", page: "formation-conseiller-prevention-niveau-3.html", nom: "dd.cp3" },
+  { id: "diisocyanates", page: "formation-diisocyanates.html", nom: "dd.diiso", agenda: "diisocyanates" },
+  { id: "conseiller-prevention", page: "formation-conseiller-prevention-niveau-3.html", nom: "dd.cp3", agenda: "conseiller-prevention" },
   { id: "vca-entreprise", page: "vca-entreprise.html", nom: "nav.vca_entreprise", service: true, contact: "contact.html?subject=vca-entreprise" },
   { id: "etat-des-lieux", page: "accompagnement-securite.html", nom: "fiche.nom_etat", service: true, contact: "contact.html?subject=etat-des-lieux" },
   { id: "coordination", page: "coordination.html", nom: "nav.coordination", service: true, contact: "contact.html?subject=coordination" }

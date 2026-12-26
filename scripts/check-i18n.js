@@ -23,6 +23,9 @@
         remplacement (U+FFFD), sans texte « mojibake » (de l'UTF-8 relu comme du Latin-1 : un « é »
         qui s'affiche en deux caractères parasites, idem pour l'arabe ou le cyrillique).
 
+   EXCEPTION — article écrit en français uniquement (décision 86) : <article lang="fr" data-lang-only="fr">. Son contenu n'est
+   volontairement pas traduit (points 2 et 4) ; la page affiche alors la note « art.only_fr » dans la langue du visiteur.
+
    AVERTISSEMENTS (ne font pas échouer) : traduction identique au français (peut être légitime : nom
    propre, sigle) ; à relire à la main.
    ========================================================================= */
@@ -39,6 +42,7 @@ const PAGES = ["index", "formations", "contact", "avis", "inscription", "faq", "
   "formation-vca-base", "vca-entreprise", "article-vca-cout-financement", "article-vca-erreurs-examen", "coordination",
   "politique-de-confidentialite", "conditions-generales-utilisation", "404",
   "formation-vca-ligne-hierarchique", "formation-diisocyanates", "formation-conseiller-prevention-niveau-3", "formation-ba4-ba5", "formations-conseiller-prevention", "accompagnement-securite", "formation-fibre-optique", "article-fibre-parcours-professionnels", "article-fibre-devenir-expert",
+  "article-cest-quoi-le-vca", "article-cest-quoi-le-beps", "article-harnais-nacelle-obligatoire", "article-devenir-conseiller-prevention-niveau-3",
   "certificats",
   /* versions linguistiques indexables (rendues par scripts/build-seo.js) */ ...Object.values(require("../js/site-content.js").alternates()).map((a) => a.url.replace(/\.html$/, ""))].map((n) => n + ".html");
 
@@ -182,7 +186,7 @@ function scanHtml(html) {
          (ou la phrase data-price-tpl) — le français statique est comparé au rendu attendu par tests/prices.test.js. */
       const priced = attrs["data-price-of"] != null || attrs["data-price"] != null || attrs["data-price-tpl"] != null;
       if (attrs["data-price-tpl"]) out.keys.add(attrs["data-price-tpl"]);
-      const el = { tag, attrs, i18nText: attrs["data-i18n"] != null || attrs["data-i18n-html"] != null || priced, skip: attrs.translate === "no" || attrs["data-region-label"] != null || attrs["data-region-authority"] != null || /(^|\s)wsy-search(\s|$)/.test(attrs.class || "") };
+      const el = { tag, attrs, i18nText: attrs["data-i18n"] != null || attrs["data-i18n-html"] != null || priced, skip: attrs.translate === "no" || attrs["data-lang-only"] === "fr" || attrs["data-region-label"] != null || attrs["data-region-authority"] != null || /(^|\s)wsy-search(\s|$)/.test(attrs.class || "") };
       if (attrs["data-i18n"]) out.keys.add(attrs["data-i18n"]);
       if (attrs["data-i18n-html"]) out.keys.add(attrs["data-i18n-html"]);
       const covAttr = {};
@@ -245,6 +249,9 @@ function hardcoded(html) {
   return items;
 }
 
+/* Article volontairement en français seulement : balise complète exigée, et note de langue présente. */
+const frenchOnly = (html) => /<article\b[^>]*\slang="fr"[^>]*\sdata-lang-only="fr"/.test(html) && html.includes('data-i18n="art.only_fr"');
+
 /* ------------------------------------------------------------------ pages */
 function dictFilesOf(scripts) {
   return scripts.map((s) => s.replace(/^\//, "")).filter((s) => /^js\/i18n-data-.*\.js$/.test(s));
@@ -264,7 +271,7 @@ function pageChecks(out) {
       LANGS.forEach((l) => { if (!(I[l] && k in I[l])) (miss[l] = miss[l] || []).push(k); });
     });
     Object.keys(miss).forEach((l) => out.errors.push(`[page] ${p} · ${l} : ${miss[l].length} texte(s) retomberaient sur le français, ex. ${miss[l].slice(0, 3).join(", ")}`));
-    LANGS.forEach((l) => { if (!(I[l] && "meta.title" in I[l])) out.errors.push(`[page] ${p} · ${l} : « meta.title » manquant (l'onglet du navigateur resterait en français)`); });
+    if (!frenchOnly(html)) LANGS.forEach((l) => { if (!(I[l] && "meta.title" in I[l])) out.errors.push(`[page] ${p} · ${l} : « meta.title » manquant (l'onglet du navigateur resterait en français)`); });
     const hc = hardcoded(html);
     hc.forEach((h) => out.errors.push(`[texte en dur] ${p}:${h.line} ${h.kind} « ${h.value.slice(0, 70)} »`));
     perPage[p] = { keys: r.keys.size, hardcoded: hc.length, dictFiles: files.length };
@@ -348,7 +355,7 @@ function run() {
   out.stats.filesEncoding = encodingChecks(out);
   return out;
 }
-module.exports = { run, scanHtml, hardcoded, allowed, isLetters, decode, parseAttrs, VOID, LANGS, PAGES, DICT_FILES, loadDict };
+module.exports = { run, scanHtml, hardcoded, frenchOnly, allowed, isLetters, decode, parseAttrs, VOID, LANGS, PAGES, DICT_FILES, loadDict };
 
 if (require.main === module) {
   const showAll = process.argv.includes("--all");

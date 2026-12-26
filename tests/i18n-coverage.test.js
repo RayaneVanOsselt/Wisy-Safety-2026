@@ -33,6 +33,7 @@ const langOf = (page) => SourceLang[page] || "fr";
 test("i18n : le <title> servi de chaque page = meta.title de sa langue source (l'onglet ne change pas au chargement)", () => {
   Check.PAGES.forEach((page) => {
     const html = read(page);
+    if (Check.frenchOnly(html)) return;                       // article en français seulement : le titre ne change pas de langue
     const title = Check.decode((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/\s+/g, " ").trim();
     const files = [...html.matchAll(/<script src="\/?(js\/i18n-data-[\w-]+\.js)"/g)].map((m) => m[1]);
     const fr = Check.loadDict(files)[langOf(page)] || {};
@@ -45,7 +46,8 @@ test("i18n : <html lang> d'origine = langue source (fr, ou celle de la version l
   Check.PAGES.forEach((page) => {
     const html = read(page);
     assert.match(html, new RegExp('<html lang="' + langOf(page) + '"'), page + " : <html lang=\"" + langOf(page) + "\"> attendu (langue source)");
-    const body = html.slice(html.indexOf("<body"));
+    let body = html.slice(html.indexOf("<body"));
+    if (Check.frenchOnly(html)) body = body.replace('<article class="art" lang="fr" dir="ltr" data-lang-only="fr">', "<article>");   // seule exception : voir check-i18n.js
     assert.doesNotMatch(body, /<(main|section|div|article)\b[^>]*\slang="fr"/, page + " : lang=\"fr\" figé dans le corps de page (resterait français quand la langue change)");
     assert.doesNotMatch(body, /<(main|section|div|article)\b[^>]*\sdir="ltr"/, page + " : dir=\"ltr\" figé dans le corps de page (casserait l'arabe)");
   });

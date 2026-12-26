@@ -37,6 +37,7 @@ Dépendances : Pillow (WebP + AVIF). Aucune autre. Sortie déterministe (mêmes 
   Fiches formation (VCA Ligne hiérarchique, Diisocyanates, Fibre optique)
                   assets/originaux/<thème>/<nom>.{webp,jpg} → assets/images/<thème>/<nom>-{480,960,1600}.{avif,webp}
                   + miniatures de recherche 192 px + cartes de partage 1200×630 (visuels générés par IA, voir docs/images-manifest.md)
+  Articles 2026-12-26 (VCA, BEPS, harnais, conseiller niveau 3) : voir ARTICLE_PHOTOS et ARTICLE_CARDS (photos déjà présentes sur le site)
   Coordination    assets/originaux/coordination/coordination-hero-equipements-securite.webp
                   → assets/images/coordination/coordination-hero-equipements-securite-1400.{avif,webp}
                   (photo fournie par le propriétaire, déjà au format WebP : elle sert directement d'original)
@@ -442,6 +443,32 @@ def fiches():
             photo_card(src, dst, focus=(0.5, 0.4))
 
 
+# --------------------------------------------------------------------------- articles en français (2026-12-26)
+# Photo d'en-tête quand la page de formation n'a pas déjà la bonne largeur + carte de partage 1200 × 630 de chaque article.
+ARTICLE_PHOTOS = {
+    "assets/images/coordination/article-vca-equipements": ("assets/originaux/coordination/coordination-hero-equipements-securite.webp", (640, 1024)),
+    "assets/images/beps/article-beps": ("assets/originaux/formations/beps.jpg", (640,)),
+}
+ARTICLE_CARDS = {
+    "assets/images/partage/article-cest-quoi-vca-1200x630.jpg": "assets/originaux/coordination/coordination-hero-equipements-securite.webp",
+    "assets/images/partage/article-cest-quoi-beps-1200x630.jpg": "assets/originaux/formations/beps.jpg",
+    "assets/images/partage/article-harnais-nacelle-1200x630.jpg": "assets/originaux/nacelles/nacelle-articulee.jpg",
+    "assets/images/partage/article-conseiller-niveau-3-1200x630.jpg": "assets/originaux/vca-ligne-hierarchique/vca-lh-encadrants-chantier.webp",
+}
+
+
+def articles():
+    for base, (src, widths) in ARTICLE_PHOTOS.items():
+        for w in widths:
+            dst = f"{base}-{w}.webp"
+            if os.path.exists(src) and need(dst, src):
+                im = fit_width(to_rgb(Image.open(src)), w)
+                report(f"article {w}", src, save_webp(im, dst, quality=74), f"{im.width}×{im.height}")
+    for dst, src in ARTICLE_CARDS.items():
+        if os.path.exists(src):
+            photo_card(src, dst, focus=(0.5, 0.4))
+
+
 def og(font_dir):
     """Carte Open Graph de marque (charte : crème, épinette, jais). Texte = celui du site (aucune promesse)."""
     W, H = 1200, 630
@@ -517,6 +544,7 @@ if __name__ == "__main__":
     vca()
     vca_entreprise()
     fiches()
+    articles()
     cp3()
     if "--og" in sys.argv:
         og(sys.argv[sys.argv.index("--og") + 1])

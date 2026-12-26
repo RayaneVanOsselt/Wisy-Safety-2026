@@ -24,8 +24,8 @@ d'avis Rufix Barber. Pas de Supabase, pas de page d'administration, pas de mot d
 | **En attente** (orange) | **attendre validation** : l'avis n'apparaît pas. Tout nouvel avis arrive ainsi. |
 | **Refusé** (rouge) | jamais publié. La ligne reste pour l'historique (vous pouvez aussi la supprimer). |
 
-**Ce que le site reçoit** : seulement les avis « Confirmé » — prénom, nom ou initiale, société / fonction, note,
-titre, texte, date. **Jamais l'e-mail**, jamais un avis en attente ou refusé. La feuille n'est jamais publiée.
+**Ce que le site reçoit** : seulement les avis « Confirmé » — prénom, nom ou initiale, note, titre, texte, date.
+**Jamais** un avis en attente ou refusé. La feuille n'est jamais publiée.
 
 ---
 
@@ -36,7 +36,7 @@ titre, texte, date. **Jamais l'e-mail**, jamais un avis en attente ou refusé. L
 1. Connectez-vous à Google avec le compte de Wisy Safety, ouvrez [sheets.new](https://sheets.new) (nouvelle feuille).
 2. Inutile de la renommer ou de créer des colonnes : l'étape 2 s'en charge (nom « Avis - Wisy Safety »).
 3. **Partage** : laissez « Accès limité ». Ne choisissez **jamais** « Tous les utilisateurs disposant du lien »
-   (la feuille contient les e-mails des avis plus anciens).
+   (la feuille contient des avis non publiés et des noms).
 
 ### Étape 2 — Installer le script
 
@@ -53,9 +53,8 @@ titre, texte, date. **Jamais l'e-mail**, jamais un avis en attente ou refusé. L
 
 La feuille est prête :
 
-- onglet **Avis** — 11 colonnes : Reçu le · Statut · Note · Prénom · Nom · Société / fonction · Titre · Avis ·
-  E-mail (jamais publié) · Publié le · Référence. En-têtes vert foncé avec une note explicative au survol, lignes
-  alternées, filtres, liste **Confirmé / En attente / Refusé** en couleur, les avis **en attente surlignés** (à
+- onglet **Avis** — 9 colonnes : Reçu le · Statut · Note · Prénom · Nom · Titre · Avis · Publié le · Référence.
+  En-têtes vert foncé avec une note explicative au survol, lignes alternées, filtres, liste **Confirmé / En attente / Refusé** en couleur, les avis **en attente surlignés** (à
   traiter), les refusés grisés, notes « 5 / 5 », dates au format JJ/MM/AAAA, fuseau horaire de Bruxelles ;
 - onglet **Tableau de bord** — légende des statuts, nombre d'avis publiés / en attente / refusés, note moyenne
   publiée, répartition des notes (barres), lien vers la page du site. Tout se recalcule seul.
@@ -100,8 +99,7 @@ le formulaire indique que le dépôt n'est pas encore activé : **aucun faux avi
 - **Changer la date affichée** : modifiez « Publié le » (JJ/MM/AAAA).
 - **Ajouter un avis reçu autrement** (e-mail, Google…) : ajoutez une ligne à la main — au minimum Statut, Note,
   Prénom et Avis. Seuls les avis réels avec l'accord de la personne doivent être publiés.
-- **Répondre à un client** : l'e-mail n'est plus demandé. Retrouvez la personne dans la feuille des réservations. Les
-  colonnes « Société / fonction » et « E-mail (jamais publié) » restent pour les avis plus anciens ou ajoutés à la main.
+- **Répondre à un client** : l'e-mail n'est plus demandé. Retrouvez la personne dans la feuille des réservations.
 
 Menu **Wisy Safety** de la feuille :
 
@@ -126,15 +124,13 @@ e-mail), `GLOBAL_PER_HOUR` et `GLOBAL_PER_6_HOURS` (30 avis par heure et 100 par
 confondus), `MAX_PUBLISHED` (60 avis les plus récents envoyés au site — la note moyenne compte tous les
 avis confirmés).
 
-**Version du 26/12/2026 (sans e-mail).** Le script précédent refuse un avis sans e-mail. Tant qu'il n'est pas remplacé, le
-site renvoie l'avis avec une adresse de service `info+avis-xxxxxx@wisysafety.be` (`js/avis-core.js`), visible dans la
-colonne E-mail : l'avis arrive normalement et rien n'est à faire en urgence. Une fois le nouveau script déployé, la colonne
-reste vide pour les nouveaux avis.
+**Version du 26/12/2026 (sans e-mail ni société).** Les colonnes « Société / fonction » et « E-mail (jamais publié) » ont été
+supprimées de la feuille. Le script ne les lit plus et ne les recrée pas ; un champ inconnu envoyé par une ancienne page est ignoré.
 
 ## 4. Sécurité et confidentialité (résumé)
 
 - ✅ La feuille reste **privée** ; le site ne la lit jamais : il passe par le script, qui ne renvoie que les avis
-  **Confirmé**, sans e-mail.
+  **Confirmé**.
 - ✅ Un visiteur ne peut **rien publier** lui-même : tout avis envoyé arrive « En attente ».
 - ✅ Le script **revalide tout** (prénom, note 1–5, longueur, consentement) et écrit les textes tels quels
   (un texte commençant par `=` ne devient jamais une formule).

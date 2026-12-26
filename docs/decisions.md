@@ -367,3 +367,9 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
     la formation dans ces langues.
 80. **Les autres liens `?lang=xx` ne changent pas pour l'instant** : certains apparaissent dans Google. À revoir avec les chiffres de
     janvier plutôt que de tout bloquer.
+
+## Feuille « Avis » sans e-mail ni société (26/12/2026)
+
+81. **Les deux colonnes disparaissent aussi de la feuille Google**, à la demande de Rayane. Elles ne contenaient que deux avis d'essai.
+    Le script `google-sheets/avis.gs` ne lit, n'enregistre et ne publie plus ces champs, même si une ancienne page les envoie encore.
+82. **L'adresse de service `info+avis-…` est retirée** (décision 75) : elle ne servait qu'avec l'ancien script de la feuille.

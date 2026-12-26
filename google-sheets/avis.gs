@@ -13,10 +13,10 @@
  *   - vous passez le Statut à « Confirmé » → l'avis apparaît sur le site (« Publié le » se remplit tout seul) ;
  *   - « Refusé » (ou « En attente ») → l'avis n'apparaît jamais sur le site.
  *
- * Le formulaire ne demande ni e-mail ni société (26/12/2026) : ces deux colonnes gardent les avis plus anciens ou ajoutés à la main.
+ * Ni e-mail ni société (26/12/2026) : le formulaire ne les demande plus, le script ne les lit plus et la feuille n'a plus ces colonnes.
  *
- * Ce que le site reçoit : SEULEMENT les avis « Confirmé » — prénom, nom, société / fonction, note, titre, avis, date.
- * Jamais l'e-mail, jamais un avis en attente ou refusé, jamais une autre colonne.
+ * Ce que le site reçoit : SEULEMENT les avis « Confirmé » — prénom, nom, note, titre, avis, date.
+ * Jamais un avis en attente ou refusé, jamais une autre colonne.
  *
  * @OnlyCurrentDoc : le script n'a accès qu'à CETTE feuille (aucun autre fichier de votre Google Drive).
  * La feuille elle-même doit rester PRIVÉE (partage « Accès limité ») : le site ne la lit jamais directement.
@@ -30,7 +30,6 @@ var CONFIG = {
   TIMEZONE: "Europe/Brussels",
   NOTIFY_EMAIL: "info@wisysafety.be",     // e-mail prévenu à chaque nouvel avis ("" = aucun e-mail)
   SITE_URL: "https://wisysafety.be/avis.html",
-  PER_EMAIL_PER_HOUR: 3,                  // avis par adresse e-mail et par heure, si une adresse est transmise
   GLOBAL_PER_HOUR: 30,                    // avis par heure, tous visiteurs confondus (protection contre les robots)
   GLOBAL_PER_6_HOURS: 100,                // avis par tranche de 6 heures, tous visiteurs confondus
   MAX_PUBLISHED: 60,                      // avis les plus récents envoyés au site
@@ -51,10 +50,8 @@ var TEMPLATE = [
   ["rating", "Note", "Note de 1 à 5 étoiles.", 80],
   ["first_name", "Prénom", "Publié sur le site.", 120],
   ["last_name", "Nom", "Nom ou initiale, publié sur le site s'il est rempli.", 120],
-  ["company", "Société / fonction", "N'est plus demandé sur le site. Publié s'il est rempli.", 190],
   ["title", "Titre", "Publié sur le site s'il est rempli.", 210],
   ["comment", "Avis", "Texte de l'avis, publié sur le site. Vous pouvez corriger une faute de frappe avant de confirmer.", 380],
-  ["email", "E-mail (jamais publié)", "N'est plus demandé sur le site : vide pour les nouveaux avis. Jamais envoyé au site.", 220],
   ["published_on", "Publié le", "Date affichée sur le site. Remplie automatiquement au passage à « Confirmé » ; modifiable (JJ/MM/AAAA).", 110],
   ["reference", "Référence", "Référence donnée à la personne après l'envoi (WS-AAAA-XXXXX). Remplie automatiquement.", 130]
 ];
@@ -66,17 +63,15 @@ var ALIASES = {
   rating: ["note", "etoiles", "nombre_d_etoiles", "rating", "stars"],
   first_name: ["prenom", "first_name", "firstname", "voornaam", "vorname"],
   last_name: ["nom", "nom_ou_initiale", "nom_de_famille", "last_name", "lastname", "achternaam", "nachname"],
-  company: ["societe_fonction", "societe", "entreprise", "fonction", "societe_ou_fonction", "company", "bedrijf"],
   title: ["titre", "titre_de_l_avis", "title"],
   comment: ["avis", "commentaire", "texte", "message", "votre_avis", "comment", "review"],
-  email: ["e_mail", "email", "mail", "adresse_e_mail", "courriel"],
   published_on: ["publie_le", "date_de_publication", "date_publication", "date", "date_affichee", "published_on", "approved_at"],
   reference: ["reference", "ref", "numero", "n_de_reference", "reference_du_dossier"]
 };
 var HEADER_MAP = {};
 Object.keys(ALIASES).forEach(function (f) { ALIASES[f].forEach(function (a) { HEADER_MAP[a] = f; }); });
-var USER_TEXT = ["first_name", "last_name", "company", "title", "comment", "email"];
-var LIMITS = { first_name: 80, last_name: 80, company: 120, title: 120, comment: 2000, email: 160 };
+var USER_TEXT = ["first_name", "last_name", "title", "comment"];
+var LIMITS = { first_name: 80, last_name: 80, title: 120, comment: 2000 };
 
 /* ======================================================================= utilitaires */
 
@@ -180,10 +175,8 @@ function readReviews_() {
       rating: ratingOf_(get(row, "rating")),
       first_name: clean_(get(row, "first_name")).slice(0, LIMITS.first_name),
       last_name: clean_(get(row, "last_name")).slice(0, LIMITS.last_name),
-      company: clean_(get(row, "company")).slice(0, LIMITS.company),
       title: clean_(get(row, "title")).slice(0, LIMITS.title),
       comment: clean_(get(row, "comment"), true).slice(0, LIMITS.comment),
-      email: clean_(get(row, "email")),
       received: cellDate_(get(row, "received_at")),
       published: cellDate_(get(row, "published_on")),
       reference: clean_(get(row, "reference")).slice(0, 40)
@@ -207,7 +200,7 @@ function publishable_(rows) {
     .sort(function (a, b) { return a.date === b.date ? b.line - a.line : a.date < b.date ? 1 : -1; });
 }
 
-/** Ce que le site reçoit. Jamais l'e-mail, jamais un avis non confirmé. */
+/** Ce que le site reçoit. Jamais un avis non confirmé. */
 function publicList_() {
   var reg = readReviews_();
   if (!reg.ok) return { status: "not_configured" };
@@ -221,7 +214,6 @@ function publicList_() {
         reference: r.reference || null,
         first_name: r.first_name,
         last_name: r.last_name || null,
-        company: r.company || null,
         rating: r.rating,
         title: r.title || null,
         comment: r.comment,
@@ -252,18 +244,15 @@ function doGet() {
 
 /* ======================================================================= dépôt d'un avis */
 
-var EMAIL_RE = /^[^@\s"<>]+@[^@\s"<>]+\.[^@\s"<>]{2,}$/;
-
 /** Revalide TOUT ce qu'envoie le site (le formulaire peut être contourné). */
 function validateReview_(body) {
   var r = {
-    first_name: clean_(body.first_name), last_name: clean_(body.last_name), company: clean_(body.company),
-    title: clean_(body.title), comment: clean_(body.comment, true), email: clean_(body.email).toLowerCase(),
+    first_name: clean_(body.first_name), last_name: clean_(body.last_name),
+    title: clean_(body.title), comment: clean_(body.comment, true),
     rating: ratingOf_(body.rating)
   };
   var fields = {};
   if (!r.first_name) fields.first_name = "required";
-  if (r.email && !EMAIL_RE.test(r.email)) fields.email = "invalid";   // facultatif : le formulaire ne le demande plus
   if (r.rating === null) fields.rating = "required";
   if (r.comment.length < 3) fields.comment = "too_short";
   if (body.consent !== true) fields.consent = "required";
@@ -272,7 +261,7 @@ function validateReview_(body) {
 }
 
 /** Limites d'envoi. Renvoie le nombre de secondes à attendre (0 = autorisé). Compte l'envoi s'il est autorisé. */
-function rateLimit_(email) {
+function rateLimit_() {
   var cache = CacheService.getScriptCache();
   var t = now_().getTime(), hour = Math.floor(t / 3600000), quarter = Math.floor(t / 21600000);
   var untilHour = Math.ceil(((hour + 1) * 3600000 - t) / 1000), untilQuarter = Math.ceil(((quarter + 1) * 21600000 - t) / 1000);
@@ -280,9 +269,6 @@ function rateLimit_(email) {
     { k: "a:h:" + hour, limit: CONFIG.GLOBAL_PER_HOUR, ttl: untilHour + 60, retry: untilHour },
     { k: "a:q:" + quarter, limit: CONFIG.GLOBAL_PER_6_HOURS, ttl: Math.min(21600, untilQuarter + 60), retry: untilQuarter }
   ];
-  if (email) counters.push(
-    { k: "a:e:" + hex_(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, email, Utilities.Charset.UTF_8)).slice(0, 40) + ":" + hour,
-      limit: CONFIG.PER_EMAIL_PER_HOUR, ttl: untilHour + 60, retry: untilHour });
   var values = cache.getAll(counters.map(function (c) { return c.k; })) || {};
   for (var i = 0; i < counters.length; i++) {
     if (Number(values[counters[i].k] || 0) >= counters[i].limit) return Math.max(60, counters[i].retry);
@@ -319,7 +305,7 @@ function submit_(body) {
   if (!lock.tryLock(20000)) return { status: "error" };
   var ref, line;
   try {
-    var wait = rateLimit_(r.email);
+    var wait = rateLimit_();
     if (wait > 0) return { status: "rate_limited", retryAfter: wait };
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = ss.getSheetByName(CONFIG.SHEET_NAME);
@@ -329,14 +315,13 @@ function submit_(body) {
     if (col.status === undefined || col.comment === undefined || col.rating === undefined || col.first_name === undefined) {
       prepare_(); values = sheet.getDataRange().getValues(); col = headerMap_(values[0] || []);
     }
-    /* Double envoi (même prénom, même e-mail s'il y en a un, même texte) : la référence déjà donnée est renvoyée, aucune nouvelle ligne. */
+    /* Double envoi (même prénom, même texte) : la référence déjà donnée est renvoyée, aucune nouvelle ligne. */
     var taken = {};
     for (var i = 1; i < values.length; i++) {
       var existing = col.reference === undefined ? "" : clean_(values[i][col.reference]);
       if (existing) taken[existing] = true;
-      var sameEmail = col.email === undefined || clean_(values[i][col.email]).toLowerCase() === r.email;
-      if (sameEmail && clean_(values[i][col.first_name]) === r.first_name &&
-          clean_(values[i][col.comment], true) === r.comment && existing) return { status: "ok", reference: existing };
+      if (existing && clean_(values[i][col.first_name]) === r.first_name &&
+          clean_(values[i][col.comment], true) === r.comment) return { status: "ok", reference: existing };
     }
     ref = newReference_(taken);
     var width = Math.max(sheet.getLastColumn(), values[0].length);
@@ -357,7 +342,7 @@ function submit_(body) {
   return { status: "ok", reference: ref };
 }
 
-/** Appel du site : POST { first_name, last_name, rating, title, comment, consent, website } ; email et company restent acceptés. */
+/** Appel du site : POST { first_name, last_name, rating, title, comment, consent, website }. Tout autre champ est ignoré. */
 function doPost(e) {
   try {
     var body = {};
@@ -391,8 +376,6 @@ function notify_(r, ref, line) {
       ["Avis", r.comment],
       ["Référence", ref + (line ? " — ligne " + line : "")]
     ];
-    if (r.company) lines.splice(2, 0, ["Société / fonction", r.company]);
-    if (r.email) lines.splice(-1, 0, ["E-mail (jamais publié)", r.email]);
     var text = "Un nouvel avis attend votre validation (il n'est PAS encore publié).\n\n" +
       lines.map(function (l) { return l[0] + " : " + l[1]; }).join("\n") +
       "\n\nPour le publier : ouvrez la feuille et mettez son Statut sur « " + STATUS_PUBLISHED + " ».\n" + url;
@@ -405,9 +388,7 @@ function notify_(r, ref, line) {
       }).join("") + "</table>" +
       '<p style="margin:18px 0 6px">Pour le publier : Statut → <b>' + STATUS_PUBLISHED + "</b>.</p>" +
       '<p style="margin:0"><a href="' + esc_(url) + '" style="display:inline-block;background:#1F6F64;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none">Ouvrir la feuille des avis</a></p></div>';
-    var options = { name: "Site Wisy Safety", htmlBody: html };
-    if (EMAIL_RE.test(r.email)) options.replyTo = r.email;
-    MailApp.sendEmail(CONFIG.NOTIFY_EMAIL, "Nouvel avis à valider — " + r.rating + "/5 — " + who, text, options);
+    MailApp.sendEmail(CONFIG.NOTIFY_EMAIL, "Nouvel avis à valider — " + r.rating + "/5 — " + who, text, { name: "Site Wisy Safety", htmlBody: html });
   } catch (e) {
     console.log("Notification non envoyée : " + e);
   }
@@ -574,7 +555,6 @@ function prepare_() {
         .setDataValidation(SpreadsheetApp.newDataValidation().requireNumberBetween(1, 5).setAllowInvalid(false).setHelpText("Note de 1 à 5.").build());
     } else if (f === "comment" || f === "title") range.setWrap(true);
     else if (f === "reference") range.setFontFamily("Roboto Mono").setFontColor("#5B6B67");
-    else if (f === "email") range.setFontColor("#5B6B67");
     else if (f === "first_name") range.setFontWeight("bold");
   });
 
@@ -712,6 +692,6 @@ function verifierLesDonnees() {
 function testerLaNotification() {
   var ui = SpreadsheetApp.getUi();
   if (!CONFIG.NOTIFY_EMAIL) { ui.alert("Aucune adresse de notification : renseignez CONFIG.NOTIFY_EMAIL en haut du script."); return; }
-  notify_({ first_name: "Exemple", last_name: "T.", company: "", title: "E-mail de test", comment: "Ceci est un e-mail de test : aucun avis n'a été ajouté.", email: "", rating: 5 }, "WS-TEST", 0);
+  notify_({ first_name: "Exemple", last_name: "T.", title: "E-mail de test", comment: "Ceci est un e-mail de test : aucun avis n'a été ajouté.", rating: 5 }, "WS-TEST", 0);
   ui.alert("E-mail de test envoyé à " + CONFIG.NOTIFY_EMAIL + ". (S'il n'arrive pas, regardez dans les indésirables.)");
 }

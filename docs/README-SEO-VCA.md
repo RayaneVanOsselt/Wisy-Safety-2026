@@ -75,10 +75,9 @@ blocage du navigateur (TBT) 20 ms → 10–30 ms. En conditions réelles, le con
 1. **Publier** : valider (commit) puis fusionner la branche sur `main` → le site en ligne est mis à jour.
 2. **Google Search Console** (gratuit, indispensable) : https://search.google.com/search-console
    (demandez aussi l'indexation de `https://wisysafety.be/vca-basis-opleiding.html`)
-   - Contrôle du 25/12/2026 : ni balise de validation Google dans le site, ni enregistrement TXT Google dans le DNS.
-     Cette étape reste donc à faire, et c'est la plus utile de toutes.
-   - Le plus simple : ajouter la propriété **Préfixe de l'URL** `https://wisysafety.be/`, choisir la méthode « Balise HTML »
-     et transmettre la balise à Claude, qui la place sur l'accueil. (Autre voie : propriété **Domaine** et enregistrement TXT.)
+   - Propriété **Préfixe de l'URL** `https://wisysafety.be/` créée par Wisy Safety le 26/12/2026, méthode « Fichier HTML » :
+     le fichier `google989bf54efc8d4302.html`, à la racine du dépôt, prouve à Google que le site appartient à Wisy Safety.
+     **Ne jamais le supprimer ni le modifier**, même après la validation : l'accès à la Search Console serait perdu.
    - Menu « Sitemaps » : soumettre `https://wisysafety.be/sitemap.xml`.
    - « Inspection de l'URL » : coller `https://wisysafety.be/formation-vca-base.html` → **Demander l'indexation**
      (puis l'accueil et `formations.html`).

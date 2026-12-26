@@ -373,3 +373,5 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
 81. **Les deux colonnes disparaissent aussi de la feuille Google**, à la demande de Rayane. Elles ne contenaient que deux avis d'essai.
     Le script `google-sheets/avis.gs` ne lit, n'enregistre et ne publie plus ces champs, même si une ancienne page les envoie encore.
 82. **L'adresse de service `info+avis-…` est retirée** (décision 75) : elle ne servait qu'avec l'ancien script de la feuille.
+83. **Formules du tableau de bord des avis avec « ; »** : la feuille est réglée en français (fr_BE), les virgules y donnaient `#ERROR!`
+    dans toutes les cases. Les barres de répartition sont écrites avec `REPT`, lisible dans toutes les langues. Un test l'impose.

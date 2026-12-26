@@ -206,8 +206,10 @@ test("script Google : « Préparer la feuille » — fichier renommé, onglet «
   assert.deepEqual(sheet.grid[0], HEADER);
   assert.equal(sheet.getMaxColumns(), 9, "la feuille s'arrête à la dernière colonne utile");
   assert.equal(sheet.rules.length, 5, "couleurs : 3 statuts + ligne en attente + ligne refusée");
-  assert.ok(s.formulas.some((f) => /^=COUNTIF\('Avis'!\$B\$2:\$B,"Confirmé"\)$/.test(f)), "compteur des avis publiés");
-  assert.ok(s.formulas.some((f) => /AVERAGEIF\('Avis'!\$B\$2:\$B,"Confirmé",'Avis'!\$C\$2:\$C\)/.test(f)), "note moyenne publiée");
+  assert.ok(s.formulas.some((f) => /^=COUNTIF\('Avis'!\$B\$2:\$B;"Confirmé"\)$/.test(f)), "compteur des avis publiés");
+  // Feuille réglée en français : un séparateur « , » hors des guillemets donne #ERROR! dans Google Sheets.
+  s.formulas.forEach((f) => assert.ok(!f.replace(/"[^"]*"/g, "").includes(","), "séparateur « ; » attendu : " + f));
+  assert.ok(s.formulas.some((f) => /AVERAGEIF\('Avis'!\$B\$2:\$B;"Confirmé";'Avis'!\$C\$2:\$C\)/.test(f)), "note moyenne publiée");
   assert.ok(s.formulas.some((f) => /SPARKLINE/.test(f)), "barres de répartition des notes");
   s.ctx.installer();
   assert.deepEqual(avisSheet(s).grid[0], HEADER, "relancé : rien n'est dupliqué");

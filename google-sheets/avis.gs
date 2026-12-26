@@ -607,11 +607,12 @@ function buildDashboard_(ss, col) {
   d.getRange("B2").setValue("Avis clients — Wisy Safety").setFontSize(18).setFontWeight("bold");
   d.getRange("B3").setValue("Chiffres recalculés automatiquement à chaque modification de l'onglet « " + CONFIG.SHEET_NAME + " ».").setFontColor("#5B6B67");
 
+  // Séparateur « ; » : la feuille est réglée en français (fr_BE). Avec des virgules, Google Sheets affiche #ERROR!.
   var kpi = [
-    ["Publiés sur le site", "=COUNTIF(" + S + ',"' + STATUS_PUBLISHED + '")', "0", "#C9F2E3", "#11624F"],
-    ["En attente de validation", "=COUNTIF(" + S + ',"' + STATUS_PENDING + '")', "0", "#FFE1B3", "#8A4B00"],
-    ["Refusés", "=COUNTIF(" + S + ',"' + STATUS_REFUSED + '")', "0", "#FBE1E4", "#B4233A"],
-    ["Note moyenne publiée", "=IFERROR(AVERAGEIF(" + S + ',"' + STATUS_PUBLISHED + '",' + N + '),"—")', '0.0" / 5"', "#16302A", "#FFFFFF"]
+    ["Publiés sur le site", "=COUNTIF(" + S + ';"' + STATUS_PUBLISHED + '")', "0", "#C9F2E3", "#11624F"],
+    ["En attente de validation", "=COUNTIF(" + S + ';"' + STATUS_PENDING + '")', "0", "#FFE1B3", "#8A4B00"],
+    ["Refusés", "=COUNTIF(" + S + ';"' + STATUS_REFUSED + '")', "0", "#FBE1E4", "#B4233A"],
+    ["Note moyenne publiée", "=IFERROR(AVERAGEIF(" + S + ';"' + STATUS_PUBLISHED + '";' + N + ');"—")', '0.0" / 5"', "#16302A", "#FFFFFF"]
   ];
   kpi.forEach(function (k, i) {
     var label = d.getRange(5, i + 2), value = d.getRange(6, i + 2);
@@ -635,14 +636,14 @@ function buildDashboard_(ss, col) {
   for (var star = 5; star >= 1; star--) {
     var r = 16 + (5 - star);
     d.getRange(r, 2).setValue(stars_(star)).setFontColor("#E3A008").setFontSize(12);
-    d.getRange(r, 3).setFormula("=COUNTIFS(" + S + ',"' + STATUS_PUBLISHED + '",' + N + "," + star + ")").setHorizontalAlignment("left");
-    d.getRange(r, 4, 1, 2).merge().setFormula('=IF($C$21=0,"",SPARKLINE(C' + r + ',{"charttype","bar";"max",$C$21;"color1","#1F6F64"}))');
+    d.getRange(r, 3).setFormula("=COUNTIFS(" + S + ';"' + STATUS_PUBLISHED + '";' + N + ";" + star + ")").setHorizontalAlignment("left");
+    d.getRange(r, 4, 1, 2).merge().setFormula('=IF($C$21=0;"";REPT("█";ROUND(20*C' + r + '/$C$21)))').setFontColor("#1F6F64");
   }
   d.getRange(21, 2).setValue("Total").setFontWeight("bold");
   d.getRange(21, 3).setFormula("=SUM(C16:C20)").setFontWeight("bold").setHorizontalAlignment("left");
 
   d.getRange("B23").setValue("Page publique").setFontSize(12).setFontWeight("bold");
-  d.getRange("B24").setFormula('=HYPERLINK("' + CONFIG.SITE_URL + '","Voir la page Avis du site ↗")');
+  d.getRange("B24").setFormula('=HYPERLINK("' + CONFIG.SITE_URL + '";"Voir la page Avis du site ↗")');
   d.getRange("B26:E26").merge().setValue("Pour publier un avis : onglet « " + CONFIG.SHEET_NAME + " », colonne Statut → « " + STATUS_PUBLISHED +
     " » (ou menu Wisy Safety › Publier les avis sélectionnés). Le site se met à jour tout seul.").setWrap(true).setFontColor("#5B6B67");
   d.setRowHeight(26, 44);

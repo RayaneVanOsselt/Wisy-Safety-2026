@@ -116,6 +116,9 @@
     return call(opts.fetch, url, { method: "GET" }, opts.timeout, function (j) { return normalizeList(j, exclude); });
   }
 
+  /** Adresse de service, propre à chaque envoi : elle arrive dans la boîte info@ et ne désigne aucun client. */
+  function serviceEmail() { return "info+avis-" + Math.random().toString(36).slice(2, 8) + "@wisysafety.be"; }
+
   /**
    * Envoi d'un avis (il arrive dans la feuille avec le Statut « En attente »). Jamais d'exception :
    *   ok (reference) | invalid (fields) | rate_limited (retryAfter) | not_configured | unavailable
@@ -125,14 +128,22 @@
     var url = endpoint(opts.config);
     if (!url || typeof opts.fetch !== "function") return Promise.resolve({ kind: "not_configured" });
     var r = opts.review || {};
-    var body = {
-      first_name: r.first_name || "", last_name: r.last_name || "", email: r.email || "", company: r.company || "",
-      rating: r.rating, title: r.title || "", comment: r.comment || "", consent: r.consent === true,
-      website: opts.website || ""
-    };
-    /* « text/plain » = requête « simple » : pas de pré-vérification CORS (que les scripts Google ne gèrent pas). */
-    return call(opts.fetch, url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) },
-      opts.timeout, normalizeSubmit);
+    function send(email) {
+      var body = {
+        first_name: r.first_name || "", last_name: r.last_name || "", rating: r.rating,
+        title: r.title || "", comment: r.comment || "", consent: r.consent === true, website: opts.website || ""
+      };
+      if (email) body.email = email;
+      /* « text/plain » = requête « simple » : pas de pré-vérification CORS (que les scripts Google ne gèrent pas). */
+      return call(opts.fetch, url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) },
+        opts.timeout, normalizeSubmit);
+    }
+    /* Le formulaire ne demande plus d'e-mail. Tant que la feuille garde l'ancien avis.gs, qui en exige un, l'avis refusé pour
+       cette seule raison repart une fois avec l'adresse de service. */
+    return send().then(function (res) {
+      var only = res.kind === "invalid" ? Object.keys(res.fields).join() : "";
+      return only === "email" ? send(serviceEmail()) : res;
+    });
   }
 
   var api = {

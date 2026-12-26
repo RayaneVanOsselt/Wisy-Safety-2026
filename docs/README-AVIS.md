@@ -4,6 +4,10 @@ La page **Avis** (`avis.html`) permet à un client de laisser un avis (prénom, 
 avis publiés dans le carrousel, avec la note moyenne. **Le design de la page n'a pas changé** : seul le « moteur »
 derrière a été remplacé.
 
+Le formulaire demande le prénom, une note et un texte ; le nom (ou l'initiale) et le titre sont facultatifs. **Ni e-mail ni
+société** (retirés le 26/12/2026 à la demande de Wisy Safety). Avant de confirmer un avis, comparez le prénom et la date avec
+la liste des participants : c'est désormais le seul moyen de vérifier que la personne a bien suivi une formation.
+
 Les avis sont gérés dans **une feuille Google Sheets** « Avis - Wisy Safety » — le même système que la feuille
 d'avis Rufix Barber. Pas de Supabase, pas de page d'administration, pas de mot de passe à retenir.
 
@@ -32,7 +36,7 @@ titre, texte, date. **Jamais l'e-mail**, jamais un avis en attente ou refusé. L
 1. Connectez-vous à Google avec le compte de Wisy Safety, ouvrez [sheets.new](https://sheets.new) (nouvelle feuille).
 2. Inutile de la renommer ou de créer des colonnes : l'étape 2 s'en charge (nom « Avis - Wisy Safety »).
 3. **Partage** : laissez « Accès limité ». Ne choisissez **jamais** « Tous les utilisateurs disposant du lien »
-   (la feuille contient les e-mails des clients).
+   (la feuille contient les e-mails des avis plus anciens).
 
 ### Étape 2 — Installer le script
 
@@ -96,8 +100,8 @@ le formulaire indique que le dépôt n'est pas encore activé : **aucun faux avi
 - **Changer la date affichée** : modifiez « Publié le » (JJ/MM/AAAA).
 - **Ajouter un avis reçu autrement** (e-mail, Google…) : ajoutez une ligne à la main — au minimum Statut, Note,
   Prénom et Avis. Seuls les avis réels avec l'accord de la personne doivent être publiés.
-- **Répondre à un client** : son e-mail est dans la colonne « E-mail (jamais publié) », et l'e-mail de notification
-  permet de lui répondre directement (« Répondre »).
+- **Répondre à un client** : l'e-mail n'est plus demandé. Retrouvez la personne dans la feuille des réservations. Les
+  colonnes « Société / fonction » et « E-mail (jamais publié) » restent pour les avis plus anciens ou ajoutés à la main.
 
 Menu **Wisy Safety** de la feuille :
 
@@ -118,19 +122,24 @@ Enregistrer › **Déployer › Gérer les déploiements › crayon › Version 
 `/exec` ne change pas : rien à modifier sur le site. Relancez ensuite **Wisy Safety › Préparer la feuille**.
 
 Réglages en haut du script (`CONFIG`) : `NOTIFY_EMAIL` (adresse prévenue à chaque nouvel avis, `""` = aucun
-e-mail), `PER_EMAIL_PER_HOUR` (3 avis par heure et par adresse e-mail, comme annoncé dans la politique de
-confidentialité), `MAX_PUBLISHED` (60 avis les plus récents envoyés au site — la note moyenne compte tous les
+e-mail), `GLOBAL_PER_HOUR` et `GLOBAL_PER_6_HOURS` (30 avis par heure et 100 par 6 heures, tous visiteurs
+confondus), `MAX_PUBLISHED` (60 avis les plus récents envoyés au site — la note moyenne compte tous les
 avis confirmés).
+
+**Version du 26/12/2026 (sans e-mail).** Le script précédent refuse un avis sans e-mail. Tant qu'il n'est pas remplacé, le
+site renvoie l'avis avec une adresse de service `info+avis-xxxxxx@wisysafety.be` (`js/avis-core.js`), visible dans la
+colonne E-mail : l'avis arrive normalement et rien n'est à faire en urgence. Une fois le nouveau script déployé, la colonne
+reste vide pour les nouveaux avis.
 
 ## 4. Sécurité et confidentialité (résumé)
 
 - ✅ La feuille reste **privée** ; le site ne la lit jamais : il passe par le script, qui ne renvoie que les avis
   **Confirmé**, sans e-mail.
 - ✅ Un visiteur ne peut **rien publier** lui-même : tout avis envoyé arrive « En attente ».
-- ✅ Le script **revalide tout** (prénom, e-mail, note 1–5, longueur, consentement) et écrit les textes tels quels
+- ✅ Le script **revalide tout** (prénom, note 1–5, longueur, consentement) et écrit les textes tels quels
   (un texte commençant par `=` ne devient jamais une formule).
-- ✅ Anti-spam : champ piège invisible, 3 avis par heure et par e-mail, 30 par heure et 100 par 6 heures au total ;
-  un double envoi (même e-mail, même texte) ne crée pas de doublon.
+- ✅ Anti-spam : champ piège invisible, 30 avis par heure et 100 par 6 heures au total ;
+  un double envoi (même prénom, même texte) ne crée pas de doublon.
 - ✅ `@OnlyCurrentDoc` : le script n'a accès à aucun autre fichier de votre Google Drive.
 - ✅ Aucune donnée n'est gardée dans le navigateur du visiteur ; l'avis part dans le corps d'une requête HTTPS.
 

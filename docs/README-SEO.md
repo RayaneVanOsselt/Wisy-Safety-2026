@@ -45,6 +45,10 @@ Bruxelles + Wallonie — affichée dans la barre du haut —, `ContactPoint`), `
 - **hreflang retiré** : les 10 langues sont la *même URL* traduite en JavaScript ; les anciennes balises `hreflang`
   (URLs relatives vers `?lang=xx`, canonical identique) étaient invalides et ignorées. Une vraie indexation par langue
   exigerait une URL et un HTML distincts par langue (projet à part).
+- **Position et fiche Google Maps** : `geo` et `map` de `js/faq-data.js` sont ceux de la fiche Google Maps de Wisy Safety (relevés le
+  26/12/2026) et sont publiés dans les données structurées (`geo`, `hasMap`). Avant, la longitude était celle du centre de la vue de
+  la carte, 180 m trop à l'ouest. Lien direct pour laisser un avis Google :
+  `https://search.google.com/local/writereview?placeid=ChIJzWweCwDHw0cR_nG8aWabgMA`.
 - **URL canonique** : `https://wisysafety.be` (sans « www » : c'est l'adresse servie par GitHub Pages, fichier `CNAME` ;
   `www.wisysafety.be` et `rayanevanosselt.github.io/Wisy-Safety-2026` y redirigent en 301 — vérifié le 23/10/2026 ;
   une URL canonique doit répondre 200, jamais être une redirection). L'accueil est la racine `/` ; les autres pages

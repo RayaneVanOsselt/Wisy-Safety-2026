@@ -89,10 +89,11 @@
     hours: "Du lundi au jeudi, de 10h00 à 16h00",
     contactUrl: "contact.html",
     /* Faits STRUCTURÉS (données Schema.org générées par scripts/build-seo.js) : mêmes horaires que le
-       pied de page ; latitude / longitude = celles de la carte intégrée à l'accueil (Google Maps).
-       tests/seo.test.js vérifie qu'ils ne divergent pas de ces deux sources. */
+       pied de page ; latitude / longitude et adresse `map` = celles de la fiche Google Maps de Wisy Safety (26/12/2026).
+       L'ancienne longitude (4.276271) était le CENTRE DE LA VUE de la carte de l'accueil, 180 m à l'ouest du centre. */
     openingHours: [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "10:00", closes: "16:00" }],
-    geo: { latitude: 50.834996, longitude: 4.276271 },
+    geo: { latitude: 50.834996, longitude: 4.278846 },
+    map: "https://www.google.com/maps?cid=13871257716464054782",
     /* Zone desservie indiquée par Wisy Safety (brief du 23/10/2026 : « Bruxelles et toute la Wallonie ») — affichée dans
        la barre du haut de chaque page (util.badge, « Bruxelles & Wallonie ») et reprise en `areaServed` dans les données structurées. */
     areaServed: ["Région de Bruxelles-Capitale", "Wallonie"]

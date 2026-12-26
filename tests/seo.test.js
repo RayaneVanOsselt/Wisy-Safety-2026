@@ -174,9 +174,11 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   [1, 2, 3, 4].forEach((d) => assert.match(idx, new RegExp('data-day="' + d + '"><span[^>]*>[^<]+</span><span>10:00 – 16:00</span>'), "pied de page : jour " + d));
   [5, 6, 0].forEach((d) => assert.match(idx, new RegExp('data-day="' + d + '"><span[^>]*>[^<]+</span><span class="closed"'), "pied de page : fermé jour " + d));
   assert.deepEqual(C.openingHours, [{ days: ["Monday", "Tuesday", "Wednesday", "Thursday"], opens: "10:00", closes: "16:00" }]);
-  /* position : celle de la carte intégrée à l'accueil */
+  /* position : celle de la fiche Google Maps ; la carte de l'accueil est centrée au même endroit (à 200 m près) */
   const map = idx.match(/!2d(-?[\d.]+)!3d(-?[\d.]+)/);
-  assert.ok(Math.abs(+map[1] - C.geo.longitude) < 1e-4 && Math.abs(+map[2] - C.geo.latitude) < 1e-4, "geo = carte de l'accueil");
+  assert.ok(Math.abs(+map[1] - C.geo.longitude) < 3e-3 && Math.abs(+map[2] - C.geo.latitude) < 1e-4, "geo proche de la carte de l'accueil");
+  assert.deepEqual(C.geo, { latitude: 50.834996, longitude: 4.278846 }, "point de la fiche Google Maps, pas le centre de la vue");
+  assert.match(C.map, /^https:\/\/www\.google\.com\/maps\?cid=\d+$/);
   assert.ok(idx.includes(C.street), "adresse affichée sur l'accueil");
   /* fils d'Ariane : mêmes libellés que ceux affichés */
   SEO.DOCS.filter((d) => d.breadcrumb).forEach((d) => {

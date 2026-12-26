@@ -10,7 +10,7 @@
      4. langue du navigateur
      5. langue par défaut (fr)
    Versions linguistiques : choisir une langue qui a sa propre adresse (<link rel="alternate" hreflang>) ouvre
-   cette adresse au lieu de traduire la page sur place.
+   cette adresse au lieu de traduire la page sur place. Un ancien lien ?lang=xx y mène aussi.
 
    Balisage dans le HTML :
      data-i18n="cle"                 → remplace le texte (textContent)
@@ -47,11 +47,12 @@
     return LANGS.indexOf(l) >= 0 ? l : null;
   }
 
+  function asked() {
+    try { return norm(new URLSearchParams(location.search).get("lang")); } catch (e) { return null; }
+  }
+
   function detect() {
-    try {
-      var u = new URLSearchParams(location.search).get("lang");
-      if (norm(u)) return norm(u);
-    } catch (e) {}
+    if (asked()) return asked();
     if (SOURCE !== DEFAULT) return SOURCE;
     try {
       var s = localStorage.getItem(STORE);
@@ -196,6 +197,17 @@
     apply(lang);
   }
 
+  /* ?lang=xx sur une page qui a sa propre adresse dans cette langue : on y va (Google ne garde alors qu'une adresse par langue). */
+  function leave() {
+    var lang = asked(), alt = lang && alternatePath(lang);
+    if (!alt) return false;
+    var q = new URLSearchParams(location.search);
+    q.delete("lang");
+    try { localStorage.setItem(STORE, lang); } catch (e) {}
+    location.replace(alt + (String(q) && "?" + q) + location.hash);
+    return true;
+  }
+
   window.WisyI18N = {
     set: set,
     get: get,
@@ -228,6 +240,7 @@
     document.addEventListener("readystatechange", bindSpaces);   // textes ajoutés pendant le chargement (FAQ, tarifs…)
   }
 
+  if (leave()) return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

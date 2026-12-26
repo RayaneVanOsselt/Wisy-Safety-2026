@@ -146,7 +146,9 @@ test("JS et CSS partagés : budgets non minifiés (chemin critique de chaque pag
   /* BA4 et BA5, page des niveaux CP1 / CP2 / CP3, accompagnement en sécurité (25/12/2026) : site-content 33 → 36 Ko (3 pages décrites pour
      la recherche et l'assistant), trainings-data 49 → 53 Ko (8e formation : faits sourcés, mots-clés, affirmations interdites). ~2 Ko de plus
      une fois compressé, pour l'ensemble du site. */
-  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 36, "js/search.js": 51, "js/i18n.js": 10, "js/trainings-data.js": 53, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
+  /* VCA Base à sa propre adresse dans les 8 langues confirmées, renvoi des liens ?lang= vers ces adresses (26/12/2026) : i18n.js 10 → 11 Ko,
+     site-content 36 → 37 Ko (5 lignes du registre ALTERNATES). */
+  const budget = { "css/site-menu.css": 15, "js/site-menu.js": 5, "js/site-content.js": 37, "js/search.js": 51, "js/i18n.js": 11, "js/trainings-data.js": 53, "js/assistant/launcher.js": 30, "css/search.css": 11, "css/site-header.css": 17, "css/assistant.css": 18, "css/fonts.css": 6 };
   Object.keys(budget).forEach((f) => assert.ok(size(f) <= budget[f] * KB, f + " : " + Math.round(size(f) / KB) + " Ko > " + budget[f] + " Ko"));
   /* le FAQ (37 Ko) n'est JAMAIS sur le chemin critique : il ne se charge qu'à la première utilisation de la recherche */
   PAGES.filter((f) => f !== "faq.html").forEach((f) => assert.doesNotMatch(read(f), /<script[^>]+js\/faq-data\.js/, f + " : faq-data.js chargé d'emblée"));

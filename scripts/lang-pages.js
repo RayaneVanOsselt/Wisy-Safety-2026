@@ -25,6 +25,8 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
    qui est propre au rendu. `description` = meta description de la copie (écrite ici, une fois : pas de clé i18n). */
 const Site = require("../js/site-content.js");
 const NL = { hreflang: "nl-BE", ogLocale: "nl_BE" }, EN = { hreflang: "en", ogLocale: "en_GB" };
+const inLang = (hreflang, ogLocale, description) => ({ hreflang, ogLocale, description });
+const RTL = ["ar"];
 const EXTRA = {
   "veiligheidsopleidingen.html": { ...NL,
     description: "Veiligheidsopleidingen in Anderlecht (Brussel): VCA Basis, VOL-VCA, BA4 en BA5, hoogwerker, eerste hulp, preventieadviseur en glasvezel. Prijzen, data en offerte." },
@@ -32,6 +34,16 @@ const EXTRA = {
     description: "Opleiding VCA Basis (B-VCA) in Brussel: 1 dag in Anderlecht, € 300 incl. btw, examen inbegrepen, in 8 talen. Beperkte plaatsen, online inschrijven, betalen op de examendag." },
   "vca-training-brussels.html": { ...EN,
     description: "VCA Basic (B-VCA) course in Brussels: 1 day in Anderlecht, €300 incl. VAT, exam included, in 8 languages. Limited seats, online booking, pay on the day of the exam." },
+  "vca-schulung-bruessel.html": inLang("de", "de_DE",
+    "VCA-Schulung (B-VCA) in Brüssel: 1 Tag in Anderlecht, 300 € inkl. MwSt., Prüfung inklusive, in 8 Sprachen. Begrenzte Plätze, online anmelden, Zahlung am Prüfungstag."),
+  "corso-vca-bruxelles.html": inLang("it", "it_IT",
+    "Corso VCA base (B-VCA) a Bruxelles: 1 giorno ad Anderlecht, 300 € IVA inclusa, esame incluso, in 8 lingue. Posti limitati, iscrizione online, pagamento il giorno dell'esame."),
+  "curs-vca-bruxelles.html": inLang("ro", "ro_RO",
+    "Curs VCA de bază (B-VCA) la Bruxelles: 1 zi la Anderlecht, 300 € cu TVA inclus, examen inclus, în 8 limbi. Locuri limitate, înscriere online, plata în ziua examenului."),
+  "vca-obuchenie-bryuksel.html": inLang("bg", "bg_BG",
+    "Обучение VCA основи (B-VCA) в Брюксел: 1 ден в Андерлехт, 300 € с ДДС, изпитът е включен, на 8 езика. Ограничени места, онлайн записване, плащане в деня на изпита."),
+  "vca-dawra-bruxelles.html": inLang("ar", "ar_AR",
+    "دورة VCA الأساسي (B-VCA) في بروكسل: يوم واحد في أندرلخت، 300 يورو شاملة الضريبة، الامتحان مشمول، بثماني لغات. أماكن محدودة، والتسجيل عبر الإنترنت، والدفع يوم الامتحان."),
   "vol-vca-opleiding.html": { ...NL,
     description: "VOL-VCA opleiding in Anderlecht (Brussel) voor ploegbazen en leidinggevenden: 2 dagen, examen inbegrepen, de 14 officiële thema's. Prijs op offerte." },
   "hoogwerker-opleiding.html": { ...NL,
@@ -137,7 +149,7 @@ function render(page, srcHtml) {
   };
   let html = applyAll(srcHtml, replacementsFor(srcHtml, get));
   const must = (re, to, what) => { if (!re.test(html)) throw new Error(page.file + " : " + what + " introuvable dans " + page.source); html = html.replace(re, to); };
-  must(/<html lang="fr">/, '<html lang="' + L + '">', "<html lang=fr>");
+  must(/<html lang="fr">/, '<html lang="' + L + (RTL.includes(L) ? '" dir="rtl">' : '">'), "<html lang=fr>");
   must(/<title>[^<]*<\/title>/, "<title>" + escText(get("meta.title")) + "</title>", "<title>");
   must(/(<meta name="description" content=")[^"]*(">)/, (all, a, b) => a + escAttr(page.description) + b, "meta description");
   /* Sélecteur de langue : langue affichée + liens SANS JavaScript vers la bonne adresse de chaque version. */
@@ -145,6 +157,8 @@ function render(page, srcHtml) {
   must(/(data-lang-current>)[^<]*(<)/, (all, a, b) => a + escText(names[L] || L) + b, "langue affichée");
   must(/(data-lang-current-code>)[^<]*(<)/, (all, a, b) => a + L.toUpperCase() + b, "code de langue affiché");
   html = langLinks(localLinks(html, L), page.file);
+  /* Langue sans adresse propre : le lien part de la page française, pour ne pas créer une variante ?lang= de chaque copie. */
+  html = html.replace(/href="(\?lang=[a-z]{2}" data-lang-option)/g, (all, q) => 'href="' + page.source + q);
   /* Recherche (dépliée sous l'en-tête par la loupe) : libellés posés à l'exécution par js/search.js (refreshStatic) —
      servis ici dans la langue. */
   const S = (k) => escAttr(get(k));

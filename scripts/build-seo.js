@@ -171,6 +171,9 @@ const DOCS = [
     breadcrumb: crumbs("vca-basis-opleiding.html", ["vca.bc_home", "vca.bc_formations", "vca.bc_current"]) },
   { file: "vca-training-brussels.html", lang: "en", source: "formation-vca-base.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
     breadcrumb: crumbs("vca-training-brussels.html", ["vca.bc_home", "vca.bc_formations", "vca.bc_current"]) },
+  ...["vca-schulung-bruessel.html", "corso-vca-bruxelles.html", "curs-vca-bruxelles.html", "vca-obuchenie-bryuksel.html", "vca-dawra-bruxelles.html"].map((file) => (
+    { file, lang: LangPages.PAGES.find((p) => p.file === file).lang, source: "formation-vca-base.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
+      breadcrumb: crumbs(file, ["vca.bc_home", "vca.bc_formations", "vca.bc_current"]) })),
   { file: "vol-vca-opleiding.html", lang: "nl", source: "formation-vca-ligne-hierarchique.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_VLH,
     breadcrumb: crumbs("vol-vca-opleiding.html", ["fx.bc_home", "fx.bc_formations", "dd.vca_hier"]) },
   { file: "hoogwerker-opleiding.html", lang: "nl", source: "formation-nacelles-elevatrices.html", lastmod: "2026-12-25", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,

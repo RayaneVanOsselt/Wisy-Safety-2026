@@ -1713,7 +1713,7 @@
 
   /* ---------------- DEUTSCH ---------------- */
   m("de", {
-    "meta.title": "Schulung VCA Grundlagen in Brüssel – 1 Tag, Prüfung inklusive | Wisy Safety",
+    "meta.title": "VCA-Schulung in Brüssel – 1 Tag, Prüfung inklusive | Wisy Safety",
     "vca.skip": "Zum Inhalt springen",
     "vca.bc_home": "Startseite",
     "vca.bc_formations": "Schulungen",

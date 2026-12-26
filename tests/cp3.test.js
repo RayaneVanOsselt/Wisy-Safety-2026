@@ -143,7 +143,7 @@ test("faits : les chiffres de la page sont ceux du Code (groupes, 40 h, 5 ans)",
 });
 
 test("menus : le lien est dans l'en-tête et le menu mobile des pages du site", () => {
-  const pages = fs.readdirSync(ROOT).filter((f) => /\.html$/.test(f) && f !== "404.html");
+  const pages = fs.readdirSync(ROOT).filter((f) => /\.html$/.test(f) && f !== "404.html" && !/^google[0-9a-f]+\.html$/.test(f));
   assert.ok(pages.length >= 25, "au moins 25 pages, trouvé " + pages.length);
   pages.forEach((f) => {
     const html = fs.readFileSync(path.join(ROOT, f), "utf8");

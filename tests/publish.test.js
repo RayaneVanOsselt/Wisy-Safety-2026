@@ -29,3 +29,10 @@ test("aucun fichier exclu n'est chargé par une page publiée (src, href, url())
     refs.forEach((u) => EXCLUDED.forEach((d) => assert.ok(!(u === d || u.startsWith(d + "/")), f + " charge " + u + " (exclu par _config.yml)")));
   });
 });
+
+test("fichier de validation Google Search Console : présent à la racine, inchangé et publié", () => {
+  const file = "google989bf54efc8d4302.html"; // le supprimer ferait perdre l'accès de Wisy Safety à la Search Console
+  assert.equal(read(file).trim(), "google-site-verification: " + file);
+  assert.ok(!EXCLUDED.includes(file));
+  assert.ok(!read("sitemap.xml").includes(file), "fichier technique, jamais proposé aux visiteurs");
+});

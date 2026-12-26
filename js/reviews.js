@@ -94,7 +94,6 @@
     head.appendChild(avatarFor(displayName(r)));
     var who = el("div", "rc-card__who");
     who.appendChild(el("span", "rc-card__name", displayName(r)));
-    if (r.company) who.appendChild(el("span", "rc-card__role", r.company));
     head.appendChild(who);
     card.appendChild(head);
 

@@ -7,7 +7,7 @@
       Guide pas à pas : docs/README-AVIS.md.
 
    Ce n'est PAS un secret : cette adresse permet seulement d'envoyer un avis (qui reste « En attente ») et de lire
-   les avis « Confirmé ». La feuille elle-même reste privée ; les e-mails n'en sortent jamais.
+   les avis « Confirmé ». La feuille elle-même reste privée.
    Laissée vide : la page reste en place, sans avis affiché, et le formulaire indique que le dépôt n'est pas activé.
    ========================================================================= */
 window.WISY_AVIS = {

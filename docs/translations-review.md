@@ -11,7 +11,7 @@ encore relues. Pour les textes réglementaires, une relecture humaine est **reco
 | `fiche` | 35 | éléments communs (fil d'Ariane, sources, modale, outil, appels à l'action) | `content/i18n/fiche/<langue>.json` |
 | `vlh` | 203 | page VCA Ligne hiérarchique + 3 dossiers | `content/i18n/vlh/<langue>.json` |
 | `diiso` | 208 | page Diisocyanates + 3 articles | `content/i18n/diiso/<langue>.json` |
-| `fibre` | 93 | page Fibre optique | `content/i18n/fibre/<langue>.json` |
+| `fibre` | 137 | page Fibre optique | `content/i18n/fibre/<langue>.json` |
 | `fibre-art` | 97 | 2 articles fibre (modale et pages autonomes) | `content/i18n/fibre-art/<langue>.json` |
 | `ba` | 91 | page BA4 et BA5 (25/12/2026) | `content/i18n/ba/<langue>.json` |
 | `cpn` | 87 | page CP1 / CP2 / CP3 (25/12/2026) | `content/i18n/cpn/<langue>.json` |

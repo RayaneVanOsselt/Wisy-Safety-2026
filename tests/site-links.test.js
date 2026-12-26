@@ -163,7 +163,9 @@ test("target=_blank : toujours rel=noopener ; liens sortants limités aux domain
        refuse tout lien externe qui n'y figure pas). */
     "eur-lex.europa.eu", "echa.europa.eu", "www.isopa.org", "www.alipa.org", "www.ap.be", "www.thefoa.org", "www.itu.int", "www.cisco.com",
     /* BA4 et BA5 (2026-12-25) : guide de Volta (secteur électrotechnique) et fiche de Prevent, tracés dans js/sources-data.js. */
-    "volta-org.be", "www.prevent.be"]);
+    "volta-org.be", "www.prevent.be",
+    /* Fibre optique (2026-12-26) : IBPT (régulateur belge des télécoms) et plan de sécurité de Proximus, tracés dans js/sources-data.js. */
+    "www.bipt.be", "proximus.com"]);
   PAGES.forEach((f) => {
     refs(f).forEach(({ url, a, tag }) => {
       if (a.target === "_blank") assert.match(a.rel || "", /noopener/, f + " : target=_blank sans noopener : " + url);

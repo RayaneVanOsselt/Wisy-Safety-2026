@@ -34,6 +34,9 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 | DOC-FOA-FIBER | Professional | The Fiber Optic Association (FOA) | FOA Reference Guide — Optical Fiber | https://www.thefoa.org/tech/ref/basic/fiber.html |
 | DOC-FOA-LOSS | Professional | The Fiber Optic Association (FOA) | Guidelines On What Loss To Expect When Testing Fiber Optic Cables | https://www.thefoa.org/tech/loss-est.htm |
 | DOC-FOA-TEST | Professional | The Fiber Optic Association (FOA) | FOA Reference Guide — Fiber Optic Testing | https://www.thefoa.org/tech/ref/basic/test.html |
+| DOC-FOA-FUSION | Professional | The Fiber Optic Association (FOA) | FOA Reference Guide — Fusion Splicing | https://www.thefoa.org/tech/ref/termination/fusion.html |
+| DOC-IBPT-FIBRE-2026 | Official | Institut belge des services postaux et des télécommunications (IBPT) | Communiqué de presse du 16 juillet 2026 — utilisateurs finaux et raccordements à la fibre (PDF) | https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/4bfb06505e0290af79a69a4e4f817bb9b2b42788/cp-utilisateurs-finaux-fibre-2026-07-16.pdf |
+| DOC-PROXIMUS-PSS-2025 | Professional | Proximus | Plan de sécurité et de santé général de Proximus, travaux de type « Télécommunication », version 01/12/2025 (PDF) | https://proximus.com/dam/jcr:98e2efb3-960d-4317-96eb-91d76c1cfade/Plan-de-securite-de-sante-general-de-Proximus_en_fr_nl.pdf |
 | DOC-FOA-CFOT | Professional | The Fiber Optic Association (FOA) | The Fiber Optic Association CFOT Certification | https://www.thefoa.org/cfot.htm |
 | DOC-ITU-G652 | Professional | Union internationale des télécommunications (UIT) | Recommendation ITU-T G.652 (08/2024) — Characteristics of a single-mode optical fibre and cable — *Résumé lu : https://www.itu.int/dms_pubrec/itu-t/rec/g/T-REC-G.652-201611-S!!SUM-HTM-E.htm (édition 11/2016). Contenu payant de la norme non reproduit.* | https://www.itu.int/epublications/publication/itu-t-g-652-2024-08-characteristics-of-a-single-mode-optical-fibre-and-cable |
 | DOC-ITU-G652-SUM | Professional | Union internationale des télécommunications (UIT) | Summary — ITU-T Rec. G.652 (11/2016) | https://www.itu.int/dms_pubrec/itu-t/rec/g/T-REC-G.652-201611-S!!SUM-HTM-E.htm |
@@ -906,6 +909,60 @@ supprimée ; le site affiche à la place ce que dit réellement la source) · **
 **Consulté le** — 2026-10-01
 
 **Statut** — Verified
+
+### SRC-FIB-009
+
+**Affirmation publiée** — Épissure par fusion : dénuder sans entailler la fibre, nettoyer, cliver avec une cliveuse de précision, souder par arc électrique après contrôle et alignement, vérifier la soudure sur deux vues (X et Y), la protéger et la ranger dans un plateau et un boîtier.
+
+*Pages* : formation-fibre-optique.html, article-fibre-devenir-expert.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — FOA Reference Guide — Fusion Splicing — The Fiber Optic Association (FOA) — https://www.thefoa.org/tech/ref/termination/fusion.html
+
+**Type** — Professional
+
+**Passage justificatif** — « Strip jacket, removing an adequate amount of jacket, usually 2-3 m » ; clivage de précision, contrôle des extrémités par la machine, alignement, arc électrique, inspection sur les vues X et Y, protecteur d'épissure puis plateau et fermeture.
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+**Notes** — Ajouté le 26/12/2026.
+
+### SRC-FIB-010
+
+**Affirmation publiée** — Couverture en fibre optique en Belgique : 25 % en janvier 2024, 35,7 % en janvier 2026 ; le pic du déploiement est passé dans les zones densément peuplées.
+
+*Pages* : formation-fibre-optique.html, article-fibre-devenir-expert.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Communiqué de presse du 16 juillet 2026 — utilisateurs finaux et raccordements à la fibre (PDF) — Institut belge des services postaux et des télécommunications (IBPT) — https://www.bipt.be/file/cc73d96153bbd5448a56f19d925d05b1379c7f21/4bfb06505e0290af79a69a4e4f817bb9b2b42788/cp-utilisateurs-finaux-fibre-2026-07-16.pdf
+
+**Type** — Official
+
+**Passage justificatif** — « la couverture en fibre optique est passée de 25 % en janvier 2024 à 35,7 % en janvier 2026 » ; « le pic du déploiement de la fibre optique dans les zones densément peuplées est désormais passé »
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+**Notes** — Ajouté le 26/12/2026. À revoir à la publication annuelle suivante de l'IBPT.
+
+### SRC-FIB-011
+
+**Affirmation publiée** — Proximus demande que l'entrepreneur et ses sous-traitants soient certifiés VCA (plan de sécurité, version du 01/12/2025).
+
+*Pages* : formation-fibre-optique.html, article-fibre-devenir-expert.html · *langues* : 10 (traductions : docs/translations-review.md)
+
+**Source** — Plan de sécurité et de santé général de Proximus, travaux de type « Télécommunication », version 01/12/2025 (PDF) — Proximus — https://proximus.com/dam/jcr:98e2efb3-960d-4317-96eb-91d76c1cfade/Plan-de-securite-de-sante-general-de-Proximus_en_fr_nl.pdf
+
+**Type** — Professional
+
+**Passage justificatif** — §4.2.9 : « L'entrepreneur et ses sous-traitants doivent être certifiés VCA. »
+
+**Consulté le** — 2026-10-01
+
+**Statut** — Verified
+
+**Notes** — Ajouté le 26/12/2026. Règle propre à Proximus : ne jamais écrire que tout le secteur l'exige.
 
 ### SRC-CP3-001
 

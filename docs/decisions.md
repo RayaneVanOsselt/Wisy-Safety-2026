@@ -375,3 +375,11 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
 82. **L'adresse de service `info+avis-…` est retirée** (décision 75) : elle ne servait qu'avec l'ancien script de la feuille.
 83. **Formules du tableau de bord des avis avec « ; »** : la feuille est réglée en français (fr_BE), les virgules y donnaient `#ERROR!`
     dans toutes les cases. Les barres de répartition sont écrites avec `REPT`, lisible dans toutes les langues. Un test l'impose.
+
+## Page fibre optique complétée (26/12/2026)
+
+84. **La page fibre répond à plus de questions** (demande de Rayane) : « formation fibre optique » est vers la 5e place dans Google et
+    « formation fibre optique belgique » vers la 10e. Ajouts : quel module choisir, la soudure en six étapes, la fibre en Belgique,
+    quatre questions. Chaque fait a sa source (FOA, IBPT, Proximus) ; la règle VCA est celle de Proximus, pas de tout le secteur.
+85. **Rien d'inventé** : durées, dates, matériel et document remis restent « sur demande » tant que Wisy Safety ne les a pas confirmés.
+    Les 9 traductions n'ont pas été relues par une personne de chaque langue.

@@ -220,7 +220,7 @@
       if (f && f.setAttribute) f.setAttribute("aria-invalid", msg ? "true" : "false");
     }
     function clearErrors() {
-      ["first_name", "email", "rating", "comment", "consent"].forEach(function (n) { fieldError(n, ""); });
+      ["first_name", "rating", "comment", "consent"].forEach(function (n) { fieldError(n, ""); });
       setStatus("", "");
     }
 
@@ -228,22 +228,18 @@
       clearErrors();
       var ok = true, firstBad = null;
       var fn = form.first_name.value.trim();
-      var email = form.email.value.trim();
       var comment = form.comment.value.trim();
       var consent = form.consent.checked;
       var rate = rating.get();
-      var reEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
       if (!fn) { fieldError("first_name", T("av.err_firstname", "Merci d'indiquer votre prénom.")); ok = false; firstBad = firstBad || form.first_name; }
-      if (!reEmail.test(email)) { fieldError("email", T("av.err_email", "Merci d'indiquer une adresse e-mail valide.")); ok = false; firstBad = firstBad || form.email; }
       if (!rate) { fieldError("rating", T("av.err_rating", "Merci de sélectionner une note.")); ok = false; firstBad = firstBad || $("#rc-rate").querySelector("button"); }
       if (comment.length < 3) { fieldError("comment", T("av.err_comment", "Votre avis doit contenir au moins quelques mots.")); ok = false; firstBad = firstBad || form.comment; }
       if (!consent) { fieldError("consent", T("av.err_consent", "Merci d'autoriser la publication pour continuer.")); ok = false; firstBad = firstBad || form.consent; }
 
       if (!ok && firstBad && firstBad.focus) firstBad.focus();
-      return ok ? { first_name: fn, email: email, comment: comment, rating: rate,
+      return ok ? { first_name: fn, comment: comment, rating: rate,
         last_name: form.last_name.value.trim(),
-        company: form.company.value.trim(),
         title: form.title.value.trim(),
         consent: true } : null;
     }
@@ -302,9 +298,6 @@
           if (typeof onSubmitted === "function") onSubmitted();
         } else if (res.kind === "rate_limited") {
           setStatus(T("av.err_ratelimit", "Vous avez déjà envoyé plusieurs avis récemment. Merci de réessayer plus tard."), "err");
-        } else if (res.kind === "invalid" && res.fields.email) {
-          fieldError("email", T("av.err_email", "Merci d'indiquer une adresse e-mail valide."));
-          form.email.focus();
         } else if (res.kind === "not_configured") {
           setStatus(T("av.err_notconfigured", "Le dépôt d'avis n'est pas encore activé. Écrivez-nous à info@wisysafety.be."), "err");
         } else {

@@ -23,7 +23,9 @@ function fakeFetch(status, body, seen) {
 }
 const API = "https://script.google.com/macros/s/AKfycbx_EXEMPLE_exemple_1234567890abcdef/exec";
 const CFG = { API_URL: API };
-const REVIEW = { first_name: "Marie", last_name: "D.", email: "marie@exemple.be", company: "", rating: 5, title: "", comment: "Très bonne formation.", consent: true };
+/* Ce que le formulaire envoie : ni e-mail ni société. */
+const REVIEW = { first_name: "Marie", last_name: "D.", rating: 5, title: "", comment: "Très bonne formation.", consent: true };
+const OLD_REVIEW = Object.assign({}, REVIEW, { email: "marie@exemple.be", company: "" });
 
 test("client : adresse acceptée uniquement si c'est un script Google déployé (…/macros/s/…/exec)", () => {
   assert.equal(A.endpoint(CFG), API);
@@ -45,8 +47,26 @@ test("client : envoi en POST « text/plain » (sans pré-vérification CORS), re
   assert.equal(seen.init.redirect, "follow");
   assert.equal(seen.init.credentials, "omit");
   const body = JSON.parse(seen.init.body);
-  assert.deepEqual(Object.keys(body).sort(), ["comment", "company", "consent", "email", "first_name", "last_name", "rating", "title", "website"]);
+  assert.deepEqual(Object.keys(body).sort(), ["comment", "consent", "first_name", "last_name", "rating", "title", "website"]);
   assert.equal(body.consent, true);
+});
+
+test("client : feuille gardant l'ancien script (e-mail exigé) → l'avis repart une seule fois avec l'adresse de service", async () => {
+  const bodies = [];
+  const answers = (list) => (url, init) => { bodies.push(JSON.parse(init.body)); return fakeFetch(200, list[bodies.length - 1])(url, init); };
+  const ok = await A.submit({ config: CFG, review: REVIEW, fetch: answers([{ status: "invalid", fields: { email: "invalid" } }, { status: "ok", reference: "WS-2026-AB2CD" }]) });
+  assert.deepEqual(ok, { kind: "ok", reference: "WS-2026-AB2CD" });
+  assert.equal(bodies.length, 2);
+  assert.ok(!("email" in bodies[0]), "premier envoi sans e-mail");
+  assert.match(bodies[1].email, /^info\+avis-[a-z0-9]{1,6}@wisysafety\.be$/, "adresse de Wisy Safety, jamais celle d'un client");
+  bodies.length = 0;
+  const refused = { status: "invalid", fields: { email: "invalid", comment: "too_short" } };
+  assert.equal((await A.submit({ config: CFG, review: REVIEW, fetch: answers([refused]) })).kind, "invalid", "autre erreur : aucun second envoi");
+  assert.equal(bodies.length, 1);
+  bodies.length = 0;
+  const still = { status: "invalid", fields: { email: "invalid" } };
+  assert.equal((await A.submit({ config: CFG, review: REVIEW, fetch: answers([still, still]) })).kind, "invalid", "jamais de boucle");
+  assert.equal(bodies.length, 2);
 });
 
 test("client : lecture des avis en GET ; seuls les champs publics sont gardés, avis incomplets écartés", async () => {
@@ -217,28 +237,38 @@ test("script Google : « Préparer la feuille » — fichier renommé, onglet «
 test("script Google : un avis envoyé arrive « En attente » avec sa référence — rien n'est publié — et l'équipe est prévenue", () => {
   const s = loadScript();
   s.ctx.installer();
-  const r = s.post(Object.assign({}, REVIEW, { last_name: "Dubois", company: "Entreprise X", title: "Super" }));
+  const r = s.post(Object.assign({}, REVIEW, { last_name: "Dubois", title: "Super" }));
   assert.equal(r.status, "ok");
   assert.match(r.reference, /^WS-2026-[A-HJ-NP-Z2-9]{5}$/);
   const rows = rowsOf(avisSheet(s));
   assert.equal(rows.length, 2);
   const row = rows[1];
   assert.ok(row[0] instanceof Date, "Reçu le = date et heure");
-  assert.deepEqual(row.slice(1, 11), ["En attente", 5, "Marie", "Dubois", "Entreprise X", "Super", "Très bonne formation.", "marie@exemple.be", "", r.reference]);
+  assert.deepEqual(row.slice(1, 11), ["En attente", 5, "Marie", "Dubois", "", "Super", "Très bonne formation.", "", "", r.reference]);
   assert.deepEqual(s.get(), { status: "ok", stats: { count: 0, average: null }, reviews: [] }, "en attente = invisible sur le site");
   assert.equal(s.mails.length, 1);
   assert.equal(s.mails[0].to, "info@wisysafety.be");
   assert.match(s.mails[0].subject, /Nouvel avis à valider — 5\/5 — Marie Dubois/);
-  assert.match(s.mails[0].body, /PAS encore publié[\s\S]*marie@exemple\.be[\s\S]*Confirmé/);
-  assert.equal(s.mails[0].o.replyTo, "marie@exemple.be", "« Répondre » écrit directement au client");
+  assert.match(s.mails[0].body, /PAS encore publié[\s\S]*Très bonne formation\.[\s\S]*Confirmé/);
+  assert.doesNotMatch(s.mails[0].body, /E-mail|Société/, "aucune ligne vide pour ce qui n'est plus demandé");
+  assert.ok(!("replyTo" in s.mails[0].o), "aucune adresse de réponse inventée");
   assert.doesNotMatch(s.mails[0].o.htmlBody, /<script/i);
+});
+
+test("script Google : e-mail et société encore acceptés (page gardée en cache par un navigateur)", () => {
+  const s = loadScript();
+  s.ctx.installer();
+  const r = s.post(Object.assign({}, OLD_REVIEW, { company: "Entreprise X" }));
+  assert.deepEqual(rowsOf(avisSheet(s))[1].slice(1, 11), ["En attente", 5, "Marie", "D.", "Entreprise X", "", "Très bonne formation.", "marie@exemple.be", "", r.reference]);
+  assert.match(s.mails[0].body, /Société \/ fonction : Entreprise X[\s\S]*E-mail \(jamais publié\) : marie@exemple\.be/);
+  assert.equal(s.mails[0].o.replyTo, "marie@exemple.be");
 });
 
 test("script Google : « Confirmé » publie (Publié le rempli tout seul), « Refusé » / « En attente » retirent ; jamais l'e-mail", () => {
   const s = loadScript();
   s.ctx.installer();
-  s.post(REVIEW);
-  s.post(Object.assign({}, REVIEW, { email: "paul@exemple.be", first_name: "Paul", rating: 3, comment: "Correct." }));
+  s.post(OLD_REVIEW);
+  s.post(Object.assign({}, OLD_REVIEW, { email: "paul@exemple.be", first_name: "Paul", rating: 3, comment: "Correct." }));
   const sheet = avisSheet(s);
   assert.equal(s.get().reviews.length, 0);
   s.get();                                                             // liste vide mise en cache
@@ -289,7 +319,7 @@ test("script Google : textes écrits tels quels — jamais une formule, un nombr
 test("script Google : revalidation serveur, champ piège, double envoi, limites par e-mail", () => {
   const s = loadScript();
   s.ctx.installer();
-  assert.deepEqual(s.post({}), { status: "invalid", fields: { first_name: "required", email: "invalid", rating: "required", comment: "too_short", consent: "required" } });
+  assert.deepEqual(s.post({}), { status: "invalid", fields: { first_name: "required", rating: "required", comment: "too_short", consent: "required" } });
   assert.equal(s.post(Object.assign({}, REVIEW, { rating: 6 })).fields.rating, "required");
   assert.equal(s.post(Object.assign({}, REVIEW, { consent: "true" })).fields.consent, "required", "consentement : vrai booléen seulement");
   assert.equal(s.post(Object.assign({}, REVIEW, { comment: "x".repeat(2001) })).fields.comment, "too_long");
@@ -303,18 +333,19 @@ test("script Google : revalidation serveur, champ piège, double envoi, limites 
   const a = s.post(REVIEW), b = s.post(REVIEW);
   assert.equal(b.reference, a.reference, "double clic : même référence, pas de doublon");
   assert.equal(rowsOf(avisSheet(s)).length, 2);
-  s.post(Object.assign({}, REVIEW, { comment: "Deuxième avis." }));
-  const limited = s.post(Object.assign({}, REVIEW, { comment: "Troisième avis." }));
-  assert.equal(limited.status, "rate_limited", "3 envois par heure et par e-mail (double clic compris)");
+  assert.notEqual(s.post(Object.assign({}, REVIEW, { first_name: "Karim" })).reference, a.reference, "même texte, autre prénom : un autre avis");
+  ["Un.", "Deux.", "Trois."].forEach((c) => assert.equal(s.post(Object.assign({}, OLD_REVIEW, { comment: "Avis " + c })).status, "ok"));
+  const limited = s.post(Object.assign({}, OLD_REVIEW, { comment: "Avis quatre." }));
+  assert.equal(limited.status, "rate_limited", "3 envois par heure et par e-mail, quand il y en a un");
   assert.ok(limited.retryAfter >= 60);
-  assert.equal(s.post(Object.assign({}, REVIEW, { email: "autre@exemple.be" })).status, "ok", "une autre adresse n'est pas bloquée");
+  assert.equal(s.post(Object.assign({}, REVIEW, { comment: "Sans e-mail." })).status, "ok", "sans e-mail : seule la limite globale compte");
 });
 
 test("script Google : limite globale contre les robots ; e-mail en panne ou quota épuisé n'empêche jamais l'enregistrement", () => {
   const s = loadScript({ noQuota: true });
   s.ctx.installer();
-  for (let i = 0; i < 30; i++) assert.equal(s.post(Object.assign({}, REVIEW, { email: "p" + i + "@exemple.be" })).status, "ok");
-  assert.equal(s.post(Object.assign({}, REVIEW, { email: "p31@exemple.be" })).status, "rate_limited", "30 avis par heure au total");
+  for (let i = 0; i < 30; i++) assert.equal(s.post(Object.assign({}, REVIEW, { first_name: "P" + i })).status, "ok");
+  assert.equal(s.post(Object.assign({}, REVIEW, { first_name: "P31" })).status, "rate_limited", "30 avis par heure au total");
   assert.equal(s.mails.length, 0, "quota d'e-mails épuisé : aucun envoi, avis enregistrés quand même");
   assert.equal(rowsOf(avisSheet(s)).length, 31);
   const t = loadScript();
@@ -347,12 +378,14 @@ test("page : branchée sur la feuille Google Sheets — plus de Supabase, d'Emai
   assert.doesNotMatch(read("js/supabase-config.js"), /EMAILJS_TEMPLATE_ID_REVIEW|TURNSTILE_SITE_KEY/);
 });
 
-test("page : le formulaire et le registre gardent exactement leurs éléments (design inchangé)", () => {
+test("page : le formulaire et le registre gardent leurs éléments ; ni e-mail ni société demandés", () => {
   const page = read("avis.html");
   ["rc-form", "rc-rate", "rc-rating", "rc-submit", "rc-status", "rc-success", "rc-success-ref", "rc-success-again", "rc-stats", "rc-carousel", "rc-loading", "rc-empty", "rc-config-note"]
     .forEach((id) => assert.match(page, new RegExp('id="' + id + '"'), "#" + id));
-  ["first_name", "last_name", "email", "company", "rating", "title", "comment", "website", "consent"]
+  ["first_name", "last_name", "rating", "title", "comment", "website", "consent"]
     .forEach((n) => assert.match(page, new RegExp('name="' + n + '"'), "champ " + n));
+  assert.doesNotMatch(page, /name="(email|company)"|type="email"/, "champs retirés à la demande de Wisy Safety (26/12/2026)");
+  assert.doesNotMatch(page + read("js/reviews.js"), /form\.(email|company)\b/, "plus aucun code ne lit ces champs");
 });
 
 test("i18n : note « pas encore relié » à jour dans les 10 langues", () => {
@@ -371,6 +404,7 @@ test("pages légales : les avis sont hébergés dans Google Sheets, plus aucune 
     assert.doesNotMatch(read(f), /supabase/i, f);
   });
   assert.match(read("politique-de-confidentialite.html"), /data-i18n="pp\.p_gsheets_p1"/);
-  assert.match(read("js/i18n-data-privacy.js"), /"pp\.sec2": "Chaque avis est relu avant publication et une même adresse e-mail ne peut pas envoyer plus de 3 avis par heure\."/);
-  assert.match(read("google-sheets/avis.gs"), /PER_EMAIL_PER_HOUR: 3,/, "la limite annoncée est celle du script");
+  assert.match(read("js/i18n-data-privacy.js"), /"pp\.sec2": "Chaque avis est relu avant publication et le nombre d'avis envoyés par heure est limité\."/);
+  assert.match(read("google-sheets/avis.gs"), /GLOBAL_PER_HOUR: 30,/, "la limite annoncée existe dans le script");
+  assert.match(read("politique-de-confidentialite.html"), /data-i18n="pp\.avis_data">Prénom \(obligatoire\) ; nom ou initiale et titre \(facultatifs\)/, "données annoncées = champs du formulaire");
 });

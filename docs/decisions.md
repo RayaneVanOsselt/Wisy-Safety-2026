@@ -344,3 +344,13 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
     page n'affiche pas (PEB). VCA entreprise : « Préparer la certification », car Wisy Safety accompagne et ne certifie pas.
 72. **Huit langues pour la VCA de base** (confirmées par Wisy Safety le 25/12/2026) : page, FAQ et données pour Google.
 73. **Rien n'a été changé pour la vitesse** : mesures du site en ligne sur mobile, 97 sur 100 en performance et 100 en SEO pour l'accueil.
+
+## Formulaire d'avis sans e-mail ni société (26/12/2026)
+
+74. **L'adresse e-mail et la société ne sont plus demandées** (demande de Wisy Safety). La page, le script de la feuille, la politique de
+    confidentialité et les CGU (version 1.1) disent la même chose dans les 10 langues. Les colonnes restent dans la feuille : elles
+    contiennent les avis plus anciens.
+75. **Le site marche avec l'ancien et le nouveau script de la feuille.** L'ancien refuse un avis sans e-mail : l'avis repart alors une
+    fois avec une adresse de service de Wisy Safety. Personne n'a donc à coller le script le jour même de la publication.
+76. **Limite d'envoi** : sans e-mail, plus de limite par personne ; il reste 30 avis par heure et 100 par 6 heures, le champ piège et
+    surtout la relecture avant publication.

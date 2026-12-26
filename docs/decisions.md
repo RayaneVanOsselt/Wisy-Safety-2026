@@ -354,3 +354,16 @@ qui est avant le 25-12-2026 sauf les réservations qui [sont] après », « supp
     fois avec une adresse de service de Wisy Safety. Personne n'a donc à coller le script le jour même de la publication.
 76. **Limite d'envoi** : sans e-mail, plus de limite par personne ; il reste 30 avis par heure et 100 par 6 heures, le champ piège et
     surtout la relecture avant publication.
+
+## Pages non indexées par Google (26/12/2026)
+
+77. **Lecture du rapport Search Console** (données du 04/12/2026) : 238 adresses indexées, 111 non. Le site n'a que 34 pages : le reste
+    vient surtout des liens `?lang=xx` (dix par page). Sur les 111, 51 sont des traductions rattachées à la page française et 9 des
+    redirections : rien à corriger. Les 21 « introuvables » sont d'anciennes adresses WordPress. 28 sont explorées mais pas retenues.
+78. **Douze anciennes adresses de plus redirigées**, celles que Google montre encore. Une page de redirection existe désormais aussi
+    pour `/formations/`, `/agenda/`, `/mentions-legales/` et `/avis/` : la table de la page 404 ne suffit pas, Google y voit une erreur.
+79. **La VCA de base à sa propre adresse dans les 8 langues confirmées** (de, it, ro, bg, ar ajoutées) : ses variantes `?lang=` recevaient
+    déjà des clics. Un lien `?lang=xx` y mène maintenant. Afrikaans et slovène restent traduits sur place : Wisy Safety ne donne pas
+    la formation dans ces langues.
+80. **Les autres liens `?lang=xx` ne changent pas pour l'instant** : certains apparaissent dans Google. À revoir avec les chiffres de
+    janvier plutôt que de tout bloquer.

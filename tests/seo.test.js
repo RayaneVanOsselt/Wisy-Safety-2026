@@ -142,7 +142,7 @@ test("JSON-LD : valide, types autorisés, une Organisation dont les faits = coor
     assert.equal(g["@graph"].filter((n) => n["@type"] === "WebSite").length, f === "index.html" ? 1 : 0, f + " : WebSite sur l'accueil uniquement");
     /* Zone desservie : celle de la source unique, AFFICHÉE dans la barre du haut de la page. */
     assert.deepEqual(org[0].areaServed.map((a) => a.name), C.areaServed, f + " : areaServed = js/faq-data.js");
-    assert.match(read(f), /data-i18n="util\.badge">[^<]*(Bruxelles &amp; Wallonie|Brussel &amp; Wallonië|Brussels &amp; Wallonia)/, f + " : zone desservie visible (fr / nl / en)");
+    assert.match(read(f), /data-i18n="util\.badge">[^<]*(Bruxelles &amp; Wallonie|Brussel &amp; Wallonië|Brussels &amp; Wallonia|Brüssel &amp; Wallonien|Bruxelles e Vallonia|Bruxelles și Valonia|Брюксел и Валония|بروكسل ووالونيا)/, f + " : zone desservie visible, dans la langue de la page");
     assert.equal(org[0].contactPoint.email, C.email);
     /* identité légale : celle AFFICHÉE (pied de page « TVA BE 1027.725.391 », mentions légales « Wisy Safety ASBL ») */
     assert.equal(org[0].legalName, SEO.LEGAL.legalName); assert.equal(org[0].vatID, SEO.LEGAL.vatID);
@@ -183,7 +183,7 @@ test("données structurées = contenu VISIBLE : horaires, position, fil d'Ariane
   /* fils d'Ariane : mêmes libellés que ceux affichés */
   SEO.DOCS.filter((d) => d.breadcrumb).forEach((d) => {
     const html = read(d.file);
-    const at = html.search(/aria-label="(?:Fil d|Kruimelpad|Breadcrumb)/);   /* fil d'Ariane : libellé français, néerlandais ou anglais */
+    const at = html.search(/aria-label="(?:Fil d|Kruimelpad|Breadcrumb)|data-i18n-attr="aria-label:vca\.bc_label"/);   /* fil d'Ariane : libellé traduit dans les 8 langues de la VCA de base */
     const nav = html.slice(at, html.indexOf("</nav>", at));
     const visible = [...nav.matchAll(/<(?:a|span|li)\b[^>]*>([^<]+)</g)].map((m) => decode(m[1]).trim()).filter(Boolean);
     const ld = ldBlocks(html)[0]["@graph"].find((n) => n["@type"] === "BreadcrumbList").itemListElement.map((i) => i.name);

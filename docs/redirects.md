@@ -11,10 +11,11 @@ GitHub Pages **ne sait pas envoyer de code 301**. Deux mécanismes complémentai
 1. **Une page de redirection par ancienne adresse** (`dossier/index.html`) : canonical vers la nouvelle page,
    `<meta http-equiv="refresh" content="0">` et `location.replace`. Google traite un renvoi immédiat comme une
    redirection permanente ; le visiteur arrive directement sur la nouvelle page (code 200, pas de 404).
-2. **Une table de secours dans `404.html`** (script en tête de page) : même liste, plus les anciennes adresses qui portent
-   le nom d'une page actuelle — un dossier `formations/` entrerait en conflit avec l'adresse `/formations` (qui sert
-   `formations.html`). Pour celles-là, le visiteur est redirigé ; Google, lui, voit une 404 et finit par oublier
-   l'ancienne adresse, la nouvelle étant dans le sitemap.
+2. **La même table dans `404.html`** (script en tête de page), en secours : adresse en majuscules, `/index.php`…
+
+Quand l'ancienne adresse porte le nom d'une page actuelle (`/formations/` et `formations.html`), le dossier mène à cette
+page : que GitHub Pages serve l'un ou l'autre pour `/formations`, le visiteur arrive au même endroit. Jusqu'au 26/12/2026
+ces adresses n'étaient que dans la table de la 404 : Google voyait une erreur.
 
 | Ancienne adresse | Nouvelle page | Mécanisme | Note |
 |---|---|---|---|
@@ -29,20 +30,29 @@ GitHub Pages **ne sait pas envoyer de code 301**. Deux mécanismes complémentai
 | `/wisy-coordination/` | `/coordination.html` | page + 404 | |
 | `/formulaie-de-contact/` | `/contact.html` | page + 404 | orthographe d'origine |
 | `/wisy-certificat/` | `/certificats.html` | page + 404 | la page de vérification existe désormais |
-| `/formations/` | `/formations.html` | 404 seulement | conflit de nom |
-| `/agenda/` | `/agenda.html` | 404 seulement | conflit de nom |
-| `/mentions-legales/` | `/mentions-legales.html` | 404 seulement | conflit de nom |
+| `/formations/` | `/formations.html` | page + 404 | même nom que la page actuelle |
+| `/agenda/` | `/agenda.html` | page + 404 | même nom que la page actuelle |
+| `/mentions-legales/` | `/mentions-legales.html` | page + 404 | même nom que la page actuelle |
+| `/avis/` | `/avis.html` | page + 404 | même nom que la page actuelle |
+| `/nacelle/` | `/formation-nacelles-elevatrices.html` | page + 404 | Search Console, 26/12/2026 |
+| `/nacelles-elevatrices-2-les-7-erreurs-qui-mettent-votre-vie-en-danger/` | `/formation-nacelles-elevatrices.html` | page + 404 | Search Console ; article non repris : sujet le plus proche |
+| `/vca-base/` | `/formation-vca-base.html` | page + 404 | Search Console |
+| `/beps-premier-secours/` | `/formation-beps-premiers-secours.html` | page + 404 | Search Console |
+| `/conseiller-en-prevention-niveau-base-cp3/` | `/formation-conseiller-prevention-niveau-3.html` | page + 404 | Search Console |
+| `/cp3-1-le-role-strategique-du-conseiller-en-prevention-niveau-3-dans-la-politique-de-bien-etre-au-travail/` | `/formation-conseiller-prevention-niveau-3.html` | page + 404 | Search Console ; article non repris : sujet le plus proche |
+| `/securite-reglementation/` | `/formations.html` | page + 404 | Search Console |
+| `/home/` | `/` | page + 404 | Search Console |
 
 **Volontairement NON redirigées** : les anciennes fiches individuelles `/certificat/<nom>/` (données personnelles
 publiées par WordPress) et `/wisy-expertise/` (aucune page équivalente : une redirection vers l'accueil serait traitée
 comme une fausse 404 par Google). Elles répondent 404 et sortiront de l'index.
 
-## 2. Inventaire encore incomplet
+## 2. Compléter la liste
 
-Cette liste vient des liens relevés sur l'ancien site (01/10/2026). Les archives publiques (Wayback Machine) étaient
-indisponibles le 23/10/2026. **À faire après la validation du domaine dans Google Search Console** : rapport
-« Pages » › « Introuvable (404) » — chaque ancienne adresse encore visitée s'ajoute ici (une ligne dans la table de
-`404.html` et, sans conflit de nom, un dossier `nom/index.html` copié sur un existant), puis `node --test tests/redirects.test.js`.
+Première partie : liens relevés sur l'ancien site (01/10/2026). Seconde partie : adresses encore montrées par Google
+(Search Console › Performances › Pages, 26/12/2026) ; le rapport « Introuvable (404) » en compte 21, sans encore donner les
+exemples. Quand il les donnera : pour chaque ancienne adresse, un dossier `nom/index.html` copié sur un existant et une ligne
+dans la table de `404.html` et ici, puis `node --test tests/redirects.test.js`.
 
 ## 3. Pour de vraies redirections 301 (option)
 

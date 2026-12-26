@@ -114,7 +114,7 @@ Alternates.forEach((alt) => {
     const keys = (h) => [...h.matchAll(/data-i18n(?:-html|-attr)?="([^"]+)"/g)].map((m) => m[1]).join("|");
     assert.equal(keys(html), keys(src), "mêmes textes liés, dans le même ordre");
     assert.equal((html.match(/<script\b/g) || []).length, (src.match(/<script\b/g) || []).length, "mêmes scripts");
-    assert.match(html, new RegExp('<html lang="' + alt.lang + '">'));
+    assert.match(html, new RegExp('<html lang="' + alt.lang + '"[^>]*>'));
     assert.ok(html.includes('<span class="lang-btn__name" data-lang-current>' + ctx.window.I18N.__names__[alt.lang] + "</span>"), "sélecteur : langue servie affichée sans JavaScript");
     assert.match(html, new RegExp('href="' + alt.of.replace(".", "\\.") + '" data-lang-option="fr"'), "sans JavaScript, « FR » mène à la page française");
     assert.doesNotMatch(html, /placeholder="Rechercher|aria-label="Rechercher sur le site"/, "bandeau de recherche servi dans la langue");
@@ -123,8 +123,8 @@ Alternates.forEach((alt) => {
 
 /* js/i18n.js : une page servie en néerlandais reste en néerlandais (robots compris) ; les langues qui ont leur propre
    adresse (hreflang) ouvrent cette adresse au lieu de traduire sur place. */
-function bootPage({ served = "fr", path = "/formation-vca-base.html", search = "", stored = null, ua = "Mozilla/5.0", languages = ["fr-BE"] } = {}) {
-  const calls = [], attrs = { lang: served }, loc = { search, pathname: path, href: "https://wisysafety.be" + path + search };
+function bootPage({ served = "fr", path = "/formation-vca-base.html", search = "", hash = "", stored = null, ua = "Mozilla/5.0", languages = ["fr-BE"] } = {}) {
+  const calls = [], attrs = { lang: served }, loc = { search, hash, pathname: path, href: "https://wisysafety.be" + path + search, replace: (to) => { loc.moved = to; } };
   const links = [["fr-BE", "https://wisysafety.be/formation-vca-base.html"], ["nl-BE", "https://wisysafety.be/vca-basis-opleiding.html"], ["x-default", "https://wisysafety.be/formation-vca-base.html"]]
     .map(([h, href]) => ({ getAttribute: (k) => (k === "hreflang" ? h : href) }));
   const doc = {
@@ -166,4 +166,25 @@ test("sélecteur : une langue qui a sa propre adresse (hreflang) l'ouvre ; les a
   const de = bootPage({ served: "fr", path: "/formation-vca-base.html" });
   de.calls.length = 0; de.win.WisyI18N.set("de");
   assert.equal(de.attrs.lang, "de"); assert.ok(de.calls.includes("[data-i18n]"), "allemand : traduit sur place (pas d'adresse dédiée)");
+});
+
+test("?lang=xx sur une page qui a sa propre adresse dans cette langue : renvoi vers cette adresse, sinon traduction sur place", () => {
+  const nl = bootPage({ search: "?session=2027-01-13-vca&lang=nl", hash: "#inscription", ua: "Mozilla/5.0 (compatible; Googlebot/2.1)", languages: ["en-US"] });
+  assert.equal(nl.loc.moved, "/vca-basis-opleiding.html?session=2027-01-13-vca#inscription", "robots compris ; autres paramètres et ancre gardés");
+  assert.equal(nl.store.v, "nl");
+  assert.ok(!nl.calls.includes("[data-i18n]"), "page quittée : rien n'est traduit pour rien");
+  const back = bootPage({ served: "nl", path: "/vca-basis-opleiding.html", search: "?lang=fr" });
+  assert.equal(back.loc.moved, "/formation-vca-base.html");
+  assert.equal(back.store.v, "fr", "la page française s'ouvre donc en français");
+  [["fr", "/formation-vca-base.html", "?lang=fr"], ["fr", "/formation-vca-base", "?lang=fr"], ["nl", "/vca-basis-opleiding.html", "?lang=nl"], ["fr", "/formation-vca-base.html", "?lang=de"], ["fr", "/formation-vca-base.html", ""]]
+    .forEach(([served, path, search]) => assert.equal(bootPage({ served, path, search }).loc.moved, undefined, path + search + " : on reste"));
+});
+
+test("copies : arabe servi de droite à gauche ; une langue sans adresse propre part de la page française", () => {
+  Alternates.forEach((alt) => {
+    const html = read(alt.url);
+    assert.match(html, new RegExp('<html lang="' + alt.lang + '"' + (alt.lang === "ar" ? ' dir="rtl"' : "") + ">"), alt.url);
+    assert.doesNotMatch(html, /href="\?lang=/, alt.url + " : pas de variante ?lang= de la copie");
+    assert.ok(html.includes('href="' + alt.of + '?lang=sl" data-lang-option="sl"'), alt.url);
+  });
 });

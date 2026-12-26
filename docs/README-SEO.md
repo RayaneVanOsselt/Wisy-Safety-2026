@@ -113,13 +113,19 @@ Plan d'action et constat concurrentiel : [`docs/README-SEO-VCA.md`](README-SEO-V
 ### Versions linguistiques indexables (2026-12-03)
 
 Le site traduit ses pages en JavaScript sur la même adresse (Google n'en indexe que le français). Une page stratégique peut
-AUSSI exister servie dans une autre langue, à sa propre adresse. Sept versions existent (six ajoutées le 25/12/2026) :
+AUSSI exister servie dans une autre langue, à sa propre adresse. Douze versions existent (six ajoutées le 25/12/2026,
+cinq le 26/12/2026) :
 
 | Adresse | Langue | Page source |
 |---|---|---|
 | `veiligheidsopleidingen.html` | néerlandais | `formations.html` |
 | `vca-basis-opleiding.html` | néerlandais | `formation-vca-base.html` |
 | `vca-training-brussels.html` | anglais | `formation-vca-base.html` |
+| `vca-schulung-bruessel.html` | allemand | `formation-vca-base.html` |
+| `corso-vca-bruxelles.html` | italien | `formation-vca-base.html` |
+| `curs-vca-bruxelles.html` | roumain | `formation-vca-base.html` |
+| `vca-obuchenie-bryuksel.html` | bulgare | `formation-vca-base.html` |
+| `vca-dawra-bruxelles.html` | arabe (droite à gauche) | `formation-vca-base.html` |
 | `vol-vca-opleiding.html` | néerlandais | `formation-vca-ligne-hierarchique.html` |
 | `hoogwerker-opleiding.html` | néerlandais | `formation-nacelles-elevatrices.html` |
 | `ba4-ba5-opleiding.html` | néerlandais | `formation-ba4-ba5.html` |
@@ -133,7 +139,8 @@ AUSSI exister servie dans une autre langue, à sa propre adresse. Sept versions 
   néerlandais : WebPage `inLanguage: "nl"`, Course « Opleiding VCA Basis », fil d'Ariane affiché). Ne jamais éditer la copie.
 - **js/i18n.js** : la langue du HTML servi (`<html lang>`) est la langue de la page pour tous, robots compris (seul `?lang=`
   la remplace) ; le premier rendu dans cette langue ne réécrit rien. Dans le sélecteur, une langue qui a sa propre adresse
-  (`<link rel="alternate" hreflang>`) OUVRE cette adresse (même origine) au lieu de traduire sur place.
+  (`<link rel="alternate" hreflang>`) OUVRE cette adresse (même origine) au lieu de traduire sur place. Un ancien lien `?lang=xx`
+  y mène aussi (`leave()`, robots compris) : Google ne garde qu'une adresse par langue pour ces pages.
 - **Liens entre versions** : dans une copie, un lien interne mène à la version de la même langue quand elle existe
   (`localLinks`) ; le sélecteur de langue contient de vrais liens vers les versions existantes, sur la page française comme
   sur les copies (`langLinks`). Google trouve donc ces pages par des liens, et pas seulement par le sitemap.

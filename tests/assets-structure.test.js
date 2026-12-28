@@ -69,6 +69,11 @@ test("aucun fichier orphelin : tout fichier hors « originaux » est utilisé pa
   assert.deepEqual(orphan, [], "fichiers que rien n'utilise : à supprimer, ou à déplacer dans assets/originaux/");
 });
 
+test("aucune feuille de style orpheline : chacune est chargée par une page ou un script du site", () => {
+  const code = [".", "js", "js/assistant"].flatMap((d) => fs.readdirSync(path.join(ROOT, d)).filter((n) => /\.(html|js)$/.test(n)).map((n) => read(d + "/" + n))).join("\n");
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, "css")).filter((f) => !code.includes("css/" + f)), [], "styles que rien ne charge : à supprimer");
+});
+
 test("originaux : chacun est cité par l'outil de génération ou par le guide d'une page dédiée", () => {
   const cited = read("scripts/optimize-images.py") + "\n" + read("docs/README-NACELLES.md") + "\n" + read("docs/README-BEPS.md") + "\n" + read("docs/README-VCA-ENTREPRISE.md");
   const bad = FILES.filter((f) => f.startsWith("assets/originaux/") && !cited.includes(path.basename(f)));

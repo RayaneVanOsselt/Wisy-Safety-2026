@@ -104,7 +104,7 @@ const crumbs = (file, keys) => {
    données structurées ne décrivent que ce que le visiteur voit). */
 const DOCS = [
   { file: "index.html", lastmod: "2026-12-08", graph: ["organization", "website"] },
-  { file: "formations.html", lastmod: "2026-12-26", graph: ["organization", "courseList"] },
+  { file: "formations.html", lastmod: "2026-12-28", graph: ["organization", "courseList"] },
   { file: "formation-vca-base.html", lastmod: "2026-12-26", graph: ["organization", "breadcrumb", "course"], image: OG_VCA,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["VCA Base", "formation-vca-base.html"]] },
   /* VCA Entreprise : SERVICE d'accompagnement (nœud `service`, jamais `course`) — le tarif du registre y figure parce qu'il est affiché sur la page. */
@@ -124,7 +124,7 @@ const DOCS = [
   /* CP1 / CP2 / CP3 : page d'orientation. Aucun nœud `course` : le CP3 a sa page, CP2 et CP1 ne sont pas des cours agréés de Wisy Safety. */
   { file: "formations-conseiller-prevention.html", graph: ["organization", "breadcrumb"], image: OG_CP3, lastmod: "2026-12-25",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Conseiller en prévention CP1, CP2, CP3", "formations-conseiller-prevention.html"]] },
-  { file: "formation-fibre-optique.html", graph: ["organization", "breadcrumb", "course"], image: OG_FIB, lastmod: "2026-12-26",
+  { file: "formation-fibre-optique.html", graph: ["organization", "breadcrumb", "course"], image: OG_FIB, lastmod: "2026-12-28",
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Fibre optique", "formation-fibre-optique.html"]] },
   { file: "formation-nacelles-elevatrices.html", lastmod: "2026-12-26", graph: ["organization", "breadcrumb", "course"], image: OG_NACELLES,
     breadcrumb: [["Accueil", "index.html"], ["Formations", "formations.html"], ["Nacelles élévatrices", "formation-nacelles-elevatrices.html"]] },

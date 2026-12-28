@@ -376,11 +376,12 @@
       id: "faq-deroulement-duree",
       category: "deroulement",
       question: "Combien de temps dure une formation ?",
-      /* VCA Ligne hiérarchique, Diisocyanates, Fibre optique : durées NON confirmées (ancien site contradictoire) → « sur demande ». */
+      /* Durées confirmées, identiques au registre (js/trainings-data.js) ; fibre : 5 jours depuis le 28/12/2026. */
       answer: "La durée dépend de la formation :\n" +
-        "- 1 jour : VCA Base, Nacelles élévatrices ;\n" +
+        "- 1 jour : VCA Base, Nacelles élévatrices, Diisocyanates & substances dangereuses ;\n" +
+        "- 2 jours : VCA Ligne hiérarchique ;\n" +
         "- 3 jours : BEPS – Premier secours ;\n" +
-        "- VCA Ligne hiérarchique, Diisocyanates & substances dangereuses et Fibre optique : durée communiquée sur demande, selon la formule choisie.",
+        "- 5 jours : Fibre optique, pour le parcours complet.",
       keywords: ["durée", "jours", "heures", "combien de temps"],
       synonyms: ["combien de jours", "la formation dure", "durée de la formation", "long", "journée", "1 jour", "2 jours", "3 jours", "longueur"],
       relatedQuestions: ["faq-deroulement-comment", "faq-choisir-vca-difference", "faq-inscription-dates"],

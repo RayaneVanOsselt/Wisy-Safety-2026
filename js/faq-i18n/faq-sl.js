@@ -460,7 +460,7 @@ WisyFAQ.register("sl", {
   },
   "faq-deroulement-duree": {
    "question": "Koliko časa traja usposabljanje?",
-   "answer": "Trajanje je odvisno od usposabljanja:\n- 1 dan: VCA osnovni, Dvižna ploščad;\n- 3 dni: BEPS — Prva pomoč;\n- VCA za vodstvo, Diizocianati in nevarne snovi ter Optična vlakna: trajanje na zahtevo, glede na izbrano obliko.",
+   "answer": "Trajanje je odvisno od usposabljanja:\n- 1 dan: VCA osnovni, Dvižna ploščad, Diizocianati in nevarne snovi;\n- 2 dni: VCA za vodstvo;\n- 3 dni: BEPS — Prva pomoč;\n- 5 dni: Optična vlakna, za celotno pot.",
    "keywords": [
     "trajanje",
     "dnevi",

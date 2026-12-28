@@ -47,7 +47,7 @@ test("registre : grille de Wisy Safety (17/12/2026) — seules la VCA Base et le
   /* durées de la grille */
   assert.equal(T.vcaBase.durationDays, 1); assert.equal(T.vcaLigneHierarchique.durationDays, 2); assert.equal(T.nacelles.durationDays, 1);
   assert.equal(T.ba4.durationDays, 1); assert.equal(T.beps.durationHours, 15); assert.equal(T.diisocyanates.durationDays, 1);
-  assert.equal(T.conseillerPrevention.durationDays, 7); assert.equal(T.peb.brussels.approxDays, 5); assert.equal(T.peb.wallonia.approxDays, 7);
+  assert.equal(T.conseillerPrevention.durationDays, 7); assert.equal(T.fibreOptique.durationDays, 5); assert.equal(T.peb.brussels.approxDays, 5); assert.equal(T.peb.wallonia.approxDays, 7);
   assert.equal(T.vcaLigneHierarchique.exam.included, true, "VOL-VCA : examen inclus");
   /* VCA Base (décision de Wisy Safety du 17/12/2026) : 300 € TVAC, payée sur place le jour de l'examen. Plus de virement :
      aucun numéro de compte dans le registre ni dans le script Google. */

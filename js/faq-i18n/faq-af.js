@@ -460,7 +460,7 @@ WisyFAQ.register("af", {
   },
   "faq-deroulement-duree": {
    "question": "Hoe lank duur 'n opleiding?",
-   "answer": "Die duur hang van die opleiding af:\n- 1 dag: VCA Basis, Hoogwerker;\n- 3 dae: BEPS — Noodhulp;\n- VCA vir Toesighouers, Di-isosianate & gevaarlike stowwe en Optiese vesel: duur op aanvraag, na gelang van die gekose formule.",
+   "answer": "Die duur hang van die opleiding af:\n- 1 dag: VCA Basis, Hoogwerker, Di-isosianate & gevaarlike stowwe;\n- 2 dae: VCA vir Toesighouers;\n- 3 dae: BEPS — Noodhulp;\n- 5 dae: Optiese vesel, vir die volledige leerroete.",
    "keywords": [
     "duur",
     "dae",

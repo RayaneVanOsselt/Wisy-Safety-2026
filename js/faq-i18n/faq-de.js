@@ -460,7 +460,7 @@ WisyFAQ.register("de", {
   },
   "faq-deroulement-duree": {
    "question": "Wie lange dauert eine Schulung?",
-   "answer": "Die Dauer hängt von der Schulung ab:\n- 1 Tag: VCA Grundlagen, Hubarbeitsbühne;\n- 3 Tage: BEPS — Erste Hilfe;\n- VCA für Führungskräfte, Diisocyanate & Gefahrstoffe und Glasfaser: Dauer auf Anfrage, je nach gewählter Variante.",
+   "answer": "Die Dauer hängt von der Schulung ab:\n- 1 Tag: VCA Grundlagen, Hubarbeitsbühne, Diisocyanate & Gefahrstoffe;\n- 2 Tage: VCA für Führungskräfte;\n- 3 Tage: BEPS — Erste Hilfe;\n- 5 Tage: Glasfaser, für den gesamten Lernweg.",
    "keywords": [
     "dauer",
     "tage",

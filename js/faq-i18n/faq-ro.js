@@ -459,7 +459,7 @@ WisyFAQ.register("ro", {
   },
   "faq-deroulement-duree": {
    "question": "Cât durează o formare?",
-   "answer": "Durata depinde de curs:\n- 1 zi: VCA de bază, Nacelă elevatoare;\n- 3 zile: BEPS — Prim ajutor;\n- VCA pentru personalul de conducere, Diizocianați & substanțe periculoase și Fibră optică: durata se comunică la cerere, în funcție de formula aleasă.",
+   "answer": "Durata depinde de curs:\n- 1 zi: VCA de bază, Nacelă elevatoare, Diizocianați & substanțe periculoase;\n- 2 zile: VCA pentru personalul de conducere;\n- 3 zile: BEPS — Prim ajutor;\n- 5 zile: Fibră optică, pentru parcursul complet.",
    "keywords": [
     "durată",
     "zile",

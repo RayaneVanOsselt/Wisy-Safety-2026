@@ -460,7 +460,7 @@ WisyFAQ.register("it", {
   },
   "faq-deroulement-duree": {
    "question": "Quanto dura un corso?",
-   "answer": "La durata dipende dal corso:\n- 1 giorno: VCA base, Piattaforma elevatrice;\n- 3 giorni: BEPS — Primo soccorso;\n- VCA per responsabili, Diisocianati & sostanze pericolose e Fibra ottica: durata comunicata su richiesta, secondo la formula scelta.",
+   "answer": "La durata dipende dal corso:\n- 1 giorno: VCA base, Piattaforma elevatrice, Diisocianati & sostanze pericolose;\n- 2 giorni: VCA per responsabili;\n- 3 giorni: BEPS — Primo soccorso;\n- 5 giorni: Fibra ottica, per il percorso completo.",
    "keywords": [
     "durata",
     "giorni",

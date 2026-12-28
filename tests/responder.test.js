@@ -267,7 +267,10 @@ test("« Combien de temps dure la formation ? » sans contexte → réponse gén
   const r = Responder.respond("Combien de temps dure la formation ?");
   assert.equal(r.meta.intent, "faq");
   assert.match(r.message, /La durée dépend de la formation/);
-  assert.match(r.message, /communiquée sur demande/, "durées non confirmées : sur demande, jamais devinées");
+  /* Chaque durée citée est celle du registre (fibre : 5 jours depuis le 28/12/2026). */
+  const T = require("../js/trainings-data.js");
+  [["VCA Base", T.vcaBase], ["Diisocyanates", T.diisocyanates], ["VCA Ligne hiérarchique", T.vcaLigneHierarchique], ["Fibre optique", T.fibreOptique]].forEach(([nom, f]) =>
+    assert.match(r.message, new RegExp("• " + T.formatDuration(f.durationDays) + " :[^•]*" + nom), "durée du registre : " + nom));
   assert.ok(!(r.cards || []).some((c) => c.type === "training"), "pas de carte formation au hasard");
 });
 

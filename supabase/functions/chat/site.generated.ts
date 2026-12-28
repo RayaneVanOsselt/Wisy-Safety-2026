@@ -309,7 +309,7 @@ export const SITE_FORMATIONS: SiteEntry[] = [
     "category": "technique",
     "url": "formation-fibre-optique.html",
     "signupUrl": "inscription.html?formation=fibre-optique",
-    "duration": null,
+    "duration": "5 jours",
     "level": "Technique",
     "audience": [
       "artisans",

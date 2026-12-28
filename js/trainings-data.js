@@ -599,11 +599,11 @@
     objective: "Installer, raccorder, souder, mesurer et concevoir des réseaux fibre optique, selon le niveau choisi.",
     titleKey: "dd.fibre", fullTitleKey: "dd.fibre_full", summaryKey: "dd.fibre_summary", taglineKey: "dd.fibre_desc",
     factKeys: ["dd.fibre_f1", "dd.fibre_f2"],
-    /* Nombre de jours selon le parcours, payé sur place. Tarif : « Sur devis » (décision de Wisy Safety du 17/12/2026 : seuls la VCA Base et les Nacelles gardent un prix affiché ; le tarif journalier de la grille
-       du 09/12/2026 est retiré). Unité conservée (« day ») au cas où un prix journalier serait de nouveau publié. */
-    durationDays: null, price: null, priceUnit: "day", payment: "on-site", level: "Technique",
+    /* Parcours complet : 5 jours, de 10 h à 16 h (décision du 28/12/2026) : 2 de bases et de pose, 1 de soudure, 2 de mesures et de
+       conception. Payé sur place. « Sur devis » depuis le 17/12/2026 ; unité « day » gardée si un prix journalier revient. */
+    durationDays: 5, price: null, priceUnit: "day", payment: "on-site", level: "Technique",
     audience: ["artisans", "électriciens", "techniciens", "installateurs", "ingénieurs", "chefs de projet"],
-    features: ["3 niveaux : débutant, intermédiaire, avancé", "6 modules", "4 formats : intensif, modulaire, mixte, sur chantier"],
+    features: ["5 jours pour le parcours complet, de 10 h à 16 h", "3 niveaux : débutant, intermédiaire, avancé", "6 modules", "4 formats : intensif, modulaire, mixte, sur chantier"],
     types: [
       { id: "base", name: "Base de la fibre optique" }, { id: "connecteurs", name: "Connecteurs et raccordements" },
       { id: "fusion", name: "Épissure par fusion" }, { id: "mesures", name: "Mesures et diagnostic (OTDR)" },

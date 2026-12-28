@@ -460,7 +460,7 @@ WisyFAQ.register("nl", {
   },
   "faq-deroulement-duree": {
    "question": "Hoe lang duurt een opleiding?",
-   "answer": "De duur hangt af van de opleiding:\n- 1 dag: VCA Basis, Hoogwerker;\n- 3 dagen: BEPS — Eerste hulp;\n- VCA voor Leidinggevenden, Di-isocyanaten & gevaarlijke stoffen en Glasvezel: duur op aanvraag, afhankelijk van de gekozen formule.",
+   "answer": "De duur hangt af van de opleiding:\n- 1 dag: VCA Basis, Hoogwerker, Di-isocyanaten & gevaarlijke stoffen;\n- 2 dagen: VCA voor Leidinggevenden;\n- 3 dagen: BEPS — Eerste hulp;\n- 5 dagen: Glasvezel, voor het volledige traject.",
    "keywords": [
     "duur",
     "dagen",

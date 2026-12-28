@@ -462,7 +462,7 @@ WisyFAQ.register("en", {
   },
   "faq-deroulement-duree": {
    "question": "How long does a course last?",
-   "answer": "The duration depends on the course:\n- 1 day: VCA Basic, Aerial work platform;\n- 3 days: BEPS — First aid;\n- VCA for Supervisors, Diisocyanates & hazardous substances and Optical fibre: duration provided on request, depending on the option chosen.",
+   "answer": "The duration depends on the course:\n- 1 day: VCA Basic, Aerial work platform, Diisocyanates & hazardous substances;\n- 2 days: VCA for Supervisors;\n- 3 days: BEPS — First aid;\n- 5 days: Optical fibre, for the full pathway.",
    "keywords": [
     "duration",
     "days",

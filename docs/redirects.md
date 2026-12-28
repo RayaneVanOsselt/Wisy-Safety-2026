@@ -42,17 +42,28 @@ ces adresses n'étaient que dans la table de la 404 : Google voyait une erreur.
 | `/cp3-1-le-role-strategique-du-conseiller-en-prevention-niveau-3-dans-la-politique-de-bien-etre-au-travail/` | `/formation-conseiller-prevention-niveau-3.html` | page + 404 | Search Console ; article non repris : sujet le plus proche |
 | `/securite-reglementation/` | `/formations.html` | page + 404 | Search Console |
 | `/home/` | `/` | page + 404 | Search Console |
+| `/premiers-secours/` | `/formation-beps-premiers-secours.html` | page + 404 | Search Console, 28/12/2026 |
+| `/beps/` | `/formation-beps-premiers-secours.html` | page + 404 | Search Console, 28/12/2026 |
+| `/formulaire-de-contact/` | `/contact.html` | page + 404 | Search Console, 28/12/2026 ; autre orthographe de `/formulaie-de-contact/` |
+| `/peb-wallonie-bruxelles/` | `/peb-wallonie-bruxelles.html` | page + 404 | même nom que la page actuelle ; Search Console, 28/12/2026 |
+| `/formations-expertise/` | `/formations.html` | page + 404 | Search Console, 28/12/2026 |
+| `/cp3-1-la-gestion-des-accidents-de-travail-du-signalement-a-la-prevention/` | `/formation-conseiller-prevention-niveau-3.html` | page + 404 | Search Console, 28/12/2026 ; article non repris : sujet le plus proche |
 
 **Volontairement NON redirigées** : les anciennes fiches individuelles `/certificat/<nom>/` (données personnelles
 publiées par WordPress) et `/wisy-expertise/` (aucune page équivalente : une redirection vers l'accueil serait traitée
 comme une fausse 404 par Google). Elles répondent 404 et sortiront de l'index.
 
+Même choix, après lecture des exemples de Search Console (28/12/2026) : les 3 articles sur les formateurs en engins de
+chantier et `/initiation-feu/` (Wisy Safety n'a pas de page sur ces sujets), les archives `/category/…/`, les flux `/feed/`
+et les fichiers techniques de WordPress (`/wp-content/`, `/wp-includes/`, `/wp-admin/`). Leur 404 est normale.
+
 ## 2. Compléter la liste
 
 Première partie : liens relevés sur l'ancien site (01/10/2026). Seconde partie : adresses encore montrées par Google
-(Search Console › Performances › Pages, 26/12/2026) ; le rapport « Introuvable (404) » en compte 21, sans encore donner les
-exemples. Quand il les donnera : pour chaque ancienne adresse, un dossier `nom/index.html` copié sur un existant et une ligne
-dans la table de `404.html` et ici, puis `node --test tests/redirects.test.js`.
+(Search Console › Performances › Pages, 26/12/2026), puis les exemples des rapports « Introuvable (404) » (22 adresses) et
+« Explorée, actuellement non indexée » (25 adresses), lus le 28/12/2026. Pour une nouvelle adresse : un dossier
+`nom/index.html` copié sur un existant, une ligne dans la table de `404.html` et ici, puis
+`node --test tests/redirects.test.js`.
 
 ## 3. Pour de vraies redirections 301 (option)
 

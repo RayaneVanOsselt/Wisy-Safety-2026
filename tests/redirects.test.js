@@ -13,7 +13,7 @@ const STUBS = fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d
 const MAP = JSON.parse(read("404.html").match(/<script>\(function\(\)\{var m=(\{[^}]*\});/)[1]);
 
 test("chaque page de redirection : même cible partout (canonical absolu, meta refresh 0 s, location.replace), cible existante", () => {
-  assert.ok(STUBS.length >= 23, "pages de redirection : " + STUBS.join(", "));
+  assert.ok(STUBS.length >= 29, "pages de redirection : " + STUBS.join(", "));
   STUBS.forEach((d) => {
     const html = read(d + "/index.html");
     const canon = (html.match(/<link rel="canonical" href="https:\/\/wisysafety\.be\/([a-z0-9-]+\.html|)">/) || [])[1];   // vide = accueil

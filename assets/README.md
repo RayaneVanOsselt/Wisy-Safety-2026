@@ -30,7 +30,7 @@ assets/
 │   ├── conseiller-prevention/   Miniature de recherche de la page Conseiller en prévention niveau III
 │   └── vca-ligne-hierarchique/  Visuels des 3 dossiers de la page VCA Ligne hiérarchique + miniature de recherche
 ├── videos/
-│   ├── accueil/      Vidéo de l'accueil : animation du logo (2 versions + 2 affiches) ; poster.webp (affiche de l'ancienne vidéo)
+│   ├── accueil/      Vidéo de l'accueil : animation du logo (2 versions + 2 affiches)
 │   └── vca-entreprise/  Film de présentation VCA Entreprise AVEC SON : 720p (6,5 Mo) et 1080p (9,8 Mo), chargés seulement au clic sur « lecture »
 └── originaux/        Photos et logos d'ORIGINE — jamais chargés par les pages
 ```

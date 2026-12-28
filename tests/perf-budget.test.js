@@ -84,7 +84,7 @@ test("image LCP des pages : jamais en lazy (nacelles) ; index : affiche du logo 
   assert.match(idx, /<link rel="preload" href="assets\/videos\/accueil\/logo-animation-debut\.webp" as="image" type="image\/webp" fetchpriority="high">/);
   assert.match(idx, /poster="assets\/videos\/accueil\/logo-animation-debut\.webp"/);
   assert.equal((idx.match(/rel="preload"[^>]*as="image"/g) || []).length, 1, "une seule image préchargée");
-  ["logo-animation-debut.webp", "logo-animation-fin.webp", "poster.webp"].forEach((f) => assert.ok(size("assets/videos/accueil/" + f) < 100 * KB, "affiche < 100 Ko : " + f));
+  ["logo-animation-debut.webp", "logo-animation-fin.webp"].forEach((f) => assert.ok(size("assets/videos/accueil/" + f) < 100 * KB, "affiche < 100 Ko : " + f));
   /* sous 0,05 bit/pixel affiché, Chrome ignore une image « de faible entropie » pour le LCP : l'affiche doit rester au-dessus */
   assert.ok(size("assets/videos/accueil/logo-animation-debut.webp") * 8 / (960 * 1200) > 0.05, "affiche assez détaillée pour compter comme LCP (écran 2x)");
 });

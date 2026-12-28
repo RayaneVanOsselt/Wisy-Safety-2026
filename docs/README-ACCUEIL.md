@@ -67,8 +67,7 @@ machine.) Puis `node --test tests/*.test.js` : `tests/perf-budget.test.js` véri
 480 px < 550 Ko, affiches < 100 Ko et assez détaillées pour compter comme LCP).
 
 La vidéo de chantier de l'ancien hero (`hero-720.mp4`, `hero-1080.mp4`, `hero-1080.webm`) n'est plus utilisée par le
-site : elle est conservée dans `assets/originaux/accueil/` (son affiche `poster.webp` reste produite par
-`scripts/optimize-images.py`).
+site : elle est conservée dans `assets/originaux/accueil/` avec son affiche `poster.jpg`.
 
 ## L'entrée de marque (1re visite de la session)
 

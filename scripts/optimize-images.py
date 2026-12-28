@@ -19,13 +19,12 @@ Dépendances : Pillow (WebP + AVIF). Aucune autre. Sortie déterministe (mêmes 
   illustrations BEPS  assets/originaux/beps/<nom>.jpg      → assets/images/beps/<nom>-240.webp (recadrage carré centré)
   partenaires     assets/originaux/partenaires/<nom>.*    → assets/images/partenaires/<nom>-240.webp
   contact         assets/originaux/contact/hero-contact.png → assets/images/contact/hero-contact.webp
-  affiche vidéo   assets/originaux/accueil/poster.jpg     → assets/videos/accueil/poster.webp
   logo animé      assets/originaux/accueil/logo-animation-debut.jpg · logo-animation-fin.jpg
                   → assets/videos/accueil/logo-animation-debut.webp · logo-animation-fin.webp (affiches de l'accueil)
                   (la vidéo assets/originaux/accueil/logo-animation.mp4 et ses deux images sont traitées HORS Pillow :
                    recadrage 4:5, ré-encodage web, extraction des images — commandes dans docs/README-ACCUEIL.md)
   (conservées)    assets/originaux/accueil/hero-720.mp4 · hero-1080.mp4 · hero-1080.webm : vidéo de chantier de l'ancien
-                  hero de l'accueil, plus chargée par le site (son affiche poster.webp reste générée ci-dessous)
+                  hero de l'accueil, plus chargée par le site, et son affiche poster.jpg
   VCA Base        assets/originaux/vca-base/article-*.webp → assets/images/vca-base/article-*-640.webp · -1024.webp
                   (+ miniature de recherche + 3 cartes de partage 1200×630 : page VCA Base et ses 2 articles)
   VCA Entreprise  assets/originaux/vca-entreprise/poster-frame.jpg → assets/images/vca-entreprise/poster-{640,1024,1600}.{avif,webp}
@@ -233,18 +232,13 @@ def partners():
         report(f"partenaire {name}", src, size, f"{im.width}×{im.height}")
 
 
-# --------------------------------------------------------------------------- contact + affiche vidéo
+# --------------------------------------------------------------------------- contact
 def misc():
     src, dst = "assets/originaux/contact/hero-contact.png", "assets/images/contact/hero-contact.webp"
     if need(dst, src):
         im = Image.open(src).convert("RGBA")
         size = save_webp(im, dst, quality=82, alpha_quality=100)
         report("hero contact", src, size, f"{im.width}×{im.height}")
-    src, dst = "assets/originaux/accueil/poster.jpg", "assets/videos/accueil/poster.webp"
-    if need(dst, src):
-        im = Image.open(src).convert("RGB")
-        size = save_webp(im, dst, quality=66)
-        report("affiche vidéo", src, size, f"{im.width}×{im.height}")
 
 
 # --------------------------------------------------------------------------- coordination : photo hero (fournie par le propriétaire)
